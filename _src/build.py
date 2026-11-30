@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""도구함 사이트 빌드: src/*.html 조각에 공통 머리말, 상단, 하단을 붙여 tools-site에 쓴다.
+"""떡도구 사이트 빌드: src/*.html 조각에 공통 머리말, 상단, 하단을 붙여 tools-site에 쓴다.
 CLEAN=1 이면 링크를 /margin/ 같은 깔끔한 주소로, 아니면 margin/index.html 로 만든다(미리보기용)."""
 import os, re, json, sys
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('OUT', '/home/claude/tools-site')
 CLEAN = os.environ.get('CLEAN') == '1'
-BRAND = '도구함'
+BRAND = '떡도구'
 VERIFY = [
     '<meta name="google-site-verification" content="mezHBCYQeV6wPeOJR-hCt4XQXCuCwbbW2HL6f1cnfGw">',
     '<meta name="naver-site-verification" content="9ebf484d79ef32a6e08164339cfa8c704c6c8e44">',
 ]
-SITE = os.environ.get('SITE', 'https://doguham.pages.dev').rstrip('/')
+SITE = os.environ.get('SITE', 'https://tteokdogu.com').rstrip('/')
 
 TOOLS = [
     ('nukki',     '누끼 따기',          '캡처를 붙여넣으면 배경을 지워 투명 PNG로',      '누끼',     'seller'),
@@ -84,7 +84,7 @@ def more(r, cur):
     return f'<div class="more">{items}</div>'
 
 def foot(r):
-    return f'''<footer><div class="wrap"><span>{BRAND}. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span></div></footer>
+    return f'''<footer><div class="wrap"><span>{BRAND}. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span></div></footer>
 <script src="{r}assets/site.js"></script>'''
 
 

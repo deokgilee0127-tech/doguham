@@ -1,4 +1,4 @@
-/* 도구함 공통 스크립트: 숫자 입력, 저장, 복사, 알림, 등장 모션 */
+/* 떡도구 공통 스크립트: 숫자 입력, 저장, 복사, 알림, 등장 모션 */
 window.Site=(()=>{
   const $=id=>document.getElementById(id);
   const won=n=>(Math.round(n)).toLocaleString('ko-KR');

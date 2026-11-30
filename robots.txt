@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /_src/
 
-Sitemap: https://doguham.pages.dev/sitemap.xml
+Sitemap: https://tteokdogu.com/sitemap.xml
