@@ -1,0 +1,133 @@
+<!--META{"title": "누끼 따기 | 캡처 붙여넣고 배경 지우기, 투명 PNG 무료", "desc": "캡처한 이미지를 붙여넣으면 배경을 지워 투명 PNG로 저장합니다. 로고 흰 테두리 없이, 상품 사진은 AI로. 설치와 가입 없이 무료.", "css_file": "nukki.css", "script_file": "nukki.js", "faq": [["정말 무료인가요?", "네. 횟수 제한이나 워터마크 없이 쓸 수 있어요. 저장한 이미지는 상업적으로 써도 됩니다(원본 이미지의 저작권은 별도로 확인하세요)."], ["로고 테두리에 흰 선이 남아요", "로고·캡처 방식을 고르고 허용 범위를 40~50으로 올려 보세요. 그래도 남는 점은 색 클릭으로 한 번 누르면 지워져요."], ["JPG로 저장하면 배경이 하얘져요", "JPG는 투명을 담을 수 없는 형식이에요. 투명 배경이 필요하면 PNG나 WEBP로 저장하세요. JPG는 원하는 바탕색을 골라 채울 수 있어요."], ["휴대폰에서도 되나요?", "됩니다. 붙여넣기 대신 파일 선택으로 사진을 불러오세요. AI 방식은 처음 모델을 받을 때 데이터를 쓰니 와이파이에서 쓰는 걸 권해요."], ["큰 이미지도 처리되나요?", "캡처 화면 크기는 바로 처리돼요. 4000px이 넘는 사진은 컴퓨터 성능에 따라 몇 초 더 걸릴 수 있어요."]]}-->
+<div class="wrap">
+<main class="tool">
+  <div class="intro">
+    <h1 class="rise">캡처하고 붙여넣으면, 배경은 지워져 있어요</h1>
+    <p class="lead rise" style="--d:1">로고, 캡처 화면, 상품 사진까지. 설치 없이 브라우저에서 바로 투명 PNG로 저장하세요.</p>
+    <div class="keys rise" style="--d:2"><span><kbd>Win</kbd><kbd>Shift</kbd><kbd>S</kbd> 캡처</span><span><kbd>Ctrl</kbd><kbd>V</kbd> 붙여넣기</span></div>
+  </div>
+
+    <div class="panel-wrap">
+    <div class="panel rise" style="--d:3">
+      <div class="grp">
+        <b>배경 지우는 방식</b>
+        <div class="seg" id="modeSeg">
+          <button type="button" data-mode="flat" aria-pressed="false"><svg class="i"><use href="{R}assets/icons.svg#i-selection-background"/></svg>로고·캡처</button>
+          <button type="button" data-mode="ai" aria-pressed="true"><svg class="i"><use href="{R}assets/icons.svg#i-image-square"/></svg>AI 사진</button>
+        </div>
+        <p class="hint" id="modeHint"></p>
+        <div class="row" id="tolRow"><label for="tol">허용 범위</label><input type="range" id="tol" min="2" max="100" value="28"><span class="val" id="tolV">28</span></div>
+        <label class="chk" id="holeRow"><input type="checkbox" id="holes" checked> 글자 안쪽 빈 곳도 지우기</label>
+        <div><button class="btn" id="rerun" type="button" disabled><svg class="i"><use href="{R}assets/icons.svg#i-arrow-counter-clockwise"/></svg>다시 하기</button></div>
+      </div>
+
+      <div class="grp">
+        <b>손보기</b>
+        <div class="seg" id="toolSeg">
+          <button type="button" data-tool="erase" aria-pressed="false"><svg class="i"><use href="{R}assets/icons.svg#i-eraser"/></svg>지우개</button>
+          <button type="button" data-tool="restore" aria-pressed="false"><svg class="i"><use href="{R}assets/icons.svg#i-paint-brush-broad"/></svg>복원</button>
+          <button type="button" data-tool="wand" aria-pressed="false"><svg class="i"><use href="{R}assets/icons.svg#i-magic-wand"/></svg>색 클릭</button>
+        </div>
+        <div class="row"><label for="size">붓 크기</label><input type="range" id="size" min="4" max="160" value="30"><span class="val" id="sizeV">30</span></div>
+        <div class="two">
+          <button class="btn" id="undo" type="button" disabled><svg class="i"><use href="{R}assets/icons.svg#i-arrow-counter-clockwise"/></svg>되돌리기</button>
+          <button class="btn" id="compare" type="button" disabled><svg class="i"><use href="{R}assets/icons.svg#i-eye"/></svg>원본 보기</button>
+        </div>
+      </div>
+
+      <div class="grp">
+        <b>미리보기 바탕</b>
+        <div class="seg" id="bgSeg">
+          <button type="button" data-bg="" aria-pressed="true">투명</button>
+          <button type="button" data-bg="bw" aria-pressed="false">흰색</button>
+          <button type="button" data-bg="bk" aria-pressed="false">검정</button>
+        </div>
+      </div>
+
+      <div class="grp">
+        <b>저장</b>
+        <div class="seg" id="fmtSeg">
+          <button type="button" data-fmt="png" aria-pressed="true">PNG</button>
+          <button type="button" data-fmt="jpg" aria-pressed="false">JPG</button>
+          <button type="button" data-fmt="webp" aria-pressed="false">WEBP</button>
+        </div>
+        <div class="row" id="jpgRow"><label for="jbg">JPG 바탕색</label><input type="color" id="jbg" value="#ffffff"></div>
+        <label class="chk"><input type="checkbox" id="trim" checked> 남는 여백 잘라내기</label>
+        <div class="fn"><label for="fname">파일 이름</label><input type="text" id="fname"></div>
+        <div class="two">
+          <button class="btn pri" id="save" type="button" disabled><svg class="i"><use href="{R}assets/icons.svg#i-download-simple"/></svg>저장</button>
+          <button class="btn" id="copy" type="button" disabled><svg class="i"><use href="{R}assets/icons.svg#i-copy-simple"/></svg>복사</button>
+        </div>
+        <div id="fallback"><img id="fbImg" alt="저장할 이미지">이미지를 우클릭해서 다른 이름으로 저장하세요</div>
+        <p id="status" role="status"></p>
+      </div>
+    </div>
+    </div>
+
+  <div class="stage-col rise" style="--d:2">
+    <section class="stage" id="stage" aria-label="작업 화면">
+      <div class="empty" id="empty">
+        <p class="big">이미지를 캡처한 뒤<br><kbd>Ctrl</kbd> + <kbd>V</kbd> 를 누르세요</p>
+        <p>파일을 이 칸에 끌어다 놓아도 됩니다. 배경이 단색이면 로고 방식, 사진이면 AI 방식으로 알아서 처리해요.</p>
+        <div class="acts">
+          <button class="btn pri" id="pick" type="button"><svg class="i"><use href="{R}assets/icons.svg#i-upload-simple"/></svg>파일 선택</button>
+          <button class="btn" id="sample" type="button">샘플로 해보기</button>
+        </div>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <canvas id="cv" aria-label="누끼 결과"></canvas>
+      <div id="brush"></div>
+      <div class="busy" id="busy"><div><span id="busyText">누끼 따는 중</span><div class="bar"><i id="barFill"></i></div></div></div>
+    </section>
+  </div>
+</main>
+</div>
+
+<section class="band" id="how">
+  <div class="wrap reveal">
+    <h2>세 번 누르면 끝나요</h2>
+    <div class="flow">
+      <div><span class="k"><kbd>Win</kbd><kbd>Shift</kbd><kbd>S</kbd></span><h3>캡처</h3><p>필요한 부분만 드래그해서 잡으세요. 맥은 Cmd+Ctrl+Shift+4.</p></div>
+      <div><span class="k"><kbd>Ctrl</kbd><kbd>V</kbd></span><h3>붙여넣기</h3><p>이 페이지 아무 데서나 붙여넣으면 바로 배경을 지웁니다.</p></div>
+      <div><span class="k"><kbd>Ctrl</kbd><kbd>S</kbd></span><h3>저장</h3><p>PNG, JPG, WEBP 중에 골라 저장하거나 복사해서 바로 붙여넣으세요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="modes">
+  <div class="wrap reveal">
+    <h2>이미지에 따라 방식이 달라요</h2>
+    <div class="modes">
+      <div class="mode a">
+        <h3><svg class="i"><use href="{R}assets/icons.svg#i-selection-background"/></svg>로고·캡처</h3>
+        <ul>
+          <li>흰 배경 로고를 어두운 바탕에 올려도 테두리가 남지 않아요</li>
+          <li>e, o, A처럼 글자 안에 갇힌 빈 곳까지 지웁니다</li>
+          <li>1~2px로 얇은 획도 원래 색 그대로 살려요</li>
+          <li>여러 색이 섞인 로고도 색끼리 번지지 않아요</li>
+        </ul>
+        <p class="note">배경이 한 가지 색인 이미지에 맞춰져 있어요.</p>
+      </div>
+      <div class="mode b">
+        <h3><svg class="i"><use href="{R}assets/icons.svg#i-image-square"/></svg>AI 사진</h3>
+        <ul>
+          <li>사람, 상품, 동물처럼 배경이 복잡한 사진</li>
+          <li>처음 한 번 AI 모델(약 65MB)을 받고, 그다음부터는 몇 초면 끝</li>
+          <li>머리카락 같은 경계는 지우개와 복원으로 다듬으세요</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap reveal">
+    <div class="privacy">
+      <svg class="i"><use href="{R}assets/icons.svg#i-shield-check"/></svg>
+      <div><h2>이미지는 내 컴퓨터 밖으로 나가지 않아요</h2><p>모든 처리가 이 브라우저 안에서 끝납니다. 업로드도, 회원가입도, 워터마크도 없어요.</p></div>
+    </div>
+    {MORE}
+  </div>
+</section>
+
+{FAQ}

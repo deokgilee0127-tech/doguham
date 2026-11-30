@@ -1,0 +1,79 @@
+<!--META{
+"title":"연봉 실수령액 계산기 2026 | 세후 월급, 4대보험, 소득세",
+"desc":"연봉을 넣으면 2026년 4대보험 요율(국민연금 4.75%, 건강보험 3.595%)과 소득세를 빼고 매달 통장에 들어오는 실수령액을 계산합니다. 비과세, 부양가족, 퇴직금 포함 연봉까지.",
+"faq":[
+["2026년에 실수령액이 줄어든 이유는?","2026년부터 국민연금 요율이 9%에서 9.5%로(근로자 4.5%에서 4.75%로), 건강보험이 7.09%에서 7.19%로 올랐기 때문이에요. 같은 연봉이라도 작년보다 매달 수만 원 적게 들어와요."],
+["계산 결과가 실제 월급과 조금 달라요","회사는 국세청 근로소득 간이세액표로 소득세를 떼는데, 이 표는 월급을 구간으로 나눠 정해져 있어요. 이 계산기는 같은 공식을 연봉에 그대로 적용해서 월 1만 원 안팎 차이가 날 수 있어요. 또 회사가 소득세를 80%나 120%로 떼도록 선택한 경우에도 달라져요."],
+["비과세 식대는 꼭 넣어야 하나요?","식대가 비과세 수당으로 지급되면 월 20만 원까지는 세금과 4대보험이 붙지 않아요. 급여명세서에 식대가 따로 있으면 그 금액을 넣으세요. 없으면 0으로 두면 돼요."],
+["퇴직금 포함 연봉은 어떻게 계산하나요?","퇴직금 포함 연봉은 연봉을 13으로 나눈 금액이 매달 급여예요. 나머지 13분의 1은 퇴직금으로 쌓여요. 퇴직금 포함을 켜면 이렇게 계산해요."],
+["부양가족이 많으면 실수령액이 늘어나나요?","네. 본인을 포함한 부양가족 1명마다 소득공제 150만 원이 늘어 매달 떼는 소득세가 줄어요. 실제 세금은 연말정산에서 최종 확정돼요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>연봉 실수령액 계산기</h1>
+    <p class="lead">2026년 4대보험 요율과 소득세를 빼고, 매달 통장에 들어오는 돈을 계산해요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="a">연봉</label><div class="inp"><input id="a" inputmode="numeric" value="40000000" style="font-size:22px;min-height:58px"><span class="u">원</span></div></div>
+    <div class="chips" id="quick"><button type="button" data-v="30000000">3000만</button><button type="button" data-v="40000000">4000만</button><button type="button" data-v="50000000">5000만</button><button type="button" data-v="60000000">6000만</button><button type="button" data-v="80000000">8000만</button><button type="button" data-v="100000000">1억</button></div>
+    <div class="two">
+      <div class="field"><label for="nt">비과세액 (월, 식대 등)</label><div class="inp"><input id="nt" inputmode="numeric" value="200000"><span class="u">원</span></div></div>
+      <div class="field"><label for="fam">부양가족 (본인 포함)</label><div class="inp"><input id="fam" inputmode="numeric" value="1"><span class="u">명</span></div></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="sev"> 퇴직금 포함 연봉 (13개월로 나누기)</label>
+    <p class="hint">2026년 7월부터 적용되는 국민연금 상한 659만 원, 하한 41만 원을 반영했어요.</p>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">월 실수령액</span><span class="v" id="rNet">0<small>원</small></span></div>
+    <div class="two">
+      <div class="big"><span class="k">연 실수령액</span><span class="v" id="rYear" style="font-size:24px">0<small>원</small></span></div>
+      <div class="big"><span class="k">실수령 비율</span><span class="v" id="rPct" style="font-size:24px">0%</span></div>
+    </div>
+    <ul class="lines" id="rLines"></ul>
+    <div>
+      <span class="lbl">비슷한 연봉이라면</span>
+      <ul class="lines" id="rNear"></ul>
+    </div>
+    <button class="btn sm" id="copyR" type="button" style="justify-self:start"><svg class="i"><use href="{R}assets/icons.svg#i-copy-simple"/></svg>결과 복사</button>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>월급에서 빠지는 여섯 가지</h2>
+    <p>세전 월급에서 국민연금, 건강보험, 장기요양보험, 고용보험의 4대보험과 소득세, 지방소득세가 빠지고 남은 돈이 실수령액이에요. 4대보험은 비과세 수당을 뺀 월급에 요율을 곱해서 계산해요.</p>
+    <div class="formula">국민연금   = 월급 × 4.75%  (상한 659만 원, 하한 41만 원)
+건강보험   = 월급 × 3.595%
+장기요양   = 건강보험료 × 13.14%
+고용보험   = 월급 × 0.9%
+소득세     = 간이세액표 방식 연간 세액 ÷ 12
+지방소득세 = 소득세 × 10%</div>
+    <p>매달 떼는 소득세는 미리 내는 세금이라, 다음 해 연말정산에서 카드 사용액, 보험료, 의료비 등을 반영해 돌려받거나 더 내요. 이 페이지는 2026년 11월 기준으로 작성했어요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  for(const id of['a','nt','fam']){const v=S.store.get('s_'+id,null);if(v!==null)$(id).value=v}$('sev').checked=S.store.get('s_sev',false);
+  function net(annual,nt,fam,sev){const m=annual/(sev?13:12),tx=Math.max(0,m-nt),I=S.ins(tx),T=S.incomeTax(tx,fam,I.np);const ded=I.sum+T.it+T.lit;return{m,tx,I,T,ded,net:m-ded}}
+  function calc(){
+    const A=S.num($('a')),nt=S.num($('nt')),fam=Math.max(1,Math.round(S.num($('fam')))),sev=$('sev').checked;
+    for(const id of['a','nt','fam'])S.store.set('s_'+id,$(id).value);S.store.set('s_sev',sev);
+    const r=net(A,nt,fam,sev),pv=$('rNet');
+    pv.innerHTML=S.won(r.net)+'<small>원</small>';S.bump(pv);
+    $('rYear').innerHTML=S.won(r.net*12)+'<small>원</small>';$('rPct').textContent=A?(r.net/r.m*100).toFixed(1)+'%':'0%';
+    const L=[['세전 월급',r.m],['국민연금',-r.I.np],['건강보험',-r.I.hi],['장기요양보험',-r.I.lt],['고용보험',-r.I.ei],['소득세',-r.T.it],['지방소득세',-r.T.lit]];
+    $('rLines').innerHTML=L.map(([k,v])=>`<li><span>${k}</span><span>${v<0?'-':''}${S.won(Math.abs(v))}원</span></li>`).join('')+`<li class="sum"><span>공제 합계</span><span>-${S.won(r.ded)}원</span></li>`;
+    const near=[-10e6,-5e6,5e6,10e6].map(d=>A+d).filter(x=>x>0);
+    $('rNear').innerHTML=near.map(x=>`<li><span>연봉 ${(x/1e4).toLocaleString('ko-KR')}만 원</span><span>월 ${S.won(net(x,nt,fam,sev).net)}원</span></li>`).join('');
+    $('copyR').onclick=()=>S.copy(`연봉 ${S.won(A)}원 / 월 실수령액 ${S.won(r.net)}원 (공제 ${S.won(r.ded)}원)`);
+  }
+  for(const id of['a','nt'])S.money($(id),calc);
+  $('fam').addEventListener('input',calc);$('sev').onchange=calc;
+  $('quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('a').value=(+b.dataset.v).toLocaleString('ko-KR');calc()};
+  calc();
+});
+</script>

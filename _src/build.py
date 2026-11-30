@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""도구함 사이트 빌드: src/*.html 조각에 공통 머리말, 상단, 하단을 붙여 tools-site에 쓴다.
+CLEAN=1 이면 링크를 /margin/ 같은 깔끔한 주소로, 아니면 margin/index.html 로 만든다(미리보기용)."""
+import os, re, json, sys
+SRC = os.path.dirname(os.path.abspath(__file__))
+OUT = os.environ.get('OUT', '/home/claude/tools-site')
+CLEAN = os.environ.get('CLEAN') == '1'
+BRAND = '도구함'
+SITE = os.environ.get('SITE', 'https://doguham.pages.dev').rstrip('/')
+
+TOOLS = [
+    ('nukki',     '누끼 따기',          '캡처를 붙여넣으면 배경을 지워 투명 PNG로',      '누끼',     'seller'),
+    ('thumb',     '썸네일 크기 수정',    '대표이미지를 판매처 규격이나 원하는 가로세로로', '썸네일',   'seller'),
+    ('detail',    '상세페이지 크기 조절', '상세 이미지를 판매처 가로폭에 한 번에 맞추기',   '상세페이지', 'seller'),
+    ('vat',       '부가세 계산기',       '공급가와 부가세 나누기, 한글 금액까지',         '부가세',   'seller'),
+    ('salary',    '연봉 실수령액 계산기', '연봉에서 4대보험과 세금 빼고 매달 받는 돈',      '연봉',     'life'),
+    ('insurance', '4대보험 계산기',      '월급별 근로자, 회사 부담 보험료',              '4대보험',  'life'),
+    ('age',       '만나이 계산기',       '생년월일로 만 나이, 띠, 다음 생일까지',         '만나이',   'life'),
+    ('percent',   '퍼센트 계산기',       '몇 %인지, 몇 % 올랐는지, 할인가까지',          '퍼센트',   'life'),
+    ('loan',      '대출 이자 계산기',    '상환 방식별 월 상환액과 총 이자',              '대출이자',  'life'),
+    ('wage',      '시급, 주휴수당 계산기', '시급으로 주휴수당, 월급, 최저임금 확인',        '시급',     'life'),
+    ('severance', '퇴직금 계산기',       '입사일, 퇴사일, 월급으로 예상 퇴직금',          '퇴직금',   'life'),
+    ('interest',  '예금, 적금 이자 계산기', '세후 이자와 만기에 받는 돈',                 '이자',     'life'),
+    ('count',     '글자수 세기',         '공백 포함, 제외, 바이트까지',                  '글자수',   'life'),
+    ('dday',      'D-day 계산기',        '며칠 남았는지, 며칠 뒤, 100일 기념일',          '디데이',   'life'),
+    ('prompt',    'AI 프롬프트 생성기',  '용도별로 ChatGPT, Claude에 넣을 프롬프트 만들기', '프롬프트', 'ai'),
+    ('aitone',    'AI 말투 점검기',      'AI가 쓴 티 나는 표현 찾고 고치기',             'AI 말투',  'ai'),
+    ('aiphoto',   'AI 상품 사진 프롬프트', '이미지 생성 AI용 상품 사진 프롬프트',          '상품 사진', 'ai'),
+]
+GROUPS = [('seller', '셀러 도구'), ('life', '생활 계산기'), ('ai', 'AI 도구')]
+GROUP_OF = {t[0]: t[4] for t in TOOLS}
+
+def link(r, slug):
+    if slug == '':
+        return (r or './') if CLEAN else r + 'index.html'
+    return f'{r}{slug}/' if CLEAN else f'{r}{slug}/index.html'
+
+def head(title, desc, r, extra_css='', cur=''):
+    url = SITE + '/' + (cur + '/' if cur else '')
+    return f'''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="{BRAND}">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{r}assets/site.css">
+{extra_css}
+</head>
+<body>'''
+
+def top(r, cur):
+    g = GROUP_OF.get(cur)
+    hub = link(r, '')
+    items = ''.join(
+        f'<a href="{hub}#{k}"{" aria-current=page" if k == g else ""}>{n}</a>' for k, n in GROUPS)
+    return f'''<div class="wrap"><header class="top">
+  <a class="mark" href="{hub}"><i></i><span>{BRAND}</span></a>
+  <nav aria-label="도구 묶음">{items}</nav>
+</header></div>'''
+
+def more(r, cur):
+    g = GROUP_OF.get(cur)
+    same = [t for t in TOOLS if t[4] == g and t[0] != cur]
+    items = ''.join(
+        f'<a href="{link(r, s)}"><svg class="i"><use href="{r}assets/icons.svg#i-arrow-right"/></svg>{n}</a>'
+        for s, n, _, sh, gg in same)
+    items += f'<a href="{link(r, "")}"><svg class="i"><use href="{r}assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a>'
+    return f'<div class="more">{items}</div>'
+
+def foot(r):
+    return f'''<footer><div class="wrap"><span>{BRAND}. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span></div></footer>
+<script src="{r}assets/site.js"></script>'''
+
+
+
+def faq_ld(qa):
+    return '<script type="application/ld+json">' + json.dumps({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in qa]
+    }, ensure_ascii=False) + '</script>'
+
+def faq_html(r, qa, title='자주 묻는 질문'):
+    items = ''.join(f'<details><summary>{q}<svg class="i"><use href="{r}assets/icons.svg#i-caret-down"/></svg></summary><p>{a}</p></details>' for q, a in qa)
+    return f'<section class="band" id="faq"><div class="wrap faq reveal"><h2>{title}</h2><div>{items}</div></div></section>'
+
+def render(name, r, cur):
+    src = open(os.path.join(SRC, name), encoding='utf-8').read()
+    meta = json.loads(re.search(r'<!--META(.*?)-->', src, re.S).group(1))
+    body = re.sub(r'<!--META.*?-->', '', src, flags=re.S)
+    qa = meta.get('faq', [])
+    css = meta.get('css', '')
+    if meta.get('css_file'): css = open(os.path.join(SRC, meta['css_file']), encoding='utf-8').read()
+    tail = meta.get('script_tail', '')
+    if meta.get('script_file'): tail = '<script>\n' + open(os.path.join(SRC, meta['script_file']), encoding='utf-8').read() + '\n</script>'
+    page = head(meta['title'], meta['desc'], r, f'<style>{css}</style>' if css else '', cur) + top(r, cur)
+    body = body.replace('{R}', r).replace('{MORE}', more(r, cur))
+    body = body.replace('{FAQ}', faq_html(r, qa) + faq_ld(qa) if qa else '')
+    for s, n, d, sh, g in TOOLS:
+        body = body.replace('{L:' + s + '}', link(r, s))
+    page += body + foot(r) + tail + '\n</body>\n</html>\n'
+    return page
+
+pages = [('index.html', '', '', 'index.html')] + [(f'{t[0]}.html', '../', t[0], f'{t[0]}/index.html') for t in TOOLS]
+for name, r, cur, out in pages:
+    if not os.path.exists(os.path.join(SRC, name)):
+        print('skip', name); continue
+    html = render(name, r, cur)
+    for ch in '—–':
+        if ch in html: print('DASH in', name)
+    p = os.path.join(OUT, out); os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, 'w', encoding='utf-8').write(html)
+    print('built', out, len(html))
+
+if CLEAN:
+    import datetime
+    today = datetime.date.today().isoformat()
+    urls = [SITE + '/'] + [f'{SITE}/{t[0]}/' for t in TOOLS if os.path.exists(os.path.join(SRC, t[0] + '.html'))]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    sm += ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n'
+    open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
+    open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\nDisallow: /_src/\n\nSitemap: {SITE}/sitemap.xml\n')
+    print('built sitemap.xml', len(urls))

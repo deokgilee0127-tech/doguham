@@ -1,0 +1,120 @@
+<!--META{
+"title":"AI 프롬프트 생성기 | 챗GPT, 클로드, 제미나이 프롬프트 만들기",
+"desc":"상세페이지 문구, 블로그 글, 자기소개서, 업무 이메일, 인스타 캡션, 상품명, 리뷰 답글까지. 용도를 고르고 빈칸만 채우면 ChatGPT, Claude, Gemini에 바로 붙여넣을 프롬프트를 만들어 드려요.",
+"css":".pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);padding-top:clamp(16px,3vw,36px);padding-bottom:64px;align-items:start}.pg .head{grid-column:1/-1}.uses{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.uses button{display:grid;gap:2px;justify-items:start;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer;transition:border-color .2s}.uses button b{font-size:15px}.uses button span{font-size:12.5px;color:var(--mute)}.uses button:hover{border-color:var(--mute)}.uses button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}textarea.ta{width:100%;min-height:96px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface);font:15px/1.6 'IBM Plex Sans KR',sans-serif;color:var(--ink)}textarea.ta:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}#fields{display:grid;gap:14px}pre.out{margin:0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:14.5px/1.75 'IBM Plex Sans KR',sans-serif;background:var(--bg);border-radius:10px;padding:16px 18px;max-height:min(62vh,640px);overflow:auto}.go2{display:flex;flex-wrap:wrap;gap:8px}@media(max-width:900px){.pg{grid-template-columns:minmax(0,1fr)}.pg .result{position:static}}",
+"faq":[
+["어떤 AI에 써도 되나요?","네. ChatGPT, Claude, Gemini, 뤼튼 등 대화형 AI라면 어디에 붙여넣어도 돼요. 프롬프트는 특정 서비스 문법 없이 쓰여 있어요."],
+["빈칸을 다 채워야 하나요?","채울수록 결과가 좋아지지만 꼭 다 채울 필요는 없어요. 비워 둔 칸은 프롬프트에서 빠지고, 정보가 부족하면 AI가 먼저 질문하도록 문장을 넣어 두었어요."],
+["프롬프트를 잘 쓰는 요령이 있나요?","AI에게 역할, 상황, 원하는 결과물, 지켜야 할 조건, 출력 형식을 나눠서 알려주는 게 핵심이에요. 이 생성기는 이 다섯 가지를 자동으로 나눠 써줘요. 결과가 마음에 안 들면 같은 대화에서 고칠 점을 구체적으로 말해 주세요."],
+["입력한 내용이 어딘가에 저장되나요?","서버로 보내지 않아요. 프롬프트는 이 브라우저 안에서 만들어지고, 복사해서 직접 AI에 붙여넣는 방식이에요."]
+]}-->
+<main class="wrap pg">
+  <div class="head rise">
+    <h1>AI 프롬프트 생성기</h1>
+    <p class="lead">용도를 고르고 빈칸만 채우면, ChatGPT, Claude, Gemini에 바로 붙여넣을 프롬프트를 만들어 드려요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="grp"><b>무엇을 만들까요</b><div class="uses" id="uses"></div></div>
+    <div id="fields"></div>
+    <div class="two">
+      <div class="field"><label for="tone">말투</label><div class="inp sel"><select id="tone"><option>친근하게</option><option>전문적으로</option><option>정중하게</option><option>간결하게</option><option>유쾌하게</option></select></div></div>
+      <div class="field"><label for="ask">정보가 부족하면</label><div class="inp sel"><select id="ask"><option value="1">먼저 질문하게</option><option value="0">알아서 채우게</option></select></div></div>
+    </div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="pvbar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="lbl">완성된 프롬프트</span><span class="hint" id="len"></span></div>
+    <pre class="out" id="out"></pre>
+    <div class="go2">
+      <button class="btn pri" id="cp" type="button"><svg class="i"><use href="{R}assets/icons.svg#i-copy-simple"/></svg>프롬프트 복사</button>
+      <a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기</a>
+      <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Claude 열기</a>
+      <a class="btn" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini 열기</a>
+    </div>
+    <p class="hint">복사한 뒤 AI 대화창에 붙여넣으세요. 결과가 아쉬우면 같은 대화에서 "두 번째 안을 더 짧게"처럼 고칠 점을 말하면 돼요.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>좋은 프롬프트는 다섯 칸으로 나뉘어요</h2>
+    <p>AI에게 "상세페이지 써줘"라고만 하면 어디서 본 듯한 문장이 나와요. 결과가 좋아지는 프롬프트는 공통적으로 역할, 상황, 요청, 조건, 출력 형식을 나눠서 알려줘요. 이 생성기는 입력한 정보를 이 다섯 칸에 맞춰 정리해 줘요.</p>
+    <div class="formula">역할       당신은 10년 차 이커머스 카피라이터입니다
+상황       상품, 고객, 판매처에 대한 정보
+요청       무엇을 몇 개, 어떤 순서로
+조건       피해야 할 표현, 분량, 말투
+출력 형식  제목과 소제목, 표, 번호 목록 등</div>
+    <p>AI가 쓴 글은 그대로 올리기보다 내 경험과 숫자를 더해 다듬는 게 좋아요. 다듬을 때는 AI 말투 점검기로 AI 티가 나는 표현을 먼저 찾아보세요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  /* 용도별 입력 칸과 프롬프트 */
+  const U={
+    detail:{n:'상세페이지 문구',d:'스마트스토어, 쿠팡',f:[['p','상품명','예: 통3중 스테인리스 프라이팬 28cm'],['feat','핵심 특징과 장점','예: 인덕션 사용 가능, 코팅 없이 오래 씀, 손잡이가 뜨거워지지 않음','area'],['who','주 고객','예: 코팅 팬을 자주 바꾸는 30~40대 주부'],['diff','가격대나 차별점','예: 3만 원대, 같은 가격대 중 가장 두꺼운 바닥'],['ch','판매처','',['스마트스토어','쿠팡','자사몰','오픈마켓 전체']]],
+      b:v=>[`당신은 10년 차 이커머스 상세페이지 카피라이터입니다.`,
+        sec('상황',[v.p&&`상품: ${v.p}`,v.feat&&`특징과 장점: ${v.feat}`,v.who&&`주 고객: ${v.who}`,v.diff&&`가격대와 차별점: ${v.diff}`,`판매처: ${v.ch}`]),
+        sec('요청',['모바일로 보는 상세페이지에 들어갈 문구를 아래 순서로 써 주세요.','1. 첫 화면 헤드카피 3안과 서브카피','2. 고객이 겪는 문제를 짚는 도입부','3. 특징 3~5개 (각각 특징 한 줄과 고객이 얻는 이점 한 줄)','4. 사용 장면 묘사','5. 자주 묻는 질문 3개와 답','6. 구매를 망설이는 고객을 위한 마무리 문구']),
+        sec('조건',['특징보다 고객이 얻는 이점을 먼저 말해 주세요.','한 문장은 짧게, 모바일 화면에서 두 줄을 넘지 않게 써 주세요.','"최고", "1위", "100% 효과"처럼 근거 없는 과장 표현과 효능을 단정하는 표현은 쓰지 마세요.',`말투는 ${v.tone} 해 주세요.`])]},
+    blog:{n:'블로그 글',d:'검색 노출용 정보 글',f:[['topic','주제','예: 스테인리스 팬 길들이는 법'],['kw','핵심 키워드','예: 스텐팬 길들이기'],['who','읽는 사람','예: 스텐팬을 처음 산 사람'],['me','내 경험이나 꼭 넣을 정보','예: 처음에 계란이 다 눌어붙었는데 예열 후 물방울 테스트로 해결','area']],
+      b:v=>[`당신은 검색 상위 노출 경험이 많은 블로그 작가입니다.`,
+        sec('상황',[`주제: ${v.topic||'(주제)'}`,v.kw&&`핵심 키워드: ${v.kw}`,v.who&&`읽는 사람: ${v.who}`,v.me&&`꼭 넣을 내 경험과 정보: ${v.me}`]),
+        sec('요청',['클릭하고 싶은 제목 5개를 먼저 제안해 주세요.','그중 가장 좋은 제목으로 소제목이 있는 본문을 1,500~2,000자로 써 주세요.','도입부 세 문장 안에 이 글을 읽으면 무엇을 알게 되는지 밝혀 주세요.']),
+        sec('조건',[v.kw&&`핵심 키워드 "${v.kw}"를 제목과 본문에 자연스럽게 3~5번 넣어 주세요.`,'"오늘은 ~에 대해 알아보겠습니다", "결론적으로" 같은 뻔한 표현은 쓰지 마세요.','확실하지 않은 정보는 단정하지 말고 확인이 필요하다고 써 주세요.',`말투는 ${v.tone} 해 주세요.`])]},
+    resume:{n:'자기소개서',d:'문항별 답변',f:[['co','지원 회사와 직무','예: OO식품 온라인 MD'],['q','문항','예: 지원 동기와 입사 후 포부를 쓰세요.','area'],['lim','글자수 (공백 포함)','예: 800'],['ex','내 경험','예: 스마트스토어 운영하며 상세페이지 개선으로 전환율 1.8%에서 3.1%로 올림','area']],
+      b:v=>[`당신은 대기업 인사팀에서 서류 심사를 오래 한 채용 전문가입니다.`,
+        sec('상황',[v.co&&`지원 회사와 직무: ${v.co}`,v.q&&`문항: ${v.q}`,v.ex&&`내 경험: ${v.ex}`]),
+        sec('요청',['내 경험을 바탕으로 이 문항에 대한 답변을 써 주세요.','상황, 내가 맡은 일, 행동, 결과가 드러나게 구성해 주세요.','답변 아래에 서류 심사자 입장에서 아쉬운 점 2가지를 짧게 덧붙여 주세요.']),
+        sec('조건',[v.lim&&`분량은 공백 포함 ${v.lim}자에 최대한 맞춰 주세요.`,'숫자와 구체적인 행동으로 써 주세요.','"어릴 때부터", "열정을 가지고", "최선을 다하겠습니다" 같은 진부한 표현은 쓰지 마세요.','내가 주지 않은 경험을 지어내지 마세요.',`말투는 ${v.tone} 해 주세요.`])]},
+    email:{n:'업무 이메일',d:'요청, 사과, 거절, 독촉',f:[['to','받는 사람','예: 거래처 구매 담당 과장님'],['why','목적','',['요청','사과','거절','감사','독촉','제안','일정 조율']],['body','전달할 내용','예: 납품일을 다음 주 수요일에서 금요일로 미뤄야 함, 원인은 원자재 입고 지연','area']],
+      b:v=>[`당신은 비즈니스 커뮤니케이션 전문가입니다.`,
+        sec('상황',[v.to&&`받는 사람: ${v.to}`,`목적: ${v.why}`,v.body&&`전달할 내용: ${v.body}`]),
+        sec('요청',['이메일 제목 3안과 본문을 써 주세요.','본문은 인사, 핵심 내용, 필요한 행동이나 다음 단계, 마무리 순서로 써 주세요.']),
+        sec('조건',['핵심은 첫 두 문장 안에 밝혀 주세요.','관계가 상하지 않게 하되 돌려 말하지는 마세요.','불필요한 미사여구 없이 짧게 써 주세요.',`말투는 ${v.tone} 해 주세요.`])]},
+    insta:{n:'인스타 캡션',d:'게시물 문구와 해시태그',f:[['p','상품이나 주제','예: 겨울 한정 원목 도마 세트'],['mood','분위기','예: 따뜻하고 차분한 주말 아침'],['cta','이벤트나 행동 유도','예: 댓글 남기면 추첨 3명 증정'],['tag','해시태그 개수','예: 10']],
+      b:v=>[`당신은 팔로워 반응이 좋은 브랜드 인스타그램을 운영하는 콘텐츠 마케터입니다.`,
+        sec('상황',[`상품이나 주제: ${v.p||'(상품)'}`,v.mood&&`분위기: ${v.mood}`,v.cta&&`이벤트나 행동 유도: ${v.cta}`]),
+        sec('요청',['캡션 3안을 써 주세요.','각 안의 첫 줄은 피드에서 스크롤을 멈추게 하는 한 문장으로 써 주세요.',`캡션 아래에 해시태그 ${v.tag||'10'}개를 대형, 중형, 소형 키워드가 섞이게 제안해 주세요.`]),
+        sec('조건',['한 안은 5줄을 넘지 않게 해 주세요.','과장 광고처럼 보이는 표현은 피해 주세요.',`말투는 ${v.tone} 해 주세요.`])]},
+    naming:{n:'상품명, 키워드',d:'검색에 걸리는 상품명',f:[['p','상품 종류','예: 스테인리스 프라이팬'],['feat','특징','예: 통3중, 28cm, 인덕션 가능, 국내 생산','area'],['ch','판매처','',['스마트스토어','쿠팡','오픈마켓 전체']]],
+      b:v=>[`당신은 오픈마켓 상품 등록과 검색 최적화를 오래 해온 MD입니다.`,
+        sec('상황',[`상품 종류: ${v.p||'(상품)'}`,v.feat&&`특징: ${v.feat}`,`판매처: ${v.ch}`]),
+        sec('요청',['고객이 실제로 검색할 만한 키워드를 대표 키워드, 세부 키워드, 속성 키워드로 나눠 표로 정리해 주세요.','그 키워드를 조합한 상품명 10개를 제안해 주세요.','상품명마다 왜 그렇게 조합했는지 한 줄씩 덧붙여 주세요.']),
+        sec('조건',[`${v.ch}의 상품명 규칙을 지켜 주세요. 같은 단어 반복, 특수문자 남용, 다른 브랜드명 사용, 근거 없는 과장 표현은 쓰지 마세요.`,'중요한 키워드가 상품명 앞쪽에 오게 해 주세요.'])]},
+    review:{n:'리뷰 답글',d:'고객 후기에 답하기',f:[['rv','고객 리뷰','예: 배송은 빨랐는데 팬에 작은 흠집이 있네요. 쓰는 데 문제는 없어요.','area'],['star','별점','',['5점','4점','3점','2점','1점']],['brand','브랜드나 스토어 이름','예: 온유키친']],
+      b:v=>[`당신은 고객 응대 경험이 많은 온라인 스토어 운영자입니다.`,
+        sec('상황',[v.brand&&`스토어: ${v.brand}`,`별점: ${v.star}`,v.rv&&`고객 리뷰: ${v.rv}`]),
+        sec('요청',['이 리뷰에 대한 답글을 2안 써 주세요.','고객이 말한 내용을 구체적으로 짚어 주세요.','불만이 있다면 사과와 함께 해결 방법을 제시해 주세요.']),
+        sec('조건',['복사해서 붙인 듯한 상투적인 답글은 피해 주세요.','4줄을 넘지 않게 써 주세요.','다른 고객이 읽어도 신뢰가 가도록 써 주세요.',`말투는 ${v.tone} 해 주세요.`])]}
+  };
+  function sec(t,arr){const a=arr.filter(Boolean);return a.length?`[${t}]\n`+a.map(x=>x.startsWith('1.')||/^\d\./.test(x)?x:`- ${x}`).join('\n'):''}
+  let cur=S.store.get('pr_u','detail');const vals=S.store.get('pr_v',{});
+  $('uses').innerHTML=Object.entries(U).map(([k,u])=>`<button type="button" data-u="${k}"><b>${u.n}</b><span>${u.d}</span></button>`).join('');
+  function drawFields(){
+    for(const b of $('uses').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.u===cur));
+    $('fields').innerHTML=U[cur].f.map(([id,l,ph,t])=>{const key=cur+'_'+id,v=vals[key]??'';
+      if(Array.isArray(t))return`<div class="field"><label for="f_${id}">${l}</label><div class="inp sel"><select id="f_${id}" data-k="${key}">${t.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select></div></div>`;
+      if(t==='area')return`<div class="field"><label for="f_${id}">${l}</label><textarea class="ta" id="f_${id}" data-k="${key}" placeholder="${esc(ph)}">${esc(v)}</textarea></div>`;
+      return`<div class="field"><label for="f_${id}">${l}</label><input class="txt" id="f_${id}" data-k="${key}" placeholder="${esc(ph)}" value="${esc(v)}"></div>`}).join('');
+    build()}
+  function build(){
+    const v={tone:$('tone').value};for(const [id] of U[cur].f){const el=$('f_'+id);v[id]=el?el.value.trim():''}
+    const parts=U[cur].b(v).filter(Boolean);
+    parts.push(sec('출력 형식',['제목과 번호를 붙여 읽기 쉽게 정리해 주세요.']));
+    if($('ask').value==='1')parts.push('정보가 부족해서 결과물의 질이 떨어질 것 같으면, 쓰기 전에 꼭 필요한 질문을 3개 이내로 먼저 해 주세요.');
+    const text=parts.join('\n\n');$('out').textContent=text;$('len').textContent=`${[...text].length.toLocaleString('ko-KR')}자`;
+    S.store.set('pr_u',cur);S.store.set('pr_v',vals);S.store.set('pr_tone',$('tone').value);S.store.set('pr_ask',$('ask').value);
+  }
+  $('tone').value=S.store.get('pr_tone','친근하게');$('ask').value=S.store.get('pr_ask','1');
+  $('uses').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.u;drawFields()}};
+  $('fields').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){vals[k]=e.target.value;build()}});
+  $('fields').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){vals[k]=e.target.value;build()}});
+  $('tone').onchange=build;$('ask').onchange=build;
+  $('cp').onclick=()=>S.copy($('out').textContent);
+  drawFields();
+});
+</script>

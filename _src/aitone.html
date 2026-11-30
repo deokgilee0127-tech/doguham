@@ -1,0 +1,90 @@
+<!--META{
+"title":"AI 말투 점검기 | AI가 쓴 티 나는 표현 찾기, 글 다듬기",
+"desc":"ChatGPT나 Claude로 쓴 글을 붙여넣으면 AI가 쓴 티가 나는 표현을 찾아 표시하고 고칠 방향을 알려줍니다. 블로그, 상세페이지, 자기소개서를 올리기 전에 점검하세요.",
+"css":".ck{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding-top:clamp(16px,3vw,36px);padding-bottom:64px;align-items:start}.ck .head{grid-column:1/-1}textarea.txt2{width:100%;min-height:min(46vh,420px);resize:vertical;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--surface);font:16px/1.75 'IBM Plex Sans KR',sans-serif;color:var(--ink)}textarea.txt2:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}.view{margin-top:14px;background:var(--surface);border-radius:14px;padding:18px 20px;font:16px/1.85 'IBM Plex Sans KR',sans-serif;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;min-height:80px}.view mark{background:var(--acc-soft);color:inherit;border-bottom:2px solid var(--acc);border-radius:3px;padding:0 1px;cursor:help}.view .ph{color:var(--mute)}.gauge{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.gauge .lv{font-size:15px;font-weight:600;padding:4px 10px;border-radius:8px;background:var(--bg)}.gauge .lv.hi{background:var(--acc);color:var(--acc-ink)}.finds{margin:0;padding:0;list-style:none;display:grid;gap:10px}.finds li{background:var(--bg);border-radius:10px;padding:12px 14px;display:grid;gap:4px}.finds li .t{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}.finds li .t span{font:600 13px 'IBM Plex Mono',monospace;color:var(--acc);white-space:nowrap}.finds li p{margin:0;font-size:14px;color:var(--mute)}.finds li .ex{font-size:13.5px;color:var(--ink)}.ok{color:var(--mute);font-size:14.5px;margin:0}@media(max-width:900px){.ck{grid-template-columns:minmax(0,1fr)}.ck .result{position:static}}",
+"faq":[
+["AI가 쓴 글인지 판별해 주나요?","아니요. 사람이 쓴 글에도 같은 표현이 나올 수 있어서, 이 도구는 판별기가 아니라 AI가 자주 쓰는 표현을 찾아주는 점검 도구예요. 표시된 부분을 내 말투로 바꾸면 글이 훨씬 자연스러워져요."],
+["어떤 표현을 찾나요?","결론적으로, 다양한, 중요한 역할을 합니다 같은 상투적인 표현, ~할 수 있습니다의 반복, 같은 문장 끝맺음이 이어지는 경우, 마크다운 기호나 긴 줄표처럼 AI 글에 흔한 흔적 등 20여 가지를 살펴요."],
+["점수가 낮으면 안전한가요?","점수는 글 1,000자에 상투적인 표현이 얼마나 자주 나오는지를 보여줄 뿐이에요. 글의 내용이 구체적인지, 내 경험과 숫자가 들어갔는지가 더 중요해요."],
+["글이 서버로 전송되나요?","아니요. 모든 점검은 이 브라우저 안에서 끝나요. 입력한 글은 어디에도 저장되거나 전송되지 않아요."]
+]}-->
+<main class="wrap ck">
+  <div class="head rise">
+    <h1>AI 말투 점검기</h1>
+    <p class="lead">AI로 쓴 글을 붙여넣으면 AI 티가 나는 표현을 찾아 표시하고, 어떻게 고치면 좋을지 알려드려요.</p>
+  </div>
+  <div class="rise" style="--d:1">
+    <textarea class="txt2" id="t" aria-label="점검할 글" placeholder="블로그 글, 상세페이지 문구, 자기소개서 등을 붙여넣으세요"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn sm" id="sample" type="button">예시 글 넣기</button><button class="btn sm" id="clr" type="button"><svg class="i"><use href="{R}assets/icons.svg#i-trash"/></svg>지우기</button></div>
+    <div class="view" id="view" aria-label="표시된 글"></div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="gauge"><div class="big"><span class="k">AI 말투 지수</span><span class="v" id="rScore">0</span></div><span class="lv" id="rLv">-</span></div>
+    <p class="hint" id="rSum"></p>
+    <ul class="finds" id="finds"></ul>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>AI 티를 지우는 세 가지 방법</h2>
+    <p>AI가 쓴 글은 문법은 매끄럽지만 누구에게나 할 수 있는 말로 채워지기 쉬워요. 고칠 때는 표현을 바꾸는 것보다 내용을 구체적으로 만드는 게 먼저예요.</p>
+    <p>첫째, 뻔한 마무리와 연결어를 지우세요. "결론적으로", "다양한", "중요한 역할을 합니다"가 빠져도 문장은 대부분 그대로 통해요. 둘째, 내 경험과 숫자를 넣으세요. "효과가 좋습니다"보다 "두 달 썼더니 바닥이 그대로예요"가 믿음을 줘요. 셋째, 문장 끝을 섞으세요. ~습니다만 이어지면 사람이 쓴 글처럼 읽히지 않아요.</p>
+    <p>처음부터 AI 티가 덜 나게 쓰려면 AI 프롬프트 생성기로 조건을 자세히 준 프롬프트를 만들어 쓰세요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  /* [이름, 정규식, 가중치, 이유, 고치는 법] */
+  const R=[
+    ['긴 줄표',/[\u2014\u2013]/g,3,'한국어 글에서 사람은 거의 쓰지 않는 기호예요. AI 글의 대표적인 흔적이에요.','쉼표나 마침표로 문장을 나누세요.'],
+    ['마크다운 기호',/\*\*[^*\n]+\*\*|^#{1,4}\s|^\s*[-*]\s\*\*/gm,3,'굵게 표시용 **나 제목용 #이 그대로 남았어요.','기호를 지우고 문장으로 다시 쓰세요.'],
+    ['뻔한 결론 연결어',/(결론적으로|요약하자면|종합하자면|종합해\s?보면|정리하자면|결국\s?말하자면)/g,2,'AI가 글 끝에 습관처럼 붙이는 말이에요.','지워도 대부분 뜻이 통해요. 마지막 문장을 내 의견으로 끝내세요.'],
+    ['알아보겠습니다',/(알아보겠습니다|살펴보겠습니다|알아볼까요|살펴볼까요|소개해\s?드리겠습니다)/g,2,'블로그 AI 글의 전형적인 도입 문구예요.','첫 문장부터 핵심 정보나 내 경험으로 시작하세요.'],
+    ['오늘은 ~에 대해',/오늘은[^.\n]{0,30}에\s?대해/g,2,'흔한 도입부 공식이에요.','"스텐팬 처음 쓸 때 계란이 다 눌어붙었어요"처럼 장면으로 시작하세요.'],
+    ['중요한 역할',/(중요한|핵심적인|필수적인|결정적인)\s?(역할|요소|부분)/g,2,'구체적인 내용 없이 중요하다고만 말하는 표현이에요.','무엇이 왜 중요한지 숫자나 예로 보여주세요.'],
+    ['~것이 중요합니다',/것이\s?(중요|필요|바람직)합니다/g,1.5,'설교처럼 들리는 마무리예요.','"~하세요"나 경험담으로 바꾸세요.'],
+    ['막연한 수식어',/(다양한|효과적인|효율적인|혁신적인|획기적인|원활한|최적의|탁월한)/g,1,'뜻이 넓어서 어디에나 붙는 말이에요.','구체적인 기능, 수치, 사례로 바꾸세요.'],
+    ['도움이 되셨길',/(도움이\s?되(셨|었)(길|으면)|궁금한\s?점이\s?있으시면|언제든지\s?(문의|말씀))/g,2,'대화형 AI 답변의 끝인사가 그대로 남았어요.','글의 성격에 맞게 지우거나 바꾸세요.'],
+    ['~할 수 있습니다 반복',/(할|될|볼|줄|낼)\s?수\s?있습니다/g,0.7,'가능성만 말하는 문장이 많으면 힘이 빠져요.','"~합니다", "~해요"처럼 단정해서 말하세요.'],
+    ['~라고 할 수 있습니다',/라고\s?할\s?수\s?있습니다/g,1.5,'말을 돌리는 번역투 표현이에요.','"~입니다"로 바로 말하세요.'],
+    ['번역투 조사',/(에\s?있어서|함에\s?있어|을\s?통해|를\s?통해|에\s?대한|의\s?경우)/g,0.6,'영어 번역처럼 읽히는 표현이에요. 많이 쓰면 딱딱해져요.','"~할 때", "~로" 등으로 줄이세요.'],
+    ['뿐만 아니라 또한',/(뿐만\s?아니라|또한,|더불어,|아울러)/g,0.8,'나열을 이어 붙이는 연결어예요. 많으면 기계적으로 읽혀요.','문장을 나누거나 연결어를 지우세요.'],
+    ['과한 감탄과 권유',/(놓치지\s?마세요|꼭\s?한번|강력\s?추천|함께\s?(해|알아)\s?보(세요|아요))/g,1,'광고 문구처럼 들리는 표현이에요.','근거를 대고 담백하게 권하세요.'],
+    ['물론',/(^|[.\n]\s*)물론/g,0.8,'AI가 반론을 미리 막을 때 자주 쓰는 말이에요.','필요한 경우만 남기세요.'],
+    ['이모지 목록',/^[\s]*[✅✔️👉📌💡🔥⭐]/gmu,1.5,'줄 앞에 이모지를 붙인 목록은 AI 글에서 흔해요.','일반 문장이나 번호로 바꾸세요.']
+  ];
+  function analyze(t){
+    const finds=[],marks=[];
+    for(const [n,re,w,why,fix] of R){re.lastIndex=0;let m,c=0,ex='';
+      while((m=re.exec(t))){if(!m[0].trim()){re.lastIndex++;continue}c++;if(!ex)ex=m[0].trim();const st=m.index+(m[0].length-m[0].trimStart().length);marks.push([st,m.index+m[0].length,n]);if(m[0].length===0)re.lastIndex++}
+      if(c)finds.push({n,c,w,why,fix,ex})}
+    /* 같은 끝맺음이 세 문장 이상 이어짐 */
+    const sents=t.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(s=>s.length>4);let run=1,maxRun=1,runs=0;
+    const endOf=s=>{const m=s.match(/(습니다|입니다|니다|해요|어요|아요|예요|이에요|다)[.!?]*$/);return m?m[1].replace(/^(입|습)/,'니'):''};
+    for(let i=1;i<sents.length;i++){if(endOf(sents[i])&&endOf(sents[i])===endOf(sents[i-1])){run++;if(run===3)runs++;maxRun=Math.max(maxRun,run)}else run=1}
+    if(runs)finds.push({n:'같은 끝맺음 반복',c:runs,w:1,why:`같은 문장 끝이 ${maxRun}번까지 연달아 나와요. 리듬이 단조로워져요.`,fix:'~습니다, ~해요, 질문, 짧은 문장을 섞어 보세요.',ex:''});
+    const len=[...t].length||1,raw=finds.reduce((a,f)=>a+f.c*f.w,0),score=Math.min(100,Math.round(raw/len*1000*6));
+    finds.sort((a,b)=>b.c*b.w-a.c*a.w);return{finds,marks,score,len}}
+  function render(){
+    const t=$('t').value;S.store.set('at_t',t);
+    if(!t.trim()){$('view').innerHTML='<span class="ph">점검 결과가 여기에 표시돼요. 표시된 부분에 마우스를 올리면 이유가 보여요.</span>';$('rScore').textContent='0';$('rLv').textContent='-';$('rLv').className='lv';$('rSum').textContent='';$('finds').innerHTML='';return}
+    const {finds,marks,score,len}=analyze(t);
+    marks.sort((a,b)=>a[0]-b[0]);let html='',pos=0;for(const [s,e,n] of marks){if(s<pos)continue;html+=esc(t.slice(pos,s))+`<mark title="${esc(n)}">${esc(t.slice(s,e))}</mark>`;pos=e}html+=esc(t.slice(pos));$('view').innerHTML=html;
+    const lv=score>=60?['높음','hi']:score>=25?['보통','']:['낮음',''];
+    $('rScore').textContent=score;$('rLv').textContent=lv[0];$('rLv').className='lv '+lv[1];S.bump($('rScore'));
+    const total=finds.reduce((a,f)=>a+f.c,0);
+    $('rSum').textContent=total?`${len.toLocaleString('ko-KR')}자에서 ${total}곳을 찾았어요. 많이 나온 것부터 고쳐 보세요.`:'AI 티가 나는 흔한 표현이 보이지 않아요.';
+    $('finds').innerHTML=finds.length?finds.map(f=>`<li><div class="t">${esc(f.n)}<span>${f.c}곳</span></div><p>${esc(f.why)}</p>${f.ex?`<div class="ex">예: "${esc(f.ex)}"</div>`:''}<p>고치기: ${esc(f.fix)}</p></li>`).join(''):'<p class="ok">이제 내 경험과 숫자가 충분히 들어갔는지 한 번 더 읽어 보세요.</p>';
+  }
+  const SAMPLE='오늘은 스테인리스 프라이팬에 대해 알아보겠습니다. 스테인리스 팬은 주방에서 중요한 역할을 합니다. 다양한 요리에 효과적으로 사용할 수 있습니다. 또한, 코팅이 없어 오래 사용할 수 있습니다.\n\n**사용 전 길들이기**\n예열을 충분히 하는 것이 중요합니다. 물방울을 떨어뜨렸을 때 굴러다니면 적정 온도라고 할 수 있습니다. 결론적으로, 스테인리스 팬은 올바르게 사용하면 평생 쓸 수 있는 도구입니다. 이 글이 도움이 되셨길 바랍니다!';
+  $('t').value=S.store.get('at_t','');
+  $('t').addEventListener('input',render);
+  $('sample').onclick=()=>{$('t').value=SAMPLE;render()};
+  $('clr').onclick=()=>{$('t').value='';render();$('t').focus()};
+  render();
+});
+</script>

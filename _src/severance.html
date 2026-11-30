@@ -1,0 +1,71 @@
+<!--META{
+"title":"퇴직금 계산기 | 입사일, 퇴사일, 월급으로 예상 퇴직금 계산",
+"desc":"입사일과 퇴사일, 최근 3개월 급여와 상여금, 연차수당을 넣으면 1일 평균임금과 예상 퇴직금을 근로기준법 방식대로 계산합니다.",
+"faq":[
+["퇴직금은 누가 받을 수 있나요?","같은 회사에서 1년 이상 일하고, 4주 평균 주 15시간 이상 근무한 근로자라면 정규직, 계약직, 아르바이트 구분 없이 받을 수 있어요."],
+["퇴직금은 어떻게 계산하나요?","퇴직 전 3개월 동안 받은 임금 총액을 그 기간의 날짜 수로 나눈 1일 평균임금에 30일을 곱하고, 다시 재직일수를 365로 나눈 값을 곱해요. 쉽게 말해 1년에 한 달치 평균임금이에요."],
+["상여금과 연차수당도 들어가나요?","네. 1년 동안 받은 상여금과 전년도 미사용 연차수당은 12분의 3만큼 퇴직 전 3개월 임금에 더해서 계산해요."],
+["계산된 금액을 그대로 받나요?","이 금액은 세금을 떼기 전 퇴직금이에요. 실제로는 퇴직소득세와 지방소득세가 빠지고, 퇴직연금(DC형)에 가입했다면 운용 결과에 따라 금액이 달라져요."],
+["1일 평균임금이 통상임금보다 적으면요?","평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 보고 계산해요. 이 계산기는 평균임금 기준이라, 휴직 등으로 최근 3개월 급여가 적었다면 실제 퇴직금이 더 많을 수 있어요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>퇴직금 계산기</h1>
+    <p class="lead">입사일, 퇴사일, 최근 3개월 급여를 넣으면 근로기준법 방식으로 예상 퇴직금을 계산해요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="two">
+      <div class="field"><label for="s">입사일</label><input class="txt" type="date" id="s" value="2023-03-02"></div>
+      <div class="field"><label for="e">퇴사일 (마지막 근무 다음 날)</label><input class="txt" type="date" id="e"></div>
+    </div>
+    <div class="field"><label for="m">최근 3개월 월 평균 급여 (세전, 수당 포함)</label><div class="inp"><input id="m" inputmode="numeric" value="3000000" style="font-size:22px;min-height:58px"><span class="u">원</span></div></div>
+    <div class="two">
+      <div class="field"><label for="b">1년 상여금 합계</label><div class="inp"><input id="b" inputmode="numeric" value="0"><span class="u">원</span></div></div>
+      <div class="field"><label for="v">연차수당 (1년)</label><div class="inp"><input id="v" inputmode="numeric" value="0"><span class="u">원</span></div></div>
+    </div>
+    <p class="warn" id="err" hidden></p>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">예상 퇴직금 (세전)</span><span class="v" id="rS">0<small>원</small></span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint" id="rNote"></p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>퇴직금은 1년에 한 달치 평균임금</h2>
+    <p>근로자퇴직급여 보장법에 따라 1년 이상 일한 근로자는 계속근로기간 1년마다 30일분 이상의 평균임금을 퇴직금으로 받아요. 평균임금은 퇴직하기 전 3개월 동안의 임금으로 정해요.</p>
+    <div class="formula">3개월 임금 = 월급 × 3 + 상여금 × 3/12 + 연차수당 × 3/12
+1일 평균임금 = 3개월 임금 ÷ 3개월 날짜 수 (89~92일)
+퇴직금 = 1일 평균임금 × 30 × 재직일수 ÷ 365</div>
+    <p>퇴사일은 마지막으로 일한 날의 다음 날이에요. 예를 들어 3월 31일까지 근무했다면 퇴사일은 4월 1일이에요. 이 페이지는 2026년 11월 기준으로 작성했어요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const today=new Date(),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  $('e').value=iso(today);
+  for(const id of['s','e','m','b','v']){const x=S.store.get('sv_'+id,null);if(x!==null)$(id).value=x}
+  const DAY=864e5,parse=v=>{const [y,m,d]=v.split('-').map(Number);return Date.UTC(y,m-1,d)};
+  function calc(){
+    for(const id of['s','e','m','b','v'])S.store.set('sv_'+id,$(id).value);
+    const err=$('err');if(!$('s').value||!$('e').value){err.hidden=false;err.textContent='입사일과 퇴사일을 넣어 주세요.';return}
+    const s=parse($('s').value),e=parse($('e').value);if(e<=s){err.hidden=false;err.textContent='퇴사일이 입사일보다 늦어야 해요.';return}err.hidden=true;
+    const days=Math.round((e-s)/DAY);
+    const ed=new Date(e),st3=Date.UTC(ed.getUTCFullYear(),ed.getUTCMonth()-3,ed.getUTCDate()),d3=Math.round((e-st3)/DAY);
+    const M=S.num($('m')),B=S.num($('b')),V=S.num($('v')),w3=M*3+B*3/12+V*3/12,avg=w3/d3,sev=avg*30*days/365;
+    const ok=days>=365,yrs=Math.floor(days/365),rem=days-yrs*365;
+    const pv=$('rS');pv.innerHTML=(ok?S.won(sev):'0')+'<small>원</small>';S.bump(pv);
+    $('rLines').innerHTML=[['재직 기간',`${yrs}년 ${rem}일 (${S.won(days)}일)`],['퇴직 전 3개월 날짜 수',`${d3}일`],['3개월 임금 총액',S.won(w3)+'원'],['1일 평균임금',S.won(avg)+'원']].map(([k,v])=>`<li><span>${k}</span><span>${v}</span></li>`).join('')+`<li class="sum"><span>퇴직금</span><span>${ok?S.won(sev):0}원</span></li>`;
+    $('rNote').textContent=ok?'퇴직소득세를 떼기 전 금액이에요. 퇴직연금 가입 형태에 따라 실제 금액은 달라질 수 있어요.':`재직 기간이 1년이 안 돼서 퇴직금 대상이 아니에요. 1년까지 ${S.won(365-days)}일 남았어요.`;
+  }
+  for(const id of['s','e'])$(id).addEventListener('change',calc);
+  for(const id of['m','b','v'])S.money($(id),calc);
+  calc();
+});
+</script>

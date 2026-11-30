@@ -1,0 +1,69 @@
+<!--META{
+"title":"4대보험 계산기 2026 | 근로자, 사업주 부담 보험료 한눈에",
+"desc":"월급을 넣으면 2026년 요율로 국민연금, 건강보험, 장기요양보험, 고용보험, 산재보험의 근로자 부담과 회사 부담을 나눠 계산합니다. 회사가 내는 총 인건비까지.",
+"css":".tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th{font-size:13px;color:var(--mute);font-weight:600;text-align:right;padding:0 0 8px}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl td{padding:9px 0;text-align:right;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;white-space:nowrap;border-top:1px solid var(--line)}.tbl td:first-child{font-family:'IBM Plex Sans KR';color:var(--mute);white-space:normal}.tbl tr.sum td{font-weight:600;color:var(--ink)}.tbl tr.sum td:first-child{color:var(--ink)}",
+"faq":[
+["2026년 4대보험 요율은 얼마인가요?","국민연금 9.5%(근로자, 회사 각 4.75%), 건강보험 7.19%(각 3.595%), 장기요양보험은 건강보험료의 13.14%, 고용보험 실업급여는 1.8%(각 0.9%)예요. 산재보험은 업종마다 다르고 회사가 전액 내요."],
+["회사는 근로자보다 보험료를 더 내나요?","네. 국민연금, 건강보험, 장기요양, 실업급여는 반씩 나눠 내지만, 고용안정·직업능력개발 보험료와 산재보험료는 회사만 내요. 그래서 회사 부담이 조금 더 커요."],
+["고용안정·직업능력개발 보험료는 왜 회사마다 달라요?","회사 규모에 따라 요율이 달라요. 150인 미만은 0.25%, 150인 이상 우선지원대상기업은 0.45%, 150인 이상 1000인 미만은 0.65%, 1000인 이상과 국가, 지자체는 0.85%예요."],
+["산재보험료율은 어디서 확인하나요?","업종별로 정해져 있고 사업장마다 달라요. 근로복지공단에서 받은 산재보험료율을 넣으세요. 기본값은 평균 요율이에요."],
+["국민연금은 월급이 아주 많아도 계속 오르나요?","아니요. 2026년 7월부터 2027년 6월까지는 월 659만 원이 상한이라, 그보다 많이 벌어도 659만 원 기준으로만 내요. 41만 원보다 적으면 41만 원 기준으로 내요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>4대보험 계산기</h1>
+    <p class="lead">월급을 넣으면 2026년 요율로 근로자가 내는 돈과 회사가 내는 돈을 나눠서 보여드려요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="w">월 급여 (비과세 제외)</label><div class="inp"><input id="w" inputmode="numeric" value="3000000" style="font-size:22px;min-height:58px"><span class="u">원</span></div></div>
+    <div class="chips" id="quick"><button type="button" data-v="2156880">최저임금</button><button type="button" data-v="2500000">250만</button><button type="button" data-v="3000000">300만</button><button type="button" data-v="4000000">400만</button><button type="button" data-v="5000000">500만</button></div>
+    <div class="field"><label for="sz">회사 규모 (고용안정·직업능력개발)</label><div class="inp sel"><select id="sz">
+      <option value="0.0025">150인 미만 0.25%</option><option value="0.0045">150인 이상 우선지원대상기업 0.45%</option><option value="0.0065">150인 이상 1000인 미만 0.65%</option><option value="0.0085">1000인 이상, 국가, 지자체 0.85%</option></select></div></div>
+    <div class="field"><label for="sj">산재보험료율 (회사 전액 부담)</label><div class="inp"><input id="sj" inputmode="decimal" value="1.47"><span class="u">%</span></div></div>
+    <p class="hint">산재보험료율은 업종마다 달라요. 기본값 1.47%는 평균이에요.</p>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="two">
+      <div class="big"><span class="k">근로자 부담 (월)</span><span class="v" id="rEmp" style="font-size:32px">0<small>원</small></span></div>
+      <div class="big"><span class="k">회사 부담 (월)</span><span class="v" id="rCo" style="font-size:32px">0<small>원</small></span></div>
+    </div>
+    <table class="tbl"><thead><tr><th>항목</th><th>근로자</th><th>회사</th></tr></thead><tbody id="rT"></tbody></table>
+    <ul class="lines"><li class="sum"><span>회사가 쓰는 월 인건비</span><span id="rCost">0원</span></li><li><span>근로자 월급에서 보험료 뺀 금액</span><span id="rLeft">0원</span></li></ul>
+    <p class="hint">소득세는 빠져 있어요. 세금까지 뺀 실수령액은 연봉 실수령액 계산기에서 확인하세요.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>2026년, 무엇이 올랐나요</h2>
+    <p>2026년에는 국민연금 요율이 9%에서 9.5%로 올라 근로자와 회사가 각각 4.75%씩 내요. 연금개혁으로 앞으로 매년 0.5%포인트씩 올라 2033년 13%까지 오를 예정이에요. 건강보험은 7.09%에서 7.19%로, 장기요양보험은 건강보험료의 12.95%에서 13.14%로 올랐고, 고용보험 실업급여 요율은 그대로예요.</p>
+    <div class="formula">국민연금   월급 × 4.75%   + 회사 4.75%
+건강보험   월급 × 3.595%  + 회사 3.595%
+장기요양   건강보험료 × 13.14% (근로자, 회사 각각)
+고용보험   월급 × 0.9%    + 회사 0.9% + 고용안정 요율
+산재보험   회사만 월급 × 업종별 요율</div>
+    <p>각 보험료는 10원 미만을 버려서 계산해요. 이 페이지는 2026년 11월 기준으로 작성했어요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  for(const id of['w','sz','sj']){const v=S.store.get('i_'+id,null);if(v!==null)$(id).value=v}
+  const f10=x=>Math.floor(x/10+1e-7)*10;
+  function calc(){
+    const w=S.num($('w')),sz=+$('sz').value,sj=S.num($('sj'))/100;for(const id of['w','sz','sj'])S.store.set('i_'+id,$(id).value);
+    const I=S.ins(w),ga=f10(w*sz),sa=f10(w*sj);
+    const rows=[['국민연금',I.np,I.np],['건강보험',I.hi,I.hi],['장기요양보험',I.lt,I.lt],['고용보험 (실업급여)',I.ei,I.ei],['고용안정·직업능력개발',0,ga],['산재보험',0,sa]];
+    const e=rows.reduce((a,r)=>a+r[1],0),c=rows.reduce((a,r)=>a+r[2],0);
+    $('rT').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${S.won(r[1])}</td><td>${S.won(r[2])}</td></tr>`).join('')+`<tr class="sum"><td>합계</td><td>${S.won(e)}</td><td>${S.won(c)}</td></tr>`;
+    const a=$('rEmp');a.innerHTML=S.won(e)+'<small>원</small>';S.bump(a);$('rCo').innerHTML=S.won(c)+'<small>원</small>';
+    $('rCost').textContent=S.won(w+c)+'원';$('rLeft').textContent=S.won(w-e)+'원';
+  }
+  S.money($('w'),calc);$('sz').onchange=calc;$('sj').addEventListener('input',calc);
+  $('quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('w').value=(+b.dataset.v).toLocaleString('ko-KR');calc()};
+  calc();
+});
+</script>

@@ -1,0 +1,74 @@
+<!--META{
+"title":"시급 계산기, 주휴수당 계산기 2026 | 최저시급 10,320원 월급 환산",
+"desc":"시급과 근무시간을 넣으면 주휴수당, 주급, 월급, 연봉을 계산합니다. 2026년 최저시급 10,320원, 2027년 10,700원 기준 최저임금 충족 여부와 3.3% 공제 후 금액까지.",
+"faq":[
+["주휴수당은 누가 받나요?","1주에 정해진 근무시간이 15시간 이상이고, 그 주에 정해진 날을 모두 출근했다면 아르바이트도 받을 수 있어요. 주 40시간이면 8시간분, 그보다 적으면 근무시간에 비례해서 받아요."],
+["주휴수당은 어떻게 계산하나요?","1주 근무시간을 40으로 나누고 8을 곱한 시간에 시급을 곱해요. 주 20시간이면 20 ÷ 40 × 8 = 4시간분, 시급 10,320원이면 41,280원이에요. 40시간을 넘게 일해도 8시간분이 최대예요."],
+["월급 환산에 209시간을 쓰는 이유는?","주 40시간에 주휴 8시간을 더한 48시간을 한 달 평균 주 수(365 ÷ 7 ÷ 12, 약 4.345주)로 곱하면 약 209시간이에요. 최저임금 월 환산액도 이 기준으로 계산해요."],
+["3.3% 공제는 무엇인가요?","아르바이트나 프리랜서로 사업소득을 받을 때 떼는 세금이에요. 소득세 3%와 지방소득세 0.3%를 합친 것으로, 다음 해 5월 종합소득세 신고 때 정산돼요."],
+["2027년 최저임금은 얼마인가요?","2027년 1월 1일부터 시간급 10,700원, 주 40시간 기준 월 2,236,300원이 적용돼요. 위에서 2027년을 고르면 이 기준으로 계산해요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>시급, 주휴수당 계산기</h1>
+    <p class="lead">시급과 근무시간을 넣으면 주휴수당을 포함한 주급, 월급, 연봉을 계산하고 최저임금을 넘는지 확인해요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="grp">
+      <b>최저임금 기준 연도</b>
+      <div class="seg" id="ySeg"><button type="button" data-y="2026" aria-pressed="true">2026년 10,320원</button><button type="button" data-y="2027" aria-pressed="false">2027년 10,700원</button></div>
+    </div>
+    <div class="field"><label for="w">시급</label><div class="inp"><input id="w" inputmode="numeric" value="10320" style="font-size:22px;min-height:58px"><span class="u">원</span></div></div>
+    <div class="chips"><button type="button" id="setMin">최저시급 넣기</button></div>
+    <div class="two">
+      <div class="field"><label for="h">하루 근무시간</label><div class="inp"><input id="h" inputmode="decimal" value="8"><span class="u">시간</span></div></div>
+      <div class="field"><label for="d">주 근무일수</label><div class="inp"><input id="d" inputmode="numeric" value="5"><span class="u">일</span></div></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="ju" checked> 주휴수당 받음 (주 15시간 이상, 개근)</label>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">월급 (주휴수당 포함)</span><span class="v" id="rM">0<small>원</small></span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint" id="rMin"></p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>주휴수당까지 넣어야 진짜 월급</h2>
+    <p>주 15시간 이상 일하고 그 주를 개근하면 하루치 임금을 주휴수당으로 더 받아요. 그래서 시급이 같아도 주휴수당을 받느냐에 따라 월급이 20% 가까이 달라져요.</p>
+    <div class="formula">주 근무시간 = 하루 근무시간 × 주 근무일수
+주휴시간   = 주 근무시간 ÷ 40 × 8   (최대 8시간, 15시간 미만은 0)
+주급       = 시급 × (주 근무시간 + 주휴시간)
+월급       = 시급 × (주 근무시간 + 주휴시간) × 365 ÷ 7 ÷ 12</div>
+    <p>월 환산 시간은 소수점을 반올림해서 정수로 계산해요. 주 40시간이면 209시간이에요. 이 페이지는 2026년 11월 기준으로 작성했어요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const MIN={2026:10320,2027:10700};let Y=S.store.get('w_y','2026');
+  for(const id of['w','h','d']){const v=S.store.get('w_'+id,null);if(v!==null)$(id).value=v}$('ju').checked=S.store.get('w_ju',true);
+  function calc(){
+    for(const id of['w','h','d'])S.store.set('w_'+id,$(id).value);S.store.set('w_ju',$('ju').checked);S.store.set('w_y',Y);S.seg('ySeg','y',Y);
+    const w=S.num($('w')),h=S.num($('h')),d=Math.min(7,S.num($('d'))),wk=h*d;
+    const jh=$('ju').checked&&wk>=15?Math.min(8,wk/40*8):0,mh=Math.round((wk+jh)*365/7/12);
+    const weekly=w*(wk+jh),monthly=w*mh;
+    const pv=$('rM');pv.innerHTML=S.won(monthly)+'<small>원</small>';S.bump(pv);
+    const L=[['주 근무시간',`${+wk.toFixed(2)}시간`],['주휴시간',`${+jh.toFixed(2)}시간`],['주휴수당 (1주)',S.won(w*jh)+'원'],['주급',S.won(weekly)+'원'],['월 환산 시간',`${mh}시간`],['연봉 (월급 × 12)',S.won(monthly*12)+'원'],['3.3% 공제 후 월급',S.won(monthly-Math.floor(monthly*0.033/10)*10)+'원']];
+    $('rLines').innerHTML=L.map(([k,v],i)=>`<li${i===3?' class="sum"':''}><span>${k}</span><span>${v}</span></li>`).join('');
+    const mn=MIN[Y],el=$('rMin');
+    el.textContent=w>=mn?`${Y}년 최저시급 ${S.won(mn)}원 이상이에요.`:`${Y}년 최저시급 ${S.won(mn)}원보다 ${S.won(mn-w)}원 적어요. 최저임금 위반일 수 있어요.`;
+    el.style.color=w>=mn?'':'var(--acc)';
+    if(!$('ju').checked&&wk>=15)el.textContent+=' 주 15시간 이상이면 주휴수당 대상이에요.';
+    if(wk<15)el.textContent+=' 주 15시간 미만은 주휴수당과 퇴직금 대상이 아니에요.';
+  }
+  S.money($('w'),calc);for(const id of['h','d'])$(id).addEventListener('input',calc);$('ju').onchange=calc;
+  $('ySeg').onclick=e=>{const b=e.target.closest('button');if(b){Y=b.dataset.y;calc()}};
+  $('setMin').onclick=()=>{$('w').value=MIN[Y].toLocaleString('ko-KR');calc()};
+  calc();
+});
+</script>

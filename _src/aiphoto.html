@@ -1,0 +1,82 @@
+<!--META{
+"title":"AI 상품 사진 프롬프트 생성기 | 나노바나나, 미드저니, 챗GPT 이미지",
+"desc":"상품과 배경, 조명, 구도를 고르면 AI 이미지 생성용 영어 프롬프트를 만들어 드려요. 흰 배경 스튜디오 컷부터 주방, 라이프스타일 연출 컷까지 상세페이지와 썸네일용 상품 사진을 만들어 보세요.",
+"css":".ph2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);padding-top:clamp(16px,3vw,36px);padding-bottom:64px;align-items:start}.ph2 .head{grid-column:1/-1}.opts{display:flex;flex-wrap:wrap;gap:6px}.opts button{border:1px solid var(--line);background:var(--surface);border-radius:10px;min-height:40px;padding:0 12px;font-size:14.5px;cursor:pointer;transition:border-color .2s}.opts button:hover{border-color:var(--mute)}.opts button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:600}pre.out{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14.5px/1.7 'IBM Plex Mono',monospace;background:var(--bg);border-radius:10px;padding:16px 18px}.ko{font-size:14.5px;color:var(--mute);margin:0;line-height:1.6}@media(max-width:900px){.ph2{grid-template-columns:minmax(0,1fr)}.ph2 .result{position:static}}",
+"faq":[
+["어떤 이미지 생성 AI에 쓸 수 있나요?","Gemini(나노바나나), ChatGPT 이미지 생성, Midjourney, Adobe Firefly 등 글로 이미지를 만드는 AI라면 대부분 쓸 수 있어요. Midjourney를 고르면 비율 옵션을 Midjourney 형식으로 붙여 드려요."],
+["왜 영어로 만들어 주나요?","이미지 생성 AI는 대부분 영어 프롬프트에서 결과가 가장 안정적이에요. 상품 이름도 영어로 쓰면 좋지만, 한글로 써도 최근 AI는 대부분 알아들어요."],
+["내 상품 사진을 넣어서 만들 수 있나요?","Gemini나 ChatGPT는 상품 사진을 함께 올리고 이 프롬프트를 붙여넣으면, 실제 상품 모양을 살린 연출 사진을 만들어 줘요. 이때는 아래 옵션에서 내 상품 사진 사용을 켜세요."],
+["AI로 만든 상품 사진을 그대로 써도 되나요?","실제 상품과 색, 모양, 크기가 다르게 보이면 고객 오해와 반품으로 이어질 수 있어요. 연출 컷이나 배경 용도로 쓰고, 상품 자체는 실물과 같은지 꼭 확인하세요. 판매처마다 AI 이미지 사용 규정이 있을 수 있어요."]
+]}-->
+<main class="wrap ph2">
+  <div class="head rise">
+    <h1>AI 상품 사진 프롬프트 생성기</h1>
+    <p class="lead">상품과 분위기를 고르면 이미지 생성 AI에 넣을 영어 프롬프트를 만들어 드려요. 썸네일과 상세페이지용 연출 컷을 만들어 보세요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="p">상품 (영어로 쓰면 더 좋아요)</label><input class="txt" id="p" value="stainless steel frying pan" placeholder="예: stainless steel frying pan, 원목 도마"></div>
+    <label class="chk"><input type="checkbox" id="ref"> 내 상품 사진을 함께 올려서 쓸게요</label>
+    <div class="grp"><b>배경과 장면</b><div class="opts" data-g="scene"></div></div>
+    <div class="grp"><b>조명</b><div class="opts" data-g="light"></div></div>
+    <div class="grp"><b>구도</b><div class="opts" data-g="angle"></div></div>
+    <div class="grp"><b>느낌</b><div class="opts" data-g="style"></div></div>
+    <div class="grp"><b>비율</b><div class="opts" data-g="ratio"></div></div>
+    <div class="grp"><b>쓸 AI</b><div class="opts" data-g="tool"></div></div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <span class="lbl">영어 프롬프트</span>
+    <pre class="out" id="out"></pre>
+    <p class="ko" id="ko"></p>
+    <div class="row">
+      <button class="btn pri" id="cp" type="button"><svg class="i"><use href="{R}assets/icons.svg#i-copy-simple"/></svg>프롬프트 복사</button>
+      <a class="btn" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini 열기</a>
+      <a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기</a>
+    </div>
+    <p class="hint">만든 이미지는 썸네일 크기 수정에서 판매처 규격으로 맞추고, 배경만 바꾸고 싶으면 누끼 따기로 상품을 먼저 오려 보세요.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>상품 사진 프롬프트, 이 순서로 쓰면 돼요</h2>
+    <p>좋은 상품 사진 프롬프트는 무엇을(상품), 어디서(배경), 어떤 빛으로(조명), 어느 각도에서(구도), 어떤 느낌으로(스타일) 찍을지를 차례로 말해요. 마지막에 넣지 말아야 할 것(글자, 워터마크, 사람 손)을 적으면 상세페이지에 쓰기 좋은 깔끔한 컷이 나와요.</p>
+    <div class="formula">[상품] on [배경], [조명], [구도],
+[스타일], high detail, commercial product photography,
+no text, no watermark</div>
+    <p>같은 프롬프트라도 AI마다 결과가 달라요. 마음에 드는 컷이 나올 때까지 조명이나 구도만 바꿔 가며 여러 번 만들어 보세요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const O={
+    scene:[['흰 배경 스튜디오','on a seamless pure white background, clean studio setting','흰 배경 스튜디오'],['대리석 주방','on a white marble kitchen countertop with a softly blurred modern kitchen behind','대리석 주방 상판'],['원목 테이블','on a warm natural oak wooden table','원목 테이블 위'],['단색 파스텔','on a soft pastel colored backdrop with a subtle shadow','파스텔 단색 배경'],['야외 자연광','outdoors on a stone surface with soft greenery in the background','야외 돌 위, 뒤에 초록 식물'],['사용 장면','in a cozy lived-in home scene where it is naturally being used','실제로 쓰는 생활 장면']],
+    light:[['부드러운 자연광','soft natural window light from the side','창가의 부드러운 자연광'],['스튜디오 조명','even softbox studio lighting with gentle shadows','스튜디오 소프트박스 조명'],['골든아워 역광','warm golden hour backlight with a gentle glow','따뜻한 해질녘 역광'],['선명한 하이라이트','dramatic directional light with crisp highlights and deep shadows','강한 방향광과 선명한 하이라이트']],
+    angle:[['정면','straight-on eye-level front view','정면'],['45도','three-quarter view from a 45 degree angle','45도 각도'],['위에서 (플랫레이)','top-down flat lay view','위에서 내려다본 플랫레이'],['클로즈업','macro close-up showing material texture and details','소재가 보이는 클로즈업']],
+    style:[['깔끔한 상업 사진','clean commercial product photography, sharp focus, true-to-life colors','깔끔한 상업 사진'],['미니멀','minimalist composition with generous negative space','여백 많은 미니멀'],['고급스러운','premium luxury aesthetic, refined and elegant mood','고급스러운 분위기'],['따뜻한 감성','warm cozy lifestyle mood, inviting and homey','따뜻한 생활 감성']],
+    ratio:[['1:1 썸네일','1:1'],['4:5','4:5'],['3:4 세로','3:4'],['16:9 가로','16:9']],
+    tool:[['Gemini, ChatGPT','chat'],['Midjourney','mj']]
+  };
+  const sel={};for(const g in O)sel[g]=S.store.get('ap_'+g,0);
+  for(const el of document.querySelectorAll('.opts')){const g=el.dataset.g;el.innerHTML=O[g].map((o,i)=>`<button type="button" data-i="${i}">${o[0]}</button>`).join('');
+    el.onclick=e=>{const b=e.target.closest('button');if(b){sel[g]=+b.dataset.i;S.store.set('ap_'+g,sel[g]);build()}}}
+  $('p').value=S.store.get('ap_p',$('p').value);$('ref').checked=S.store.get('ap_ref',false);
+  function build(){
+    for(const el of document.querySelectorAll('.opts'))for(const b of el.children)b.setAttribute('aria-pressed',String(+b.dataset.i===sel[el.dataset.g]));
+    const p=$('p').value.trim()||'the product',ref=$('ref').checked,sc=O.scene[sel.scene],li=O.light[sel.light],an=O.angle[sel.angle],st=O.style[sel.style],ra=O.ratio[sel.ratio][1],mj=O.tool[sel.tool][1]==='mj';
+    S.store.set('ap_p',$('p').value);S.store.set('ap_ref',ref);
+    let t=ref?`Using the attached photo as the exact reference for the product's shape, color, logo and proportions, create a new product photo of the ${p} `:`A professional product photo of a ${p} `;
+    t+=`${sc[1]}, ${li[1]}, ${an[1]}. ${st[1]}, high detail, realistic materials and reflections.`;
+    t+=ref?' Keep the product identical to the reference. Do not change its design.':'';
+    t+=' No text, no logos other than the product\'s own, no watermark, no people or hands.';
+    if(mj)t+=` --ar ${ra} --style raw`;else t+=` Aspect ratio ${ra}.`;
+    $('out').textContent=t;
+    $('ko').textContent=`한국어 요약: ${$('p').value.trim()||'상품'}, ${sc[2]}, ${li[2]}, ${an[2]}, ${st[2]}, 비율 ${ra}${ref?', 올린 상품 사진 모양 그대로 유지':''}. 글자, 워터마크, 사람 손은 빼요.`;
+  }
+  $('p').addEventListener('input',build);$('ref').onchange=build;$('cp').onclick=()=>S.copy($('out').textContent);
+  build();
+});
+</script>
