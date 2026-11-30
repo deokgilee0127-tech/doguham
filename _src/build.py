@@ -6,6 +6,9 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('OUT', '/home/claude/tools-site')
 CLEAN = os.environ.get('CLEAN') == '1'
 BRAND = '도구함'
+VERIFY = [
+    '<meta name="google-site-verification" content="mezHBCYQeV6wPeOJR-hCt4XQXCuCwbbW2HL6f1cnfGw">',
+]
 SITE = os.environ.get('SITE', 'https://doguham.pages.dev').rstrip('/')
 
 TOOLS = [
@@ -51,6 +54,7 @@ def head(title, desc, r, extra_css='', cur=''):
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:locale" content="ko_KR">
 <link rel="canonical" href="{url}">
+{"".join(v + chr(10) for v in VERIFY) if not cur else ""}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
