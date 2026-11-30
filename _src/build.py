@@ -35,6 +35,7 @@ TOOLS = [
 ]
 GROUPS = [('seller', '셀러 도구'), ('life', '생활 계산기'), ('ai', 'AI 도구')]
 GROUP_OF = {t[0]: t[4] for t in TOOLS}
+DOCS = [('about', '사이트 소개'), ('privacy', '개인정보처리방침'), ('contact', '문의하기')]
 
 def link(r, slug):
     if slug == '':
@@ -86,8 +87,20 @@ def more(r, cur):
     items += f'<a href="{link(r, "")}"><svg class="i"><use href="{r}assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a>'
     return f'<div class="more">{items}</div>'
 
+def docnav(r, cur):
+    items = ''.join(f'<a href="{link(r, s)}"{" aria-current=page" if s == cur else ""}>{n}</a>' for s, n in DOCS)
+    return f'<nav class="side" aria-label="사이트 안내"><b>사이트 안내</b>{items}</nav>'
+
+def toollist(r):
+    out = ''
+    for k, gname in GROUPS:
+        lis = ''.join(f'<li><a href="{link(r, s)}">{n}</a></li>' for s, n, d, sh, g in TOOLS if g == k)
+        out += f'<h3>{gname}</h3><ul class="toolgrid">{lis}</ul>'
+    return out
+
 def foot(r):
-    return f'''<footer><div class="wrap"><span>{BRAND}. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span></div></footer>
+    docs = ' '.join(f'<a href="{link(r, s)}">{n}</a>' for s, n in DOCS)
+    return f'''<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내">{docs}</nav><span>{BRAND}. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span></div></footer>
 <script src="{r}assets/site.js"></script>'''
 
 
@@ -114,12 +127,13 @@ def render(name, r, cur):
     page = head(meta['title'], meta['desc'], r, f'<style>{css}</style>' if css else '', cur) + top(r, cur)
     body = body.replace('{R}', r).replace('{MORE}', more(r, cur))
     body = body.replace('{FAQ}', faq_html(r, qa) + faq_ld(qa) if qa else '')
-    for s, n, d, sh, g in TOOLS:
+    body = body.replace('{DOCNAV}', docnav(r, cur)).replace('{TOOLLIST}', toollist(r))
+    for s in [t[0] for t in TOOLS] + [d[0] for d in DOCS]:
         body = body.replace('{L:' + s + '}', link(r, s))
     page += body + foot(r) + tail + '\n</body>\n</html>\n'
     return page
 
-pages = [('index.html', '', '', 'index.html')] + [(f'{t[0]}.html', '../', t[0], f'{t[0]}/index.html') for t in TOOLS]
+pages = [('index.html', '', '', 'index.html')] + [(f'{t[0]}.html', '../', t[0], f'{t[0]}/index.html') for t in TOOLS] + [(f'{d[0]}.html', '../', d[0], f'{d[0]}/index.html') for d in DOCS]
 for name, r, cur, out in pages:
     if not os.path.exists(os.path.join(SRC, name)):
         print('skip', name); continue
@@ -133,7 +147,7 @@ for name, r, cur, out in pages:
 if CLEAN:
     import datetime
     today = datetime.date.today().isoformat()
-    urls = [SITE + '/'] + [f'{SITE}/{t[0]}/' for t in TOOLS if os.path.exists(os.path.join(SRC, t[0] + '.html'))]
+    urls = [SITE + '/'] + [f'{SITE}/{t[0]}/' for t in TOOLS if os.path.exists(os.path.join(SRC, t[0] + '.html'))] + [f'{SITE}/{d[0]}/' for d in DOCS]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)

@@ -117,6 +117,9 @@ details p{margin:0 0 20px;color:var(--mute);max-width:62ch}
 .more a svg.i{color:var(--acc)}
 footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer .fnav{width:100%;display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:6px}
+footer .fnav a{color:var(--ink);text-decoration:none;font-weight:500}
+footer .fnav a:hover{color:var(--acc)}
 
 /* 등장 모션 */
 @media (prefers-reduced-motion:no-preference){
