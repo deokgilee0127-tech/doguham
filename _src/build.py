@@ -45,6 +45,7 @@ def head(title, desc, r, extra_css='', cur=''):
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>(function(h){{if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("{SITE}"+location.pathname+location.search+location.hash)}})(location.hostname)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
