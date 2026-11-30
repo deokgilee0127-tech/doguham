@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>상세페이지 크기 조절 | 스마트스토어 860px, 쿠팡 780px 일괄 변환</title>
+<meta name="description" content="상세페이지 이미지를 스마트스토어 860px, 쿠팡 780px 등 판매처 가로폭에 한 번에 맞추고 용량을 줄입니다. 긴 이미지 나누기, ZIP 저장까지 무료.">
+<meta property="og:title" content="상세페이지 크기 조절 | 스마트스토어 860px, 쿠팡 780px 일괄 변환">
+<meta property="og:description" content="상세페이지 이미지를 스마트스토어 860px, 쿠팡 780px 등 판매처 가로폭에 한 번에 맞추고 용량을 줄입니다. 긴 이미지 나누기, ZIP 저장까지 무료.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.drop{position:relative;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);padding:clamp(22px,3vw,34px);display:grid;gap:14px;justify-items:start;transition:border-color .2s,background .2s}.drag .drop{border-color:var(--acc);background:var(--acc-soft)}.drop .big2{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:0}.files{display:grid;gap:10px;margin:0;padding:0;list-style:none}.files li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border-radius:14px;padding:10px 12px 10px 10px}.files img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:var(--sunk)}.files .nm{font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.files .meta{font:500 13px 'IBM Plex Mono',monospace;color:var(--mute)}.files .meta b{color:var(--ink);font-weight:600}.files .acts{display:flex;gap:6px}.sum{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}.sum .tot{font:600 15px 'IBM Plex Mono',monospace}.empty2{color:var(--mute);font-size:14.5px;margin:0}@media(max-width:560px){.files li{grid-template-columns:52px minmax(0,1fr)}.files img{width:52px;height:52px}.files .acts{grid-column:1/-1}}</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>도구함</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller" aria-current=page>셀러 도구</a><a href="../#life">생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap calc img">
+  <div class="head rise">
+    <h1>상세페이지 크기 조절</h1>
+    <p class="lead">상세 이미지를 여러 장 한 번에 판매처 가로폭에 맞추고 용량을 줄여요. 긴 이미지는 나눠서 저장할 수 있어요.</p>
+  </div>
+
+  <div class="dropcol rise" style="--d:1">
+    <div class="drop" id="drop">
+      <p class="big2">이미지를 끌어다 놓거나 붙여넣으세요</p>
+      <p class="hint">여러 장을 한 번에 넣어도 돼요. JPG, PNG, WEBP를 지원해요.</p>
+      <button class="btn pri" id="pick" type="button"><svg class="i"><use href="../assets/icons.svg#i-images"/></svg>이미지 선택</button>
+      <input type="file" id="file" accept="image/*" multiple hidden>
+    </div>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+
+    <div class="grp">
+      <b>가로 폭</b>
+      <div class="seg" id="wSeg"><button type="button" data-w="860" aria-pressed="true">860</button><button type="button" data-w="780">780</button><button type="button" data-w="750">750</button><button type="button" data-w="640">640</button><button type="button" data-w="1000">1000</button></div>
+      <p class="hint" id="wHint"></p>
+      <div class="row"><label for="wC">직접 입력</label><div class="inp" style="flex:1"><input id="wC" inputmode="numeric" value="860"><span class="u">px</span></div></div>
+    </div>
+    <div class="grp">
+      <b>저장 형식</b>
+      <div class="seg" id="fSeg"><button type="button" data-f="jpg" aria-pressed="true">JPG</button><button type="button" data-f="webp">WEBP</button><button type="button" data-f="png">PNG</button></div>
+      <div class="row" id="qRow"><label for="q">품질</label><input type="range" id="q" min="50" max="100" value="85"><span class="val" id="qV">85</span></div>
+    </div>
+    <div class="grp">
+      <label class="chk"><input type="checkbox" id="split"> 긴 이미지 나누기</label>
+      <div class="row" id="hRow" hidden><label for="h">나눌 높이</label><div class="inp" style="flex:1"><input id="h" inputmode="numeric" value="2000"><span class="u">px</span></div></div>
+      <label class="chk"><input type="checkbox" id="noUp" checked> 원래보다 작은 이미지는 늘리지 않기</label>
+    </div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="sum"><span class="lbl" id="cnt">아직 넣은 이미지가 없어요</span><span class="tot" id="tot"></span></div>
+    <ul class="files" id="list"></ul>
+    <p class="empty2" id="empty">왼쪽에 이미지를 넣으면 여기서 바로 줄어든 결과와 용량을 확인할 수 있어요.</p>
+    <div class="two" id="allActs" hidden>
+      <button class="btn pri" id="zip" type="button"><svg class="i"><use href="../assets/icons.svg#i-download-simple"/></svg>모두 ZIP으로 저장</button>
+      <button class="btn" id="clear" type="button"><svg class="i"><use href="../assets/icons.svg#i-trash"/></svg>비우기</button>
+    </div>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>상세페이지 이미지, 왜 크기를 맞춰야 할까요</h2>
+    <p>쇼핑몰 방문자는 대부분 휴대폰으로 상세페이지를 봐요. 가로 3000px짜리 원본을 그대로 올리면 화면에는 860px 정도로 줄어 보이는데 용량은 몇 배라서, 이미지가 늦게 뜨고 그 사이 고객이 떠나요. 폭을 맞추고 품질 85% 정도로 저장하면 보기에는 같고 용량은 보통 70~90% 줄어요.</p>
+    <p>누끼를 딴 상품 이미지를 투명 배경 그대로 쓰려면 PNG나 WEBP로 저장하세요. JPG는 투명한 부분이 흰색으로 채워져요.</p>
+    <p>판매처 가로폭은 카페24 마켓 연동 안내를 바탕으로 2026년 11월 기준으로 정리했어요. 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</p>
+    <div class="more"><a href="../nukki/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>누끼 따기</a><a href="../thumb/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>썸네일 크기 수정</a><a href="../vat/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>부가세 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>판매처마다 상세페이지 가로폭이 다른가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>네. 카페24 마켓 연동 안내 기준으로 스마트스토어, G마켓, 옥션은 860px, 쿠팡과 11번가 모바일은 780px, 카카오톡 스토어는 750px, 에이블리는 640px이에요. 규격보다 넓으면 잘리거나 줄어 보일 수 있어서 판매처에 맞춰 올리는 게 좋아요.</p></details><details><summary>긴 이미지는 왜 나누나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>세로로 아주 긴 이미지는 일부 판매처에서 업로드 용량이나 높이 제한에 걸리고, 모바일에서 늦게 뜨기도 해요. 일정 높이마다 나눠 올리면 이어 붙인 것처럼 보이면서 빨리 떠요.</p></details><details><summary>화질이 떨어지지 않나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>품질 85% 정도면 눈으로 차이를 느끼기 어렵고 용량은 크게 줄어요. 글자가 많은 이미지는 90% 이상이나 PNG를 고르세요. 원래보다 작은 이미지는 늘리지 않아요.</p></details><details><summary>사진이 서버에 올라가나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>아니요. 모든 변환은 내 브라우저 안에서 끝나요. 파일은 어디에도 업로드되지 않아요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "판매처마다 상세페이지 가로폭이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 카페24 마켓 연동 안내 기준으로 스마트스토어, G마켓, 옥션은 860px, 쿠팡과 11번가 모바일은 780px, 카카오톡 스토어는 750px, 에이블리는 640px이에요. 규격보다 넓으면 잘리거나 줄어 보일 수 있어서 판매처에 맞춰 올리는 게 좋아요."}}, {"@type": "Question", "name": "긴 이미지는 왜 나누나요?", "acceptedAnswer": {"@type": "Answer", "text": "세로로 아주 긴 이미지는 일부 판매처에서 업로드 용량이나 높이 제한에 걸리고, 모바일에서 늦게 뜨기도 해요. 일정 높이마다 나눠 올리면 이어 붙인 것처럼 보이면서 빨리 떠요."}}, {"@type": "Question", "name": "화질이 떨어지지 않나요?", "acceptedAnswer": {"@type": "Answer", "text": "품질 85% 정도면 눈으로 차이를 느끼기 어렵고 용량은 크게 줄어요. 글자가 많은 이미지는 90% 이상이나 PNG를 고르세요. 원래보다 작은 이미지는 늘리지 않아요."}}, {"@type": "Question", "name": "사진이 서버에 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 모든 변환은 내 브라우저 안에서 끝나요. 파일은 어디에도 업로드되지 않아요."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  let W=S.store.get('d_w',860),F=S.store.get('d_f','jpg'),items=[],busy=false;
+  $('q').value=S.store.get('d_q',85);$('qV').textContent=$('q').value;$('split').checked=S.store.get('d_split',false);$('h').value=S.store.get('d_h','2000');$('noUp').checked=S.store.get('d_noUp',true);
+  const kb=b=>b>=1048576?(b/1048576).toFixed(2)+'MB':Math.max(1,Math.round(b/1024))+'KB';
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const ext={jpg:'jpg',webp:'webp',png:'png'},mime={jpg:'image/jpeg',webp:'image/webp',png:'image/png'};
+  const WH={860:'스마트스토어, G마켓, 옥션 권장',780:'쿠팡, 11번가(모바일) 권장',750:'카카오톡 스토어 권장',640:'에이블리 권장',1000:'텐바이텐 권장'};
+  function syncUI(){S.seg('wSeg','w',String(W));$('wHint').textContent=(WH[W]||'직접 입력한 폭')+'. 판매처 등록 화면 안내를 함께 확인하세요.';S.seg('fSeg','f',F);$('wC').value=W;$('qRow').hidden=F==='png';$('hRow').hidden=!$('split').checked}
+  /* 큰 폭에서 작게 줄일 때는 반씩 여러 번 줄여 계단 현상을 막는다 */
+  function scaleTo(src,tw,th){let c=src,w=src.width,h=src.height;
+    while(w/2>=tw){const n=document.createElement('canvas');n.width=Math.round(w/2);n.height=Math.round(h/2);const x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,n.width,n.height);c=n;w=n.width;h=n.height}
+    const o=document.createElement('canvas');o.width=tw;o.height=th;const x=o.getContext('2d');x.imageSmoothingQuality='high';if(F==='jpg'){x.fillStyle='#fff';x.fillRect(0,0,tw,th)}x.drawImage(c,0,0,tw,th);return o}
+  const toBlob=(c)=>new Promise(r=>c.toBlob(r,mime[F],F==='png'?undefined:$('q').value/100));
+  async function processOne(it){
+    const bmp=it.bmp;let tw=W;if($('noUp').checked&&bmp.width<W)tw=bmp.width;const th=Math.round(bmp.height*tw/bmp.width);
+    const scaled=scaleTo(bmp,tw,th);const parts=[];const ph=$('split').checked?Math.max(200,S.num($('h'))):th;
+    const base=it.name.replace(/\.[^.]+$/,'');const n=Math.ceil(th/ph);
+    for(let i=0;i<n;i++){const hh=Math.min(ph,th-i*ph);const c=document.createElement('canvas');c.width=tw;c.height=hh;c.getContext('2d').drawImage(scaled,0,i*ph,tw,hh,0,0,tw,hh);
+      const b=await toBlob(c);parts.push({blob:b,name:`${base}_${tw}${n>1?'_'+String(i+1).padStart(2,'0'):''}.${ext[F]}`})}
+    it.out=parts;it.tw=tw;it.th=th;
+  }
+  async function processAll(){if(busy)return;busy=true;$('tot').textContent='변환 중';for(const it of items)await processOne(it);busy=false;draw()}
+  function draw(){
+    $('empty').hidden=!!items.length;$('allActs').hidden=!items.length;
+    if(!items.length){$('cnt').textContent='아직 넣은 이미지가 없어요';$('tot').textContent='';$('list').innerHTML='';return}
+    const before=items.reduce((a,b)=>a+b.size,0),after=items.reduce((a,b)=>a+(b.out||[]).reduce((x,y)=>x+y.blob.size,0),0),files=items.reduce((a,b)=>a+(b.out||[]).length,0);
+    $('cnt').textContent=`이미지 ${items.length}장 → 파일 ${files}개`;$('tot').textContent=`${kb(before)} → ${kb(after)} (${after<=before?Math.round((1-after/(before||1))*100)+'% 줄임':Math.round((after/before-1)*100)+'% 늘어남'})`;
+    $('list').innerHTML=items.map((it,i)=>{const a=(it.out||[]).reduce((x,y)=>x+y.blob.size,0);return`<li><img src="${it.url}" alt=""><div><div class="nm">${esc(it.name)}</div><div class="meta">${it.bmp.width}px ${kb(it.size)} → <b>${it.tw||'?'}px ${kb(a)}</b>${(it.out||[]).length>1?` · ${it.out.length}조각`:''}</div></div><div class="acts"><button class="btn sm" type="button" data-s="${i}"><svg class="i"><use href="../assets/icons.svg#i-download-simple"/></svg>저장</button><button class="btn sm" type="button" data-x="${i}" aria-label="빼기"><svg class="i"><use href="../assets/icons.svg#i-trash"/></svg></button></div></li>`}).join('');
+  }
+  async function add(files){const imgs=[...files].filter(f=>f.type.startsWith('image/'));if(!imgs.length){S.toast('이미지 파일만 넣을 수 있어요');return}
+    for(const f of imgs){try{const bmp=await createImageBitmap(f);items.push({bmp,name:f.name||'image.png',size:f.size,url:URL.createObjectURL(f)})}catch{S.toast(`${f.name} 파일은 열 수 없어요`)}}
+    await processAll()}
+  $('pick').onclick=()=>$('file').click();$('file').onchange=e=>{add(e.target.files);e.target.value=''};
+  document.addEventListener('paste',e=>{const fs=[...(e.clipboardData?.items||[])].filter(i=>i.type.startsWith('image/')).map(i=>{const f=i.getAsFile();return new File([f],`붙여넣기_${Date.now()}.png`,{type:f.type})});if(fs.length){e.preventDefault();add(fs)}});
+  document.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag')});
+  document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
+  document.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');add(e.dataTransfer.files)});
+  $('list').onclick=async e=>{const s=e.target.closest('[data-s]'),x=e.target.closest('[data-x]');
+    if(s){const it=items[+s.dataset.s];if(it.out.length===1)await S.save(it.out[0].blob,it.out[0].name);else await saveZip(it.out,it.name.replace(/\.[^.]+$/,''))}
+    if(x){const i=+x.dataset.x;URL.revokeObjectURL(items[i].url);items.splice(i,1);draw()}};
+  let zipLib=null;const loadZip=()=>zipLib||(zipLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='../assets/jszip.min.js';sc.onload=()=>res(window.JSZip);sc.onerror=()=>{zipLib=null;rej()};document.head.appendChild(sc)}));
+  async function saveZip(parts,name){try{const JSZip=await loadZip();const z=new JSZip();for(const p of parts)z.file(p.name,p.blob);const b=await z.generateAsync({type:'blob'});await S.save(b,`${name}.zip`)}catch{S.toast('ZIP을 만들지 못했어요. 한 장씩 저장해 주세요')}}
+  $('zip').onclick=()=>saveZip(items.flatMap(it=>it.out||[]),`상세페이지_${W}px`);
+  $('clear').onclick=()=>{for(const it of items)URL.revokeObjectURL(it.url);items=[];draw()};
+  const re=()=>{syncUI();if(items.length)processAll()};
+  $('wSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;W=+b.dataset.w;S.store.set('d_w',W);re()};
+  $('wC').addEventListener('change',()=>{const v=Math.min(4000,Math.max(100,S.num($('wC'))));W=v;S.store.set('d_w',W);re()});
+  $('fSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.f;S.store.set('d_f',F);re()};
+  $('q').oninput=()=>{$('qV').textContent=$('q').value};$('q').onchange=()=>{S.store.set('d_q',+$('q').value);re()};
+  $('split').onchange=()=>{S.store.set('d_split',$('split').checked);re()};$('h').addEventListener('change',()=>{S.store.set('d_h',$('h').value);re()});
+  $('noUp').onchange=()=>{S.store.set('d_noUp',$('noUp').checked);re()};
+  syncUI();draw();
+});
+</script>
+<footer><div class="wrap"><span>도구함. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

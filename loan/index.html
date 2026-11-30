@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대출 이자 계산기 | 원리금균등, 원금균등, 만기일시 상환 비교</title>
+<meta name="description" content="대출금과 금리, 기간을 넣으면 원리금균등, 원금균등, 만기일시 상환 방식별 월 상환액과 총 이자를 계산하고 월별 상환표까지 보여줍니다.">
+<meta property="og:title" content="대출 이자 계산기 | 원리금균등, 원금균등, 만기일시 상환 비교">
+<meta property="og:description" content="대출금과 금리, 기간을 넣으면 원리금균등, 원금균등, 만기일시 상환 방식별 월 상환액과 총 이자를 계산하고 월별 상환표까지 보여줍니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.sched{max-height:420px;overflow:auto;border-radius:10px;background:var(--bg)}.sched table{width:100%;border-collapse:collapse;font:500 13.5px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}.sched th{position:sticky;top:0;background:var(--sunk);font:600 12.5px 'IBM Plex Sans KR';color:var(--mute);padding:8px 10px;text-align:right}.sched td{padding:7px 10px;text-align:right;white-space:nowrap;border-top:1px solid var(--line)}.sched th:first-child,.sched td:first-child{text-align:center}</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>도구함</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller">셀러 도구</a><a href="../#life" aria-current=page>생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>대출 이자 계산기</h1>
+    <p class="lead">대출금, 금리, 기간을 넣으면 상환 방식별 월 상환액과 총 이자를 비교해 드려요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="p">대출금</label><div class="inp"><input id="p" inputmode="numeric" value="100000000" style="font-size:22px;min-height:58px"><span class="u">원</span></div></div>
+    <div class="chips" id="quick"><button type="button" data-v="10000000">1000만</button><button type="button" data-v="50000000">5000만</button><button type="button" data-v="100000000">1억</button><button type="button" data-v="300000000">3억</button></div>
+    <div class="two">
+      <div class="field"><label for="r">연 금리</label><div class="inp"><input id="r" inputmode="decimal" value="4.5"><span class="u">%</span></div></div>
+      <div class="field"><label for="n">기간</label><div class="inp"><input id="n" inputmode="numeric" value="30"><span class="u" id="nU">년</span></div></div>
+    </div>
+    <div class="seg" id="uSeg"><button type="button" data-u="y" aria-pressed="true">년</button><button type="button" data-u="m" aria-pressed="false">개월</button></div>
+    <div class="grp">
+      <b>상환 방식</b>
+      <div class="seg" id="mSeg"><button type="button" data-m="ep" aria-pressed="true">원리금균등</button><button type="button" data-m="epr" aria-pressed="false">원금균등</button><button type="button" data-m="bul" aria-pressed="false">만기일시</button></div>
+    </div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">월 상환액</span><span class="v" id="rPay">0<small>원</small></span></div>
+    <ul class="lines" id="rLines"></ul>
+    <div>
+      <span class="lbl">방식별 총 이자 비교</span>
+      <ul class="lines" id="rCmp"></ul>
+    </div>
+    <details><summary>월별 상환표 보기<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><div class="sched"><table><thead><tr><th>회차</th><th>상환액</th><th>원금</th><th>이자</th><th>남은 원금</th></tr></thead><tbody id="rT"></tbody></table></div></details>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>상환 방식에 따라 이자가 달라지는 이유</h2>
+    <p>이자는 언제나 남은 원금에 붙어요. 그래서 원금을 빨리 줄이는 방식일수록 총 이자가 적어요. 원금균등은 처음부터 원금을 같은 금액씩 갚아 이자가 가장 적고, 만기일시는 원금이 끝까지 그대로라 이자가 가장 많아요. 원리금균등은 그 중간이에요.</p>
+    <div class="formula">월 금리 i = 연 금리 ÷ 12
+원리금균등 월 상환액 = 대출금 × i × (1+i)^n ÷ ((1+i)^n - 1)
+원금균등 회차 상환액 = 대출금 ÷ n + 남은 원금 × i
+만기일시 월 이자     = 대출금 × i</div>
+    <p>월 부담과 총 이자 중 무엇이 더 중요한지에 따라 고르면 돼요. 같은 조건이라도 금리가 0.5%포인트 달라지면 총 이자가 크게 바뀌니 금리 칸을 바꿔 가며 비교해 보세요.</p>
+    <div class="more"><a href="../salary/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연봉 실수령액 계산기</a><a href="../insurance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>4대보험 계산기</a><a href="../age/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>만나이 계산기</a><a href="../percent/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퍼센트 계산기</a><a href="../wage/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>시급, 주휴수당 계산기</a><a href="../severance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퇴직금 계산기</a><a href="../interest/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>예금, 적금 이자 계산기</a><a href="../count/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>글자수 세기</a><a href="../dday/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>D-day 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>원리금균등과 원금균등은 뭐가 달라요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>원리금균등은 매달 내는 돈(원금과 이자 합)이 같아서 계획 세우기 편해요. 원금균등은 매달 같은 원금을 갚고 이자는 남은 원금에 붙어서, 처음에 많이 내고 갈수록 줄어요. 총 이자는 원금균등이 더 적어요.</p></details><details><summary>만기일시 상환은 언제 쓰나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>기간 동안 이자만 내고 원금은 마지막에 한 번에 갚는 방식이에요. 매달 부담은 가장 작지만 원금이 줄지 않아 총 이자는 가장 많아요. 전세자금대출이나 신용대출에서 많이 써요.</p></details><details><summary>계산 결과와 은행 상환액이 조금 달라요<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>은행은 실제 날짜 수로 이자를 계산하거나, 원 단위 처리 방식이 달라서 몇 원에서 몇백 원 차이가 날 수 있어요. 이 계산기는 연 금리를 12로 나눈 월 금리로 계산해요.</p></details><details><summary>거치 기간이 있으면 어떻게 하나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>거치 기간에는 이자만 내요. 거치 기간 동안의 이자는 대출금 × 연 금리 ÷ 12로 계산하고, 그 뒤 남은 기간으로 이 계산기를 다시 계산하면 돼요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "원리금균등과 원금균등은 뭐가 달라요?", "acceptedAnswer": {"@type": "Answer", "text": "원리금균등은 매달 내는 돈(원금과 이자 합)이 같아서 계획 세우기 편해요. 원금균등은 매달 같은 원금을 갚고 이자는 남은 원금에 붙어서, 처음에 많이 내고 갈수록 줄어요. 총 이자는 원금균등이 더 적어요."}}, {"@type": "Question", "name": "만기일시 상환은 언제 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "기간 동안 이자만 내고 원금은 마지막에 한 번에 갚는 방식이에요. 매달 부담은 가장 작지만 원금이 줄지 않아 총 이자는 가장 많아요. 전세자금대출이나 신용대출에서 많이 써요."}}, {"@type": "Question", "name": "계산 결과와 은행 상환액이 조금 달라요", "acceptedAnswer": {"@type": "Answer", "text": "은행은 실제 날짜 수로 이자를 계산하거나, 원 단위 처리 방식이 달라서 몇 원에서 몇백 원 차이가 날 수 있어요. 이 계산기는 연 금리를 12로 나눈 월 금리로 계산해요."}}, {"@type": "Question", "name": "거치 기간이 있으면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "거치 기간에는 이자만 내요. 거치 기간 동안의 이자는 대출금 × 연 금리 ÷ 12로 계산하고, 그 뒤 남은 기간으로 이 계산기를 다시 계산하면 돼요."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  let U=S.store.get('l_u','y'),M=S.store.get('l_m','ep');
+  for(const id of['p','r','n']){const v=S.store.get('l_'+id,null);if(v!==null)$(id).value=v}
+  function plan(P,rate,n,m){const i=rate/100/12,rows=[];let bal=P,tot=0;
+    if(m==='ep'){const pay=i?P*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1):P/n;for(let k=1;k<=n;k++){const it=bal*i,pr=k===n?bal:pay-it;bal-=pr;tot+=it;rows.push([k,pr+it,pr,it,Math.max(0,bal)])}}
+    else if(m==='epr'){const pr=P/n;for(let k=1;k<=n;k++){const it=bal*i;bal-=pr;tot+=it;rows.push([k,pr+it,pr,it,Math.max(0,bal)])}}
+    else{for(let k=1;k<=n;k++){const it=P*i,pr=k===n?P:0;tot+=it;bal-=pr;rows.push([k,pr+it,pr,it,bal])}}
+    return{rows,tot}}
+  function calc(){
+    const P=S.num($('p')),rate=S.num($('r')),nn=Math.max(1,Math.round(S.num($('n')))),n=Math.min(600,U==='y'?nn*12:nn);
+    for(const id of['p','r','n'])S.store.set('l_'+id,$(id).value);S.store.set('l_u',U);S.store.set('l_m',M);
+    S.seg('uSeg','u',U);S.seg('mSeg','m',M);$('nU').textContent=U==='y'?'년':'개월';
+    const {rows,tot}=plan(P,rate,n,M),first=rows[0]||[0,0,0,0,0],last=rows[rows.length-1]||first;
+    const pv=$('rPay');
+    if(M==='ep'){$('rK').textContent='월 상환액 (매달 같음)';pv.innerHTML=S.won(first[1])+'<small>원</small>'}
+    else if(M==='epr'){$('rK').textContent='첫 달 상환액 (점점 줄어요)';pv.innerHTML=S.won(first[1])+'<small>원</small>'}
+    else{$('rK').textContent='월 이자 (마지막 달에 원금 상환)';pv.innerHTML=S.won(first[3])+'<small>원</small>'}
+    S.bump(pv);
+    const L=[['대출금',P],['총 이자',tot],['총 상환액',P+tot]];
+    if(M==='epr')L.push(['마지막 달 상환액',last[1]]);
+    $('rLines').innerHTML=L.map(([k,v],j)=>`<li${j===1?' class="sum"':''}><span>${k}</span><span>${S.won(v)}원</span></li>`).join('');
+    $('rCmp').innerHTML=[['원리금균등','ep'],['원금균등','epr'],['만기일시','bul']].map(([k,m])=>`<li${m===M?' class="sum"':''}><span>${k}</span><span>${S.won(plan(P,rate,n,m).tot)}원</span></li>`).join('');
+    $('rT').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${S.won(r[1])}</td><td>${S.won(r[2])}</td><td>${S.won(r[3])}</td><td>${S.won(r[4])}</td></tr>`).join('');
+  }
+  S.money($('p'),calc);$('r').addEventListener('input',calc);$('n').addEventListener('input',calc);
+  $('uSeg').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.u===U)return;const v=S.num($('n'));$('n').value=b.dataset.u==='m'?v*12:Math.max(1,Math.round(v/12));U=b.dataset.u;calc()};
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.m;calc()}};
+  $('quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('p').value=(+b.dataset.v).toLocaleString('ko-KR');calc()};
+  calc();
+});
+</script>
+<footer><div class="wrap"><span>도구함. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

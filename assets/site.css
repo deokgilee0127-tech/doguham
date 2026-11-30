@@ -1,0 +1,137 @@
+/* 도구함 공통 스타일
+   VOICE: 정밀한 작업 도구. 말수 적고 결과가 주인공
+   COLOUR: 쿨그레이 바탕, 먹색 글자, 번트 오렌지 하나 (모든 페이지 동일)
+   TYPE: IBM Plex Sans KR, 숫자와 단축키는 IBM Plex Mono
+   모서리 규칙: 큰 판 14px, 버튼과 입력 10px, 세그먼트 안쪽과 키캡 8px */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f3f5,#111214);--surface:light-dark(#ffffff,#1a1b1e);--sunk:light-dark(#e8eaed,#222428);
+--ink:light-dark(#16171a,#ececee);--mute:light-dark(#555a62,#a2a6ad);--line:light-dark(#dcdfe3,#2c2e33);
+--acc:light-dark(#c4401a,#ff6b3d);--acc-ink:light-dark(#ffffff,#16171a);--acc-soft:light-dark(#fbe9e3,#2b1d18);
+--tint:light-dark(#e9edf1,#191d22);--shadow:light-dark(rgb(40 46 56/.08),rgb(0 0 0/.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+svg.i{width:20px;height:20px;flex:none;fill:currentColor}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.num,.mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+
+/* 상단 */
+.top{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{font-weight:700;font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.mark i{width:22px;height:22px;border-radius:6px;background:var(--acc);display:block;position:relative;overflow:hidden}
+.mark i::after{content:"";position:absolute;inset:5px 5px 9px 9px;border-radius:3px;background:repeating-conic-gradient(#fff 0 25%,#ffd5c8 0 50%) 0 0/6px 6px}
+.top nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:none;display:block;padding:8px 11px;border-radius:10px;color:var(--mute);text-decoration:none;font-size:14.5px;white-space:nowrap}
+.top nav a:hover{color:var(--ink);background:var(--sunk)}
+.top nav a[aria-current=page]{color:var(--ink);font-weight:600}
+
+/* 제목 */
+h1{font-size:clamp(28px,3.2vw,40px);line-height:1.2;letter-spacing:-.03em;font-weight:700;margin:0;text-wrap:balance}
+.lead{color:var(--mute);margin:12px 0 0;font-size:16px;max-width:46ch}
+h2{font-size:clamp(23px,2.5vw,30px);line-height:1.25;letter-spacing:-.025em;margin:0;font-weight:700;text-wrap:balance}
+h3{letter-spacing:-.015em}
+
+/* 입력 요소 */
+.grp{display:grid;gap:10px}
+.grp>b,.lbl{font-size:13.5px;font-weight:600;color:var(--mute)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;background:var(--sunk);padding:3px;border-radius:10px}
+.seg button{border:0;background:transparent;border-radius:8px;min-height:40px;padding:0 10px;cursor:pointer;font-weight:500;font-size:14.5px;color:var(--mute);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .2s,color .2s}
+.seg button svg.i{width:17px;height:17px}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px var(--shadow)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row label{font-size:14px;color:var(--mute);white-space:nowrap}
+input[type=range]{flex:1;accent-color:var(--acc);min-height:32px}
+.val{font:500 13px "IBM Plex Mono",monospace;min-width:3ch;text-align:right;color:var(--mute)}
+.hint{font-size:13.5px;color:var(--mute);margin:0;line-height:1.55}
+.chk{display:flex;align-items:center;gap:9px;font-size:14.5px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--acc);margin:0;flex:none}
+.field{display:grid;gap:6px}
+.field label{font-size:13.5px;font-weight:600;color:var(--mute)}
+.inp{position:relative;display:flex;align-items:center}
+.inp input,.inp select,input.txt{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);font-size:16px}
+.inp input{padding-right:42px;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;text-align:right}
+.inp .u{position:absolute;right:12px;color:var(--mute);font-size:14px;pointer-events:none}
+.inp select{appearance:none;padding-right:36px;cursor:pointer}
+.inp.sel::after{content:"";position:absolute;right:14px;width:8px;height:8px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg) translateY(-3px);pointer-events:none}
+.inp input:focus,.inp select:focus,input.txt:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer;font-weight:500;font-size:15px;white-space:nowrap;transition:border-color .2s,transform .15s cubic-bezier(.16,1,.3,1);text-decoration:none}
+.btn:hover{border-color:var(--mute)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+.btn.pri:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+kbd{font:500 12.5px/1 "IBM Plex Mono",monospace;padding:5px 7px;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 0 var(--line);color:var(--ink);white-space:nowrap}
+
+/* 계산기 화면: 왼쪽 입력, 오른쪽 결과 */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);padding-top:clamp(16px,3vw,36px);padding-bottom:64px;align-items:start}
+.calc .head{grid-column:1/-1}
+.inputs{display:grid;gap:18px;align-content:start}
+.result{position:sticky;top:16px;background:var(--surface);border-radius:14px;padding:clamp(20px,2.6vw,32px);box-shadow:0 20px 50px var(--shadow);display:grid;gap:20px}
+.big{display:grid;gap:4px}
+.big .k{font-size:14px;color:var(--mute);font-weight:500}
+.big .v{font:600 clamp(34px,4.4vw,52px)/1.05 "IBM Plex Mono",monospace;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big .v small{font-size:.42em;font-family:"IBM Plex Sans KR";font-weight:500;letter-spacing:0;margin-left:4px;color:var(--mute)}
+.big .v.neg{color:var(--acc)}
+.lines{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.lines li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;font-size:15px}
+.lines li+li{border-top:1px solid var(--line)}
+.lines li span:first-child{color:var(--mute)}
+.lines li span:last-child{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lines li.sum{font-weight:600}.lines li.sum span:first-child{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-height:34px;padding:0 10px;font-size:13.5px;cursor:pointer;color:var(--mute)}
+.chips button:hover{border-color:var(--mute);color:var(--ink)}
+.warn{font-size:13.5px;color:var(--acc);margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s cubic-bezier(.16,1,.3,1);z-index:10}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 이미지 도구: 넣기, 결과, 옵션 순서 (휴대폰에서는 결과가 옵션보다 먼저) */
+.calc.img{grid-template-areas:"head head" "drop result" "opts result";grid-template-rows:auto auto 1fr}
+.calc.img .head{grid-area:head}.calc.img .dropcol{grid-area:drop}.calc.img .inputs{grid-area:opts}.calc.img .result{grid-area:result}
+
+/* 아래 안내 */
+section.band{padding:clamp(52px,7vw,96px) 0;border-top:1px solid var(--line)}
+.sub2{color:var(--mute);margin:10px 0 0;max-width:62ch}
+.prose{max-width:68ch}
+.prose p{margin:14px 0 0;color:var(--mute)}
+.prose .formula{margin:18px 0 0;padding:16px 18px;border-radius:10px;background:var(--surface);font:500 15px/1.7 "IBM Plex Mono",monospace;overflow-x:auto;white-space:pre}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px);align-items:start}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;font-size:16.5px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary svg.i{transition:transform .25s cubic-bezier(.16,1,.3,1);color:var(--mute)}
+details[open] summary svg.i{transform:rotate(180deg)}
+details p{margin:0 0 20px;color:var(--mute);max-width:62ch}
+.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.more a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px}
+.more a:hover{border-color:var(--mute)}
+.more a svg.i{color:var(--acc)}
+footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+/* 등장 모션 */
+@media (prefers-reduced-motion:no-preference){
+  .rise{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--d,0)*80ms)}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+  .js .reveal.in{opacity:1;transform:none}
+  .v.bump{animation:bump .35s cubic-bezier(.16,1,.3,1)}
+  @keyframes bump{from{transform:translateY(4px);opacity:.5}}
+}
+@media (max-width:900px){
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .calc.img{grid-template-areas:"head" "drop" "result" "opts";grid-template-rows:auto}
+  .result{position:static}
+  .faq{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){.top .mark span{display:none}}
+@media (max-width:480px){#fee-ss,#fee-cp,#fee-etc{grid-template-columns:minmax(0,1fr)}}

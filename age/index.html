@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>만나이 계산기 | 생년월일로 만 나이, 연 나이, 띠 계산</title>
+<meta name="description" content="생년월일을 넣으면 오늘 기준 만 나이와 연 나이, 띠, 다음 생일까지 남은 날, 태어난 지 며칠인지 바로 계산합니다. 2023년 만 나이 통일법 기준.">
+<meta property="og:title" content="만나이 계산기 | 생년월일로 만 나이, 연 나이, 띠 계산">
+<meta property="og:description" content="생년월일을 넣으면 오늘 기준 만 나이와 연 나이, 띠, 다음 생일까지 남은 날, 태어난 지 며칠인지 바로 계산합니다. 2023년 만 나이 통일법 기준.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.date{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile2{background:var(--bg);border-radius:10px;padding:14px 16px;display:grid;gap:2px}.tile2 .k{font-size:13.5px;color:var(--mute)}.tile2 .v{font:600 22px/1.2 'IBM Plex Mono',monospace;letter-spacing:-.02em}.tile2 .v small{font:500 13px 'IBM Plex Sans KR';color:var(--mute);margin-left:3px}</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>도구함</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller">셀러 도구</a><a href="../#life" aria-current=page>생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>만나이 계산기</h1>
+    <p class="lead">생년월일을 넣으면 오늘 기준 만 나이와 연 나이, 띠, 다음 생일까지 남은 날을 알려드려요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="grp">
+      <b>생년월일</b>
+      <div class="date">
+        <div class="inp"><input id="y" inputmode="numeric" value="1990" aria-label="태어난 연도"><span class="u">년</span></div>
+        <div class="inp"><input id="m" inputmode="numeric" value="8" aria-label="태어난 월"><span class="u">월</span></div>
+        <div class="inp"><input id="d" inputmode="numeric" value="15" aria-label="태어난 일"><span class="u">일</span></div>
+      </div>
+    </div>
+    <div class="grp">
+      <b>기준일</b>
+      <div class="date">
+        <div class="inp"><input id="by" inputmode="numeric" aria-label="기준 연도"><span class="u">년</span></div>
+        <div class="inp"><input id="bm" inputmode="numeric" aria-label="기준 월"><span class="u">월</span></div>
+        <div class="inp"><input id="bd" inputmode="numeric" aria-label="기준 일"><span class="u">일</span></div>
+      </div>
+      <div><button class="btn sm" id="today" type="button"><svg class="i"><use href="../assets/icons.svg#i-calendar-blank"/></svg>오늘로</button></div>
+    </div>
+    <p class="warn" id="err" hidden></p>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">만 나이</span><span class="v" id="rAge">0<small>세</small></span></div>
+    <div class="tiles">
+      <div class="tile2"><span class="k">연 나이</span><span class="v" id="rYear">0<small>세</small></span></div>
+      <div class="tile2"><span class="k">띠</span><span class="v" id="rZ" style="font-family:'IBM Plex Sans KR'">-</span></div>
+      <div class="tile2"><span class="k">다음 생일까지</span><span class="v" id="rNext">0<small>일</small></span></div>
+      <div class="tile2"><span class="k">태어난 지</span><span class="v" id="rDays">0<small>일</small></span></div>
+    </div>
+    <p class="hint" id="rMsg"></p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>만 나이, 연 나이, 세는 나이</h2>
+    <p>만 나이는 태어난 날을 0살로 보고 생일이 지날 때마다 한 살씩 더해요. 연 나이는 올해 연도에서 태어난 연도를 뺀 나이로, 생일과 상관없이 1월 1일에 모두 한 살씩 늘어요. 예전에 흔히 쓰던 세는 나이는 태어나자마자 1살로 보고 1월 1일마다 한 살씩 더해서 만 나이보다 한두 살 많아요.</p>
+    <div class="formula">만 나이 = 기준 연도 - 태어난 연도 - (생일 전이면 1)
+연 나이 = 기준 연도 - 태어난 연도</div>
+    <p>2023년 6월 28일부터 법과 행정에서는 만 나이를 기본으로 써요. 다만 병역이나 청소년의 술, 담배 구매처럼 연 나이를 쓰는 예외가 남아 있어요.</p>
+    <div class="more"><a href="../salary/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연봉 실수령액 계산기</a><a href="../insurance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>4대보험 계산기</a><a href="../percent/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퍼센트 계산기</a><a href="../loan/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>대출 이자 계산기</a><a href="../wage/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>시급, 주휴수당 계산기</a><a href="../severance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퇴직금 계산기</a><a href="../interest/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>예금, 적금 이자 계산기</a><a href="../count/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>글자수 세기</a><a href="../dday/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>D-day 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>만 나이는 어떻게 계산하나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>올해 연도에서 태어난 연도를 뺀 뒤, 올해 생일이 아직 안 지났으면 1을 더 빼요. 예를 들어 1990년 8월생은 2026년 7월에는 만 35세, 8월 생일부터 만 36세예요.</p></details><details><summary>만 나이 통일법은 언제부터인가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>2023년 6월 28일부터 법령, 계약, 공문서의 나이는 특별한 규정이 없으면 만 나이로 계산해요. 일상에서도 만 나이를 쓰도록 권장하고 있어요.</p></details><details><summary>연 나이는 언제 쓰나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>병역, 청소년보호법의 술, 담배 구매 나이처럼 일부 법은 지금도 올해 연도에서 태어난 연도를 뺀 연 나이를 써요. 그래서 두 가지를 같이 보여드려요.</p></details><details><summary>띠는 1월 1일 기준인가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>이 계산기는 태어난 해(양력)를 기준으로 띠를 보여줘요. 전통적으로는 음력 설이나 입춘을 기준으로 보기도 해서, 1월과 2월 초 생일이면 앞 해의 띠일 수 있어요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "만 나이는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "올해 연도에서 태어난 연도를 뺀 뒤, 올해 생일이 아직 안 지났으면 1을 더 빼요. 예를 들어 1990년 8월생은 2026년 7월에는 만 35세, 8월 생일부터 만 36세예요."}}, {"@type": "Question", "name": "만 나이 통일법은 언제부터인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2023년 6월 28일부터 법령, 계약, 공문서의 나이는 특별한 규정이 없으면 만 나이로 계산해요. 일상에서도 만 나이를 쓰도록 권장하고 있어요."}}, {"@type": "Question", "name": "연 나이는 언제 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "병역, 청소년보호법의 술, 담배 구매 나이처럼 일부 법은 지금도 올해 연도에서 태어난 연도를 뺀 연 나이를 써요. 그래서 두 가지를 같이 보여드려요."}}, {"@type": "Question", "name": "띠는 1월 1일 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 태어난 해(양력)를 기준으로 띠를 보여줘요. 전통적으로는 음력 설이나 입춘을 기준으로 보기도 해서, 1월과 2월 초 생일이면 앞 해의 띠일 수 있어요."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const Z=['원숭이','닭','개','돼지','쥐','소','호랑이','토끼','용','뱀','말','양'];
+  const setToday=()=>{const t=new Date();$('by').value=t.getFullYear();$('bm').value=t.getMonth()+1;$('bd').value=t.getDate()};
+  for(const id of['y','m','d']){const v=S.store.get('a_'+id,null);if(v!==null)$(id).value=v}
+  setToday();
+  const valid=(y,m,d)=>{const t=new Date(y,m-1,d);return y>1800&&t.getFullYear()===y&&t.getMonth()===m-1&&t.getDate()===d};
+  const DAY=864e5,utc=(y,m,d)=>Date.UTC(y,m-1,d);
+  function calc(){
+    const y=S.num($('y')),m=S.num($('m')),d=S.num($('d')),by=S.num($('by')),bm=S.num($('bm')),bd=S.num($('bd'));
+    for(const id of['y','m','d'])S.store.set('a_'+id,$(id).value);
+    const e=$('err');
+    if(!valid(y,m,d)||!valid(by,bm,bd)){e.hidden=false;e.textContent='날짜를 확인해 주세요. 예: 1990년 8월 15일';return}
+    if(utc(y,m,d)>utc(by,bm,bd)){e.hidden=false;e.textContent='생년월일이 기준일보다 늦어요.';return}
+    e.hidden=true;
+    const passed=bm>m||(bm===m&&bd>=d),age=by-y-(passed?0:1);
+    const a=$('rAge');a.innerHTML=age+'<small>세</small>';S.bump(a);
+    $('rYear').innerHTML=(by-y)+'<small>세</small>';$('rZ').textContent=Z[y%12]+'띠';
+    /* 2월 29일생은 평년에 2월 28일을 생일로 */
+    const bdOf=yy=>(m===2&&d===29&&!valid(yy,2,29))?utc(yy,2,28):utc(yy,m,d);
+    let nb=bdOf(by);if(nb<utc(by,bm,bd))nb=bdOf(by+1);
+    const left=Math.round((nb-utc(by,bm,bd))/DAY);
+    $('rNext').innerHTML=(left===0?'오늘':S.won(left)+'<small>일</small>');
+    $('rDays').innerHTML=S.won(Math.round((utc(by,bm,bd)-utc(y,m,d))/DAY))+'<small>일</small>';
+    $('rMsg').textContent=left===0?`오늘이 생일이에요. 만 ${age}세가 됐어요.`:passed?`올해 생일이 지나서 만 ${age}세예요. 다음 생일에 만 ${age+1}세가 돼요.`:`올해 생일 전이라 만 ${age}세예요. 생일이 지나면 만 ${age+1}세가 돼요.`;
+  }
+  for(const id of['y','m','d','by','bm','bd'])$(id).addEventListener('input',calc);
+  $('today').onclick=()=>{setToday();calc()};
+  calc();
+});
+</script>
+<footer><div class="wrap"><span>도구함. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

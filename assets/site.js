@@ -1,0 +1,53 @@
+/* 도구함 공통 스크립트: 숫자 입력, 저장, 복사, 알림, 등장 모션 */
+window.Site=(()=>{
+  const $=id=>document.getElementById(id);
+  const won=n=>(Math.round(n)).toLocaleString('ko-KR');
+  const num=el=>{const v=String(el.value).replace(/[^\d.-]/g,'');return v===''||v==='-'?0:Number(v)};
+  /* 금액 입력칸: 천 단위 쉼표 자동 */
+  function money(el,onChange){
+    const fmt=()=>{const pos=el.value.length-el.selectionStart;const raw=el.value.replace(/[^\d]/g,'');el.value=raw?Number(raw).toLocaleString('ko-KR'):'';try{const p=Math.max(0,el.value.length-pos);el.setSelectionRange(p,p)}catch{}};
+    el.addEventListener('input',()=>{fmt();onChange&&onChange()});fmt();
+  }
+  let tt;function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)}
+  async function copy(text){try{await navigator.clipboard.writeText(text);toast('복사했어요')}catch{toast('복사가 막혀 있어요. 직접 선택해서 복사하세요')}}
+  /* 파일 저장: Claude 미리보기에서는 저장 기능, 일반 사이트에서는 바로 내려받기 */
+  let dlp=null;if(window.claude?.use)dlp=window.claude.use('downloads').catch(()=>null);
+  async function save(blob,name){
+    const dl=dlp?await dlp:null;
+    if(dl){try{await dl.save({filename:name,data:blob});return true}catch(e){if(e?.code==='declined')return false}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true;
+  }
+  const store={get(k,d){try{const v=localStorage.getItem('dg_'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('dg_'+k,JSON.stringify(v))}catch{}}};
+  function seg(id,attr,val){for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset[attr]===val))}
+  function bump(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
+  /* 휴대폰에서 메뉴가 넘칠 때 지금 페이지 메뉴를 가운데로 */
+  addEventListener('DOMContentLoaded',()=>{const nav=document.querySelector('.top nav'),cur=nav?.querySelector('[aria-current]');if(nav&&cur&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=cur.offsetLeft-nav.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2});
+  /* 아래 구역 등장 */
+  if('IntersectionObserver' in window){document.documentElement.classList.add('js');
+    const ro=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}},{threshold:.12});
+    addEventListener('DOMContentLoaded',()=>{for(const el of document.querySelectorAll('.reveal'))ro.observe(el)});
+    setTimeout(()=>{for(const el of document.querySelectorAll('.reveal'))el.classList.add('in')},4000)}
+  /* 이미지 공용: 반씩 여러 번 줄여 계단 현상을 막는 축소, ZIP 저장 */
+  function shrink(src,tw){let c=src,w=src.width,h=src.height;
+    while(w/2>=tw){const n=document.createElement('canvas');n.width=Math.round(w/2);n.height=Math.round(h/2);const x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,n.width,n.height);c=n;w=n.width;h=n.height}
+    return c}
+  let zipLib=null;
+  const root=(document.currentScript?.src||'').replace(/assets\/site\.js.*$/,'');
+  const loadZip=()=>zipLib||(zipLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=root+'assets/jszip.min.js';sc.onload=()=>res(window.JSZip);sc.onerror=()=>{zipLib=null;rej()};document.head.appendChild(sc)}));
+  async function zip(parts,name){try{const JSZip=await loadZip();const z=new JSZip();for(const p of parts)z.file(p.name,p.blob);const b=await z.generateAsync({type:'blob'});return save(b,`${name}.zip`)}catch{toast('ZIP을 만들지 못했어요. 한 장씩 저장해 주세요');return false}}
+  /* 급여 계산 공용 (2026년 기준). 근로자 부담분 기준, 보험료는 10원 미만 버림 */
+  const R26={np:.0475,npMin:410000,npMax:6590000,hi:.03595,lt:.1314,ei:.009};
+  const f10=x=>Math.floor(x/10+1e-7)*10;
+  function ins(taxable){const base=Math.min(Math.max(taxable,R26.npMin),R26.npMax);
+    const np=taxable>0?f10(base*R26.np):0,hi=f10(taxable*R26.hi),lt=f10(hi*R26.lt),ei=f10(taxable*R26.ei);return{np,hi,lt,ei,sum:np+hi+lt+ei}}
+  function incomeTax(monthTaxable,fam,npMonth){
+    const g=monthTaxable*12;if(g<=0)return{it:0,lit:0};
+    const ed=g<=5e6?g*.7:g<=15e6?3.5e6+(g-5e6)*.4:g<=45e6?7.5e6+(g-15e6)*.15:g<=1e8?12e6+(g-45e6)*.05:Math.min(2e7,14.75e6+(g-1e8)*.02);
+    const sp=g<=3e7?3.1e6+g*.04:g<=4.5e7?3.1e6+g*.04-(g-3e7)*.05:g<=7e7?3.1e6+g*.015:3.1e6+g*.005;
+    const tb=Math.max(0,g-ed-1.5e6*Math.max(1,fam)-npMonth*12-sp);
+    const B=[[14e6,.06],[5e7,.15],[8.8e7,.24],[1.5e8,.35],[3e8,.38],[5e8,.40],[1e9,.42],[1e18,.45]];let t=0,prev=0;for(const[cap,r]of B){if(tb>prev)t+=(Math.min(tb,cap)-prev)*r;prev=cap}
+    const c=t<=1.3e6?t*.55:715000+(t-1.3e6)*.3;
+    const lim=g<=3.3e7?740000:g<=7e7?Math.max(660000,740000-(g-3.3e7)*.008):g<=1.2e8?Math.max(500000,660000-(g-7e7)*.5):Math.max(200000,500000-(g-1.2e8)*.5);
+    const it=f10(Math.max(0,t-Math.min(c,lim))/12);return{it,lit:f10(it*.1)}}
+  return {$,won,num,money,toast,copy,save,store,seg,bump,shrink,zip,R26,ins,incomeTax};
+})();

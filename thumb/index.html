@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>썸네일 크기 수정 | 대표이미지 1000x1000, 가로세로 자유 크기 변환 무료</title>
+<meta name="description" content="상품 사진을 스마트스토어, 쿠팡, 11번가 대표이미지 크기(1000x1000, 640x640, 500x500)로 맞춥니다. 상품은 가운데, 여백은 흰색으로 자동 정리하고 여러 장을 한 번에 저장하세요.">
+<meta property="og:title" content="썸네일 크기 수정 | 대표이미지 1000x1000, 가로세로 자유 크기 변환 무료">
+<meta property="og:description" content="상품 사진을 스마트스토어, 쿠팡, 11번가 대표이미지 크기(1000x1000, 640x640, 500x500)로 맞춥니다. 상품은 가운데, 여백은 흰색으로 자동 정리하고 여러 장을 한 번에 저장하세요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.presets button{display:grid;gap:2px;justify-items:start;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer;transition:border-color .2s}.presets button b{font:600 15px 'IBM Plex Mono',monospace}.presets button span{font-size:12.5px;color:var(--mute)}.presets button:hover{border-color:var(--mute)}.presets button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.wh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}.drop{border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);padding:clamp(20px,3vw,30px);display:grid;gap:12px;justify-items:start;transition:border-color .2s,background .2s}.drag .drop{border-color:var(--acc);background:var(--acc-soft)}.drop .big2{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:0}.pvwrap{display:grid;gap:10px}.pv{position:relative;width:100%;max-width:520px;justify-self:center;border-radius:10px;overflow:hidden;background:repeating-conic-gradient(#e4e6ea 0 25%,#f7f8f9 0 50%) 0 0/18px 18px;box-shadow:inset 0 0 0 1px var(--line)}.pv canvas{display:block;width:100%;height:auto;touch-action:none}.pv.drag-on canvas{cursor:grab}.pv.drag-on canvas:active{cursor:grabbing}.pv .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#555a62;font-size:14.5px}.pvbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.files{display:grid;gap:8px;margin:0;padding:0;list-style:none}.files li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;border-radius:10px;padding:8px 10px 8px 8px;background:var(--bg);cursor:pointer;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .2s}.files li[aria-selected=true]{box-shadow:inset 0 0 0 2px var(--acc)}.files img{width:56px;height:56px;object-fit:contain;border-radius:8px;background:repeating-conic-gradient(#e4e6ea 0 25%,#f7f8f9 0 50%) 0 0/10px 10px}.files .nm{font-weight:500;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.files .meta{font:500 12.5px 'IBM Plex Mono',monospace;color:var(--mute)}.files .w{font-size:12.5px;color:var(--acc)}.files .acts{display:flex;gap:6px}@media(max-width:560px){.files li{grid-template-columns:48px minmax(0,1fr)}.files img{width:48px;height:48px}.files .acts{grid-column:1/-1}}</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>도구함</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller" aria-current=page>셀러 도구</a><a href="../#life">생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap calc img">
+  <div class="head rise">
+    <h1>썸네일 크기 수정</h1>
+    <p class="lead">상품 사진을 판매처 대표이미지 크기로 맞춰요. 정사각형이 아니어도 가로와 세로를 자유롭게, 여러 장을 한 번에.</p>
+  </div>
+
+  <div class="dropcol rise" style="--d:1">
+    <div class="drop">
+      <p class="big2">사진을 끌어다 놓거나 붙여넣으세요</p>
+      <p class="hint">여러 장을 한 번에 넣어도 돼요. 누끼 딴 투명 PNG도 좋아요.</p>
+      <button class="btn pri" id="pick" type="button"><svg class="i"><use href="../assets/icons.svg#i-images"/></svg>사진 선택</button>
+      <input type="file" id="file" accept="image/*" multiple hidden>
+    </div>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+
+    <div class="grp">
+      <b>판매처 규격</b>
+      <div class="presets" id="pSeg">
+        <button type="button" data-w="1000" data-h="1000"><b>1000×1000</b><span>네이버, 11번가</span></button>
+        <button type="button" data-w="640" data-h="640"><b>640×640</b><span>네이버</span></button>
+        <button type="button" data-w="500" data-h="500"><b>500×500</b><span>쿠팡</span></button>
+        <button type="button" data-w="1500" data-h="2000"><b>1500×2000</b><span>롯데ON 패션 세로형</span></button>
+        <button type="button" data-w="1312" data-h="740"><b>1312×740</b><span>롯데ON 가로형</span></button>
+      </div>
+    </div>
+    <div class="grp">
+      <b>직접 입력 (가로 × 세로)</b>
+      <div class="wh">
+        <div class="inp"><input id="tw" inputmode="numeric" value="1000" aria-label="가로"><span class="u">px</span></div>
+        <button class="btn sm" id="swap" type="button" aria-label="가로 세로 바꾸기"><svg class="i"><use href="../assets/icons.svg#i-arrows-left-right"/></svg></button>
+        <div class="inp"><input id="th" inputmode="numeric" value="1000" aria-label="세로"><span class="u">px</span></div>
+      </div>
+      <div class="chips" id="ratio"><span class="hint" style="align-self:center">가로 기준 비율</span><button type="button" data-r="1">1:1</button><button type="button" data-r="1.25">4:5</button><button type="button" data-r="1.3333">3:4</button><button type="button" data-r="0.5625">16:9</button></div>
+      <p class="hint" id="sHint"></p>
+    </div>
+    <div class="grp">
+      <b>맞추는 방식</b>
+      <div class="seg" id="mSeg"><button type="button" data-m="contain">여백 채우기</button><button type="button" data-m="cover">꽉 채우기</button></div>
+      <label class="chk" id="acRow"><input type="checkbox" id="ac" checked> 상품 가운데 정렬 (테두리 여백 자동 정리)</label>
+      <div class="row" id="padRow"><label for="pad">여백</label><input type="range" id="pad" min="0" max="25" value="8"><span class="val" id="padV">8%</span></div>
+    </div>
+    <div class="grp">
+      <b>배경</b>
+      <div class="row"><input type="color" id="bg" value="#ffffff" aria-label="배경색"><label class="chk"><input type="checkbox" id="tr"> 투명 (PNG, WEBP)</label></div>
+    </div>
+    <div class="grp">
+      <b>저장 형식</b>
+      <div class="seg" id="fSeg"><button type="button" data-f="jpg">JPG</button><button type="button" data-f="png">PNG</button><button type="button" data-f="webp">WEBP</button></div>
+      <div class="row" id="qRow"><label for="q">품질</label><input type="range" id="q" min="60" max="100" value="92"><span class="val" id="qV">92</span></div>
+    </div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="pvwrap">
+      <div class="pvbar"><span class="lbl" id="pvL">미리보기</span><span class="hint" id="pvH"></span></div>
+      <div class="pv" id="pv"><canvas id="pc" width="1000" height="1000"></canvas><div class="ph" id="ph">사진을 넣으면 여기서 썸네일을 바로 확인할 수 있어요</div></div>
+    </div>
+    <ul class="files" id="list" role="listbox" aria-label="변환된 썸네일"></ul>
+    <div class="two" id="allActs" hidden>
+      <button class="btn pri" id="zip" type="button"><svg class="i"><use href="../assets/icons.svg#i-download-simple"/></svg>모두 ZIP으로 저장</button>
+      <button class="btn" id="clear" type="button"><svg class="i"><use href="../assets/icons.svg#i-trash"/></svg>비우기</button>
+    </div>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>썸네일은 첫인상이에요</h2>
+    <p>검색 결과에서 고객이 가장 먼저 보는 건 대표이미지예요. 상품이 한쪽으로 치우쳐 있거나, 사진마다 여백이 제각각이면 목록에서 눈에 띄지 않아요. 상품을 가운데에 두고 여백 비율을 통일하면 스토어 전체가 정돈돼 보여요.</p>
+    <p>배경이 지저분한 사진은 먼저 누끼 따기로 배경을 지운 뒤 여기서 크기를 맞추면 흰 배경 대표이미지가 완성돼요. 상세페이지 이미지는 상세페이지 크기 조절에서 판매처 가로폭에 맞추세요.</p>
+    <p>판매처 규격은 2026년 11월 기준으로 정리했어요. 규격은 바뀔 수 있으니 등록 화면 안내를 함께 확인하세요.</p>
+    <div class="more"><a href="../nukki/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>누끼 따기</a><a href="../detail/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>상세페이지 크기 조절</a><a href="../vat/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>부가세 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>판매처별 대표이미지는 몇 px로 만들어야 하나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>정리된 자료 기준으로 네이버는 640x640 또는 1000x1000, 11번가는 1000x1000, 쿠팡은 500x500이에요. 롯데ON은 가로형 1312x740, 패션 카테고리는 세로형 1500x2000을 권장해요. 크게 만든 뒤 줄이는 쪽이 안전하고, 등록 화면의 안내값도 꼭 같이 확인하세요.</p></details><details><summary>정사각형이 아닌 썸네일도 만들 수 있나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>네. 가로와 세로를 직접 입력하거나 4:5, 3:4, 16:9 비율 버튼을 누르면 돼요. 세로형 패션몰이나 가로형 배너 이미지도 같은 방식으로 상품을 가운데에 맞춰 만들어요.</p></details><details><summary>여백 채우기와 꽉 채우기는 뭐가 달라요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>여백 채우기는 사진 전체가 보이도록 줄이고 남는 공간을 배경색으로 채워요. 꽉 채우기는 정사각형을 가득 채우도록 키우고 넘치는 부분을 잘라내요. 꽉 채우기에서는 미리보기를 끌어서 보일 위치를 옮길 수 있어요.</p></details><details><summary>상품 가운데 정렬은 어떻게 작동하나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>사진 테두리의 배경색을 읽어서 상품이 실제로 있는 영역만 찾은 뒤, 그 영역을 정사각형 가운데에 놓고 정한 비율만큼 여백을 둬요. 흰 배경 누끼 사진이나 누끼 따기로 만든 투명 PNG에 잘 맞아요.</p></details><details><summary>원본이 작으면 어떻게 되나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>목표 크기보다 작은 사진은 늘려서 맞추기 때문에 흐릿해질 수 있어요. 확대되는 사진은 목록에 따로 표시해 드려요. 가능하면 원본 사진을 쓰세요.</p></details><details><summary>투명 배경 썸네일도 만들 수 있나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>PNG나 WEBP로 저장하면 투명 배경을 고를 수 있어요. 다만 판매처 대부분이 흰 배경 대표이미지를 권장하니 등록 규정을 확인하세요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "판매처별 대표이미지는 몇 px로 만들어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "정리된 자료 기준으로 네이버는 640x640 또는 1000x1000, 11번가는 1000x1000, 쿠팡은 500x500이에요. 롯데ON은 가로형 1312x740, 패션 카테고리는 세로형 1500x2000을 권장해요. 크게 만든 뒤 줄이는 쪽이 안전하고, 등록 화면의 안내값도 꼭 같이 확인하세요."}}, {"@type": "Question", "name": "정사각형이 아닌 썸네일도 만들 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 가로와 세로를 직접 입력하거나 4:5, 3:4, 16:9 비율 버튼을 누르면 돼요. 세로형 패션몰이나 가로형 배너 이미지도 같은 방식으로 상품을 가운데에 맞춰 만들어요."}}, {"@type": "Question", "name": "여백 채우기와 꽉 채우기는 뭐가 달라요?", "acceptedAnswer": {"@type": "Answer", "text": "여백 채우기는 사진 전체가 보이도록 줄이고 남는 공간을 배경색으로 채워요. 꽉 채우기는 정사각형을 가득 채우도록 키우고 넘치는 부분을 잘라내요. 꽉 채우기에서는 미리보기를 끌어서 보일 위치를 옮길 수 있어요."}}, {"@type": "Question", "name": "상품 가운데 정렬은 어떻게 작동하나요?", "acceptedAnswer": {"@type": "Answer", "text": "사진 테두리의 배경색을 읽어서 상품이 실제로 있는 영역만 찾은 뒤, 그 영역을 정사각형 가운데에 놓고 정한 비율만큼 여백을 둬요. 흰 배경 누끼 사진이나 누끼 따기로 만든 투명 PNG에 잘 맞아요."}}, {"@type": "Question", "name": "원본이 작으면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "목표 크기보다 작은 사진은 늘려서 맞추기 때문에 흐릿해질 수 있어요. 확대되는 사진은 목록에 따로 표시해 드려요. 가능하면 원본 사진을 쓰세요."}}, {"@type": "Question", "name": "투명 배경 썸네일도 만들 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "PNG나 WEBP로 저장하면 투명 배경을 고를 수 있어요. 다만 판매처 대부분이 흰 배경 대표이미지를 권장하니 등록 규정을 확인하세요."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  let TW=S.store.get('t_w',1000),TH=S.store.get('t_h',1000),M=S.store.get('t_m','contain'),F=S.store.get('t_f','jpg'),items=[],sel=0,busy=false,again=false;
+  $('ac').checked=S.store.get('t_ac',true);$('pad').value=S.store.get('t_pad',8);$('bg').value=S.store.get('t_bg','#ffffff');$('tr').checked=S.store.get('t_tr',false);$('q').value=S.store.get('t_q',92);
+  const mime={jpg:'image/jpeg',png:'image/png',webp:'image/webp'};
+  const kb=b=>b>=1048576?(b/1048576).toFixed(2)+'MB':Math.max(1,Math.round(b/1024))+'KB';
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const dims=()=>[TW,TH];
+  const clampPx=v=>Math.min(4000,Math.max(50,Math.round(v)||0));
+  const transparent=()=>$('tr').checked&&F!=='jpg';
+
+  /* 테두리 배경색을 읽어 상품이 있는 영역 찾기 (배경이 고르지 않으면 null) */
+  function findSubject(bmp){
+    const k=Math.min(1,400/Math.max(bmp.width,bmp.height)),w=Math.max(1,Math.round(bmp.width*k)),h=Math.max(1,Math.round(bmp.height*k));
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0,w,h);const d=x.getImageData(0,0,w,h).data;
+    const px=(i,j)=>{const p=(j*w+i)*4;return[d[p],d[p+1],d[p+2],d[p+3]]};
+    const cs=[px(0,0),px(w-1,0),px(0,h-1),px(w-1,h-1)];const clear=cs.every(c=>c[3]<16);
+    const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+    if(!clear&&Math.max(...cs.map(c=>dist(c,cs[0])))>36)return null;
+    const bg=clear?null:[0,1,2].map(n=>cs.reduce((s,c)=>s+c[n],0)/4);
+    let x0=w,y0=h,x1=-1,y1=-1;
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){const p=(j*w+i)*4,a=d[p+3];const on=clear?a>16:(a>16&&Math.hypot(d[p]-bg[0],d[p+1]-bg[1],d[p+2]-bg[2])>30);if(on){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}}
+    if(x1<0)return null;
+    const sx=bmp.width/w,sy=bmp.height/h;const r={x:Math.max(0,Math.floor(x0*sx-1)),y:Math.max(0,Math.floor(y0*sy-1))};r.w=Math.min(bmp.width,Math.ceil((x1+1)*sx+1))-r.x;r.h=Math.min(bmp.height,Math.ceil((y1+1)*sy+1))-r.y;
+    return r.w*r.h>bmp.width*bmp.height*.97?null:r;
+  }
+
+  /* 한 장을 목표 크기 캔버스에 그리기. fast=true면 미리보기용 */
+  function draw(it,c,fast){
+    const [W,H]=dims();c.width=W;c.height=H;const x=c.getContext('2d');x.imageSmoothingQuality='high';
+    if(!transparent()){x.fillStyle=F==='jpg'&&$('tr').checked?'#ffffff':$('bg').value;x.fillRect(0,0,W,H)}else x.clearRect(0,0,W,H);
+    const r=(M==='contain'&&$('ac').checked&&it.subj)?it.subj:{x:0,y:0,w:it.bmp.width,h:it.bmp.height};
+    let s,dw,dh,dx,dy;
+    if(M==='contain'){const m=Math.min(W,H)*(+$('pad').value)/100;s=Math.min((W-2*m)/r.w,(H-2*m)/r.h);dw=r.w*s;dh=r.h*s;dx=(W-dw)/2;dy=(H-dh)/2}
+    else{s=Math.max(W/r.w,H/r.h);dw=r.w*s;dh=r.h*s;dx=(W-dw)*(1-it.ox)/2;dy=(H-dh)*(1-it.oy)/2}
+    it.scale=s;it.dw=dw;it.dh=dh;
+    if(fast||s>=.5){x.drawImage(it.bmp,r.x,r.y,r.w,r.h,dx,dy,dw,dh);return}
+    const crop=document.createElement('canvas');crop.width=r.w;crop.height=r.h;crop.getContext('2d').drawImage(it.bmp,r.x,r.y,r.w,r.h,0,0,r.w,r.h);
+    x.drawImage(S.shrink(crop,dw),dx,dy,dw,dh);
+  }
+  async function exportOne(it){const c=document.createElement('canvas');draw(it,c,false);const [W,H]=dims();
+    const b=await new Promise(r=>c.toBlob(r,mime[F],F==='png'?undefined:$('q').value/100));
+    if(it.out)URL.revokeObjectURL(it.out.url);it.out={blob:b,url:URL.createObjectURL(b),name:`${it.name.replace(/\.[^.]+$/,'')}_${W}x${H}.${F}`}}
+  async function exportAll(){if(busy){again=true;return}busy=true;
+    do{again=false;for(const it of items)await exportOne(it)}while(again);busy=false;list()}
+  function preview(){const it=items[sel],c=$('pc');$('ph').hidden=!!it;$('pv').classList.toggle('drag-on',!!it&&M==='cover');
+    const [W,H]=dims();$('pvL').textContent=`미리보기 ${W}×${H}`;$('pvH').textContent=it&&M==='cover'?'끌어서 보일 위치를 옮기세요':'';
+    if(!it){c.width=W;c.height=H;c.getContext('2d').clearRect(0,0,W,H);return}draw(it,c,true)}
+  function list(){
+    $('allActs').hidden=!items.length;
+    $('list').innerHTML=items.map((it,i)=>`<li role="option" aria-selected="${i===sel}" data-i="${i}"><img src="${it.out?it.out.url:it.url}" alt=""><div><div class="nm">${esc(it.name)}</div><div class="meta">${it.bmp.width}×${it.bmp.height} → ${dims().join('×')}${it.out?' · '+kb(it.out.blob.size):''}</div>${it.scale>1.05?'<div class="w">확대돼서 흐릿할 수 있어요</div>':''}</div><div class="acts"><button class="btn sm" type="button" data-s="${i}"><svg class="i"><use href="../assets/icons.svg#i-download-simple"/></svg>저장</button><button class="btn sm" type="button" data-x="${i}" aria-label="빼기"><svg class="i"><use href="../assets/icons.svg#i-trash"/></svg></button></div></li>`).join('');
+  }
+  function syncUI(){
+    let hit=null;for(const b of $('pSeg').querySelectorAll('button')){const on=+b.dataset.w===TW&&+b.dataset.h===TH;b.setAttribute('aria-pressed',String(on));if(on)hit=b}
+    S.seg('mSeg','m',M);S.seg('fSeg','f',F);$('tw').value=TW;$('th').value=TH;
+    $('sHint').textContent=hit?`${hit.querySelector('span').textContent} 기준 ${TW}×${TH}px예요. 등록 화면 안내도 함께 확인하세요.`:`직접 입력한 ${TW}×${TH}px로 만들어요.`;
+    $('acRow').hidden=M!=='contain';$('padRow').hidden=M!=='contain';$('padV').textContent=$('pad').value+'%';
+    $('qRow').hidden=F==='png';$('qV').textContent=$('q').value;$('tr').disabled=F==='jpg';$('bg').disabled=transparent()}
+  let tm;const update=(now)=>{syncUI();preview();clearTimeout(tm);if(items.length)tm=setTimeout(exportAll,now?0:250)};
+
+  async function add(files){const imgs=[...files].filter(f=>f.type.startsWith('image/'));if(!imgs.length){S.toast('이미지 파일만 넣을 수 있어요');return}
+    for(const f of imgs){try{const bmp=await createImageBitmap(f);items.push({bmp,name:f.name||'image.png',url:URL.createObjectURL(f),ox:0,oy:0,subj:findSubject(bmp)})}catch{S.toast(`${f.name} 파일은 열 수 없어요`)}}
+    sel=items.length-1;update(true)}
+  $('pick').onclick=()=>$('file').click();$('file').onchange=e=>{add(e.target.files);e.target.value=''};
+  document.addEventListener('paste',e=>{const fs=[...(e.clipboardData?.items||[])].filter(i=>i.type.startsWith('image/')).map(i=>{const f=i.getAsFile();return new File([f],`붙여넣기_${Date.now()}.png`,{type:f.type})});if(fs.length){e.preventDefault();add(fs)}});
+  document.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag')});
+  document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
+  document.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');add(e.dataTransfer.files)});
+
+  /* 꽉 채우기: 미리보기를 끌어서 위치 옮기기 */
+  let drag=null;const pc=$('pc');
+  pc.addEventListener('pointerdown',e=>{const it=items[sel];if(!it||M!=='cover')return;pc.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY}});
+  pc.addEventListener('pointermove',e=>{if(!drag)return;const it=items[sel],[W,H]=dims(),k=W/pc.getBoundingClientRect().width;
+    const dx=(e.clientX-drag.x)*k,dy=(e.clientY-drag.y)*k;drag={x:e.clientX,y:e.clientY};
+    if(it.dw-W>1)it.ox=Math.max(-1,Math.min(1,it.ox+2*dx/(it.dw-W)));if(it.dh-H>1)it.oy=Math.max(-1,Math.min(1,it.oy+2*dy/(it.dh-H)));preview()});
+  const end=async()=>{if(!drag)return;drag=null;const it=items[sel];await exportOne(it);list()};
+  pc.addEventListener('pointerup',end);pc.addEventListener('pointercancel',end);
+
+  $('list').onclick=async e=>{const s=e.target.closest('[data-s]'),x=e.target.closest('[data-x]'),li=e.target.closest('li');
+    if(s){const it=items[+s.dataset.s];if(it.out)await S.save(it.out.blob,it.out.name);return}
+    if(x){const i=+x.dataset.x,it=items[i];URL.revokeObjectURL(it.url);if(it.out)URL.revokeObjectURL(it.out.url);items.splice(i,1);sel=Math.max(0,Math.min(sel,items.length-1));preview();list();return}
+    if(li){sel=+li.dataset.i;preview();list()}};
+  $('zip').onclick=()=>{const [W,H]=dims();S.zip(items.filter(it=>it.out).map(it=>it.out),`썸네일_${W}x${H}`)};
+  $('clear').onclick=()=>{for(const it of items){URL.revokeObjectURL(it.url);if(it.out)URL.revokeObjectURL(it.out.url)}items=[];sel=0;preview();list();syncUI()};
+  const segHandler=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(b){fn(b);update(true)}};
+  const setWH=(w,h)=>{TW=clampPx(w);TH=clampPx(h);S.store.set('t_w',TW);S.store.set('t_h',TH);for(const it of items){it.ox=0;it.oy=0}update(true)};
+  $('pSeg').onclick=e=>{const b=e.target.closest('button');if(b)setWH(+b.dataset.w,+b.dataset.h)};
+  $('swap').onclick=()=>setWH(TH,TW);
+  $('ratio').onclick=e=>{const b=e.target.closest('button');if(b)setWH(TW,TW*(+b.dataset.r))};
+  segHandler('mSeg',b=>{M=b.dataset.m;S.store.set('t_m',M)});
+  segHandler('fSeg',b=>{F=b.dataset.f;S.store.set('t_f',F)});
+  $('tw').addEventListener('change',()=>setWH(S.num($('tw')),TH));$('th').addEventListener('change',()=>setWH(TW,S.num($('th'))));
+  $('ac').onchange=()=>{S.store.set('t_ac',$('ac').checked);update(true)};
+  $('pad').oninput=()=>{S.store.set('t_pad',+$('pad').value);update()};
+  $('bg').oninput=()=>{S.store.set('t_bg',$('bg').value);update()};
+  $('tr').onchange=()=>{S.store.set('t_tr',$('tr').checked);update(true)};
+  $('q').oninput=()=>{$('qV').textContent=$('q').value};$('q').onchange=()=>{S.store.set('t_q',+$('q').value);update(true)};
+  syncUI();preview();list();
+});
+</script>
+<footer><div class="wrap"><span>도구함. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

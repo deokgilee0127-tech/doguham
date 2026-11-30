@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>글자수 세기 | 공백 포함, 공백 제외, 바이트 계산 (자소서, 블로그)</title>
+<meta name="description" content="글을 붙여넣으면 공백 포함과 제외 글자수, 단어, 줄, 바이트, 원고지 매수를 바로 셉니다. 자소서 글자수 제한, 블로그, 상품명 작성에 쓰세요. 입력한 글은 저장되지 않아요.">
+<meta property="og:title" content="글자수 세기 | 공백 포함, 공백 제외, 바이트 계산 (자소서, 블로그)">
+<meta property="og:description" content="글을 붙여넣으면 공백 포함과 제외 글자수, 단어, 줄, 바이트, 원고지 매수를 바로 셉니다. 자소서 글자수 제한, 블로그, 상품명 작성에 쓰세요. 입력한 글은 저장되지 않아요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.cnt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding-top:clamp(16px,3vw,36px);padding-bottom:64px;align-items:start}.cnt .head{grid-column:1/-1}textarea.txt{width:100%;min-height:min(60vh,520px);resize:vertical;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--surface);font:16px/1.75 'IBM Plex Sans KR',sans-serif;color:var(--ink)}textarea.txt:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}.bar2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.st{background:var(--bg);border-radius:10px;padding:12px 14px;display:grid;gap:2px}.st .k{font-size:13px;color:var(--mute)}.st .v{font:600 22px/1.2 'IBM Plex Mono',monospace}.lim{display:grid;gap:8px}.meter{height:6px;border-radius:6px;background:var(--sunk);overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}.meter.over i{background:var(--acc)}@media(max-width:900px){.cnt{grid-template-columns:minmax(0,1fr)}.cnt .result{position:static}}</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>도구함</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller">셀러 도구</a><a href="../#life" aria-current=page>생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap cnt">
+  <div class="head rise">
+    <h1>글자수 세기</h1>
+    <p class="lead">글을 붙여넣으면 공백 포함, 공백 제외, 바이트까지 바로 세어 드려요. 자소서와 블로그, 상품명 글자수 제한을 확인하세요.</p>
+  </div>
+  <div class="rise" style="--d:1">
+    <textarea class="txt" id="t" aria-label="글자수를 셀 글" placeholder="여기에 글을 입력하거나 붙여넣으세요"></textarea>
+    <div class="bar2">
+      <button class="btn sm" id="cp" type="button"><svg class="i"><use href="../assets/icons.svg#i-copy-simple"/></svg>글 복사</button>
+      <button class="btn sm" id="tidy" type="button">연속 공백 정리</button>
+      <button class="btn sm" id="clr" type="button"><svg class="i"><use href="../assets/icons.svg#i-trash"/></svg>지우기</button>
+    </div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">공백 포함</span><span class="v" id="rAll">0<small>자</small></span></div>
+    <div class="stats">
+      <div class="st"><span class="k">공백 제외</span><span class="v" id="rNo">0</span></div>
+      <div class="st"><span class="k">단어</span><span class="v" id="rW">0</span></div>
+      <div class="st"><span class="k">바이트 (한글 2)</span><span class="v" id="rB2">0</span></div>
+      <div class="st"><span class="k">바이트 (UTF-8)</span><span class="v" id="rB3">0</span></div>
+      <div class="st"><span class="k">줄</span><span class="v" id="rL">0</span></div>
+      <div class="st"><span class="k">원고지 (200자)</span><span class="v" id="rP">0</span></div>
+    </div>
+    <div class="lim">
+      <div class="row"><label for="lim">글자수 제한</label><div class="inp" style="flex:1"><input id="lim" inputmode="numeric" value="1000"><span class="u">자</span></div></div>
+      <div class="seg" id="lSeg"><button type="button" data-l="all" aria-pressed="true">공백 포함</button><button type="button" data-l="no" aria-pressed="false">공백 제외</button><button type="button" data-l="b2" aria-pressed="false">바이트</button></div>
+      <div class="meter" id="meter"><i></i></div>
+      <p class="hint" id="limH"></p>
+    </div>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>글자수는 무엇을 세느냐에 따라 달라요</h2>
+    <p>같은 글이라도 공백을 넣느냐, 바이트로 세느냐에 따라 숫자가 크게 달라요. 자소서 1,000자는 공백 포함이면 원고지 다섯 장, 한글 2바이트 기준 바이트로는 약 1,800바이트예요. 제출 전에 지원서가 어떤 기준으로 세는지 꼭 확인하세요.</p>
+    <p>스마트스토어 상품명처럼 글자수가 정해진 곳에도 쓸 수 있어요. 상품명은 짧고 핵심 키워드가 앞에 오도록 쓰는 게 좋아요.</p>
+    <div class="more"><a href="../salary/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연봉 실수령액 계산기</a><a href="../insurance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>4대보험 계산기</a><a href="../age/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>만나이 계산기</a><a href="../percent/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퍼센트 계산기</a><a href="../loan/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>대출 이자 계산기</a><a href="../wage/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>시급, 주휴수당 계산기</a><a href="../severance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퇴직금 계산기</a><a href="../interest/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>예금, 적금 이자 계산기</a><a href="../dday/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>D-day 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>자소서 글자수는 공백 포함인가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>회사마다 달라요. 대부분의 채용 사이트는 공백 포함으로 세지만, 공백 제외나 바이트로 세는 곳도 있어요. 지원서 안내 문구를 확인하고 해당하는 숫자를 보세요.</p></details><details><summary>바이트는 어떻게 세나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>한글 한 글자를 2바이트, 영문과 숫자, 공백을 1바이트로 세는 방식이 가장 흔해요. 일부 사이트는 한글을 3바이트로 세는 UTF-8 방식을 써서 두 가지를 함께 보여드려요.</p></details><details><summary>원고지 매수는 어떻게 계산하나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>200자 원고지 기준으로 공백 포함 글자수를 200으로 나눠 올림한 값이에요. 문단을 바꿀 때 남는 칸까지 세는 실제 원고지와는 조금 다를 수 있어요.</p></details><details><summary>입력한 글이 어딘가에 저장되나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>서버로는 보내지 않아요. 실수로 창을 닫아도 다시 볼 수 있게 이 브라우저에만 임시로 남겨 두고, 지우기를 누르면 바로 사라져요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "자소서 글자수는 공백 포함인가요?", "acceptedAnswer": {"@type": "Answer", "text": "회사마다 달라요. 대부분의 채용 사이트는 공백 포함으로 세지만, 공백 제외나 바이트로 세는 곳도 있어요. 지원서 안내 문구를 확인하고 해당하는 숫자를 보세요."}}, {"@type": "Question", "name": "바이트는 어떻게 세나요?", "acceptedAnswer": {"@type": "Answer", "text": "한글 한 글자를 2바이트, 영문과 숫자, 공백을 1바이트로 세는 방식이 가장 흔해요. 일부 사이트는 한글을 3바이트로 세는 UTF-8 방식을 써서 두 가지를 함께 보여드려요."}}, {"@type": "Question", "name": "원고지 매수는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "200자 원고지 기준으로 공백 포함 글자수를 200으로 나눠 올림한 값이에요. 문단을 바꿀 때 남는 칸까지 세는 실제 원고지와는 조금 다를 수 있어요."}}, {"@type": "Question", "name": "입력한 글이 어딘가에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "서버로는 보내지 않아요. 실수로 창을 닫아도 다시 볼 수 있게 이 브라우저에만 임시로 남겨 두고, 지우기를 누르면 바로 사라져요."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  let L=S.store.get('c_l','all');$('t').value=S.store.get('c_t','');$('lim').value=S.store.get('c_lim','1000');
+  const enc=new TextEncoder();
+  function calc(){
+    const t=$('t').value;S.store.set('c_t',t);S.store.set('c_lim',$('lim').value);S.store.set('c_l',L);S.seg('lSeg','l',L);
+    const chars=[...t];const all=chars.length,no=chars.filter(c=>!/\s/.test(c)).length;
+    const words=(t.trim().match(/\S+/g)||[]).length,lines=t?t.split('\n').length:0;
+    const b2=chars.reduce((a,c)=>a+(c.charCodeAt(0)>127?2:1),0),b3=enc.encode(t).length;
+    $('rAll').innerHTML=all.toLocaleString('ko-KR')+'<small>자</small>';
+    $('rNo').textContent=no.toLocaleString('ko-KR');$('rW').textContent=words.toLocaleString('ko-KR');$('rB2').textContent=b2.toLocaleString('ko-KR');
+    $('rB3').textContent=b3.toLocaleString('ko-KR');$('rL').textContent=lines.toLocaleString('ko-KR');$('rP').textContent=Math.ceil(all/200)+'장';
+    const v={all,no,b2}[L],lim=S.num($('lim'));const m=$('meter');
+    m.firstElementChild.style.width=lim?Math.min(100,v/lim*100)+'%':'0';m.classList.toggle('over',lim&&v>lim);
+    $('limH').textContent=!lim?'':v>lim?`${(v-lim).toLocaleString('ko-KR')}${L==='b2'?'바이트':'자'} 넘었어요`:`${(lim-v).toLocaleString('ko-KR')}${L==='b2'?'바이트':'자'} 남았어요`;
+  }
+  $('t').addEventListener('input',calc);$('lim').addEventListener('input',calc);
+  $('lSeg').onclick=e=>{const b=e.target.closest('button');if(b){L=b.dataset.l;calc()}};
+  $('cp').onclick=()=>S.copy($('t').value);
+  $('tidy').onclick=()=>{$('t').value=$('t').value.replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim();calc();S.toast('공백을 정리했어요')};
+  $('clr').onclick=()=>{$('t').value='';calc();$('t').focus()};
+  calc();
+});
+</script>
+<footer><div class="wrap"><span>도구함. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
