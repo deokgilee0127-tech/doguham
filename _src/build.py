@@ -8,6 +8,7 @@ CLEAN = os.environ.get('CLEAN') == '1'
 BRAND = '도구함'
 VERIFY = [
     '<meta name="google-site-verification" content="mezHBCYQeV6wPeOJR-hCt4XQXCuCwbbW2HL6f1cnfGw">',
+    '<meta name="naver-site-verification" content="9ebf484d79ef32a6e08164339cfa8c704c6c8e44">',
 ]
 SITE = os.environ.get('SITE', 'https://doguham.pages.dev').rstrip('/')
 
