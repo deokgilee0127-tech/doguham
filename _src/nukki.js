@@ -47,8 +47,9 @@ async function load(blob){
   stage.classList.add('has');for(const id of['rerun','save','copy','compare'])$(id).disabled=false;$('undo').disabled=true;
   $('fname').value='누끼_'+new Date().toLocaleString('sv').replace(/[-: ]/g,'').replace(/^(\d{8})(\d{6})$/,'$1_$2');
   $('fallback').style.display='none';
-  /* 자동 판단: 테두리가 거의 한 색이면 로고·캡처 방식 */
-  autoNote=borderUniform()>=0.8?'flat':'ai';setMode(autoNote);
+  /* 자동 판단: 테두리가 한 색이고, 배경 아닌 부분도 색 수가 적을 때만 로고·캡처 방식.
+     배경이 단색이어도 그림자와 명암이 있는 상품 사진은 AI 방식으로 */
+  autoNote=borderUniform()>=0.8&&fewColors()?'flat':'ai';setMode(autoNote);
   render();run(true);
 }
 
@@ -88,7 +89,10 @@ async function aiRemove(){
   busy(true,'가장자리 다듬는 중',null);await frame();
   const bmp=await createImageBitmap(res);const c=new OffscreenCanvas(W,H),x=c.getContext('2d');x.drawImage(bmp,0,0,W,H);
   const a=x.getImageData(0,0,W,H).data;for(let i=0;i<W*H;i++)mask[i]=a[i*4+3];
-  aiCleanup();
+  /* AI 결과는 가장 확실한 곳도 255에 못 미칠 때가 있어서 상위 1% 값을 기준으로 다시 맞춘다 */
+  {const h=new Uint32Array(256);let n=0;for(let i=0;i<W*H;i++)if(mask[i]>8){h[mask[i]]++;n++}
+    if(n){let c=0,hi=255;for(let v=255;v>0;v--){c+=h[v];if(c>=n*0.01){hi=v;break}}if(hi<255&&hi>60)for(let i=0;i<W*H;i++)mask[i]=Math.min(255,Math.round(mask[i]*255/hi))}}
+  if(borderUniform()>=0.8)aiUniform();else aiCleanup();
 }
 
 /* 색 거리와 배경색 추정 */
@@ -98,6 +102,10 @@ function borderStats(){const o=orig.data,cnt=new Map();let best=null,bn=0,n=0;
   for(let x=0;x<W;x++){add(x);add((H-1)*W+x)}for(let y=0;y<H;y++){add(y*W);add(y*W+W-1)}
   return{B:best?[best[1]/best[0],best[2]/best[0],best[3]/best[0]]:[255,255,255],n}}
 const borderColor=()=>borderStats().B;
+/* 배경이 아닌 픽셀의 색이 소수(로고, 글자, 화면 캡처)에 몰려 있는지. 사진은 명암 때문에 색이 넓게 퍼진다 */
+function fewColors(){const {B}=borderStats(),o=orig.data,N=W*H,step=Math.max(1,Math.floor(N/250000)),cnt=new Map();let n=0;
+  for(let i=0;i<N;i+=step){const p=i*4;if(o[p+3]<10||dist(o,p,...B)<=30)continue;n++;const k=(o[p]>>3)<<10|(o[p+1]>>3)<<5|(o[p+2]>>3);cnt.set(k,(cnt.get(k)||0)+1)}
+  if(n<200)return true;let top=0;for(const v of[...cnt.values()].sort((a,b)=>b-a).slice(0,64))top+=v;return top/n>=0.85}
 function borderUniform(){const {B,n}=borderStats(),o=orig.data;let k=0;
   const t=i=>{const p=i*4;if(o[p+3]<10||dist(o,p,...B)<30)k++};
   for(let x=0;x<W;x++){t(x);t((H-1)*W+x)}for(let y=0;y<H;y++){t(y*W);t(y*W+W-1)}return k/n}
@@ -156,6 +164,37 @@ function dropIslands(min){const lab=new Int32Array(W*H),q=new Int32Array(W*H);le
   for(let s0=0;s0<W*H;s0++){if(lab[s0]||mask[s0]===0)continue;id++;let h=0,t=0;lab[s0]=id;q[t++]=s0;
     while(h<t){const i=q[h++],x=i%W,y=(i/W)|0;for(const n of[x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(n>=0&&!lab[n]&&mask[n]>0){lab[n]=id;q[t++]=n}}
     if(t<min)for(let k=0;k<t;k++)mask[q[k]]=0}}
+/* 배경이 단색인 상품 사진: AI 결과와 배경색을 함께 본다.
+   테두리에서 출발해 '배경색에 가깝고, AI도 배경이라 보고, 경계선이 없는' 곳만 배경으로 채운다.
+   흰 상품이 크림색 배경 위에 있어도 상품 안쪽까지 번지지 않는다 */
+function aiUniform(){
+  const o=orig.data,N=W*H,{B}=borderStats(),d=new Float32Array(N),g=new Float32Array(N),bgm=new Uint8Array(N),q=new Int32Array(N);
+  for(let i=0;i<N;i++)d[i]=dist(o,i*4,...B);
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x,u=(i-W)*4,dn=(i+W)*4,l=(i-1)*4,r=(i+1)*4;
+    g[i]=Math.max(Math.abs(o[u]-o[dn])+Math.abs(o[u+1]-o[dn+1])+Math.abs(o[u+2]-o[dn+2]),Math.abs(o[l]-o[r])+Math.abs(o[l+1]-o[r+1])+Math.abs(o[l+2]-o[r+2]))}
+  const cand=i=>g[i]<18&&((mask[i]<64&&d[i]<70)||(mask[i]<128&&d[i]<25));
+  let h=0,t=0;const push=i=>{if(!bgm[i]&&cand(i)){bgm[i]=1;q[t++]=i}};
+  for(let x=0;x<W;x++){push(x);push((H-1)*W+x)}for(let y=0;y<H;y++){push(y*W);push(y*W+W-1)}
+  while(h<t){const i=q[h++],x=i%W,y=(i/W)|0;if(x>0)push(i-1);if(x<W-1)push(i+1);if(y>0)push(i-W);if(y<H-1)push(i+W)}
+  /* 남은 덩어리 중 너무 작거나 AI가 배경이라 본 것(그림자 등)은 버린다 */
+  const lab=new Int32Array(N),min=Math.max(30,N*0.002);
+  for(let s0=0;s0<N;s0++){if(bgm[s0]||lab[s0])continue;let hh=0,tt=0,sa=0;lab[s0]=1;q[tt++]=s0;
+    while(hh<tt){const i=q[hh++];sa+=mask[i];const x=i%W,y=(i/W)|0;for(const n of[x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(n>=0&&!bgm[n]&&!lab[n]){lab[n]=1;q[tt++]=n}}
+    if(tt<min||sa/tt<90)for(let k=0;k<tt;k++)bgm[q[k]]=1}
+  for(let i=0;i<N;i++)mask[i]=bgm[i]?0:255;
+  /* 경계 2칸만 배경색과 상품색을 갈라 부드럽게 */
+  const R=3,nc=col.slice(),edge=new Uint8Array(N);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!mask[i])continue;
+    for(let yy=Math.max(0,y-2);yy<=Math.min(H-1,y+2)&&!edge[i];yy++)for(let xx=Math.max(0,x-2);xx<=Math.min(W-1,x+2);xx++)if(!mask[yy*W+xx]){edge[i]=1;break}}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!edge[i])continue;
+    let fr=0,fg=0,fb=0,fn=0;
+    for(let yy=Math.max(0,y-R);yy<=Math.min(H-1,y+R);yy++)for(let xx=Math.max(0,x-R);xx<=Math.min(W-1,x+R);xx++){const j=yy*W+xx;if(mask[j]&&!edge[j]){const p=j*4;fr+=o[p];fg+=o[p+1];fb+=o[p+2];fn++}}
+    if(!fn)continue;const Fr=fr/fn-B[0],Fg=fg/fn-B[1],Fb=fb/fn-B[2],ff=Fr*Fr+Fg*Fg+Fb*Fb;if(ff<900)continue;
+    const p=i*4,pr=o[p]-B[0],pg=o[p+1]-B[1],pb=o[p+2]-B[2];let al=(pr*Fr+pg*Fg+pb*Fb)/ff;al=Math.max(0,Math.min(1,al));
+    if(al>=.97)continue;mask[i]=al<.06?0:Math.round(al*255);
+    if(al>=.5){const c=i*3;nc[c]=B[0]+pr/al;nc[c+1]=B[1]+pg/al;nc[c+2]=B[2]+pb/al}else if(al>0){const c=i*3;nc[c]=fr/fn;nc[c+1]=fg/fn;nc[c+2]=fb/fn}}
+  col=nc;
+}
 /* AI 결과 다듬기: 흐릿하게 남은 배경 얼룩 제거 + 가장자리 배경색 걷어내기 */
 function aiCleanup(){
   const o=orig.data,R=4,{B}=borderStats(),uni=borderUniform()>=0.6,nc=col.slice();
