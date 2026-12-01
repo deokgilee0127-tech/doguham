@@ -168,11 +168,16 @@ function dropIslands(min){const lab=new Int32Array(W*H),q=new Int32Array(W*H);le
    테두리에서 출발해 '배경색에 가깝고, AI도 배경이라 보고, 경계선이 없는' 곳만 배경으로 채운다.
    흰 상품이 크림색 배경 위에 있어도 상품 안쪽까지 번지지 않는다 */
 function aiUniform(){
-  const o=orig.data,N=W*H,{B}=borderStats(),d=new Float32Array(N),g=new Float32Array(N),bgm=new Uint8Array(N),q=new Int32Array(N);
+  const o=orig.data,N=W*H,{B}=borderStats(),d=new Float32Array(N),g=new Float32Array(N),g3=new Float32Array(N),bgm=new Uint8Array(N),q=new Int32Array(N),ai=mask.slice();
+  /* 큰 사진(고해상도 캡처)도 같은 기준이 되도록 거리 단위를 크기에 맞춘다 */
+  const K=Math.max(2,Math.round(Math.min(W,H)/290)),RO=Math.max(2,Math.round(Math.min(W,H)/440));
   for(let i=0;i<N;i++)d[i]=dist(o,i*4,...B);
   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x,u=(i-W)*4,dn=(i+W)*4,l=(i-1)*4,r=(i+1)*4;
     g[i]=Math.max(Math.abs(o[u]-o[dn])+Math.abs(o[u+1]-o[dn+1])+Math.abs(o[u+2]-o[dn+2]),Math.abs(o[l]-o[r])+Math.abs(o[l+1]-o[r+1])+Math.abs(o[l+2]-o[r+2]))}
-  const cand=i=>g[i]<18&&((mask[i]<64&&d[i]<70)||(mask[i]<128&&d[i]<25));
+  /* 몇 칸 떨어진 곳끼리 비교한 경계: 흰 접시와 크림색 배경 사이처럼 흐릿한 윤곽도 잡는다 */
+  for(let y=K;y<H-K;y++)for(let x=K;x<W-K;x++){const i=y*W+x,u=(i-K*W)*4,dn=(i+K*W)*4,l=(i-K)*4,r=(i+K)*4;
+    g3[i]=Math.max(Math.abs(o[u]-o[dn])+Math.abs(o[u+1]-o[dn+1])+Math.abs(o[u+2]-o[dn+2]),Math.abs(o[l]-o[r])+Math.abs(o[l+1]-o[r+1])+Math.abs(o[l+2]-o[r+2]))}
+  const cand=i=>g[i]<18&&g3[i]<22&&((mask[i]<64&&d[i]<70)||(mask[i]<128&&d[i]<25));
   let h=0,t=0;const push=i=>{if(!bgm[i]&&cand(i)){bgm[i]=1;q[t++]=i}};
   for(let x=0;x<W;x++){push(x);push((H-1)*W+x)}for(let y=0;y<H;y++){push(y*W);push(y*W+W-1)}
   while(h<t){const i=q[h++],x=i%W,y=(i/W)|0;if(x>0)push(i-1);if(x<W-1)push(i+1);if(y>0)push(i-W);if(y<H-1)push(i+W)}
@@ -181,6 +186,15 @@ function aiUniform(){
   for(let s0=0;s0<N;s0++){if(bgm[s0]||lab[s0])continue;let hh=0,tt=0,sa=0;lab[s0]=1;q[tt++]=s0;
     while(hh<tt){const i=q[hh++];sa+=mask[i];const x=i%W,y=(i/W)|0;for(const n of[x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(n>=0&&!bgm[n]&&!lab[n]){lab[n]=1;q[tt++]=n}}
     if(tt<min||sa/tt<90)for(let k=0;k<tt;k++)bgm[q[k]]=1}
+  /* AI도 확신이 없는 곳에 남은 가느다란 배경 줄은 걷어낸다 (열림 연산) */
+  {const fg=new Uint8Array(N);for(let i=0;i<N;i++)fg[i]=bgm[i]?0:1;
+    const box=(src,isMin)=>{const t=new Uint8Array(N),r=new Uint8Array(N);
+      for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=isMin?1:0;for(let k=Math.max(0,x-RO);k<=Math.min(W-1,x+RO);k++){const s2=src[y*W+k];if(isMin?!s2:s2){v=isMin?0:1;break}}t[y*W+x]=v}
+      for(let x=0;x<W;x++)for(let y=0;y<H;y++){let v=isMin?1:0;for(let k=Math.max(0,y-RO);k<=Math.min(H-1,y+RO);k++){const s2=t[k*W+x];if(isMin?!s2:s2){v=isMin?0:1;break}}r[y*W+x]=v}return r};
+    const op=box(box(fg,true),false);for(let i=0;i<N;i++)if(fg[i]&&!op[i]&&ai[i]<128)bgm[i]=1;
+    lab.fill(0);for(let s0=0;s0<N;s0++){if(bgm[s0]||lab[s0])continue;let hh=0,tt=0;lab[s0]=1;q[tt++]=s0;
+      while(hh<tt){const i=q[hh++],x=i%W,y=(i/W)|0;for(const n of[x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(n>=0&&!bgm[n]&&!lab[n]){lab[n]=1;q[tt++]=n}}
+      if(tt<min)for(let k=0;k<tt;k++)bgm[q[k]]=1}}
   for(let i=0;i<N;i++)mask[i]=bgm[i]?0:255;
   /* 경계 2칸만 배경색과 상품색을 갈라 부드럽게 */
   const R=3,nc=col.slice(),edge=new Uint8Array(N);
