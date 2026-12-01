@@ -27,7 +27,9 @@
           <button type="button" data-tool="erase" aria-pressed="false"><svg class="i"><use href="{R}assets/icons.svg#i-eraser"/></svg>지우개</button>
           <button type="button" data-tool="restore" aria-pressed="false"><svg class="i"><use href="{R}assets/icons.svg#i-paint-brush-broad"/></svg>복원</button>
           <button type="button" data-tool="wand" aria-pressed="false"><svg class="i"><use href="{R}assets/icons.svg#i-magic-wand"/></svg>색 클릭</button>
+          <button type="button" data-tool="lasso" aria-pressed="false"><svg class="i"><use href="{R}assets/icons.svg#i-selection-background"/></svg>올가미</button>
         </div>
+        <p class="hint" id="toolHint" hidden></p>
         <div class="row"><label for="size">붓 크기</label><input type="range" id="size" min="4" max="160" value="30"><span class="val" id="sizeV">30</span></div>
         <div class="two">
           <button class="btn" id="undo" type="button" disabled><svg class="i"><use href="{R}assets/icons.svg#i-arrow-counter-clockwise"/></svg>되돌리기</button>

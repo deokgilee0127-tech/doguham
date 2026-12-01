@@ -15,7 +15,9 @@ const frame=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));
 /* 모드, 도구, 형식 */
 function setMode(m){mode=m;seg('modeSeg','mode',m);$('tolRow').style.display=m==='flat'?'flex':'none';$('holeRow').style.display=m==='flat'?'flex':'none';
   $('modeHint').textContent=m==='ai'?'사람, 상품 사진처럼 배경이 복잡할 때 써요. 처음 한 번 AI 모델(약 65MB)을 받아요.':'배경이 한 가지 색인 로고, 글자, 캡처 화면에 써요. 테두리에 배경색이 남지 않아요.'}
-function setTool(t){tool=tool===t?null:t;seg('toolSeg','tool',tool);stage.classList.remove('t-erase','t-restore','t-wand');if(tool)stage.classList.add('t-'+tool);if(!tool||tool==='wand')$('brush').style.display='none'}
+const TOOL_HINT={erase:'문지른 곳을 지워요.',restore:'문지른 곳을 원래대로 되살려요.',wand:'누른 곳과 비슷한 색으로 이어진 부분을 지워요.',lasso:'남길 물건을 한 번에 빙 둘러 그리면 안쪽이 원래대로 돌아와요. 배경과 색이 비슷해 지워진 흰 접시, 흰 상자에 써요.'};
+function setTool(t){tool=tool===t?null:t;seg('toolSeg','tool',tool);stage.classList.remove('t-erase','t-restore','t-wand','t-lasso');if(tool)stage.classList.add('t-'+tool);if(!tool||tool==='wand'||tool==='lasso')$('brush').style.display='none';
+  const h=$('toolHint');h.hidden=!tool;h.textContent=tool?TOOL_HINT[tool]:''}
 function setBg(b){bg=b;seg('bgSeg','bg',b);stage.classList.remove('bw','bk');if(b)stage.classList.add(b);store.set('bg',b)}
 function setFmt(f){fmt=f;seg('fmtSeg','fmt',f);$('jpgRow').style.display=f==='jpg'?'flex':'none';store.set('fmt',f)}
 $('modeSeg').onclick=e=>{const b=e.target.closest('button');if(b){setMode(b.dataset.mode);if(orig&&!running)run()}};
@@ -241,15 +243,26 @@ function dab(x,y,rad){const val=tool==='erase'?0:255,x0=Math.max(0,Math.floor(x-
 function stroke(a,b){const rad=+$('size').value/2*b.s,steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/(rad/3)));let bx=[W,H,0,0];
   for(let k=1;k<=steps;k++){const r=dab(a.x+(b.x-a.x)*k/steps,a.y+(b.y-a.y)*k/steps,rad);bx=[Math.min(bx[0],r[0]),Math.min(bx[1],r[1]),Math.max(bx[2],r[2]),Math.max(bx[3],r[3])]}
   if(bx[2]>bx[0])render(...bx)}
-function moveBrush(e){const b=$('brush');if(!tool||tool==='wand'||!orig){b.style.display='none';return}const sr=stage.getBoundingClientRect(),s=+$('size').value;
+function moveBrush(e){const b=$('brush');if(!tool||tool==='wand'||tool==='lasso'||!orig){b.style.display='none';return}const sr=stage.getBoundingClientRect(),s=+$('size').value;
   b.style.cssText=`display:block;width:${s}px;height:${s}px;left:${e.clientX-sr.left}px;top:${e.clientY-sr.top}px`}
 cv.addEventListener('pointerdown',e=>{if(!orig||running)return;
   if(!tool){status('지우개, 복원 붓, 색 클릭 중 하나를 고르면 직접 손볼 수 있어요.');return}
   const p=pt(e);
   if(tool==='wand'){const x=Math.floor(p.x),y=Math.floor(p.y);if(x<0||y<0||x>=W||y>=H)return;pushUndo();wand(y*W+x);render();return}
+  if(tool==='lasso'){pushUndo();lasso=[p];drawing=true;last=p;cv.setPointerCapture(e.pointerId);return}
   pushUndo();if(tool==='restore')col=col.slice();drawing=true;last=p;cv.setPointerCapture(e.pointerId);stroke(p,p)});
-cv.addEventListener('pointermove',e=>{moveBrush(e);if(!drawing)return;const p=pt(e);stroke(last,p);last=p});
-for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,()=>{drawing=false});
+/* 올가미: 그리는 동안 선을 보여주고, 손을 떼면 안쪽을 원본으로 되살린다 */
+let lasso=null;
+function lassoLine(a,b){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash([]);
+  ctx.strokeStyle='rgba(0,0,0,.65)';ctx.lineWidth=4*b.s;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+  ctx.strokeStyle='#fff';ctx.lineWidth=2*b.s;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore()}
+function lassoEnd(){const pts=lasso;lasso=null;if(!pts||pts.length<3){render();return}
+  const c=new OffscreenCanvas(W,H),x=c.getContext('2d');x.fillStyle='#000';x.beginPath();x.moveTo(pts[0].x,pts[0].y);for(const q of pts)x.lineTo(q.x,q.y);x.closePath();x.fill();
+  const a=x.getImageData(0,0,W,H).data,o=orig.data;col=col.slice();let n=0;
+  for(let i=0;i<W*H;i++){const v=a[i*4+3];if(!v)continue;if(v>mask[i]){mask[i]=v;n++}if(v>127){col[i*3]=o[i*4];col[i*3+1]=o[i*4+1];col[i*3+2]=o[i*4+2]}}
+  render();status(n?'둘러 그린 안쪽을 되살렸어요. 넘친 곳은 지우개로 다듬으세요.':'바뀐 곳이 없어요. 지워진 부분을 둘러 그려 보세요.')}
+cv.addEventListener('pointermove',e=>{moveBrush(e);if(!drawing)return;const p=pt(e);if(lasso){if(Math.hypot(p.x-last.x,p.y-last.y)<1.5*p.s)return;lasso.push(p);lassoLine(last,p);last=p;return}stroke(last,p);last=p});
+for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,()=>{if(drawing&&lasso)lassoEnd();drawing=false});
 cv.addEventListener('pointerleave',()=>{$('brush').style.display='none'});
 
 /* 내보내기 */
