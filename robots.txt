@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /_src/
+Disallow: /CLAUDE.md
 
 Sitemap: https://tteokdogu.com/sitemap.xml
