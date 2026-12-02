@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이미지 용량 줄이기 | 500KB, 1MB 이하로 원하는 용량 맞추기</title>
+<meta name="description" content="썸네일과 상품 이미지를 500KB, 1MB 등 원하는 용량 이하로 줄입니다. 화질은 최대한 지키고, 필요할 때만 가로세로를 줄여요. 여러 장 한 번에, ZIP 저장까지 무료.">
+<meta property="og:title" content="이미지 용량 줄이기 | 500KB, 1MB 이하로 원하는 용량 맞추기">
+<meta property="og:description" content="썸네일과 상품 이미지를 500KB, 1MB 등 원하는 용량 이하로 줄입니다. 화질은 최대한 지키고, 필요할 때만 가로세로를 줄여요. 여러 장 한 번에, ZIP 저장까지 무료.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/compress/">
+<meta property="og:site_name" content="떡도구">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://tteokdogu.com/compress/">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.drop{position:relative;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);padding:clamp(22px,3vw,34px);display:grid;gap:14px;justify-items:start;transition:border-color .2s,background .2s}.drag .drop{border-color:var(--acc);background:var(--acc-soft)}.drop .big2{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:0}.files{display:grid;gap:10px;margin:0;padding:0;list-style:none}.files li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border-radius:14px;padding:10px 12px 10px 10px}.files img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:var(--sunk)}.files .nm{font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.files .meta{font:500 13px 'IBM Plex Mono',monospace;color:var(--mute)}.files .meta b{color:var(--ink);font-weight:600}.files .note{font-size:13px;color:var(--mute);margin-top:2px}.files .note.warn{color:var(--acc)}.files .acts{display:flex;gap:6px}.ok{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:12px;font-family:'IBM Plex Sans KR',system-ui,sans-serif;color:#1f8a4c;background:rgb(31 138 76/.1);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}.sum{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}.sum .tot{font:600 15px 'IBM Plex Mono',monospace}.empty2{color:var(--mute);font-size:14.5px;margin:0}@media(max-width:560px){.files li{grid-template-columns:52px minmax(0,1fr)}.files img{width:52px;height:52px}.files .acts{grid-column:1/-1}}</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>떡도구</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller" aria-current=page>셀러 도구</a><a href="../#life">생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap calc img">
+  <div class="head rise">
+    <h1>이미지 용량 줄이기</h1>
+    <p class="lead">썸네일이나 상품 이미지를 판매처가 정한 용량 이하로 줄여요. 500KB, 1MB처럼 목표만 고르면 화질은 최대한 지키면서 맞춰요.</p>
+  </div>
+
+  <div class="dropcol rise" style="--d:1">
+    <div class="drop" id="drop">
+      <p class="big2">이미지를 끌어다 놓거나 붙여넣으세요</p>
+      <p class="hint">여러 장을 한 번에 넣어도 돼요. JPG, PNG, WEBP를 지원해요.</p>
+      <button class="btn pri" id="pick" type="button"><svg class="i"><use href="../assets/icons.svg#i-images"/></svg>이미지 선택</button>
+      <input type="file" id="file" accept="image/*" multiple hidden>
+    </div>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="grp">
+      <b>목표 용량</b>
+      <div class="seg" id="tSeg"><button type="button" data-t="300" aria-pressed="false">300KB</button><button type="button" data-t="500" aria-pressed="true">500KB</button><button type="button" data-t="1000">1MB</button><button type="button" data-t="2000">2MB</button></div>
+      <div class="row"><label for="tC">직접 입력</label><div class="inp" style="flex:1"><input id="tC" inputmode="decimal" value="500"></div><div class="seg" id="uSeg" style="flex:0 0 auto"><button type="button" data-u="kb" aria-pressed="true">KB</button><button type="button" data-u="mb">MB</button></div></div>
+      <p class="hint" id="tHint"></p>
+    </div>
+    <div class="grp">
+      <b>저장 형식</b>
+      <div class="seg" id="fSeg"><button type="button" data-f="jpg" aria-pressed="true">JPG</button><button type="button" data-f="webp">WEBP</button></div>
+      <p class="hint" id="fHint"></p>
+    </div>
+    <div class="grp">
+      <label class="chk"><input type="checkbox" id="canResize" checked> 필요하면 가로세로도 줄이기</label>
+      <p class="hint">품질만으로 맞추기 어려울 때만 크기를 조금씩 줄여요.</p>
+    </div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="sum"><span class="lbl" id="cnt">아직 넣은 이미지가 없어요</span><span class="tot" id="tot"></span></div>
+    <ul class="files" id="list"></ul>
+    <p class="empty2" id="empty">왼쪽에 이미지를 넣으면 여기서 바로 줄어든 용량과 화질을 확인할 수 있어요.</p>
+    <div class="two" id="allActs" hidden>
+      <button class="btn pri" id="zip" type="button"><svg class="i"><use href="../assets/icons.svg#i-download-simple"/></svg>모두 ZIP으로 저장</button>
+      <button class="btn" id="clear" type="button"><svg class="i"><use href="../assets/icons.svg#i-trash"/></svg>비우기</button>
+    </div>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>썸네일 용량 제한, 이렇게 맞춰요</h2>
+    <p>오픈마켓, 자사몰 솔루션, 공동구매 플랫폼 중에는 대표이미지를 500KB 이하나 1MB 이하로만 올리게 하는 곳이 있어요. 휴대폰으로 찍은 사진이나 고해상도 촬영본은 한 장에 3~10MB라서 그대로는 안 올라가요.</p>
+    <p>이 도구는 가로세로를 먼저 지키고, 저장 품질을 낮춰 가며 목표 용량 안에서 가장 높은 품질을 찾아요. 그래도 안 되면 그때만 크기를 줄여요. 결과마다 몇 % 품질로, 몇 픽셀로 저장했는지 보여 드리니 판매처의 최소 크기 조건(예: 가로 500px 이상)도 함께 확인하세요.</p>
+    <p>가로세로를 판매처 규격에 먼저 맞춰야 한다면 <a href="../thumb/">썸네일 크기 수정</a>에서 크기를 맞춘 뒤 여기서 용량을 줄이세요.</p>
+    <div class="more"><a href="../nukki/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>누끼 따기</a><a href="../thumb/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>썸네일 크기 수정</a><a href="../detail/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>상세페이지 크기 조절</a><a href="../vat/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>부가세 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>목표 용량은 정확히 지켜지나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>네. 저장되는 파일이 목표 용량을 넘지 않도록 맞춰요. 판매처마다 1KB를 1,000바이트로 보는 곳과 1,024바이트로 보는 곳이 있어서, 더 엄격한 1,000바이트 기준으로 계산하고 조금 여유를 두고 맞춰요. 그래서 500KB를 고르면 어느 기준으로 봐도 500KB 이하예요.</p></details><details><summary>화질은 얼마나 떨어지나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>먼저 가로세로는 그대로 두고 품질만 조금씩 낮춰서, 목표 용량 안에서 가장 높은 품질을 찾아요. 품질 60% 아래로 내려가야 할 만큼 크면, 그때는 품질 대신 가로세로를 조금 줄여요. 화면에서 보기에는 품질을 많이 낮추는 것보다 크기를 살짝 줄이는 쪽이 더 깨끗해 보여요.</p></details><details><summary>가로세로는 절대 줄이고 싶지 않아요.<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>'필요하면 가로세로도 줄이기'를 끄세요. 그러면 품질만 낮춰서 맞추고, 품질을 최저로 낮춰도 목표보다 크면 얼마나 큰지 알려드려요.</p></details><details><summary>투명 배경 PNG는 어떻게 되나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>JPG로 저장하면 투명한 부분이 흰색으로 채워져요. 투명 배경을 살리려면 WEBP를 고르세요. 다만 WEBP를 못 받는 판매처도 있으니 등록 화면 안내를 확인하세요.</p></details><details><summary>이미 목표보다 작은 이미지는요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>형식이 같으면 원본을 그대로 둬요. 괜히 다시 저장해서 화질이 떨어지는 일이 없어요.</p></details><details><summary>사진이 서버에 올라가나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>아니요. 모든 변환은 내 브라우저 안에서 끝나요. 파일은 어디에도 업로드되지 않아요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "목표 용량은 정확히 지켜지나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 저장되는 파일이 목표 용량을 넘지 않도록 맞춰요. 판매처마다 1KB를 1,000바이트로 보는 곳과 1,024바이트로 보는 곳이 있어서, 더 엄격한 1,000바이트 기준으로 계산하고 조금 여유를 두고 맞춰요. 그래서 500KB를 고르면 어느 기준으로 봐도 500KB 이하예요."}}, {"@type": "Question", "name": "화질은 얼마나 떨어지나요?", "acceptedAnswer": {"@type": "Answer", "text": "먼저 가로세로는 그대로 두고 품질만 조금씩 낮춰서, 목표 용량 안에서 가장 높은 품질을 찾아요. 품질 60% 아래로 내려가야 할 만큼 크면, 그때는 품질 대신 가로세로를 조금 줄여요. 화면에서 보기에는 품질을 많이 낮추는 것보다 크기를 살짝 줄이는 쪽이 더 깨끗해 보여요."}}, {"@type": "Question", "name": "가로세로는 절대 줄이고 싶지 않아요.", "acceptedAnswer": {"@type": "Answer", "text": "'필요하면 가로세로도 줄이기'를 끄세요. 그러면 품질만 낮춰서 맞추고, 품질을 최저로 낮춰도 목표보다 크면 얼마나 큰지 알려드려요."}}, {"@type": "Question", "name": "투명 배경 PNG는 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "JPG로 저장하면 투명한 부분이 흰색으로 채워져요. 투명 배경을 살리려면 WEBP를 고르세요. 다만 WEBP를 못 받는 판매처도 있으니 등록 화면 안내를 확인하세요."}}, {"@type": "Question", "name": "이미 목표보다 작은 이미지는요?", "acceptedAnswer": {"@type": "Answer", "text": "형식이 같으면 원본을 그대로 둬요. 괜히 다시 저장해서 화질이 떨어지는 일이 없어요."}}, {"@type": "Question", "name": "사진이 서버에 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 모든 변환은 내 브라우저 안에서 끝나요. 파일은 어디에도 업로드되지 않아요."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  let T=S.store.get('c_t',500),U=S.store.get('c_u',T>=1000?'mb':'kb'),F=S.store.get('c_f','jpg'),items=[],busy=0;
+  $('canResize').checked=S.store.get('c_rs',true);
+  const kb=b=>b>=1e6?(b/1e6).toFixed(2)+'MB':Math.max(1,Math.round(b/1e3))+'KB';
+  const label=t=>t>=1000?(t/1000).toFixed(t%1000?1:0).replace(/\.0$/,'')+'MB':t+'KB';
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const mime={jpg:'image/jpeg',webp:'image/webp'};
+  function syncUI(){S.seg('tSeg','t',String(T));S.seg('uSeg','u',U);$('tC').value=U==='mb'?+(T/1000).toFixed(2):T;
+    $('tHint').textContent=`저장되는 파일이 ${label(T)}(${(T*1000).toLocaleString('ko-KR')}바이트)를 넘지 않게 맞춰요.`;
+    S.seg('fSeg','f',F);$('fHint').textContent=F==='jpg'?'대부분의 판매처가 받는 형식이에요. 투명한 부분은 흰색이 돼요.':'같은 화질에 더 작아요. 투명 배경도 살아요. WEBP를 못 받는 판매처도 있어요.'}
+  const enc=(c,q)=>new Promise(r=>c.toBlob(r,mime[F],q));
+  /* 반씩 여러 번 줄여 계단 현상을 막는다 */
+  function draw2(src,tw,th){let c=src,w=src.width,h=src.height;
+    while(w/2>=tw){const n=document.createElement('canvas');n.width=Math.round(w/2);n.height=Math.round(h/2);const x=n.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,n.width,n.height);c=n;w=n.width;h=n.height}
+    const o=document.createElement('canvas');o.width=tw;o.height=th;const x=o.getContext('2d');x.imageSmoothingQuality='high';if(F==='jpg'){x.fillStyle='#fff';x.fillRect(0,0,tw,th)}x.drawImage(c,0,0,tw,th);return o}
+  /* 목표 이하에서 가장 높은 품질 찾기 (이분 탐색) */
+  async function best(c,lim,lo,hi){let b=await enc(c,hi);if(b.size<=lim)return{b,q:hi};let bl=await enc(c,lo);if(bl.size>lim)return{b:bl,q:lo,over:true};
+    let good={b:bl,q:lo};for(let k=0;k<7;k++){const m=(lo+hi)/2,t=await enc(c,m);if(t.size<=lim){good={b:t,q:m};lo=m}else hi=m}return good}
+  async function processOne(it,gen){
+    const lim=Math.floor(T*1000*0.98),bmp=it.bmp,keepType=(F==='jpg'&&/jpe?g/.test(it.type))||(F==='webp'&&it.type==='image/webp');
+    it.note='';it.warn=false;
+    if(keepType&&it.size<=lim){it.out=it.file;it.w=bmp.width;it.h=bmp.height;it.q=null;it.note='이미 목표보다 작아서 원본 그대로예요.';return}
+    let w=bmp.width,h=bmp.height,c=draw2(bmp,w,h),r=await best(c,lim,.6,.95);
+    if(r.over){
+      if($('canResize').checked){for(let k=0;k<8&&r.over;k++){if(gen!==busy)return;const f=Math.max(.5,Math.min(.95,Math.sqrt(lim/r.b.size)*.95));w=Math.max(1,Math.round(w*f));h=Math.max(1,Math.round(h*f));c=draw2(bmp,w,h);r=await best(c,lim,.6,.95)}
+        if(w<bmp.width)it.note=`품질만으로는 부족해서 가로세로를 ${Math.round(w/bmp.width*100)}%로 줄였어요.`}
+      else{r=await best(c,lim,.3,.6);if(r.over){it.warn=true;it.note=`품질을 최저로 낮춰도 ${kb(r.b.size)}예요. '필요하면 가로세로도 줄이기'를 켜 주세요.`}}
+    }
+    it.out=r.b;it.w=w;it.h=h;it.q=r.q;
+  }
+  async function processAll(){const gen=++busy;$('tot').textContent='줄이는 중';for(const it of items){if(gen!==busy)return;await processOne(it,gen)}if(gen===busy)draw()}
+  function draw(){
+    $('empty').hidden=!!items.length;$('allActs').hidden=!items.length;
+    if(!items.length){$('cnt').textContent='아직 넣은 이미지가 없어요';$('tot').textContent='';$('list').innerHTML='';return}
+    const before=items.reduce((a,b)=>a+b.size,0),after=items.reduce((a,b)=>a+(b.out?b.out.size:0),0),lim=T*1000,ok=items.filter(it=>it.out&&it.out.size<=lim).length;
+    $('cnt').textContent=`이미지 ${items.length}장 중 ${ok}장이 ${label(T)} 이하`;$('tot').textContent=`${kb(before)} → ${kb(after)}`;
+    $('list').innerHTML=items.map((it,i)=>{const s=it.out?it.out.size:0,pass=s&&s<=lim;return`<li><img src="${it.url}" alt=""><div><div class="nm">${esc(it.name)}</div><div class="meta">${kb(it.size)} → <b>${kb(s)}</b>${pass?`<span class="ok"><svg class="i" style="width:12px;height:12px"><use href="../assets/icons.svg#i-check"/></svg>${label(T)} 이하</span>`:''}<br>${it.w}×${it.h}px${it.q!=null?` · 품질 ${Math.round(it.q*100)}%`:''}</div>${it.note?`<div class="note${it.warn?' warn':''}">${it.note}</div>`:''}</div><div class="acts"><button class="btn sm" type="button" data-s="${i}"><svg class="i"><use href="../assets/icons.svg#i-download-simple"/></svg>저장</button><button class="btn sm" type="button" data-x="${i}" aria-label="빼기"><svg class="i"><use href="../assets/icons.svg#i-trash"/></svg></button></div></li>`}).join('');
+  }
+  const outName=it=>{const base=it.name.replace(/\.[^.]+$/,'');if(it.out===it.file)return it.name;return`${base}_${label(T)}.${F}`};
+  async function add(files){const imgs=[...files].filter(f=>f.type.startsWith('image/'));if(!imgs.length){S.toast('이미지 파일만 넣을 수 있어요');return}
+    for(const f of imgs){try{const bmp=await createImageBitmap(f);items.push({bmp,file:f,type:f.type,name:f.name||'image.png',size:f.size,url:URL.createObjectURL(f)})}catch{S.toast(`${f.name} 파일은 열 수 없어요`)}}
+    await processAll()}
+  $('pick').onclick=()=>$('file').click();$('file').onchange=e=>{add(e.target.files);e.target.value=''};
+  document.addEventListener('paste',e=>{const fs=[...(e.clipboardData?.items||[])].filter(i=>i.type.startsWith('image/')).map(i=>{const f=i.getAsFile();return new File([f],`붙여넣기_${Date.now()}.png`,{type:f.type})});if(fs.length){e.preventDefault();add(fs)}});
+  document.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag')});
+  document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
+  document.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');add(e.dataTransfer.files)});
+  $('list').onclick=async e=>{const s=e.target.closest('[data-s]'),x=e.target.closest('[data-x]');
+    if(s){const it=items[+s.dataset.s];if(it.out)await S.save(it.out,outName(it))}
+    if(x){const i=+x.dataset.x;URL.revokeObjectURL(items[i].url);items.splice(i,1);draw()}};
+  $('zip').onclick=()=>S.zip(items.filter(it=>it.out).map(it=>({blob:it.out,name:outName(it)})),`용량줄이기_${label(T)}`);
+  $('clear').onclick=()=>{busy++;for(const it of items)URL.revokeObjectURL(it.url);items=[];draw()};
+  const re=()=>{syncUI();if(items.length)processAll()};
+  const setT=v=>{T=Math.round(Math.min(50000,Math.max(10,v)));S.store.set('c_t',T);re()};
+  $('tSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;U=+b.dataset.t>=1000?'mb':'kb';S.store.set('c_u',U);setT(+b.dataset.t)};
+  /* 단위만 바꾸면 같은 용량을 다른 단위로 보여준다 (500KB → 0.5MB) */
+  $('uSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;U=b.dataset.u;S.store.set('c_u',U);syncUI()};
+  $('tC').addEventListener('change',()=>{const v=parseFloat($('tC').value)||0;setT(U==='mb'?v*1000:v)});
+  $('fSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.f;S.store.set('c_f',F);re()};
+  $('canResize').onchange=()=>{S.store.set('c_rs',$('canResize').checked);re()};
+  syncUI();draw();
+});
+</script>
+<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../about/">사이트 소개</a> <a href="../privacy/">개인정보처리방침</a> <a href="../contact/">문의하기</a></nav><span>떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
