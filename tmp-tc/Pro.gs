@@ -3,7 +3,7 @@
  * Fill TC_GUMROAD_PRODUCT_ID and TC_BUY_URL after the Gumroad product exists.
  */
 
-var TC_GUMROAD_PRODUCT_ID = 'REPLACE_WITH_GUMROAD_PRODUCT_ID';
+var TC_GUMROAD_PRODUCT_ID = 'GjrqPN4KiKHM35el16i3vw==';
 var TC_BUY_URL = 'https://deokgi.gumroad.com/l/tablecraft-pro';
 var TC_PRICE = '$7.99';
 var TC_REVERIFY_MS = 7 * 864e5;
