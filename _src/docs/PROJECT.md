@@ -64,6 +64,10 @@ Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인
 | AI | prompt, aitone, aiphoto | 프롬프트 생성기, AI 말투 점검기, 상품 사진 프롬프트 |
 | 안내 | about, privacy, contact | 사이트 소개, 개인정보처리방침, 문의하기 (애드센스 심사용) |
 
+## 별도 정적 페이지 (빌드 대상 아님)
+
+- `apps/tablecraft/` (index, privacy, terms): 구글 시트 부가기능 Tablecraft의 영어 소개·개인정보처리방침·이용약관. 마켓플레이스 등록에 필요해서 손으로 쓴 HTML을 최상위에 직접 둔다. 부가기능 코드는 프로젝트 파일 `sheets-addons/tablecraft/`
+
 ## 디자인 규칙
 
 - 글꼴: IBM Plex Sans KR, 숫자는 IBM Plex Mono
