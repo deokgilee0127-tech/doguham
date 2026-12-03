@@ -142,7 +142,8 @@ var I18N = {
     e_no_selection: 'Select a table first.', e_no_data: 'No data rows to check.', e_pro_needed: 'This is a Pro feature. See the Pro tab.',
     e_pro_rows: 'Free version handles up to 1,000 rows. Pro removes the limit.', e_bad_style: 'That style is not valid.',
     e_invalid: 'That key was not accepted. Check it and try again.', e_network: 'Could not reach the license server. Try again.',
-    e_overlap: 'Part of this range already has alternating colors from another range. Select the whole table and try again.'
+    e_overlap: 'Part of this range already has alternating colors from another range. Select the whole table and try again.',
+    e_multi: 'Google could not run this because you are signed in to more than one Google account. Open this sheet in a window where only this account is signed in (for example a private window), then try again.'
   },
   ko: {
     tabStyle: '표 꾸미기', tabDup: '중복 찾기', tabPro: 'Pro',
@@ -167,7 +168,8 @@ var I18N = {
     e_no_selection: '먼저 표를 선택하세요.', e_no_data: '검사할 데이터 행이 없어요.', e_pro_needed: 'Pro 기능이에요. Pro 탭을 보세요.',
     e_pro_rows: '무료 버전은 1,000행까지예요. Pro는 제한이 없어요.', e_bad_style: '스타일 값이 올바르지 않아요.',
     e_invalid: '키가 확인되지 않았어요. 다시 확인해 주세요.', e_network: '라이선스 서버에 연결하지 못했어요. 다시 시도해 주세요.',
-    e_overlap: '이 범위 일부에 다른 범위의 줄무늬가 있어요. 표 전체를 선택하고 다시 해 주세요.'
+    e_overlap: '이 범위 일부에 다른 범위의 줄무늬가 있어요. 표 전체를 선택하고 다시 해 주세요.',
+    e_multi: '구글 계정 여러 개에 로그인돼 있으면 구글이 실행을 막아요. 이 계정만 로그인된 창(예: 시크릿 창)에서 시트를 열고 다시 해 주세요.'
   }
 };
 var L = I18N[BOOT.locale] || I18N.en;
@@ -185,6 +187,7 @@ function errMsg(e) {
   var codes = ['no_selection', 'no_data', 'pro_needed', 'pro_rows', 'bad_style', 'invalid', 'network'];
   for (var i = 0; i < codes.length; i++) if (m.indexOf(codes[i]) >= 0) return t('e_' + codes[i]);
   if (/banding|alternating/i.test(m)) return t('e_overlap');
+  if (/storage|스토리지|authorization|PERMISSION|권한|ScriptError/i.test(m)) return t('e_multi');
   return m;
 }
 function busy(on) { document.querySelectorAll('button.b').forEach(function (b) { b.disabled = on; }); if (on) status(t('working')); }
