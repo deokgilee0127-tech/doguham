@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>평수 계산기 | 평을 제곱미터로, 제곱미터를 평으로 바로 변환</title>
+<meta name="description" content="평과 제곱미터(㎡)를 양쪽으로 바로 바꿔 보세요. 아파트 전용면적 59㎡, 84㎡가 몇 평인지, 공급면적과 전용면적 차이까지 한 번에 정리했어요.">
+<meta property="og:title" content="평수 계산기 | 평을 제곱미터로, 제곱미터를 평으로 바로 변환">
+<meta property="og:description" content="평과 제곱미터(㎡)를 양쪽으로 바로 바꿔 보세요. 아파트 전용면적 59㎡, 84㎡가 몇 평인지, 공급면적과 전용면적 차이까지 한 번에 정리했어요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/pyeong/">
+<meta property="og:site_name" content="떡도구">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://tteokdogu.com/pyeong/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}.pair .sw{width:44px;height:44px;margin-bottom:7px;border-radius:10px;border:0;background:var(--sunk);color:var(--ink);cursor:pointer;display:grid;place-items:center}.pair .sw svg.i{width:20px;height:20px}@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}.pair .sw{display:none}}.ptbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.ptbl th,.ptbl td{padding:9px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.ptbl th:first-child,.ptbl td:first-child{text-align:left}.ptbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.ptbl td{font-family:'IBM Plex Mono',monospace}.ptbl tbody tr{cursor:pointer}.ptbl tbody tr:hover td{background:var(--acc-soft)}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>떡도구</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller">셀러 도구</a><a href="../#life" aria-current=page>생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>평수 계산기</h1>
+    <p class="lead">평이나 제곱미터 중 아는 쪽에 숫자를 넣으면 반대쪽이 바로 바뀌어요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="pair">
+      <div class="field"><label for="p">평</label><div class="inp"><input id="p" inputmode="decimal" value="25" style="font-size:22px;min-height:58px"><span class="u">평</span></div></div>
+      <button type="button" class="sw" id="sw" aria-label="값 비우기"><svg class="i"><use href="../assets/icons.svg#i-arrows-left-right"/></svg></button>
+      <div class="field"><label for="m">제곱미터</label><div class="inp"><input id="m" inputmode="decimal" style="font-size:22px;min-height:58px"><span class="u">㎡</span></div></div>
+    </div>
+    <div class="field">
+      <label>넣은 면적이 무엇인가요</label>
+      <div class="seg" id="kSeg"><button type="button" data-k="ex" aria-pressed="true">전용면적</button><button type="button" data-k="sup" aria-pressed="false">공급면적</button></div>
+    </div>
+    <div class="chips" id="quick"><button type="button" data-m="59">59㎡</button><button type="button" data-m="74">74㎡</button><button type="button" data-m="84">84㎡</button><button type="button" data-m="101">101㎡</button><button type="button" data-m="114">114㎡</button></div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">25평은</span><span class="v" id="rV">0<small>㎡</small></span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint" id="rNote"></p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>평과 제곱미터 바꾸는 법</h2>
+    <p>1평은 사방 6자(약 1.818m) 정사각형 넓이에서 나온 단위예요. 계산할 때는 아래 두 숫자만 기억하면 돼요.</p>
+    <div class="formula">평 = 제곱미터 × 0.3025
+제곱미터 = 평 × 3.3058</div>
+    <p>예를 들어 전용 84㎡는 84 × 0.3025 = 약 25.4평이에요. 그런데 분양 광고나 부동산에서는 같은 집을 34평이라고 불러요. 공급면적 기준이라 그래요.</p>
+
+    <h2>아파트 면적별 평수표</h2>
+    <p>공급면적은 단지마다 달라서 흔한 범위로 적었어요. 줄을 누르면 위 계산기에 들어가요.</p>
+    <div class="tblwrap"><table class="ptbl" id="ptbl"><thead><tr><th>전용면적</th><th>전용 평</th><th>흔히 부르는 평형</th><th>공급면적 예</th></tr></thead><tbody>
+      <tr data-m="39"><td>39㎡</td><td>11.8평</td><td>15~17평형</td><td>약 52~56㎡</td></tr>
+      <tr data-m="49"><td>49㎡</td><td>14.8평</td><td>19~21평형</td><td>약 64~69㎡</td></tr>
+      <tr data-m="59"><td>59㎡</td><td>17.8평</td><td>24~25평형</td><td>약 79~85㎡</td></tr>
+      <tr data-m="74"><td>74㎡</td><td>22.4평</td><td>29~30평형</td><td>약 96~100㎡</td></tr>
+      <tr data-m="84"><td>84㎡</td><td>25.4평</td><td>32~34평형</td><td>약 108~115㎡</td></tr>
+      <tr data-m="101"><td>101㎡</td><td>30.6평</td><td>38~40평형</td><td>약 127~133㎡</td></tr>
+      <tr data-m="114"><td>114㎡</td><td>34.5평</td><td>42~45평형</td><td>약 142~149㎡</td></tr>
+      <tr data-m="135"><td>135㎡</td><td>40.8평</td><td>49~52평형</td><td>약 165~172㎡</td></tr>
+    </tbody></table></div>
+
+    <h2>전용, 공급, 계약, 서비스면적</h2>
+    <p><b>전용면적</b>은 현관문 안쪽 우리 집만 쓰는 넓이예요. 실제로 쓰는 넓이를 비교할 때는 전용면적을 보세요.</p>
+    <p><b>공급면적</b>은 전용면적에 계단, 복도, 엘리베이터 같은 주거 공용면적을 더한 값이에요. 아파트 평형이라고 할 때 보통 이 기준이에요. 전용면적을 공급면적으로 나눈 비율을 전용률이라고 하는데, 아파트는 보통 72~80% 사이예요.</p>
+    <p><b>계약면적</b>은 공급면적에 지하주차장, 관리사무소 같은 기타 공용면적까지 더한 값이고, <b>서비스면적</b>은 발코니처럼 면적 계산에서 빠지는 공간이에요. 오피스텔은 계약면적으로 분양하는 경우가 많아서 같은 평수라도 실제 넓이가 아파트보다 좁게 느껴질 수 있어요.</p>
+    <p>이 계산기의 공급면적 추정은 전용률 76%를 기준으로 한 참고값이에요. 정확한 면적은 등기부등본, 건축물대장, 분양 공고문에서 확인하세요.</p>
+    <div class="more"><a href="../salary/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연봉 실수령액 계산기</a><a href="../insurance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>4대보험 계산기</a><a href="../age/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>만나이 계산기</a><a href="../percent/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퍼센트 계산기</a><a href="../loan/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>대출 이자 계산기</a><a href="../wage/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>시급, 주휴수당 계산기</a><a href="../severance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퇴직금 계산기</a><a href="../interest/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>예금, 적금 이자 계산기</a><a href="../count/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>글자수 세기</a><a href="../dday/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>D-day 계산기</a><a href="../leave/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연차 계산기</a><a href="../bmi/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>BMI 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>1평은 몇 제곱미터인가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>1평은 약 3.3058㎡예요. 정확히는 400/121㎡이고, 반대로 1㎡는 약 0.3025평이에요. 그래서 제곱미터에 0.3025를 곱하면 평, 평에 3.3058을 곱하면 제곱미터가 나와요.</p></details><details><summary>84㎡ 아파트는 몇 평인가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>전용면적 84㎡는 약 25.4평이에요. 흔히 34평형이라고 부르는 건 계단, 복도 같은 주거 공용면적까지 더한 공급면적(약 110~115㎡) 기준이라서 그래요.</p></details><details><summary>59㎡는 몇 평인가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>전용면적 59㎡는 약 17.8평이에요. 공급면적으로는 보통 79~85㎡ 정도라 24평형, 25평형이라고 불러요.</p></details><details><summary>전용면적과 공급면적은 뭐가 다른가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>전용면적은 현관문 안쪽, 우리 집만 쓰는 공간이에요. 공급면적은 전용면적에 계단, 복도, 엘리베이터 같은 주거 공용면적을 더한 값이에요. 발코니 확장 면적인 서비스면적은 둘 다에 들어가지 않아요.</p></details><details><summary>왜 공식 서류에는 평을 안 쓰나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>2007년부터 계량법에 따라 부동산 광고와 공식 거래에서는 제곱미터만 써야 해요. 다만 생활에서는 아직 평이 익숙해서 둘을 함께 보는 경우가 많아요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1평은 몇 제곱미터인가요?", "acceptedAnswer": {"@type": "Answer", "text": "1평은 약 3.3058㎡예요. 정확히는 400/121㎡이고, 반대로 1㎡는 약 0.3025평이에요. 그래서 제곱미터에 0.3025를 곱하면 평, 평에 3.3058을 곱하면 제곱미터가 나와요."}}, {"@type": "Question", "name": "84㎡ 아파트는 몇 평인가요?", "acceptedAnswer": {"@type": "Answer", "text": "전용면적 84㎡는 약 25.4평이에요. 흔히 34평형이라고 부르는 건 계단, 복도 같은 주거 공용면적까지 더한 공급면적(약 110~115㎡) 기준이라서 그래요."}}, {"@type": "Question", "name": "59㎡는 몇 평인가요?", "acceptedAnswer": {"@type": "Answer", "text": "전용면적 59㎡는 약 17.8평이에요. 공급면적으로는 보통 79~85㎡ 정도라 24평형, 25평형이라고 불러요."}}, {"@type": "Question", "name": "전용면적과 공급면적은 뭐가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "전용면적은 현관문 안쪽, 우리 집만 쓰는 공간이에요. 공급면적은 전용면적에 계단, 복도, 엘리베이터 같은 주거 공용면적을 더한 값이에요. 발코니 확장 면적인 서비스면적은 둘 다에 들어가지 않아요."}}, {"@type": "Question", "name": "왜 공식 서류에는 평을 안 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "2007년부터 계량법에 따라 부동산 광고와 공식 거래에서는 제곱미터만 써야 해요. 다만 생활에서는 아직 평이 익숙해서 둘을 함께 보는 경우가 많아요."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const PM=400/121,RATE=.76;let K=S.store.get('py_k','ex'),src='p';
+  const n=el=>{const v=parseFloat(String(el.value).replace(/[^\d.]/g,''));return isFinite(v)?v:0};
+  const f=(x,d=2)=>x.toLocaleString('ko-KR',{maximumFractionDigits:d});
+  const sp=S.store.get('py_p',null),sm=S.store.get('py_m',null);
+  if(sp!==null&&S.store.get('py_src','p')==='p')$('p').value=sp;else if(sm!==null){$('m').value=sm;src='m'}
+  function calc(){
+    S.seg('kSeg','k',K);
+    let P,M;
+    if(src==='p'){P=n($('p'));M=P*PM;$('m').value=P?+M.toFixed(2):''}else{M=n($('m'));P=M/PM;$('p').value=M?+P.toFixed(2):''}
+    S.store.set('py_src',src);S.store.set('py_p',$('p').value);S.store.set('py_m',$('m').value);S.store.set('py_k',K);
+    const v=$('rV');
+    if(src==='p'){$('rK').textContent=`${f(P)}평은`;v.innerHTML=f(M)+'<small>㎡</small>'}else{$('rK').textContent=`${f(M)}㎡는`;v.innerHTML=f(P)+'<small>평</small>'}
+    S.bump(v);
+    const L=[['평',f(P)+'평'],['제곱미터',f(M)+'㎡'],['평방피트',f(M*10.7639,0)+'ft²']];
+    if(K==='ex'){const sup=M/RATE;L.push(['공급면적 추정 (전용률 76%)',`${f(sup,1)}㎡ (${f(sup/PM,1)}평형)`])}
+    else{const ex=M*RATE;L.push(['전용면적 추정 (전용률 76%)',`${f(ex,1)}㎡ (${f(ex/PM,1)}평)`])}
+    $('rLines').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    $('rNote').textContent=K==='ex'?'아파트 평형은 보통 공급면적 기준이라 전용 평수보다 크게 불러요. 추정값은 단지마다 달라요.':'공급면적에서 전용면적을 거꾸로 추정했어요. 실제 전용률은 분양 공고문에서 확인하세요.';
+  }
+  $('p').addEventListener('input',()=>{src='p';calc()});
+  $('m').addEventListener('input',()=>{src='m';calc()});
+  $('sw').onclick=()=>{$('p').value='';$('m').value='';src='p';calc();$('p').focus()};
+  $('kSeg').onclick=e=>{const b=e.target.closest('button');if(b){K=b.dataset.k;calc()}};
+  const pick=m=>{$('m').value=m;src='m';K='ex';calc();$('m').scrollIntoView({block:'center',behavior:'smooth'})};
+  $('quick').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.m)};
+  $('ptbl').onclick=e=>{const tr=e.target.closest('tr[data-m]');if(tr)pick(tr.dataset.m)};
+  calc();
+});
+</script>
+<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../about/">사이트 소개</a> <a href="../privacy/">개인정보처리방침</a> <a href="../contact/">문의하기</a></nav><span>떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

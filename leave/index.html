@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연차 계산기 | 입사일로 연차 개수, 1년 미만 월차, 연차수당까지</title>
+<meta name="description" content="입사일만 넣으면 올해 연차가 며칠인지, 1년 미만 월차는 몇 개인지, 다음 연차는 언제 며칠 생기는지 계산해요. 입사일 기준과 회계연도 기준, 연차수당까지 근로기준법대로.">
+<meta property="og:title" content="연차 계산기 | 입사일로 연차 개수, 1년 미만 월차, 연차수당까지">
+<meta property="og:description" content="입사일만 넣으면 올해 연차가 며칠인지, 1년 미만 월차는 몇 개인지, 다음 연차는 언제 며칠 생기는지 계산해요. 입사일 기준과 회계연도 기준, 연차수당까지 근로기준법대로.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/leave/">
+<meta property="og:site_name" content="떡도구">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://tteokdogu.com/leave/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.ytbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.ytbl th,.ytbl td{padding:9px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.ytbl th:first-child,.ytbl td:first-child{text-align:left}.ytbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.ytbl td{font-family:'IBM Plex Mono',monospace}.ytbl td.t{font-family:inherit}.ytbl tr.now td{background:var(--acc-soft)}.tblwrap{overflow-x:auto;max-height:520px;overflow-y:auto;border-radius:14px;background:var(--surface);padding:0 8px}.tblwrap thead th{position:sticky;top:0;background:var(--surface)}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>떡도구</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller">셀러 도구</a><a href="../#life" aria-current=page>생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>연차 계산기</h1>
+    <p class="lead">입사일을 넣으면 지금 연차가 며칠인지, 다음 연차는 언제 생기는지 알려 드려요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="two">
+      <div class="field"><label for="s">입사일</label><input class="txt" type="date" id="s" value="2024-03-04"></div>
+      <div class="field"><label for="t">기준일 (보통 오늘)</label><input class="txt" type="date" id="t"></div>
+    </div>
+    <div class="field">
+      <label>회사 연차 기준</label>
+      <div class="seg" id="mSeg"><button type="button" data-m="hire" aria-pressed="true">입사일 기준</button><button type="button" data-m="fy" aria-pressed="false">회계연도 (1월 1일)</button></div>
+    </div>
+    <div class="field"><label for="w">월 통상임금 (연차수당 계산용, 선택)</label><div class="inp"><input id="w" inputmode="numeric" value="3000000"><span class="u">원</span></div></div>
+    <p class="warn" id="err" hidden></p>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">지금 쓸 수 있는 연차</span><span class="v" id="rV">0<small>일</small></span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint" id="rNote"></p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2 id="tblTitle">연도별 연차 일수</h2>
+    <p id="tblLead">입사일 기준으로 언제 며칠이 생기는지 정리했어요. 지금 해당하는 줄을 표시했어요.</p>
+    <div class="tblwrap"><table class="ytbl" id="ytbl"><thead><tr><th>구분</th><th>생기는 날</th><th>연차</th></tr></thead><tbody></tbody></table></div>
+
+    <h2>연차는 이렇게 생겨요</h2>
+    <p>근로기준법 제60조에 따라 상시 5인 이상 사업장에서 일하는 근로자는 아래처럼 연차 유급휴가를 받아요.</p>
+    <div class="formula">1년 미만: 한 달 개근할 때마다 1일 (최대 11일)
+1년 이상, 80% 이상 출근: 15일
+3년 이상: 2년마다 1일 추가 (최대 25일)
+연차 = 15 + (근속 연수 - 1) ÷ 2 의 몫</div>
+    <p>1년 미만 월차는 입사일로부터 1년 안에 써야 해요. 1년이 되는 날 생기는 15일은 그날부터 1년 동안 쓸 수 있어요. 1년 계약직은 1년을 채우고 다음 날까지 근로관계가 이어져야 15일이 생겨요.</p>
+
+    <h2>입사일 기준과 회계연도 기준</h2>
+    <p><b>입사일 기준</b>은 사람마다 입사한 날짜에 연차가 생기는 방식으로, 법에 정해진 원래 방식이에요.</p>
+    <p><b>회계연도 기준</b>은 관리가 편하도록 모든 직원의 연차를 1월 1일에 주는 방식이에요. 입사한 해에는 월차를 받고, 다음 해 1월 1일에 입사한 해 근무 일수만큼 15일을 비례해서 받아요. 예를 들어 7월 1일에 입사했다면 다음 해 1월 1일에 15 × 184 ÷ 365 = 약 7.6일이 생겨요. 그다음 해부터는 15일에서 시작해요.</p>
+    <p>회계연도 기준으로 받은 연차가 퇴사 시점에 입사일 기준으로 계산한 것보다 적으면, 회사는 모자란 만큼 수당으로 정산해 줘야 해요.</p>
+
+    <h2>연차수당</h2>
+    <p>쓰지 못한 연차는 1일 통상임금만큼 수당으로 받을 수 있어요. 하루 8시간, 주 40시간 근무라면 월 통상임금 ÷ 209 × 8이 1일 통상임금이에요. 회사가 법에 정해진 연차 사용 촉진 절차를 밟았는데도 쓰지 않았다면 수당이 없을 수 있어요.</p>
+    <p>이 계산기는 결근 없이 출근율 80% 이상인 경우를 기준으로 해요. 육아휴직, 산재 휴업 기간은 출근한 것으로 봐요. 2026년 12월 기준으로 작성한 참고용 계산이에요. 회사 취업규칙이 법보다 유리하면 그 기준을 따라요.</p>
+    <div class="more"><a href="../salary/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연봉 실수령액 계산기</a><a href="../insurance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>4대보험 계산기</a><a href="../age/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>만나이 계산기</a><a href="../percent/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퍼센트 계산기</a><a href="../loan/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>대출 이자 계산기</a><a href="../wage/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>시급, 주휴수당 계산기</a><a href="../severance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퇴직금 계산기</a><a href="../interest/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>예금, 적금 이자 계산기</a><a href="../count/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>글자수 세기</a><a href="../dday/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>D-day 계산기</a><a href="../pyeong/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>평수 계산기</a><a href="../bmi/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>BMI 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>입사 1년이 안 됐는데 연차가 있나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>네. 1년 미만이면 한 달을 개근할 때마다 연차가 1일씩 생겨서 첫해에 최대 11일까지 받아요. 이 연차는 입사일로부터 1년 안에 써야 하고, 못 쓰면 수당으로 받을 수 있어요.</p></details><details><summary>1년이 지나면 연차는 며칠인가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>1년 동안 80% 이상 출근했다면 15일이 생겨요. 그래서 입사 첫해 월차 11일과 1년 되는 날 생기는 15일을 합쳐 2년 동안 최대 26일을 쓸 수 있어요.</p></details><details><summary>연차는 매년 늘어나나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>3년 이상 일하면 2년마다 1일씩 늘어요. 3년차 16일, 5년차 17일처럼 늘어나고 21년차에 최대 25일이 돼요.</p></details><details><summary>회계연도 기준은 뭐가 다른가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>회사가 모든 직원의 연차를 1월 1일에 한꺼번에 주는 방식이에요. 입사한 해의 근무 일수만큼 다음 해 1월 1일에 비례해서 주고, 그다음 해부터는 15일에서 시작해요. 퇴사할 때 입사일 기준보다 적게 받았다면 그만큼 정산해 줘야 해요.</p></details><details><summary>연차수당은 어떻게 계산하나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>쓰지 못하고 남은 연차 일수에 1일 통상임금을 곱해요. 하루 8시간 근무라면 월 통상임금을 209로 나눈 시급에 8을 곱한 값이 1일 통상임금이에요. 회사가 연차 사용 촉진을 제대로 했다면 수당이 없을 수도 있어요.</p></details><details><summary>5인 미만 사업장도 연차가 있나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>상시 근로자 5인 미만 사업장은 근로기준법의 연차 규정이 적용되지 않아서 법으로 정해진 연차가 없어요. 회사 규칙이나 근로계약서에 따로 정했다면 그대로 따라요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "입사 1년이 안 됐는데 연차가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 1년 미만이면 한 달을 개근할 때마다 연차가 1일씩 생겨서 첫해에 최대 11일까지 받아요. 이 연차는 입사일로부터 1년 안에 써야 하고, 못 쓰면 수당으로 받을 수 있어요."}}, {"@type": "Question", "name": "1년이 지나면 연차는 며칠인가요?", "acceptedAnswer": {"@type": "Answer", "text": "1년 동안 80% 이상 출근했다면 15일이 생겨요. 그래서 입사 첫해 월차 11일과 1년 되는 날 생기는 15일을 합쳐 2년 동안 최대 26일을 쓸 수 있어요."}}, {"@type": "Question", "name": "연차는 매년 늘어나나요?", "acceptedAnswer": {"@type": "Answer", "text": "3년 이상 일하면 2년마다 1일씩 늘어요. 3년차 16일, 5년차 17일처럼 늘어나고 21년차에 최대 25일이 돼요."}}, {"@type": "Question", "name": "회계연도 기준은 뭐가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "회사가 모든 직원의 연차를 1월 1일에 한꺼번에 주는 방식이에요. 입사한 해의 근무 일수만큼 다음 해 1월 1일에 비례해서 주고, 그다음 해부터는 15일에서 시작해요. 퇴사할 때 입사일 기준보다 적게 받았다면 그만큼 정산해 줘야 해요."}}, {"@type": "Question", "name": "연차수당은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "쓰지 못하고 남은 연차 일수에 1일 통상임금을 곱해요. 하루 8시간 근무라면 월 통상임금을 209로 나눈 시급에 8을 곱한 값이 1일 통상임금이에요. 회사가 연차 사용 촉진을 제대로 했다면 수당이 없을 수도 있어요."}}, {"@type": "Question", "name": "5인 미만 사업장도 연차가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "상시 근로자 5인 미만 사업장은 근로기준법의 연차 규정이 적용되지 않아서 법으로 정해진 연차가 없어요. 회사 규칙이나 근로계약서에 따로 정했다면 그대로 따라요."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const iso=d=>`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
+  const now=new Date();$('t').value=iso(new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())));
+  let M=S.store.get('lv_m','hire');
+  const ss=S.store.get('lv_s',null);if(ss)$('s').value=ss;const sw=S.store.get('lv_w',null);if(sw!==null)$('w').value=sw;
+  const DAY=864e5,parse=v=>{const [y,m,d]=v.split('-').map(Number);return Date.UTC(y,m-1,d)};
+  const addM=(t,k)=>{const d=new Date(t),y=d.getUTCFullYear(),m=d.getUTCMonth()+k,day=d.getUTCDate(),last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return Date.UTC(y,m,Math.min(day,last))};
+  const addY=(t,k)=>addM(t,12*k);
+  const days=n=>Math.min(25,15+Math.floor((n-1)/2));
+  const fd=t=>{const d=new Date(t);return `${d.getUTCFullYear()}. ${d.getUTCMonth()+1}. ${d.getUTCDate()}.`};
+  const f1=x=>x.toLocaleString('ko-KR',{maximumFractionDigits:1});
+  function calc(){
+    S.seg('mSeg','m',M);S.store.set('lv_m',M);S.store.set('lv_s',$('s').value);S.store.set('lv_w',$('w').value);
+    const err=$('err');if(!$('s').value||!$('t').value){err.hidden=false;err.textContent='입사일과 기준일을 넣어 주세요.';return}
+    const s=parse($('s').value),t=parse($('t').value);if(t<s){err.hidden=false;err.textContent='기준일이 입사일보다 늦어야 해요.';return}err.hidden=true;
+    const W=S.num($('w')),daily=W/209*8;
+    let yrs=0;while(addY(s,yrs+1)<=t)yrs++;
+    let mo=0;while(mo<11&&addM(s,mo+1)<=t)mo++;
+    const span=yrs?`${yrs}년 ${Math.round((t-addY(s,yrs))/DAY)}일`:`${Math.round((t-s)/DAY)}일`;
+    const rows=[];let have=0,label='',next=null,nowIdx=-1;
+    if(M==='hire'){
+      rows.push(['1년 미만 (월차)',`${fd(addM(s,1))}부터 매달`,'최대 11일']);
+      for(let n=1;n<=21;n++)rows.push([`${n}년 근속`,fd(addY(s,n)),days(n)+'일']);
+      if(yrs<1){have=mo;label='지금까지 생긴 월차';nowIdx=0;next=mo<11?[addM(s,mo+1),1]:[addY(s,1),15]}
+      else{have=days(yrs);label=`${yrs}년 근속 연차`;nowIdx=Math.min(yrs,21);next=[addY(s,yrs+1),days(yrs+1)]}
+    }else{
+      const y0=new Date(s).getUTCFullYear(),ty=new Date(t).getUTCFullYear();
+      const first=Math.round((Date.UTC(y0+1,0,1)-s)/DAY),ydays=Math.round((Date.UTC(y0+1,0,1)-Date.UTC(y0,0,1))/DAY),prop=15*first/ydays;
+      rows.push([`${y0}년 입사 해 (월차)`,`${fd(addM(s,1))}부터 매달`,'최대 11일']);
+      rows.push([`${y0+1}년 (비례 연차)`,fd(Date.UTC(y0+1,0,1)),f1(prop)+'일']);
+      for(let k=2;k<=22;k++)rows.push([`${y0+k}년`,fd(Date.UTC(y0+k,0,1)),days(k-1)+'일']);
+      const k=ty-y0;
+      if(k===0){have=mo;label='지금까지 생긴 월차';nowIdx=0;next=[Date.UTC(y0+1,0,1),prop]}
+      else if(k===1){have=prop+(yrs<1?mo:0);label=yrs<1?'비례 연차 + 아직 남은 월차':`${ty}년 비례 연차`;nowIdx=1;next=[Date.UTC(y0+2,0,1),15]}
+      else{have=days(k-1);label=`${ty}년 연차`;nowIdx=Math.min(k,22);next=[Date.UTC(ty+1,0,1),days(k)]}
+    }
+    $('rK').textContent=label;const v=$('rV');v.innerHTML=f1(have)+'<small>일</small>';S.bump(v);
+    const L=[['근속 기간',span],['기준',M==='hire'?'입사일 기준':'회계연도 기준']];
+    if(yrs<1)L.push(['1년 미만 월차',`${mo}일 / 최대 11일`]);
+    if(next)L.push(['다음 연차',`${fd(next[0])}에 ${f1(next[1])}일`]);
+    if(W>0){L.push(['연차 1일 수당',S.won(daily)+'원']);L.push([`${f1(have)}일 모두 못 쓰면`,S.won(daily*have)+'원'])}
+    $('rLines').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    $('rNote').textContent=yrs<1?(M==='hire'?'1년 미만 월차는 입사일로부터 1년 안에 써야 해요. 1년이 되는 날 15일이 따로 생겨요.':'1년 미만 월차는 입사일로부터 1년 안에 써야 해요. 다음 해 1월 1일에 근무 일수만큼 비례 연차가 생겨요.'):'출근율 80% 이상, 상시 5인 이상 사업장 기준이에요. 회사 규정이 더 유리하면 그 기준을 따라요.';
+    $('tblTitle').textContent=M==='hire'?'연도별 연차 일수':'회계연도 기준 연도별 연차';
+    $('tblLead').textContent=M==='hire'?'입사일 기준으로 언제 며칠이 생기는지 정리했어요. 지금 해당하는 줄을 표시했어요.':'매년 1월 1일에 생기는 연차예요. 입사 다음 해는 입사한 해 근무 일수만큼 비례해서 받아요.';
+    $('ytbl').tBodies[0].innerHTML=rows.map((r,i)=>`<tr${i===nowIdx?' class="now"':''}><td class="t">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  }
+  for(const id of['s','t'])$(id).addEventListener('change',calc);
+  S.money($('w'),calc);
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.m;calc()}};
+  calc();
+});
+</script>
+<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../about/">사이트 소개</a> <a href="../privacy/">개인정보처리방침</a> <a href="../contact/">문의하기</a></nav><span>떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
