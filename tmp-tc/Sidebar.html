@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { font: 13px/1.45 "Google Sans", Roboto, Arial, sans-serif; color: #1f2937; margin: 0; padding: 12px; }
+  h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #6b7280; margin: 14px 0 6px; font-weight: 600; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid #e5e7eb; margin: -4px -12px 10px; padding: 0 12px; }
+  .tab { border: 0; background: none; padding: 8px 10px; cursor: pointer; font: inherit; color: #6b7280; border-bottom: 2px solid transparent; }
+  .tab.on { color: #111827; border-bottom-color: #1a73e8; font-weight: 600; }
+  .pane { display: none; } .pane.on { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .sw { position: relative; border: 2px solid transparent; border-radius: 6px; padding: 3px; cursor: pointer; background: #fff; }
+  .sw.sel { border-color: #1a73e8; }
+  .sw .mini { border-radius: 3px; overflow: hidden; border: 1px solid #e5e7eb; }
+  .sw .mini div { height: 7px; }
+  .sw .nm { font-size: 11px; text-align: center; margin-top: 2px; color: #374151; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sw .lock { position: absolute; top: 2px; right: 3px; font-size: 9px; background: #111827; color: #fff; border-radius: 3px; padding: 0 3px; }
+  label.ck { display: flex; align-items: center; gap: 6px; margin: 4px 0; cursor: pointer; }
+  select, input[type=text] { width: 100%; padding: 6px; border: 1px solid #d1d5db; border-radius: 4px; font: inherit; }
+  .row { display: flex; gap: 6px; margin-top: 10px; }
+  button.b { flex: 1; padding: 8px; border-radius: 4px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font: inherit; }
+  button.p { background: #1a73e8; border-color: #1a73e8; color: #fff; font-weight: 600; }
+  button.b:disabled { opacity: .5; cursor: default; }
+  #status { margin-top: 10px; min-height: 18px; font-size: 12px; color: #374151; }
+  #status.err { color: #b91c1c; }
+  .cols { max-height: 160px; overflow: auto; border: 1px solid #e5e7eb; border-radius: 4px; padding: 4px 8px; }
+  .muted { color: #6b7280; font-size: 12px; }
+  .colors { display: grid; grid-template-columns: 1fr 44px; gap: 4px 8px; align-items: center; }
+  .colors input[type=color] { width: 44px; height: 26px; padding: 0; border: 1px solid #d1d5db; border-radius: 4px; }
+  .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; margin-top: 8px; }
+  .badge { display: inline-block; background: #dcfce7; color: #166534; border-radius: 4px; padding: 1px 6px; font-size: 11px; font-weight: 600; }
+  ul.feat { padding-left: 18px; margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="tabs">
+  <button class="tab on" data-p="style" data-t="tabStyle"></button>
+  <button class="tab" data-p="dup" data-t="tabDup"></button>
+  <button class="tab" data-p="pro" data-t="tabPro"></button>
+</div>
+
+<div class="pane on" id="p-style">
+  <div class="muted" data-t="styleHint"></div>
+  <h3 data-t="styles"></h3>
+  <div class="grid" id="grid"></div>
+  <div id="customWrap"></div>
+  <h3 data-t="options"></h3>
+  <label class="ck"><input type="checkbox" id="oHeader" checked><span data-t="oHeader"></span></label>
+  <label class="ck"><input type="checkbox" id="oBanded" checked><span data-t="oBanded"></span></label>
+  <label class="ck"><input type="checkbox" id="oFreeze" checked><span data-t="oFreeze"></span></label>
+  <label class="ck"><input type="checkbox" id="oAutofit" checked><span data-t="oAutofit"></span></label>
+  <label class="ck"><input type="checkbox" id="oAlign" checked><span data-t="oAlign"></span></label>
+  <label class="ck"><input type="checkbox" id="oFilter"><span data-t="oFilter"></span></label>
+  <div style="margin-top:6px"><span data-t="oBorders"></span>
+    <select id="oBorders">
+      <option value="horizontal" data-t="bH"></option>
+      <option value="all" data-t="bA"></option>
+      <option value="outer" data-t="bO"></option>
+      <option value="none" data-t="bN"></option>
+    </select>
+  </div>
+  <div class="row">
+    <button class="b p" id="apply" data-t="apply"></button>
+    <button class="b" id="remove" data-t="remove"></button>
+  </div>
+  <details style="margin-top:12px">
+    <summary data-t="customTitle" style="cursor:pointer"></summary>
+    <div class="card">
+      <div class="colors">
+        <span data-t="cHeader"></span><input type="color" id="cHeader" value="#0f766e">
+        <span data-t="cHeaderText"></span><input type="color" id="cHeaderText" value="#ffffff">
+        <span data-t="cBand1"></span><input type="color" id="cBand1" value="#ffffff">
+        <span data-t="cBand2"></span><input type="color" id="cBand2" value="#f0fdfa">
+        <span data-t="cBorder"></span><input type="color" id="cBorder" value="#99f6e4">
+      </div>
+      <input type="text" id="cName" style="margin-top:6px" maxlength="40">
+      <div class="row"><button class="b" id="saveCustom" data-t="saveCustom"></button></div>
+    </div>
+  </details>
+</div>
+
+<div class="pane" id="p-dup">
+  <div class="muted" data-t="dupHint"></div>
+  <div class="row"><button class="b" id="loadCols" data-t="loadCols"></button></div>
+  <div id="colInfo" class="muted" style="margin-top:6px"></div>
+  <div class="cols" id="cols" style="display:none"></div>
+  <label class="ck"><input type="checkbox" id="dHeader" checked><span data-t="dHeader"></span></label>
+  <label class="ck"><input type="checkbox" id="dCase" checked><span data-t="dCase"></span></label>
+  <label class="ck"><input type="checkbox" id="dTrim" checked><span data-t="dTrim"></span></label>
+  <label class="ck"><input type="checkbox" id="dLater"><span data-t="dLater"></span></label>
+  <div class="row">
+    <button class="b p" id="hl" data-t="highlight"></button>
+    <button class="b" id="clr" data-t="clear"></button>
+  </div>
+  <div class="row"><button class="b" id="rm" data-t="removeDup"></button></div>
+  <div class="row"><button class="b" id="mv" data-t="moveDup"></button></div>
+  <div class="muted" style="margin-top:6px" data-t="undoHint"></div>
+</div>
+
+<div class="pane" id="p-pro">
+  <div id="proState"></div>
+  <div class="card">
+    <b data-t="proTitle"></b>
+    <ul class="feat">
+      <li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li><li data-t="f4"></li>
+    </ul>
+    <div class="row"><button class="b p" id="buy"></button></div>
+  </div>
+  <h3 data-t="haveKey"></h3>
+  <input type="text" id="key" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX">
+  <div class="row"><button class="b" id="activate" data-t="activate"></button></div>
+</div>
+
+<div id="status"></div>
+
+<script>
+var BOOT = <?!= boot ?>;
+var I18N = {
+  en: {
+    tabStyle: 'Style', tabDup: 'Duplicates', tabPro: 'Pro',
+    styleHint: 'Select your table (or click one cell inside it), pick a style, then Apply. Stripes stay right when you sort or add rows.',
+    styles: 'Styles', options: 'Options', oHeader: 'First row is a header', oBanded: 'Striped rows', oFreeze: 'Freeze header row',
+    oAutofit: 'Fit column widths', oAlign: 'Right-align number columns', oFilter: 'Add filter buttons', oBorders: 'Borders',
+    bH: 'Horizontal lines', bA: 'All borders', bO: 'Outside only', bN: 'No borders',
+    apply: 'Apply style', remove: 'Remove style', customTitle: 'Make your own style (Pro)',
+    cHeader: 'Header', cHeaderText: 'Header text', cBand1: 'Row', cBand2: 'Alternate row', cBorder: 'Border',
+    saveCustom: 'Save style', customName: 'Style name', myStyles: 'My styles',
+    dupHint: 'Select your table, choose the columns to compare, then highlight or remove duplicate rows.',
+    loadCols: 'Use current selection', dHeader: 'First row is a header', dCase: 'Ignore upper/lower case', dTrim: 'Ignore extra spaces',
+    dLater: 'Only mark 2nd and later copies', highlight: 'Highlight', clear: 'Clear highlight',
+    removeDup: 'Remove duplicates (keep first)', moveDup: 'Move duplicates to a new tab (Pro)',
+    undoHint: 'Changed your mind? Press Ctrl+Z (Cmd+Z on Mac).',
+    proTitle: 'Tablecraft Pro, one-time payment', f1: '16 more styles (24 in total)', f2: 'Save your own brand colors as styles',
+    f3: 'Remove duplicates in tables over 1,000 rows', f4: 'Move duplicates to a new tab instead of deleting',
+    buy: 'Get Pro for ', haveKey: 'Already bought? Enter your license key', activate: 'Activate',
+    proOn: 'Pro is active. Thank you!', working: 'Working...', done: 'Done', styled: 'Styled ',
+    found: ' duplicate rows highlighted', none: 'No duplicates found', removed: ' duplicate rows removed', moved: ' rows moved and removed',
+    cols: 'Compare these columns (none checked = all):', rowsIn: ' rows in ',
+    e_no_selection: 'Select a table first.', e_no_data: 'No data rows to check.', e_pro_needed: 'This is a Pro feature. See the Pro tab.',
+    e_pro_rows: 'Free version handles up to 1,000 rows. Pro removes the limit.', e_bad_style: 'That style is not valid.',
+    e_invalid: 'That key was not accepted. Check it and try again.', e_network: 'Could not reach the license server. Try again.',
+    e_overlap: 'Part of this range already has alternating colors from another range. Select the whole table and try again.'
+  },
+  ko: {
+    tabStyle: '표 꾸미기', tabDup: '중복 찾기', tabPro: 'Pro',
+    styleHint: '표를 선택하거나 표 안의 칸 하나를 누른 뒤 스타일을 고르고 적용하세요. 정렬하거나 행을 추가해도 줄무늬가 유지돼요.',
+    styles: '스타일', options: '옵션', oHeader: '첫 행은 제목 행', oBanded: '줄무늬', oFreeze: '제목 행 고정',
+    oAutofit: '열 너비 맞추기', oAlign: '숫자 열 오른쪽 정렬', oFilter: '필터 버튼 추가', oBorders: '테두리',
+    bH: '가로선', bA: '모든 테두리', bO: '바깥쪽만', bN: '테두리 없음',
+    apply: '스타일 적용', remove: '스타일 지우기', customTitle: '내 스타일 만들기 (Pro)',
+    cHeader: '제목 행', cHeaderText: '제목 글자', cBand1: '행', cBand2: '번갈아 행', cBorder: '테두리',
+    saveCustom: '스타일 저장', customName: '스타일 이름', myStyles: '내 스타일',
+    dupHint: '표를 선택하고 비교할 열을 고른 뒤 중복 행을 표시하거나 지우세요.',
+    loadCols: '지금 선택한 범위 사용', dHeader: '첫 행은 제목 행', dCase: '대소문자 무시', dTrim: '여분의 공백 무시',
+    dLater: '두 번째부터만 표시', highlight: '표시하기', clear: '표시 지우기',
+    removeDup: '중복 지우기 (첫 행은 남김)', moveDup: '중복을 새 탭으로 옮기기 (Pro)',
+    undoHint: '되돌리려면 Ctrl+Z (맥은 Cmd+Z)를 누르세요.',
+    proTitle: 'Tablecraft Pro, 한 번 결제', f1: '스타일 16개 추가 (총 24개)', f2: '우리 회사 색으로 내 스타일 저장',
+    f3: '1,000행이 넘는 표도 중복 지우기', f4: '중복을 지우지 않고 새 탭으로 옮기기',
+    buy: 'Pro 구매 ', haveKey: '이미 구매했나요? 라이선스 키 입력', activate: '활성화',
+    proOn: 'Pro가 활성화됐어요. 고마워요!', working: '처리 중...', done: '완료', styled: '적용함: ',
+    found: '개 중복 행을 표시했어요', none: '중복이 없어요', removed: '개 중복 행을 지웠어요', moved: '개 행을 옮기고 지웠어요',
+    cols: '비교할 열 (아무것도 안 고르면 전체):', rowsIn: '행, 범위 ',
+    e_no_selection: '먼저 표를 선택하세요.', e_no_data: '검사할 데이터 행이 없어요.', e_pro_needed: 'Pro 기능이에요. Pro 탭을 보세요.',
+    e_pro_rows: '무료 버전은 1,000행까지예요. Pro는 제한이 없어요.', e_bad_style: '스타일 값이 올바르지 않아요.',
+    e_invalid: '키가 확인되지 않았어요. 다시 확인해 주세요.', e_network: '라이선스 서버에 연결하지 못했어요. 다시 시도해 주세요.',
+    e_overlap: '이 범위 일부에 다른 범위의 줄무늬가 있어요. 표 전체를 선택하고 다시 해 주세요.'
+  }
+};
+var L = I18N[BOOT.locale] || I18N.en;
+function t(k) { return L[k] || I18N.en[k] || k; }
+document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
+document.getElementById('cName').placeholder = t('customName');
+
+var selected = { styleId: 'clean' };
+var colsLoaded = null;
+
+function $(id) { return document.getElementById(id); }
+function status(msg, err) { var s = $('status'); s.textContent = msg || ''; s.className = err ? 'err' : ''; }
+function errMsg(e) {
+  var m = String(e && e.message || e);
+  var codes = ['no_selection', 'no_data', 'pro_needed', 'pro_rows', 'bad_style', 'invalid', 'network'];
+  for (var i = 0; i < codes.length; i++) if (m.indexOf(codes[i]) >= 0) return t('e_' + codes[i]);
+  if (/banding|alternating/i.test(m)) return t('e_overlap');
+  return m;
+}
+function busy(on) { document.querySelectorAll('button.b').forEach(function (b) { b.disabled = on; }); if (on) status(t('working')); }
+function call(fn, arg, ok) {
+  busy(true);
+  google.script.run.withSuccessHandler(function (r) { busy(false); ok(r); })
+    .withFailureHandler(function (e) { busy(false); status(errMsg(e), true); })[fn](arg);
+}
+
+document.querySelectorAll('.tab').forEach(function (b) {
+  b.onclick = function () {
+    document.querySelectorAll('.tab').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + b.dataset.p); });
+    status('');
+  };
+});
+
+function swatch(st, locked, onPick, isSel) {
+  var d = document.createElement('div');
+  d.className = 'sw' + (isSel ? ' sel' : '');
+  d.title = st.name;
+  d.innerHTML = '<div class="mini"><div style="background:' + st.header + '"></div><div style="background:' + st.band1 + '"></div>' +
+    '<div style="background:' + st.band2 + '"></div><div style="background:' + st.band1 + '"></div></div><div class="nm"></div>' +
+    (locked ? '<span class="lock">PRO</span>' : '');
+  d.querySelector('.nm').textContent = st.name;
+  d.onclick = onPick;
+  return d;
+}
+
+function render() {
+  var g = $('grid'); g.innerHTML = '';
+  BOOT.presets.forEach(function (st, i) {
+    var locked = i >= BOOT.freePresets && !BOOT.pro;
+    g.appendChild(swatch(st, locked, function () {
+      if (locked) { status(t('e_pro_needed'), true); return; }
+      selected = { styleId: st.id }; render(); status('');
+    }, !selected.custom && selected.styleId === st.id));
+  });
+  var cw = $('customWrap'); cw.innerHTML = '';
+  if (BOOT.customStyles && BOOT.customStyles.length) {
+    var h = document.createElement('h3'); h.textContent = t('myStyles'); cw.appendChild(h);
+    var g2 = document.createElement('div'); g2.className = 'grid'; cw.appendChild(g2);
+    BOOT.customStyles.forEach(function (st) {
+      g2.appendChild(swatch(st, !BOOT.pro, function () {
+        if (!BOOT.pro) { status(t('e_pro_needed'), true); return; }
+        selected = { custom: st }; render(); status('');
+      }, selected.custom && selected.custom.name === st.name));
+    });
+  }
+  $('buy').textContent = t('buy') + BOOT.price;
+  $('proState').innerHTML = BOOT.pro ? '<span class="badge">PRO</span> ' + t('proOn') : '';
+}
+render();
+
+$('apply').onclick = function () {
+  var o = {
+    styleId: selected.styleId, custom: selected.custom || null,
+    header: $('oHeader').checked, banded: $('oBanded').checked, freeze: $('oFreeze').checked,
+    autofit: $('oAutofit').checked, alignNumbers: $('oAlign').checked, filter: $('oFilter').checked,
+    borders: $('oBorders').value
+  };
+  call('applyStyle', o, function (r) { status(t('styled') + r.a1); });
+};
+$('remove').onclick = function () { call('removeStyle', null, function () { status(t('done')); }); };
+$('saveCustom').onclick = function () {
+  if (!BOOT.pro) { status(t('e_pro_needed'), true); return; }
+  var s = { name: $('cName').value || 'My style', header: $('cHeader').value, headerText: $('cHeaderText').value,
+    band1: $('cBand1').value, band2: $('cBand2').value, border: $('cBorder').value };
+  call('saveCustomStyle', s, function (list) { BOOT.customStyles = list; selected = { custom: list[0] }; render(); status(t('done')); });
+};
+
+$('loadCols').onclick = function () {
+  call('getColumns', null, function (r) {
+    colsLoaded = r;
+    $('colInfo').textContent = r.rows + t('rowsIn') + r.a1 + '. ' + t('cols');
+    var box = $('cols'); box.innerHTML = ''; box.style.display = 'block';
+    r.columns.forEach(function (c) {
+      var l = document.createElement('label'); l.className = 'ck';
+      l.innerHTML = '<input type="checkbox" value="' + c.index + '"><span></span>';
+      l.querySelector('span').textContent = c.label;
+      box.appendChild(l);
+    });
+    status('');
+  });
+};
+function dupOpts() {
+  var cols = [];
+  document.querySelectorAll('#cols input:checked').forEach(function (c) { cols.push(Number(c.value)); });
+  return { cols: cols, header: $('dHeader').checked, ignoreCase: $('dCase').checked, trim: $('dTrim').checked,
+    mode: $('dLater').checked ? 'later' : 'all' };
+}
+$('hl').onclick = function () { call('highlightDuplicates', dupOpts(), function (r) { status(r.count ? r.count + t('found') : t('none')); }); };
+$('clr').onclick = function () { call('clearHighlight', null, function () { status(t('done')); }); };
+$('rm').onclick = function () { call('removeDuplicates', dupOpts(), function (r) { status(r.count ? r.count + t('removed') : t('none')); }); };
+$('mv').onclick = function () {
+  if (!BOOT.pro) { status(t('e_pro_needed'), true); return; }
+  var o = dupOpts(); o.moveToSheet = true;
+  call('removeDuplicates', o, function (r) { status(r.count ? r.count + t('moved') : t('none')); });
+};
+
+$('buy').onclick = function () { window.open(BOOT.buyUrl, '_blank'); };
+$('activate').onclick = function () {
+  call('activateLicense', $('key').value, function (r) {
+    if (r.ok) { BOOT.pro = true; render(); status(t('proOn')); }
+    else status(t('e_' + (r.error || 'invalid')), true);
+  });
+};
+</script>
+</body>
+</html>
