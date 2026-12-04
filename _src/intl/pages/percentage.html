@@ -1,0 +1,31 @@
+<!--CSS
+.pc{padding-top:clamp(16px,3vw,36px);padding-bottom:64px;display:grid;gap:18px}.pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}.card{background:var(--surface);border-radius:14px;padding:22px;display:grid;gap:14px;align-content:start;box-shadow:0 10px 30px var(--shadow)}.card h2{font-size:17px;letter-spacing:-.01em}.sent{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--mute)}.sent span:empty{display:none}.sent input{width:96px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);font:500 16px 'IBM Plex Mono',monospace;text-align:right}.sent input:focus{border-color:var(--acc);outline:none}.ans{font:600 clamp(28px,3.4vw,38px)/1.1 'IBM Plex Mono',monospace;letter-spacing:-.02em}.ans.neg{color:var(--acc)}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}
+-->
+<main class="wrap pc">
+  <div class="head rise"><h1>{t:h1}</h1><p class="lead">{t:lead}</p></div>
+  <div class="pcs rise" style="--d:1">
+    <div class="card"><h2>{t:q1}</h2><div class="sent"><span>{t:q1a}</span><input id="a1" inputmode="decimal" value="20"><span>{t:q1b}</span><input id="b1" inputmode="decimal" value="150"><span>{t:q1c}</span></div><div class="ans" id="r1" aria-live="polite">0</div></div>
+    <div class="card"><h2>{t:q2}</h2><div class="sent"><input id="a2" inputmode="decimal" value="30"><span>{t:q2a}</span><input id="b2" inputmode="decimal" value="120"><span>{t:q2b}</span></div><div class="ans" id="r2" aria-live="polite">0</div></div>
+    <div class="card"><h2>{t:q3}</h2><div class="sent"><span>{t:q3a}</span><input id="a3" inputmode="decimal" value="80"><span>{t:q3b}</span><input id="b3" inputmode="decimal" value="100"></div><div class="ans" id="r3" aria-live="polite">0</div></div>
+    <div class="card"><h2>{t:q4}</h2><div class="sent"><span>{t:q4a}</span><input id="a4" inputmode="decimal" value="59.99"><span>{t:q4b}</span><input id="b4" inputmode="decimal" value="25"><span>%</span></div><div class="ans" id="r4" aria-live="polite">0</div><p class="hint" id="r4b"></p></div>
+  </div>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>{t:s1}</h2><p>{t:s1p}</p>
+  <div class="formula">{t:formula}</div>
+  <h2>{t:s2}</h2><p>{t:s2p}</p>
+  {MORE}
+</div></section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={T};
+  const g=id=>S.pnum($(id).value),ok=x=>isFinite(x);
+  function calc(){
+    const a1=g('a1'),b1=g('b1');$('r1').textContent=ok(a1*b1)?S.fmt(a1*b1/100,4):'-';
+    const a2=g('a2'),b2=g('b2');$('r2').textContent=ok(a2/b2)&&b2?S.fmt(a2/b2*100,4)+'%':'-';
+    const a3=g('a3'),b3=g('b3'),c=(b3-a3)/Math.abs(a3)*100,r3=$('r3');r3.textContent=ok(c)&&a3?(c>0?'+':'')+S.fmt(c,4)+'%':'-';r3.classList.toggle('neg',c<0);
+    const a4=g('a4'),b4=g('b4'),off=a4*b4/100;$('r4').textContent=ok(off)?S.fmt(a4-off,2):'-';$('r4b').textContent=ok(off)?T.save+' '+S.fmt(off,2):'';
+  }
+  for(const el of document.querySelectorAll('.sent input'))el.addEventListener('input',calc);calc();
+});
+</script>

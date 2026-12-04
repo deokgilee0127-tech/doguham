@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulateur de prêt | Mensualité et tableau d'amortissement</title>
+<meta name="description" content="Simulateur de prêt immobilier et de crédit gratuit. Calculez la mensualité, le coût total des intérêts et un tableau d'amortissement annuel à échéances constantes ou à amortissement constant.">
+<meta property="og:title" content="Simulateur de prêt | Mensualité et tableau d'amortissement">
+<meta property="og:description" content="Simulateur de prêt immobilier et de crédit gratuit. Calculez la mensualité, le coût total des intérêts et un tableau d'amortissement annuel à échéances constantes ou à amortissement constant.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/fr/loan/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://tteokdogu.com/fr/loan/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/loan/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/loan/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/loan/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/loan/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/loan/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/loan/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/loan/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/loan/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/loan/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body{word-break:normal}.inp input{padding-right:66px}.inp .u{font-size:13px}.tbl{width:100%;border-collapse:collapse;font-size:14.5px}.tbl th,.tbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tbl td:first-child,.tbl th:first-child{text-align:left}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:4px 10px;margin-top:16px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.band .prose{max-width:820px}</style>
+<script>window.SITE_T={"copied": "Copié", "copyFail": "Copie bloquée. Sélectionnez et copiez à la main.", "zipFail": "Impossible de créer le ZIP. Enregistrez les images une par une."}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="Groupes d'outils"><a href="../#calc" aria-current=page>Calculatrices</a><a href="../#image">Images</a><a href="../#korea">Corée</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>Simulateur de prêt</h1><p class="lead">Entrez le montant, le taux et la durée pour voir la mensualité, le coût des intérêts et l'évolution du capital restant dû chaque année.</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="p">Montant emprunté</label><div class="inp"><input id="p" inputmode="decimal" value="200,000"></div></div>
+    <div class="two">
+      <div class="field"><label for="r">Taux annuel</label><div class="inp"><input id="r" inputmode="decimal" value="6.5"><span class="u">%</span></div></div>
+      <div class="field"><label for="n">Durée</label><div class="inp"><input id="n" inputmode="numeric" value="30"><span class="u">ans</span></div></div>
+    </div>
+    <div class="grp"><b>Type de remboursement</b><div class="seg" id="mSeg"><button type="button" data-m="a" aria-pressed="true">Échéances constantes</button><button type="button" data-m="p" aria-pressed="false">Amortissement constant</button></div><p class="hint" id="mH"></p></div>
+    <div class="field"><label for="f">Fréquence</label><div class="inp sel"><select id="f"><option value="12">Mensuelle</option><option value="26">Toutes les deux semaines</option><option value="52">Hebdomadaire</option></select></div></div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">Échéance</span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>Tableau d'amortissement annuel</h2>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>Année</th><th>Payé</th><th>Capital</th><th>Intérêts</th><th>Restant dû</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <h2>Formule de la mensualité</h2><p>La plupart des prêts immobiliers et auto sont à échéances constantes : la mensualité ne change pas, mais la part d'intérêts diminue avec le temps.</p>
+  <div class="formula">Échéance = P × r / (1 - (1 + r)^-n)
+P = montant, r = taux par période, n = nombre d'échéances</div>
+  <h2>Échéances constantes ou amortissement constant ?</h2><p>Avec l'amortissement constant, vous remboursez la même part de capital à chaque fois : les premières échéances sont plus élevées, mais le coût total des intérêts est plus faible. Les échéances constantes gardent un budget stable. Assurance et frais non inclus.</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calcul IMC</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calcul de pourcentage</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calcul d'âge</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Jours entre deux dates</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calcul d'intérêts composés</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Convertisseur de surface</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Compteur de mots</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Tous les outils</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>Questions fréquentes</h2><div><details><summary>Comment est calculée la mensualité ?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Le taux annuel est divisé par 12 pour obtenir un taux mensuel, puis la formule d'amortissement répartit capital et intérêts en mensualités égales.</p></details><details><summary>L'assurance emprunteur est-elle incluse ?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Non. Seuls le capital et les intérêts sont calculés. Ajoutez l'assurance et les frais indiqués par votre banque (TAEG).</p></details><details><summary>Un remboursement anticipé fait-il économiser des intérêts ?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Oui. Réduire plus tôt le capital restant dû diminue les intérêts, donc le coût total baisse.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment est calculée la mensualité ?", "acceptedAnswer": {"@type": "Answer", "text": "Le taux annuel est divisé par 12 pour obtenir un taux mensuel, puis la formule d'amortissement répartit capital et intérêts en mensualités égales."}}, {"@type": "Question", "name": "L'assurance emprunteur est-elle incluse ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Seuls le capital et les intérêts sont calculés. Ajoutez l'assurance et les frais indiqués par votre banque (TAEG)."}}, {"@type": "Question", "name": "Un remboursement anticipé fait-il économiser des intérêts ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Réduire plus tôt le capital restant dû diminue les intérêts, donc le coût total baisse."}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"maH": "La même échéance à chaque fois. Le cas le plus courant.", "mpH": "Le même capital à chaque fois. Plus élevé au début, moins d'intérêts.", "payment": "Échéance par période", "firstPay": "Première échéance", "totalInt": "Coût des intérêts", "totalPaid": "Total remboursé", "nPay": "Nombre d'échéances", "lastPay": "Dernière échéance"};let M='a';
+  const m2=x=>S.fmt(x,2,2);
+  function calc(){S.seg('mSeg','m',M);$('mH').textContent=M==='a'?T.maH:T.mpH;
+    const P=S.pnum($('p').value),R=S.pnum($('r').value)/100,Y=S.pnum($('n').value),F=+$('f').value,N=Math.round(Y*F),i=R/F;
+    if(!(P>0&&N>0&&N<=1200&&R>=0)){$('rV').textContent='-';$('rL').innerHTML='';$('tb').innerHTML='';return}
+    let bal=P,tot=0,ti=0,first=0,last=0,rows=[],yr={p:0,i:0,t:0};const pay=i?P*i/(1-Math.pow(1+i,-N)):P/N,pr=P/N;
+    for(let k=1;k<=N;k++){const it=bal*i,pp=M==='a'?Math.min(bal,pay-it):pr,amt=pp+it;bal=Math.max(0,bal-pp);tot+=amt;ti+=it;if(k===1)first=amt;last=amt;yr.p+=pp;yr.i+=it;yr.t+=amt;
+      if(k%F===0||k===N){rows.push([Math.ceil(k/F),yr.t,yr.p,yr.i,bal]);yr={p:0,i:0,t:0}}}
+    const v=$('rV');v.textContent=m2(M==='a'?pay:first);S.bump(v);$('rK').textContent=M==='a'?T.payment:T.firstPay;
+    const L=[[T.totalInt,m2(ti)],[T.totalPaid,m2(tot)],[T.nPay,S.fmt(N,0)]];if(M==='p')L.unshift([T.lastPay,m2(last)]);
+    $('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    $('tb').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${m2(r[1])}</td><td>${m2(r[2])}</td><td>${m2(r[3])}</td><td>${m2(r[4])}</td></tr>`).join('');
+  }
+  for(const id of['p','r','n','f'])$(id).addEventListener('input',calc);
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.m;calc()}};calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/loan/" hreflang="en">English</a><a href="../../ja/loan/" hreflang="ja">日本語</a><a href="../../zh-tw/loan/" hreflang="zh-tw">繁體中文</a><a href="../../es/loan/" hreflang="es">Español</a><a href="../../pt/loan/" hreflang="pt">Português</a><a href="../../de/loan/" hreflang="de">Deutsch</a><a href="../../fr/loan/" hreflang="fr" aria-current="true">Français</a><a href="../../loan/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="Groupes d'outils"><a href="../about/">À propos</a> <a href="../privacy/">Confidentialité</a> <a href="../contact/">Contact</a></nav><span>Tteokdogu. Des outils gratuits qui marchent tout de suite. Tous les calculs et retouches d'images restent dans votre navigateur.</span><span>Les résultats sont des estimations indicatives. Vérifiez les chiffres importants avec un professionnel.</span><span>Édité par Jueun Company. contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

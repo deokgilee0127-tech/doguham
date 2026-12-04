@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>坪數換算 | 坪、平方公尺、平方英尺、公頃快速換算</title>
+<meta name="description" content="免費面積換算工具。坪、平方公尺、平方英尺、疊、英畝、公頃一次換算，附常見房屋坪數對照表。">
+<meta property="og:title" content="坪數換算 | 坪、平方公尺、平方英尺、公頃快速換算">
+<meta property="og:description" content="免費面積換算工具。坪、平方公尺、平方英尺、疊、英畝、公頃一次換算，附常見房屋坪數對照表。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/zh-tw/area/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="zh_TW">
+<link rel="canonical" href="https://tteokdogu.com/zh-tw/area/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/pyeong/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/area/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/area/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/area/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/area/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/area/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/area/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/area/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/area/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body,.big .v small{font-family:"Noto Sans TC","IBM Plex Sans KR",system-ui,sans-serif}body{word-break:normal;line-break:strict}.inp input{padding-right:66px}.inp .u{font-size:13px}.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tbl td:first-child,.tbl th:first-child{text-align:left}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:4px 10px;margin-top:16px}.lines li{align-items:center}.lines button{border:0;background:none;color:var(--mute);cursor:pointer;padding:2px 4px;border-radius:6px}.lines button:hover{color:var(--acc)}.lines button svg{width:16px;height:16px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+<script>window.SITE_T={"copied": "已複製", "copyFail": "無法複製，請手動選取後複製。", "zipFail": "無法建立 ZIP，請逐張儲存。"}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="工具分類"><a href="../#calc" aria-current=page>計算機</a><a href="../#image">圖片工具</a><a href="../#korea">韓國工具</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>坪數換算</h1><p class="lead">坪、平方公尺、平方英尺等單位互相換算，看房比較大小時很方便。</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="v">面積</label><div class="inp"><input id="v" inputmode="decimal" value="100" style="font-size:22px;min-height:58px;padding-right:12px"></div></div>
+    <div class="field"><label for="u">單位</label><div class="inp sel"><select id="u"></select></div></div>
+    <div class="chips" id="ch"></div>
+    <p class="hint">台灣的 1 坪和韓國的 1 평、日本的 1 坪一樣，約 3.3 平方公尺。</p>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK"></span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>換算數值</h2><p>這個工具使用下列數值計算。</p>
+  <div class="formula">1 m² = 10.7639 ft²
+1 ft² = 0.092903 m²
+1 坪 = 400/121 m² = 3.3058 m² = 35.583 ft²
+1 疊 = 1.62 m²
+1 acre = 4,046.86 m², 1 ha = 10,000 m²</div>
+  <h2>坪數對照表</h2><p>韓國的房子也常用坪（평）來說，熱門的三房大約 32 到 34 坪（專有面積約 84 平方公尺）。</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>坪</th><th>m²</th><th>ft²</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <h2>坪是什麼？</h2><p>坪是兩張榻榻米的面積，等於 400/121 平方公尺（約 3.3058）。台灣、日本、韓國都用過這個單位，韓國 2007 年官方改用平方公尺，但大家還是習慣說坪。</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>BMI 計算機</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>百分比計算機</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>年齡計算機</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>日期天數計算</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>貸款計算機</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>複利計算機</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>字數統計</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>所有工具</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>常見問題</h2><div><details><summary>1 坪等於幾平方公尺？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>1 坪約 3.3058 平方公尺。平方公尺換坪就乘以 0.3025。</p></details><details><summary>30 坪是幾平方公尺？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>約 99.17 平方公尺。</p></details><details><summary>1 坪是幾平方英尺？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>約 35.58 平方英尺。</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 坪等於幾平方公尺？", "acceptedAnswer": {"@type": "Answer", "text": "1 坪約 3.3058 平方公尺。平方公尺換坪就乘以 0.3025。"}}, {"@type": "Question", "name": "30 坪是幾平方公尺？", "acceptedAnswer": {"@type": "Answer", "text": "約 99.17 平方公尺。"}}, {"@type": "Question", "name": "1 坪是幾平方英尺？", "acceptedAnswer": {"@type": "Answer", "text": "約 35.58 平方英尺。"}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"m2": "平方公尺 (m²)", "ft2": "平方英尺 (ft²)", "py": "坪", "jo": "疊 (1.62 m²)", "yd2": "平方碼", "acre": "英畝", "ha": "公頃", "km2": "平方公里", "sqmi": "平方英里", "def": "py", "quick": [["30", "py", "30 坪"], ["100", "m2", "100 m²"], ["1000", "ft2", "1,000 ft²"], ["1", "ha", "1 公頃"]]};
+  const U=[['m2',1],['ft2',0.09290304],['py',400/121],['jo',1.62],['yd2',0.83612736],['acre',4046.8564224],['ha',10000],['km2',1e6],['sqmi',2589988.110336]];
+  $('u').innerHTML=U.map(([k])=>`<option value="${k}">${T[k]}</option>`).join('');$('u').value=S.store.get('iarea_u',T.def);
+  $('ch').innerHTML=T.quick.map(q=>`<button type="button" data-v="${q[0]}" data-u="${q[1]}">${q[2]}</button>`).join('');
+  $('ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('v').value=b.dataset.v;$('u').value=b.dataset.u;calc()};
+  const nice=x=>{const a=Math.abs(x);return S.fmt(x,a>=1000?1:a>=1?3:a>=0.001?6:10)};
+  function calc(){const v=S.pnum($('v').value),u=$('u').value;S.store.set('iarea_u',u);if(!isFinite(v)){$('rV').textContent='-';return}
+    const m2=v*U.find(x=>x[0]===u)[1],main=u==='m2'?'ft2':'m2';
+    $('rK').textContent=T[main];const r=$('rV');r.textContent=nice(m2/U.find(x=>x[0]===main)[1]);S.bump(r);
+    $('rL').innerHTML=U.filter(([k])=>k!==u&&k!==main).map(([k,f])=>`<li><span>${T[k]}</span><span>${nice(m2/f)} <button type="button" data-c="${m2/f}" aria-label="copy"><svg class="i"><use href="../../assets/icons.svg#i-copy-simple"/></svg></button></span></li>`).join('');
+  }
+  $('rL').onclick=e=>{const b=e.target.closest('[data-c]');if(b)S.copy(String(+(+b.dataset.c).toPrecision(8)))};
+  $('tb').innerHTML=[5,10,15,18,20,24,25,30,32,34,40,45,50,60].map(p=>`<tr><td>${p}</td><td>${S.fmt(p*400/121,2,2)}</td><td>${S.fmt(p*400/121/0.09290304,1,1)}</td></tr>`).join('');
+  $('v').addEventListener('input',calc);$('u').addEventListener('change',calc);calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/area/" hreflang="en">English</a><a href="../../ja/area/" hreflang="ja">日本語</a><a href="../../zh-tw/area/" hreflang="zh-tw" aria-current="true">繁體中文</a><a href="../../es/area/" hreflang="es">Español</a><a href="../../pt/area/" hreflang="pt">Português</a><a href="../../de/area/" hreflang="de">Deutsch</a><a href="../../fr/area/" hreflang="fr">Français</a><a href="../../pyeong/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="工具分類"><a href="../about/">關於我們</a> <a href="../privacy/">隱私權政策</a> <a href="../contact/">聯絡我們</a></nav><span>Tteokdogu. 打開就能用的免費工具。所有計算和圖片處理都在你的瀏覽器裡完成。</span><span>結果僅供參考。重要的數字請向專業人士確認。</span><span>由 Jueun Company 營運。 contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

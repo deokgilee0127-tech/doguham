@@ -14,6 +14,8 @@ VERIFY = [
 ]
 SITE = os.environ.get('SITE', 'https://tteokdogu.com').rstrip('/')
 ADSENSE = 'pub-2538261500485459'  # 애드센스 게시자 ID (공개 정보)
+sys.path.insert(0, os.path.join(SRC, 'intl'))
+import build_intl  # 다국어판 (intl/), 한국어 페이지 hreflang 연결도 여기서
 
 TOOLS = [
     ('nukki',     '누끼 따기',          '캡처를 붙여넣으면 배경을 지워 투명 PNG로',      '누끼',     'seller'),
@@ -65,6 +67,7 @@ def head(title, desc, r, extra_css='', cur=''):
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:locale" content="ko_KR">
 <link rel="canonical" href="{url}">
+{build_intl.ko_alternates(SITE, cur)}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{ADSENSE}" crossorigin="anonymous"></script>
 {"".join(v + chr(10) for v in VERIFY) if not cur else ""}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
@@ -173,6 +176,7 @@ if CLEAN:
     import datetime
     today = datetime.date.today().isoformat()
     urls = [SITE + '/'] + [f'{SITE}/{t[0]}/' for t in TOOLS if os.path.exists(os.path.join(SRC, t[0] + '.html'))] + [f'{SITE}/{d[0]}/' for d in DOCS]
+    urls += build_intl.run(OUT, SITE, ADSENSE, CLEAN)
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)

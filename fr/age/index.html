@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcul d'âge | Quel âge ai-je en années, mois et jours</title>
+<meta name="description" content="Calculateur d'âge gratuit. Entrez une date de naissance pour obtenir l'âge exact en années, mois et jours, le nombre de jours vécus, le jour de naissance et le temps avant le prochain anniversaire.">
+<meta property="og:title" content="Calcul d'âge | Quel âge ai-je en années, mois et jours">
+<meta property="og:description" content="Calculateur d'âge gratuit. Entrez une date de naissance pour obtenir l'âge exact en années, mois et jours, le nombre de jours vécus, le jour de naissance et le temps avant le prochain anniversaire.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/fr/age/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://tteokdogu.com/fr/age/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/age/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/age/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/age/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/age/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/age/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/age/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/age/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/age/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/age/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body{word-break:normal}.inp input{padding-right:66px}.inp .u{font-size:13px}input[type=date]{width:100%;min-height:50px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);font:500 17px 'IBM Plex Mono',monospace}input[type=date]:focus{border-color:var(--acc);outline:none}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.big .v small{font-size:.4em}
+.lines li span:last-child{white-space:normal;text-align:right}</style>
+<script>window.SITE_T={"copied": "Copié", "copyFail": "Copie bloquée. Sélectionnez et copiez à la main.", "zipFail": "Impossible de créer le ZIP. Enregistrez les images une par une."}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="Groupes d'outils"><a href="../#calc" aria-current=page>Calculatrices</a><a href="../#image">Images</a><a href="../#korea">Corée</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>Calcul d'âge</h1><p class="lead">Entrez une date de naissance pour voir l'âge exact en années, mois et jours, le total de jours et le prochain anniversaire.</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="bd">Date de naissance</label><input type="date" id="bd" value="1990-05-15" min="1900-01-01"></div>
+    <div class="field"><label for="ad">Âge à cette date</label><input type="date" id="ad"></div>
+    <p class="hint">Changez la seconde date pour connaître l'âge à un jour passé ou futur.</p>
+    <p class="warn" id="err" hidden></p>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">Âge</span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>Comment l'âge est compté</h2><p>L'âge augmente d'un an à chaque anniversaire. Les mois et les jours se comptent depuis le dernier anniversaire mensuel. Les personnes nées un 29 février fêtent souvent le 28 février ou le 1er mars.</p>
+  <h2>L'âge coréen est différent</h2><p>En Corée, on avait 1 an à la naissance et on prenait un an chaque 1er janvier. Depuis juin 2023, les documents officiels utilisent l'âge international, mais l'ancien système s'entend encore. Voir le <a href='../korean-age/'>calcul de l'âge coréen</a>.</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calcul IMC</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calcul de pourcentage</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Jours entre deux dates</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Simulateur de prêt</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calcul d'intérêts composés</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Convertisseur de surface</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Compteur de mots</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Tous les outils</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>Questions fréquentes</h2><div><details><summary>Comment calculer son âge exact ?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Soustrayez l'année de naissance de l'année en cours, puis retirez un an si l'anniversaire n'est pas encore passé. Cet outil compte aussi les mois et jours restants.</p></details><details><summary>Combien de jours ai-je vécu ?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Le résultat affiche le total de jours entre la naissance et la date choisie, avec les semaines et les mois.</p></details><details><summary>Quel jour de la semaine suis-je né ?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Il s'affiche dans les résultats, selon le calendrier grégorien.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer son âge exact ?", "acceptedAnswer": {"@type": "Answer", "text": "Soustrayez l'année de naissance de l'année en cours, puis retirez un an si l'anniversaire n'est pas encore passé. Cet outil compte aussi les mois et jours restants."}}, {"@type": "Question", "name": "Combien de jours ai-je vécu ?", "acceptedAnswer": {"@type": "Answer", "text": "Le résultat affiche le total de jours entre la naissance et la date choisie, avec les semaines et les mois."}}, {"@type": "Question", "name": "Quel jour de la semaine suis-je né ?", "acceptedAnswer": {"@type": "Answer", "text": "Il s'affiche dans les résultats, selon le calendrier grégorien."}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"err": "Vérifiez les dates. La seconde date doit être après la naissance.", "yrs": "a", "mos": "m", "dys": "j", "months": "Mois au total", "weeks": "Semaines au total", "days": "Jours au total", "next": "Prochain anniversaire", "today": "Aujourd'hui ! Joyeux anniversaire", "inDays": "dans # jours", "born": "Né un", "korean": "Âge coréen", "more": "Détails"};
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+  $('ad').value=iso(new Date());const sv=S.store.get('iage_b',null);if(sv)$('bd').value=sv;
+  const DAY=864e5,dim=(y,m)=>new Date(y,m+1,0).getDate();
+  function calc(){const b=pd($('bd').value),a=pd($('ad').value),err=$('err');
+    if(!b||!a||a<b){err.hidden=false;err.textContent=T.err;return}err.hidden=true;S.store.set('iage_b',$('bd').value);
+    let y=a.getFullYear()-b.getFullYear(),m=a.getMonth()-b.getMonth(),d=a.getDate()-b.getDate();
+    if(d<0){m--;d+=dim(a.getFullYear(),a.getMonth()-1<0?11:a.getMonth()-1)}if(m<0){y--;m+=12}
+    const days=Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/DAY);
+    let nb=new Date(a.getFullYear(),b.getMonth(),b.getDate());if(nb<a)nb=new Date(a.getFullYear()+1,b.getMonth(),b.getDate());
+    const left=Math.round((Date.UTC(nb.getFullYear(),nb.getMonth(),nb.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
+    const v=$('rV');v.innerHTML=`${y}<small>${T.yrs}</small> ${m}<small>${T.mos}</small> ${d}<small>${T.dys}</small>`;S.bump(v);
+    const lang=document.documentElement.lang,wd=new Intl.DateTimeFormat(lang,{weekday:'long'}).format(b);
+    const L=[[T.months,S.fmt(y*12+m,0)],[T.weeks,S.fmt(Math.floor(days/7),0)],[T.days,S.fmt(days,0)],[T.next,left===0?T.today:T.inDays.replace('#',S.fmt(left,0))],[T.born,wd],[T.korean,`${a.getFullYear()-b.getFullYear()+1} <a href="../korean-age/" style="color:var(--acc);font-family:inherit">${T.more}</a>`]];
+    $('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+  }
+  $('bd').addEventListener('input',calc);$('ad').addEventListener('input',calc);calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/age/" hreflang="en">English</a><a href="../../ja/age/" hreflang="ja">日本語</a><a href="../../zh-tw/age/" hreflang="zh-tw">繁體中文</a><a href="../../es/age/" hreflang="es">Español</a><a href="../../pt/age/" hreflang="pt">Português</a><a href="../../de/age/" hreflang="de">Deutsch</a><a href="../../fr/age/" hreflang="fr" aria-current="true">Français</a><a href="../../age/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="Groupes d'outils"><a href="../about/">À propos</a> <a href="../privacy/">Confidentialité</a> <a href="../contact/">Contact</a></nav><span>Tteokdogu. Des outils gratuits qui marchent tout de suite. Tous les calculs et retouches d'images restent dans votre navigateur.</span><span>Les résultats sont des estimations indicatives. Vérifiez les chiffres importants avec un professionnel.</span><span>Édité par Jueun Company. contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

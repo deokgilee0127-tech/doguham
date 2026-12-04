@@ -64,6 +64,17 @@ Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인
 | AI | prompt, aitone, aiphoto | 프롬프트 생성기, AI 말투 점검기, 상품 사진 프롬프트 |
 | 안내 | about, privacy, contact | 사이트 소개, 개인정보처리방침, 문의하기 (애드센스 심사용) |
 
+## 다국어판 (2026-12-04 작성, 애드센스 승인 후 main 병합)
+
+- 주소: `/<언어>/<slug>/`. 언어 7개 en, ja, zh-tw, es, pt, de, fr (`_src/intl/build_intl.py`의 `LANGS`)
+- 도구 12개(slug는 모든 언어 공통 영어): bmi, percentage, age, days, loan, compound-interest, area, word-counter, compress, resize, korean-age, korean-size. 언어마다 about, privacy, contact
+- 구조: `_src/intl/pages/<slug>.html` 틀(언어 중립, `{t:키}` 자리) + `_src/intl/i18n/<언어>.json` 문구. 문서 3개는 `pages/doc.html` 하나로
+- `build.py`가 마지막에 `build_intl.run()`을 불러 함께 빌드하고 sitemap에 넣는다. 따로 돌릴 필요 없음
+- hreflang: 다국어 페이지끼리 + 짝이 있는 한국어 페이지(`KO_MAP`: 홈, bmi, percent, age, dday, count, loan, pyeong, compress, about, privacy, contact). x-default는 en
+- 숫자: `Site.pnum`(쉼표 소수점도 읽음), `Site.fmt`(언어별 표기). 토스트 문구는 `window.SITE_T`
+- 새 언어 추가: `LANGS`에 한 줄 + `i18n/<언어>.json`(en.json 복사해서 번역). 새 도구: `TOOLS`에 한 줄 + 틀 + 모든 json에 키
+- 브랜드 표기는 모든 언어 Tteokdogu
+
 ## 별도 정적 페이지 (빌드 대상 아님)
 
 - `apps/tablecraft/` (index, privacy, terms): 구글 시트 부가기능 Tablecraft의 영어 소개·개인정보처리방침·이용약관. 마켓플레이스 등록에 필요해서 손으로 쓴 HTML을 최상위에 직접 둔다. 부가기능 코드는 프로젝트 파일 `sheets-addons/tablecraft/`

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMI計算 | 身長と体重から肥満度と適正体重をチェック</title>
+<meta name="description" content="身長と体重を入れるだけでBMI、肥満度の判定、身長に合った適正体重と標準体重(BMI22)がわかる無料のBMI計算ツールです。">
+<meta property="og:title" content="BMI計算 | 身長と体重から肥満度と適正体重をチェック">
+<meta property="og:description" content="身長と体重を入れるだけでBMI、肥満度の判定、身長に合った適正体重と標準体重(BMI22)がわかる無料のBMI計算ツールです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/ja/bmi/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://tteokdogu.com/ja/bmi/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/bmi/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/bmi/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/bmi/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/bmi/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/bmi/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/bmi/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/bmi/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/bmi/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/bmi/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body,.big .v small{font-family:"IBM Plex Sans JP","IBM Plex Sans KR",system-ui,sans-serif}body{word-break:normal;line-break:strict}.inp input{padding-right:66px}.inp .u{font-size:13px}.gauge{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#7aa7d9 0 20%,#5aa469 20% 45%,#e0b341 45% 65%,#e08a3c 65% 80%,#d4572e 80% 90%,#a8321b 90%);margin:6px 0 2px}.gauge i{position:absolute;top:-5px;width:4px;height:22px;border-radius:2px;background:var(--ink);transform:translateX(-50%);transition:left .4s cubic-bezier(.16,1,.3,1)}.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.tbl th,.tbl td{padding:9px 10px;border-top:1px solid var(--line);text-align:left}.tbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tbl td:first-child{font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl tr.now td{background:var(--acc-soft)}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+<script>window.SITE_T={"copied": "コピーしました", "copyFail": "コピーできませんでした。選択して手動でコピーしてください。", "zipFail": "ZIPを作成できませんでした。1枚ずつ保存してください。"}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="ツールの分類"><a href="../#calc" aria-current=page>計算ツール</a><a href="../#image">画像ツール</a><a href="../#korea">韓国ツール</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>BMI計算</h1><p class="lead">身長と体重を入れると、BMI(体格指数)と判定、あなたの身長の適正体重の範囲がわかります。</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="seg" id="uSeg"><button type="button" data-u="m" aria-pressed="true">cm・kg</button><button type="button" data-u="i" aria-pressed="false">フィート・ポンド</button></div>
+    <div class="two" id="mBox">
+      <div class="field"><label for="hc">身長</label><div class="inp"><input id="hc" inputmode="decimal" value="170"><span class="u">cm</span></div></div>
+      <div class="field"><label for="wk">体重</label><div class="inp"><input id="wk" inputmode="decimal" value="65"><span class="u">kg</span></div></div>
+    </div>
+    <div id="iBox" hidden>
+      <div class="two">
+        <div class="field"><label for="hf">身長 (ft)</label><div class="inp"><input id="hf" inputmode="decimal" value="5"><span class="u">ft</span></div></div>
+        <div class="field"><label for="hi">身長 (in)</label><div class="inp"><input id="hi" inputmode="decimal" value="7"><span class="u">in</span></div></div>
+      </div>
+      <div class="field" style="margin-top:8px"><label for="wl">体重</label><div class="inp"><input id="wl" inputmode="decimal" value="145"><span class="u">lb</span></div></div>
+    </div>
+    <p class="warn" id="err" hidden></p>
+    <p class="hint">18歳以上の成人向けです。結果は参考値で、診断ではありません。</p>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">BMI</span><span class="v" id="rV">0</span></div>
+    <div class="gauge"><i id="gi" style="left:0"></i></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>BMIの計算方法</h2><p>BMIは身長に対する体重のバランスを表す数値です。簡単に測れるので、健康診断でもやせ・肥満の目安として使われます。</p>
+  <div class="formula">BMI = 体重(kg) ÷ 身長(m)²
+標準体重 = 身長(m)² × 22
+適正範囲 = 身長(m)² × 18.5 ~ 24.9</div>
+  <h2>WHOの判定基準</h2><p>世界保健機関(WHO)の成人の基準です。あなたの結果に色が付きます。日本肥満学会では25以上を肥満(1度)としています。</p>
+  <div class="tblwrap"><table class="tbl" id="tbl"><thead><tr><th>BMI</th><th>判定</th></tr></thead><tbody>
+    <tr><td>&lt; 18.5</td><td>低体重(やせ)</td></tr><tr><td>18.5 - 24.9</td><td>普通体重</td></tr><tr><td>25 - 29.9</td><td>過体重(肥満予備軍)</td></tr><tr><td>30 - 34.9</td><td>肥満1度</td></tr><tr><td>35 - 39.9</td><td>肥満2度</td></tr><tr><td>&ge; 40</td><td>肥満3度</td></tr>
+  </tbody></table></div>
+  <h2>BMIの限界</h2><p>BMIは筋肉と脂肪を区別しません。筋肉の多い人は高めに、筋肉の少ない隠れ肥満の人は普通に出ることがあります。腹囲(男性85cm、女性90cm以上でメタボの目安)も合わせて確認すると安心です。</p>
+  <div class="more"><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>パーセント計算</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>年齢計算</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>日数計算</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>ローン計算</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>複利計算</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>面積換算</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>文字数カウント</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>すべてのツール</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>よくある質問</h2><div><details><summary>BMIの標準値はいくつですか?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>18.5以上25未満が普通体重です。もっとも病気になりにくいとされるのはBMI22で、これを標準体重と呼びます。</p></details><details><summary>男女で基準は違いますか?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>計算式と判定基準は同じです。同じBMIでも女性のほうが体脂肪が多い傾向があるため、あくまで目安と考えてください。</p></details><details><summary>子どもにも使えますか?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>いいえ。子どもは年齢と性別ごとの成長曲線で判断します。この計算は成人の基準です。</p></details><details><summary>BMI Primeとは何ですか?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>BMIを普通体重の上限25で割った値です。1.0未満なら過体重のラインより下という意味です。</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "BMIの標準値はいくつですか?", "acceptedAnswer": {"@type": "Answer", "text": "18.5以上25未満が普通体重です。もっとも病気になりにくいとされるのはBMI22で、これを標準体重と呼びます。"}}, {"@type": "Question", "name": "男女で基準は違いますか?", "acceptedAnswer": {"@type": "Answer", "text": "計算式と判定基準は同じです。同じBMIでも女性のほうが体脂肪が多い傾向があるため、あくまで目安と考えてください。"}}, {"@type": "Question", "name": "子どもにも使えますか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。子どもは年齢と性別ごとの成長曲線で判断します。この計算は成人の基準です。"}}, {"@type": "Question", "name": "BMI Primeとは何ですか?", "acceptedAnswer": {"@type": "Answer", "text": "BMIを普通体重の上限25で割った値です。1.0未満なら過体重のラインより下という意味です。"}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"c0": "低体重(やせ)", "c1": "普通体重", "c2": "過体重", "c3": "肥満1度", "c4": "肥満2度", "c5": "肥満3度", "err": "身長と体重を確認してください。", "cat": "判定", "range": "適正体重", "toNormal": "適正範囲まで", "prime": "BMI Prime"};
+  let U=S.store.get('ibmi_u',document.documentElement.lang==='en'&&/US|LR|MM/.test(navigator.language)?'i':'m');
+  const C=[[18.5,T.c0],[25,T.c1],[30,T.c2],[35,T.c3],[40,T.c4],[1e9,T.c5]];
+  const pos=b=>{const P=[[15,0],[18.5,20],[25,45],[30,65],[35,80],[40,90],[45,100]];b=Math.max(15,Math.min(45,b));for(let i=1;i<P.length;i++)if(b<=P[i][0]){const[a0,p0]=P[i-1],[a1,p1]=P[i];return p0+(b-a0)/(a1-a0)*(p1-p0)}return 100};
+  function calc(){S.seg('uSeg','u',U);S.store.set('ibmi_u',U);$('mBox').hidden=U!=='m';$('iBox').hidden=U!=='i';
+    let H,W;if(U==='m'){H=S.pnum($('hc').value)/100;W=S.pnum($('wk').value)}else{H=((S.pnum($('hf').value)||0)*12+(S.pnum($('hi').value)||0))*0.0254;W=S.pnum($('wl').value)*0.45359237}
+    const err=$('err');if(!(H>0.5&&H<2.6&&W>10&&W<400)){err.hidden=false;err.textContent=T.err;return}err.hidden=true;
+    const b=W/H/H,i=C.findIndex(([c])=>b<c),lo=18.5*H*H,hi=24.9*H*H;
+    const wt=kg=>U==='m'?S.fmt(kg,1,1)+' kg':S.fmt(kg/0.45359237,1,1)+' lb';
+    $('rK').textContent='BMI · '+C[i][1];const v=$('rV');v.textContent=S.fmt(b,1,1);S.bump(v);$('gi').style.left=pos(b)+'%';
+    const L=[[T.cat,C[i][1]],[T.range,wt(lo)+' - '+wt(hi)]];
+    if(W>hi)L.push([T.toNormal,'-'+wt(W-hi)]);else if(W<lo)L.push([T.toNormal,'+'+wt(lo-W)]);
+    L.push([T.prime,S.fmt(b/25,2,2)]);
+    $('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    [...$('tbl').tBodies[0].rows].forEach((r,j)=>r.classList.toggle('now',j===i));
+  }
+  for(const id of['hc','wk','hf','hi','wl'])$(id).addEventListener('input',calc);
+  $('uSeg').onclick=e=>{const b=e.target.closest('button');if(b){U=b.dataset.u;calc()}};calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/bmi/" hreflang="en">English</a><a href="../../ja/bmi/" hreflang="ja" aria-current="true">日本語</a><a href="../../zh-tw/bmi/" hreflang="zh-tw">繁體中文</a><a href="../../es/bmi/" hreflang="es">Español</a><a href="../../pt/bmi/" hreflang="pt">Português</a><a href="../../de/bmi/" hreflang="de">Deutsch</a><a href="../../fr/bmi/" hreflang="fr">Français</a><a href="../../bmi/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="ツールの分類"><a href="../about/">サイト紹介</a> <a href="../privacy/">プライバシーポリシー</a> <a href="../contact/">お問い合わせ</a></nav><span>Tteokdogu. すぐに使える無料ツール集。計算も画像処理もすべてブラウザの中で完結します。</span><span>結果は参考用の目安です。大切な数字は専門家にご確認ください。</span><span>運営 Jueun Company。 contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de porcentajes | Porcentaje de un número, aumento y descuento</title>
+<meta name="description" content="Calculadora de porcentajes gratis. Calcula el X% de un número, qué porcentaje es un número de otro, el aumento o la disminución porcentual y el precio con descuento.">
+<meta property="og:title" content="Calculadora de porcentajes | Porcentaje de un número, aumento y descuento">
+<meta property="og:description" content="Calculadora de porcentajes gratis. Calcula el X% de un número, qué porcentaje es un número de otro, el aumento o la disminución porcentual y el precio con descuento.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/es/percentage/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="es_ES">
+<link rel="canonical" href="https://tteokdogu.com/es/percentage/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/percent/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/percentage/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/percentage/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/percentage/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/percentage/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/percentage/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/percentage/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/percentage/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/percentage/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body{word-break:normal}.inp input{padding-right:66px}.inp .u{font-size:13px}.pc{padding-top:clamp(16px,3vw,36px);padding-bottom:64px;display:grid;gap:18px}.pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}.card{background:var(--surface);border-radius:14px;padding:22px;display:grid;gap:14px;align-content:start;box-shadow:0 10px 30px var(--shadow)}.card h2{font-size:17px;letter-spacing:-.01em}.sent{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--mute)}.sent span:empty{display:none}.sent input{width:96px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);font:500 16px 'IBM Plex Mono',monospace;text-align:right}.sent input:focus{border-color:var(--acc);outline:none}.ans{font:600 clamp(28px,3.4vw,38px)/1.1 'IBM Plex Mono',monospace;letter-spacing:-.02em}.ans.neg{color:var(--acc)}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+<script>window.SITE_T={"copied": "Copiado", "copyFail": "No se pudo copiar. Selecciona el texto y cópialo a mano.", "zipFail": "No se pudo crear el ZIP. Guarda las imágenes una por una."}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="Grupos de herramientas"><a href="../#calc" aria-current=page>Calculadoras</a><a href="../#image">Imágenes</a><a href="../#korea">Corea</a></nav>
+</header></div>
+<main class="wrap pc">
+  <div class="head rise"><h1>Calculadora de porcentajes</h1><p class="lead">Las cuatro preguntas de porcentajes más comunes en un solo lugar. Escribe en cualquier casilla y la respuesta se actualiza al momento.</p></div>
+  <div class="pcs rise" style="--d:1">
+    <div class="card"><h2>¿Cuánto es el X% de Y?</h2><div class="sent"><span>El</span><input id="a1" inputmode="decimal" value="20"><span>% de</span><input id="b1" inputmode="decimal" value="150"><span>es</span></div><div class="ans" id="r1" aria-live="polite">0</div></div>
+    <div class="card"><h2>¿Qué porcentaje es X de Y?</h2><div class="sent"><input id="a2" inputmode="decimal" value="30"><span>es qué % de</span><input id="b2" inputmode="decimal" value="120"><span>?</span></div><div class="ans" id="r2" aria-live="polite">0</div></div>
+    <div class="card"><h2>Variación porcentual</h2><div class="sent"><span>De</span><input id="a3" inputmode="decimal" value="80"><span>a</span><input id="b3" inputmode="decimal" value="100"></div><div class="ans" id="r3" aria-live="polite">0</div></div>
+    <div class="card"><h2>Precio con descuento</h2><div class="sent"><span>Precio</span><input id="a4" inputmode="decimal" value="59.99"><span>menos</span><input id="b4" inputmode="decimal" value="25"><span>%</span></div><div class="ans" id="r4" aria-live="polite">0</div><p class="hint" id="r4b"></p></div>
+  </div>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>Fórmulas de porcentajes</h2><p>Un porcentaje es una parte de cada 100. Estas son las fórmulas de cada casilla.</p>
+  <div class="formula">X% de Y         = Y × X / 100
+X es ?% de Y    = X / Y × 100
+Variación       = (nuevo - anterior) / anterior × 100
+Precio final    = precio × (1 - descuento / 100)</div>
+  <h2>Porcentaje y puntos porcentuales</h2><p>Si una tasa pasa del 10% al 12%, sube 2 puntos porcentuales, pero un 20%. Las noticias suelen confundirlos; la casilla de variación da el cambio porcentual.</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calculadora de IMC</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calculadora de edad</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Días entre fechas</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calculadora de préstamos</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calculadora de interés compuesto</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Conversor de superficie</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Contador de palabras</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Todas las herramientas</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>Preguntas frecuentes</h2><div><details><summary>¿Cómo calculo el porcentaje de un número?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Multiplica el número por el porcentaje y divide entre 100. El 20% de 150 es 150 × 20 / 100 = 30.</p></details><details><summary>¿Cómo calculo un aumento porcentual?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Resta el valor anterior al nuevo, divide entre el anterior y multiplica por 100. De 80 a 100 hay un aumento del 25%.</p></details><details><summary>¿Por qué bajar un 50% y subir un 50% no deja igual?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Porque cambia la base. 100 menos 50% es 50, y 50 más 50% es solo 75.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo el porcentaje de un número?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica el número por el porcentaje y divide entre 100. El 20% de 150 es 150 × 20 / 100 = 30."}}, {"@type": "Question", "name": "¿Cómo calculo un aumento porcentual?", "acceptedAnswer": {"@type": "Answer", "text": "Resta el valor anterior al nuevo, divide entre el anterior y multiplica por 100. De 80 a 100 hay un aumento del 25%."}}, {"@type": "Question", "name": "¿Por qué bajar un 50% y subir un 50% no deja igual?", "acceptedAnswer": {"@type": "Answer", "text": "Porque cambia la base. 100 menos 50% es 50, y 50 más 50% es solo 75."}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"save": "Ahorras"};
+  const g=id=>S.pnum($(id).value),ok=x=>isFinite(x);
+  function calc(){
+    const a1=g('a1'),b1=g('b1');$('r1').textContent=ok(a1*b1)?S.fmt(a1*b1/100,4):'-';
+    const a2=g('a2'),b2=g('b2');$('r2').textContent=ok(a2/b2)&&b2?S.fmt(a2/b2*100,4)+'%':'-';
+    const a3=g('a3'),b3=g('b3'),c=(b3-a3)/Math.abs(a3)*100,r3=$('r3');r3.textContent=ok(c)&&a3?(c>0?'+':'')+S.fmt(c,4)+'%':'-';r3.classList.toggle('neg',c<0);
+    const a4=g('a4'),b4=g('b4'),off=a4*b4/100;$('r4').textContent=ok(off)?S.fmt(a4-off,2):'-';$('r4b').textContent=ok(off)?T.save+' '+S.fmt(off,2):'';
+  }
+  for(const el of document.querySelectorAll('.sent input'))el.addEventListener('input',calc);calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/percentage/" hreflang="en">English</a><a href="../../ja/percentage/" hreflang="ja">日本語</a><a href="../../zh-tw/percentage/" hreflang="zh-tw">繁體中文</a><a href="../../es/percentage/" hreflang="es" aria-current="true">Español</a><a href="../../pt/percentage/" hreflang="pt">Português</a><a href="../../de/percentage/" hreflang="de">Deutsch</a><a href="../../fr/percentage/" hreflang="fr">Français</a><a href="../../percent/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="Grupos de herramientas"><a href="../about/">Quiénes somos</a> <a href="../privacy/">Política de privacidad</a> <a href="../contact/">Contacto</a></nav><span>Tteokdogu. Herramientas gratis que funcionan al instante. Todos los cálculos y la edición de imágenes ocurren en tu navegador.</span><span>Los resultados son estimaciones orientativas. Confirma las cifras importantes con un profesional.</span><span>Gestionado por Jueun Company. contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

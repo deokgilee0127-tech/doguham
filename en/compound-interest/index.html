@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compound Interest Calculator | Savings growth with monthly contributions</title>
+<meta name="description" content="Free compound interest calculator. See how savings grow with an initial deposit, monthly contributions, interest rate and compounding frequency, with a yearly table.">
+<meta property="og:title" content="Compound Interest Calculator | Savings growth with monthly contributions">
+<meta property="og:description" content="Free compound interest calculator. See how savings grow with an initial deposit, monthly contributions, interest rate and compounding frequency, with a yearly table.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/en/compound-interest/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://tteokdogu.com/en/compound-interest/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/compound-interest/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/compound-interest/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/compound-interest/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/compound-interest/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/compound-interest/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/compound-interest/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/compound-interest/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/compound-interest/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body{word-break:normal}.inp input{padding-right:66px}.inp .u{font-size:13px}.tbl{width:100%;border-collapse:collapse;font-size:14.5px}.tbl th,.tbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tbl td:first-child,.tbl th:first-child{text-align:left}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:4px 10px;margin-top:16px}.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--sunk)}.bar i{display:block;height:100%}.bar .a{background:var(--ink)}.bar .b{background:var(--acc)}.leg{display:flex;gap:16px;font-size:13px;color:var(--mute)}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--ink);vertical-align:-1px}.leg span+span::before{background:var(--acc)}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.band .prose{max-width:820px}</style>
+<script>window.SITE_T={"copied": "Copied", "copyFail": "Copy is blocked. Please select and copy by hand.", "zipFail": "Could not make a ZIP. Please save images one by one."}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="Tool groups"><a href="../#calc" aria-current=page>Calculators</a><a href="../#image">Image tools</a><a href="../#korea">Korea tools</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>Compound Interest Calculator</h1><p class="lead">See how your money grows when interest earns interest. Add a starting amount, a monthly deposit and a rate.</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="p">Initial deposit</label><div class="inp"><input id="p" inputmode="decimal" value="10,000"></div></div>
+    <div class="field"><label for="c">Monthly contribution</label><div class="inp"><input id="c" inputmode="decimal" value="200"></div></div>
+    <div class="two">
+      <div class="field"><label for="r">Annual interest rate</label><div class="inp"><input id="r" inputmode="decimal" value="5"><span class="u">%</span></div></div>
+      <div class="field"><label for="n">Years</label><div class="inp"><input id="n" inputmode="numeric" value="10"><span class="u">years</span></div></div>
+    </div>
+    <div class="field"><label for="f">Compounding</label><div class="inp sel"><select id="f"><option value="1">Annually</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option><option value="365">Daily</option></select></div></div>
+    <div class="field"><label for="tx">Tax on interest (optional)</label><div class="inp"><input id="tx" inputmode="decimal" value="0"><span class="u">%</span></div></div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">Final balance</span><span class="v" id="rV">0</span></div>
+    <div><div class="bar"><i class="a" id="ba"></i><i class="b" id="bb"></i></div><div class="leg" style="margin-top:8px"><span>Total deposits</span><span>Interest earned</span></div></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>Year by year</h2>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>Year</th><th>Total deposits</th><th>Interest earned</th><th>Balance</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <h2>Compound interest formula</h2><p>Each period, interest is added to the balance, and the next period earns interest on that larger balance. Monthly deposits are added at the end of each month.</p>
+  <div class="formula">A = P × (1 + r/n)^(n × t)
+P = starting amount, r = annual rate, n = compounding per year, t = years</div>
+  <h2>The rule of 72</h2><p>Divide 72 by the annual rate to estimate how many years it takes to double your money. At 6%, that is about 12 years. Real returns vary, and investments can lose value.</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>BMI Calculator</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Percentage Calculator</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Age Calculator</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Days Between Dates</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Loan Calculator</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Area Converter</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Word Counter</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>All tools</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>FAQ</h2><div><details><summary>What is the difference between simple and compound interest?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Simple interest is paid only on the original amount. Compound interest is also paid on interest already earned, so growth speeds up over time.</p></details><details><summary>Does compounding frequency matter much?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>A little. Daily compounding earns slightly more than monthly or yearly at the same rate, but the rate and time matter far more.</p></details><details><summary>Is this good for investments?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>It works for any steady rate, such as savings accounts or deposits. Stock returns are not steady, so treat the result as an estimate.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between simple and compound interest?", "acceptedAnswer": {"@type": "Answer", "text": "Simple interest is paid only on the original amount. Compound interest is also paid on interest already earned, so growth speeds up over time."}}, {"@type": "Question", "name": "Does compounding frequency matter much?", "acceptedAnswer": {"@type": "Answer", "text": "A little. Daily compounding earns slightly more than monthly or yearly at the same rate, but the rate and time matter far more."}}, {"@type": "Question", "name": "Is this good for investments?", "acceptedAnswer": {"@type": "Answer", "text": "It works for any steady rate, such as savings accounts or deposits. Stock returns are not steady, so treat the result as an estimate."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"contrib": "Total deposits", "earned": "Interest earned", "growth": "Growth"};const m2=x=>S.fmt(x,2,2);
+  function calc(){const P=S.pnum($('p').value)||0,C=S.pnum($('c').value)||0,R=(S.pnum($('r').value)||0)/100,Y=Math.round(S.pnum($('n').value)||0),F=+$('f').value,tax=Math.min(100,Math.max(0,S.pnum($('tx').value)||0))/100;
+    if(Y<=0||Y>100){$('rV').textContent='-';return}
+    let bal=P,dep=P,rows=[];const rate=Math.pow(1+R/F,F/12)-1;
+    for(let y=1;y<=Y;y++){for(let s=0;s<12;s++){bal+=bal*rate*(1-tax)+C;dep+=C}rows.push([y,dep,bal-dep,bal])}
+    const v=$('rV');v.textContent=m2(bal);S.bump(v);const e=bal-dep;
+    $('ba').style.width=(bal?dep/bal*100:0)+'%';$('bb').style.width=(bal?Math.max(0,e)/bal*100:0)+'%';
+    $('rL').innerHTML=[[T.contrib,m2(dep)],[T.earned,m2(e)],[T.growth,dep?'+'+S.fmt(e/dep*100,1)+'%':'-']].map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    $('tb').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${m2(r[1])}</td><td>${m2(r[2])}</td><td>${m2(r[3])}</td></tr>`).join('');
+  }
+  for(const id of['p','c','r','n','f','tx'])$(id).addEventListener('input',calc);calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/compound-interest/" hreflang="en" aria-current="true">English</a><a href="../../ja/compound-interest/" hreflang="ja">日本語</a><a href="../../zh-tw/compound-interest/" hreflang="zh-tw">繁體中文</a><a href="../../es/compound-interest/" hreflang="es">Español</a><a href="../../pt/compound-interest/" hreflang="pt">Português</a><a href="../../de/compound-interest/" hreflang="de">Deutsch</a><a href="../../fr/compound-interest/" hreflang="fr">Français</a></nav><nav class="fnav" aria-label="Tool groups"><a href="../about/">About</a> <a href="../privacy/">Privacy Policy</a> <a href="../contact/">Contact</a></nav><span>Tteokdogu. Free tools that just work. Every calculation and image edit stays in your browser.</span><span>Results are estimates for reference. Check important numbers with a professional.</span><span>Run by Jueun Company. contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

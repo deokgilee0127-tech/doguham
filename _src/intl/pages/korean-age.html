@@ -1,0 +1,46 @@
+<!--CSS
+input[type=date]{width:100%;min-height:50px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);font:500 17px 'IBM Plex Mono',monospace}input[type=date]:focus{border-color:var(--acc);outline:none}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.trio div{background:var(--bg);border-radius:10px;padding:14px;display:grid;gap:4px}.trio .k{word-break:keep-all;font-size:13px;color:var(--mute);line-height:1.35}.trio .v{font:600 30px/1.1 'IBM Plex Mono',monospace}.trio div.on{background:var(--acc-soft)}.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0;white-space:normal}.tbl td:first-child,.tbl th:first-child{text-align:left}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:4px 10px;margin-top:16px;max-height:520px;overflow-y:auto}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}@media(max-width:480px){.trio{grid-template-columns:minmax(0,1fr)}}
+.lines li span:last-child{white-space:normal;text-align:right}
+-->
+<main class="wrap calc">
+  <div class="head rise"><h1>{t:h1}</h1><p class="lead">{t:lead}</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="bd">{t:birth}</label><input type="date" id="bd" value="2000-08-20" min="1900-01-01"></div>
+    <p class="hint">{t:hint}</p>
+    <p class="warn" id="err" hidden></p>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="trio">
+      <div class="on"><span class="k">{t:intl}</span><span class="v" id="a1">0</span></div>
+      <div><span class="k">{t:kor}</span><span class="v" id="a2">0</span></div>
+      <div><span class="k">{t:yr}</span><span class="v" id="a3">0</span></div>
+    </div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>{t:s1}</h2><p>{t:s1p}</p>
+  <div class="formula">{t:formula}</div>
+  <h2>{t:s2}</h2><p>{t:s2p}</p>
+  <h2 id="tblh"></h2><p>{t:s3p}</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>{t:byear}</th><th>{t:intlB}</th><th>{t:intlA}</th><th>{t:kor}</th><th>{t:zodiac}</th></tr></thead><tbody id="tb"></tbody></table></div>
+  {MORE}
+</div></section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={T};
+  const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+  const now=new Date(),Y=now.getFullYear(),sv=S.store.get('ikage_b',null);if(sv)$('bd').value=sv;
+  $('tblh').textContent=T.tbl.replace('#',Y);
+  function calc(){const b=pd($('bd').value),err=$('err');if(!b||b>now){err.hidden=false;err.textContent=T.err;return}err.hidden=true;S.store.set('ikage_b',$('bd').value);
+    const by=b.getFullYear(),had=now.getMonth()>b.getMonth()||(now.getMonth()===b.getMonth()&&now.getDate()>=b.getDate()),intl=Y-by-(had?0:1);
+    for(const[id,x]of[['a1',intl],['a2',Y-by+1],['a3',Y-by]]){$(id).textContent=x;S.bump($(id))}
+    let nb=new Date(Y,b.getMonth(),b.getDate());if(nb<new Date(Y,now.getMonth(),now.getDate()))nb=new Date(Y+1,b.getMonth(),b.getDate());const left=Math.round((nb-new Date(Y,now.getMonth(),now.getDate()))/864e5);
+    const L=[[T.zodiac,T.z[by%12]],[T.next,left===0?T.today:T.inDays.replace('#',left)],[T.newyear,T.ny.replace('#',Y-by+2)]];
+    $('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    for(const r of $('tb').rows)r.style.background=+r.dataset.y===by?'var(--acc-soft)':'';
+  }
+  let h='';for(let y=Y;y>=1940;y--)h+=`<tr data-y="${y}"><td>${y}</td><td>${Math.max(0,Y-y-1)}</td><td>${Y-y}</td><td>${Y-y+1}</td><td>${T.z[y%12]}</td></tr>`;$('tb').innerHTML=h;
+  $('bd').addEventListener('input',calc);calc();
+});
+</script>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Korean Size Chart | Convert Korean clothing and shoe sizes to US, EU, UK</title>
+<meta name="description" content="Convert Korean shoe sizes in mm and Korean clothing sizes (44, 55, 66, 95, 100) to US, UK, EU and Japanese sizes. Handy for shopping K-fashion online.">
+<meta property="og:title" content="Korean Size Chart | Convert Korean clothing and shoe sizes to US, EU, UK">
+<meta property="og:description" content="Convert Korean shoe sizes in mm and Korean clothing sizes (44, 55, 66, 95, 100) to US, UK, EU and Japanese sizes. Handy for shopping K-fashion online.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/en/korean-size/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://tteokdogu.com/en/korean-size/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/korean-size/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/korean-size/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/korean-size/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/korean-size/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/korean-size/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/korean-size/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/korean-size/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/korean-size/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body{word-break:normal}.inp input{padding-right:66px}.inp .u{font-size:13px}.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:center;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0;white-space:normal}.tbl td:first-child{font-weight:600;color:var(--acc)}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:4px 10px;margin-top:16px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.band .prose{max-width:860px}</style>
+<script>window.SITE_T={"copied": "Copied", "copyFail": "Copy is blocked. Please select and copy by hand.", "zipFail": "Could not make a ZIP. Please save images one by one."}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="Tool groups"><a href="../#calc">Calculators</a><a href="../#image">Image tools</a><a href="../#korea" aria-current=page>Korea tools</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>Korean Size Converter</h1><p class="lead">Shopping on a Korean site? Convert shoe sizes in millimeters and clothing sizes like 55, 66 or 100 into the sizes you know.</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="grp"><b>Shoe size system</b><div class="seg" id="sSeg"><button type="button" data-s="kr" aria-pressed="true">KR mm</button><button type="button" data-s="usm" aria-pressed="false">US M</button><button type="button" data-s="usw" aria-pressed="false">US W</button><button type="button" data-s="uk" aria-pressed="false">UK</button><button type="button" data-s="eu" aria-pressed="false">EU</button></div></div>
+    <div class="field"><label for="sz">Your size</label><div class="inp sel"><select id="sz"></select></div></div>
+    <p class="hint">Shoe sizes are approximate and vary by brand. Check the brand's own chart when you can.</p>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">Korean shoe size</span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>Korean shoe size chart</h2><p>Korean shoes are sized by foot length in millimeters, the same as Japanese centimeters times ten.</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>KR mm</th><th>US M</th><th>US W</th><th>UK</th><th>EU</th><th>JP cm</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <h2>Women's clothing</h2><p>Korean women's sizes use 44, 55, 66, 77 and 88, or the bust-based numbers 85 to 105. Many Korean brands only make a free size (F), which usually fits 55 to 66.</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>KR</th><th>KR (numeric)</th><th>Intl</th><th>US</th><th>UK</th><th>EU</th><th>JP</th></tr></thead><tbody>
+    <tr><td>44</td><td>85</td><td>XS</td><td>0-2</td><td>4-6</td><td>32-34</td><td>5</td></tr>
+    <tr><td>55</td><td>90</td><td>S</td><td>4</td><td>8</td><td>36</td><td>7</td></tr>
+    <tr><td>66</td><td>95</td><td>M</td><td>6-8</td><td>10-12</td><td>38</td><td>9</td></tr>
+    <tr><td>77</td><td>100</td><td>L</td><td>10-12</td><td>14-16</td><td>40-42</td><td>11-13</td></tr>
+    <tr><td>88</td><td>105</td><td>XL</td><td>14</td><td>18</td><td>44</td><td>15</td></tr>
+  </tbody></table></div>
+  <h2>Men's tops</h2><p>Men's tops are labeled by chest size in centimeters: 95 is a medium, 100 a large and 105 an extra large.</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>KR</th><th>Intl</th><th>Chest (cm)</th><th>US / UK (Chest, in)</th><th>EU</th></tr></thead><tbody>
+    <tr><td>90</td><td>S</td><td>86-91</td><td>34-36</td><td>44-46</td></tr>
+    <tr><td>95</td><td>M</td><td>91-96</td><td>38-40</td><td>48-50</td></tr>
+    <tr><td>100</td><td>L</td><td>96-101</td><td>42-44</td><td>52-54</td></tr>
+    <tr><td>105</td><td>XL</td><td>101-106</td><td>46</td><td>56</td></tr>
+    <tr><td>110</td><td>XXL</td><td>106-111</td><td>48</td><td>58</td></tr>
+    <tr><td>115</td><td>3XL</td><td>111-116</td><td>50</td><td>60</td></tr>
+  </tbody></table></div>
+  <h2>Pants and jeans</h2><p>Korean pants are often sized by waist in inches (28, 30, 32) or centimeters. The tables show both.</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>Waist (in)</th><th>Waist (cm)</th><th>Intl</th></tr></thead><tbody>
+    <tr><td>26</td><td>66</td><td>XS</td></tr><tr><td>27</td><td>68.5</td><td>S</td></tr><tr><td>28</td><td>71</td><td>S</td></tr><tr><td>29</td><td>73.5</td><td>M</td></tr><tr><td>30</td><td>76</td><td>M</td></tr><tr><td>31</td><td>78.5</td><td>L</td></tr><tr><td>32</td><td>81</td><td>L</td></tr><tr><td>33</td><td>84</td><td>XL</td></tr><tr><td>34</td><td>86</td><td>XL</td></tr><tr><td>36</td><td>91</td><td>XXL</td></tr>
+  </tbody></table></div>
+  <p>All charts are general guides. Korean cuts are often slimmer, so if you are between sizes, size up.</p>
+  <div class="more"><a href="../korean-age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Korean Age Calculator</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>All tools</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>FAQ</h2><div><details><summary>What is size 55 in Korea?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Korean women's 55 is roughly a small: US 4, UK 8, EU 36.</p></details><details><summary>What is 100 in Korean men's sizing?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>100 means about 100 cm chest, roughly a large in US and European sizes.</p></details><details><summary>What US shoe size is 250 mm?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>About US men's 7 or US women's 8, EU 39 to 40.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is size 55 in Korea?", "acceptedAnswer": {"@type": "Answer", "text": "Korean women's 55 is roughly a small: US 4, UK 8, EU 36."}}, {"@type": "Question", "name": "What is 100 in Korean men's sizing?", "acceptedAnswer": {"@type": "Answer", "text": "100 means about 100 cm chest, roughly a large in US and European sizes."}}, {"@type": "Question", "name": "What US shoe size is 250 mm?", "acceptedAnswer": {"@type": "Answer", "text": "About US men's 7 or US women's 8, EU 39 to 40."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"men": "Men", "women": "Women"};
+  const EU={220:35,225:35.5,230:36,235:37,240:38,245:38.5,250:39.5,255:40,260:41,265:42,270:42.5,275:43,280:44,285:44.5,290:45,295:46,300:46.5};
+  const R=Object.keys(EU).map(Number).map(mm=>({kr:mm,usm:(mm-250)/10+7,usw:(mm-230)/10+6,uk:(mm-250)/10+6,eu:EU[mm],jp:mm/10}));
+  const f=x=>S.fmt(x,1);let SYS=S.store.get('iks_s','kr'),IDX=S.store.get('iks_i',6);
+  $('tb').innerHTML=R.map(r=>`<tr><td>${r.kr}</td><td>${f(r.usm)}</td><td>${f(r.usw)}</td><td>${f(r.uk)}</td><td>${f(r.eu)}</td><td>${f(r.jp)}</td></tr>`).join('');
+  function opts(){S.seg('sSeg','s',SYS);$('sz').innerHTML=R.map((r,i)=>`<option value="${i}">${SYS==='kr'?r.kr+' mm':f(r[SYS])}</option>`).join('');$('sz').value=IDX}
+  function calc(){IDX=+$('sz').value;S.store.set('iks_i',IDX);S.store.set('iks_s',SYS);const r=R[IDX];
+    const v=$('rV');v.innerHTML=`${r.kr}<small>mm</small>`;S.bump(v);
+    $('rL').innerHTML=[['US '+T.men,f(r.usm)],['US '+T.women,f(r.usw)],['UK',f(r.uk)],['EU',f(r.eu)],['JP',f(r.jp)+' cm']].map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    [...$('tb').rows].forEach((tr,i)=>tr.style.background=i===IDX?'var(--acc-soft)':'')}
+  $('sSeg').onclick=e=>{const b=e.target.closest('button');if(b){SYS=b.dataset.s;opts();calc()}};$('sz').addEventListener('change',calc);opts();calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/korean-size/" hreflang="en" aria-current="true">English</a><a href="../../ja/korean-size/" hreflang="ja">日本語</a><a href="../../zh-tw/korean-size/" hreflang="zh-tw">繁體中文</a><a href="../../es/korean-size/" hreflang="es">Español</a><a href="../../pt/korean-size/" hreflang="pt">Português</a><a href="../../de/korean-size/" hreflang="de">Deutsch</a><a href="../../fr/korean-size/" hreflang="fr">Français</a></nav><nav class="fnav" aria-label="Tool groups"><a href="../about/">About</a> <a href="../privacy/">Privacy Policy</a> <a href="../contact/">Contact</a></nav><span>Tteokdogu. Free tools that just work. Every calculation and image edit stays in your browser.</span><span>Results are estimates for reference. Check important numbers with a professional.</span><span>Run by Jueun Company. contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
