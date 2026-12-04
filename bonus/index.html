@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>성과급 세금 계산기 2026 | 상여금 실수령액, 떼는 세금</title>
+<meta name="description" content="월급과 성과급, 받는 달을 넣으면 상여금에서 떼는 소득세, 지방소득세, 고용보험료와 실수령액을 계산해요. 국세청 상여 원천징수 방식(지급대상기간 평균) 그대로 계산.">
+<meta property="og:title" content="성과급 세금 계산기 2026 | 상여금 실수령액, 떼는 세금">
+<meta property="og:description" content="월급과 성과급, 받는 달을 넣으면 상여금에서 떼는 소득세, 지방소득세, 고용보험료와 실수령액을 계산해요. 국세청 상여 원천징수 방식(지급대상기간 평균) 그대로 계산.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/bonus/">
+<meta property="og:site_name" content="떡도구">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://tteokdogu.com/bonus/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c4401a">
+<link rel="apple-touch-icon" href="/assets/pwa/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>떡도구</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller">셀러 도구</a><a href="../#life" aria-current=page>생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>성과급 세금 계산기</h1>
+    <p class="lead">월급과 성과급, 받는 달을 넣으면 성과급에서 떼는 세금과 통장에 들어오는 금액을 계산해요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="b">성과급, 상여금 (세전)</label><div class="inp"><input id="b" inputmode="numeric" value="5000000" style="font-size:22px;min-height:58px"><span class="u">원</span></div></div>
+    <div class="field"><label for="s">월 급여 (세전, 비과세 제외)</label><div class="inp"><input id="s" inputmode="numeric" value="3500000"><span class="u">원</span></div></div>
+    <div class="two">
+      <div class="field"><label for="m">지급대상기간 (모르면 받는 달)</label><div class="inp"><input id="m" inputmode="numeric" value="2"><span class="u">개월</span></div></div>
+      <div class="field"><label for="f">공제 대상 가족 (본인 포함)</label><div class="inp"><input id="f" inputmode="numeric" value="1"><span class="u">명</span></div></div>
+    </div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">성과급 실수령액</span><span class="v" id="rV">0<small>원</small></span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint" id="rNote"></p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>성과급 세금 계산 방법</h2>
+    <p>회사는 국세청이 정한 상여 원천징수 방식으로 세금을 떼요. 성과급을 지급대상기간의 월급과 합쳐 한 달 평균을 내고, 그 평균의 간이세액에 개월 수를 곱한 뒤 이미 월급에서 뗀 세금을 빼요.</p>
+    <div class="formula">평균 월급 = (월급 × 지급대상기간 + 성과급) ÷ 지급대상기간
+성과급 소득세 = 평균 월급의 간이세액 × 지급대상기간 - 월급 간이세액 × 지급대상기간
+지방소득세 = 소득세 × 10%
+고용보험료 = 성과급 × 0.9%
+실수령액 = 성과급 - 소득세 - 지방소득세 - 고용보험료</div>
+    <p>지급대상기간이 정해져 있지 않으면 그해 1월부터 받는 달까지예요. 1월에 받으면 1개월, 6월에 받으면 6개월로 나눠요. 기간이 짧을수록 평균 월급이 높아져서 세금을 많이 떼요.</p>
+
+    <h2>연말정산에서 다시 계산돼요</h2>
+    <p>성과급에서 뗀 세금은 확정된 세금이 아니라 미리 낸 세금이에요. 다음 해 1~2월 연말정산에서 1년 총급여로 다시 계산해서, 많이 냈으면 돌려받고 적게 냈으면 더 내요. 성과급을 받은 해에는 총급여가 늘어 연말정산에서 추가로 낼 수도 있으니, 연금저축이나 IRP로 공제를 챙기는 게 좋아요.</p>
+    <p>건강보험료와 장기요양보험료도 성과급 받을 때는 떼지 않지만, 다음 해 4월 건강보험 연말정산 때 늘어난 보수만큼 추가로 내요. 이 계산기 실수령액에는 그 금액이 빠져 있어요.</p>
+    <p>이 계산기는 2026년 간이세액표 공식과 고용보험 요율 0.9%를 바탕으로 한 참고용이에요. 회사의 원천징수 비율 선택(80%, 100%, 120%)이나 지급대상기간 설정에 따라 실제 금액과 다를 수 있어요.</p>
+    <div class="more"><a href="../yearend/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연말정산 환급금 계산기</a><a href="../cartax/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>자동차세 계산기</a><a href="../parental/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>육아휴직 급여 계산기</a><a href="../salary/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연봉 실수령액 계산기</a><a href="../insurance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>4대보험 계산기</a><a href="../age/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>만나이 계산기</a><a href="../percent/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퍼센트 계산기</a><a href="../loan/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>대출 이자 계산기</a><a href="../wage/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>시급, 주휴수당 계산기</a><a href="../severance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퇴직금 계산기</a><a href="../interest/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>예금, 적금 이자 계산기</a><a href="../count/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>글자수 세기</a><a href="../dday/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>D-day 계산기</a><a href="../unemployment/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>실업급여 계산기</a><a href="../leave/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연차 계산기</a><a href="../pyeong/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>평수 계산기</a><a href="../bmi/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>BMI 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>성과급에서 세금을 왜 이렇게 많이 떼나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>회사는 성과급을 받는 달까지의 급여와 합쳐 한 달 평균을 낸 뒤, 그 평균에 맞는 간이세액표 세율로 세금을 떼요. 평균 월급이 높아지면 높은 세율 구간이 적용돼서 평소보다 세금이 많아 보여요. 1월이나 2월에 받으면 평균 기간이 짧아서 특히 많이 떼요.</p></details><details><summary>많이 뗀 세금은 돌려받나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>네. 성과급에서 뗀 세금은 미리 낸 세금이라, 다음 해 연말정산에서 1년 소득 전체로 다시 계산해요. 실제 세금보다 많이 냈다면 그때 돌려받고, 적게 냈다면 더 내요.</p></details><details><summary>성과급에도 4대보험이 붙나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>고용보험료(0.9%)는 성과급을 받을 때 바로 떼요. 건강보험료는 받을 때 떼지 않고, 다음 해 4월 건강보험 정산 때 1년 보수로 다시 계산해서 추가로 내요. 국민연금은 전년도 소득 기준이라 성과급 받는 달에는 바뀌지 않아요.</p></details><details><summary>지급대상기간이 뭔가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>성과급이 몇 달 동안의 성과에 대한 돈인지를 말해요. 정해져 있지 않으면 그해 1월부터 성과급 받는 달까지를 기간으로 봐요. 예를 들어 3월에 받으면 3개월로 나눠 평균을 내요. 회사가 반기나 연간 성과로 정했다면 그 기간을 써요.</p></details><details><summary>12월에 받으면 세금이 적은가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>원천징수 단계에서는 12개월로 나눠 평균을 내니 1월에 받을 때보다 적게 떼요. 하지만 최종 세금은 연말정산에서 1년 소득으로 정해지니, 받는 달에 따라 1년 세금 총액이 크게 달라지지는 않아요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "성과급에서 세금을 왜 이렇게 많이 떼나요?", "acceptedAnswer": {"@type": "Answer", "text": "회사는 성과급을 받는 달까지의 급여와 합쳐 한 달 평균을 낸 뒤, 그 평균에 맞는 간이세액표 세율로 세금을 떼요. 평균 월급이 높아지면 높은 세율 구간이 적용돼서 평소보다 세금이 많아 보여요. 1월이나 2월에 받으면 평균 기간이 짧아서 특히 많이 떼요."}}, {"@type": "Question", "name": "많이 뗀 세금은 돌려받나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 성과급에서 뗀 세금은 미리 낸 세금이라, 다음 해 연말정산에서 1년 소득 전체로 다시 계산해요. 실제 세금보다 많이 냈다면 그때 돌려받고, 적게 냈다면 더 내요."}}, {"@type": "Question", "name": "성과급에도 4대보험이 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "고용보험료(0.9%)는 성과급을 받을 때 바로 떼요. 건강보험료는 받을 때 떼지 않고, 다음 해 4월 건강보험 정산 때 1년 보수로 다시 계산해서 추가로 내요. 국민연금은 전년도 소득 기준이라 성과급 받는 달에는 바뀌지 않아요."}}, {"@type": "Question", "name": "지급대상기간이 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "성과급이 몇 달 동안의 성과에 대한 돈인지를 말해요. 정해져 있지 않으면 그해 1월부터 성과급 받는 달까지를 기간으로 봐요. 예를 들어 3월에 받으면 3개월로 나눠 평균을 내요. 회사가 반기나 연간 성과로 정했다면 그 기간을 써요."}}, {"@type": "Question", "name": "12월에 받으면 세금이 적은가요?", "acceptedAnswer": {"@type": "Answer", "text": "원천징수 단계에서는 12개월로 나눠 평균을 내니 1월에 받을 때보다 적게 떼요. 하지만 최종 세금은 연말정산에서 1년 소득으로 정해지니, 받는 달에 따라 1년 세금 총액이 크게 달라지지는 않아요."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  for(const id of['b','s','m','f']){const x=S.store.get('bo_'+id,null);if(x!==null)$(id).value=x}
+  function calc(){
+    for(const id of['b','s','m','f'])S.store.set('bo_'+id,$(id).value);
+    const B=S.num($('b')),M=S.num($('s')),n=Math.min(12,Math.max(1,S.num($('m'))||1)),fam=Math.max(1,S.num($('f'))||1);
+    const np=S.ins(M).np,avg=(M*n+B)/n;
+    const tA=S.incomeTax(avg,fam,np).it,tM=S.incomeTax(M,fam,np).it;
+    const it=Math.max(0,Math.floor((tA-tM)*n/10)*10),lit=Math.floor(it*.1/10)*10,ei=Math.floor(B*.009/10)*10,net=B-it-lit-ei;
+    const v=$('rV');v.innerHTML=S.won(net)+'<small>원</small>';S.bump(v);
+    $('rLines').innerHTML=[['성과급',S.won(B)+'원'],['소득세','-'+S.won(it)+'원'],['지방소득세','-'+S.won(lit)+'원'],['고용보험 (0.9%)','-'+S.won(ei)+'원'],['떼는 비율',B?((B-net)/B*100).toFixed(1)+'%':'0%']].map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('')+`<li class="sum"><span>실수령액</span><span>${S.won(net)}원</span></li>`;
+    $('rNote').textContent=`평균 월급 ${S.won(avg)}원 기준 간이세액으로 계산했어요. 건강보험료는 다음 해 4월 정산 때 따로 내요.`;
+  }
+  for(const id of['b','s'])S.money($(id),calc);for(const id of['m','f'])$(id).addEventListener('input',calc);
+  calc();
+});
+</script>
+<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../about/">사이트 소개</a> <a href="../privacy/">개인정보처리방침</a> <a href="../contact/">문의하기</a></nav><span>떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
