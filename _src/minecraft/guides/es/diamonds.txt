@@ -1,0 +1,39 @@
+Cómo encontrar diamantes en Minecraft: mejor nivel Y y método de minado
+La altura donde más diamantes hay y cómo minar muchos de forma segura: leer coordenadas, minería en ramas, cómo lidiar con la lava y picos con Fortuna.
+
+Los diamantes no aparecen en cualquier sitio. Están en lo profundo, sobre todo a cierta altura. Si aciertas con la altura, son más fáciles de encontrar de lo que crees.
+
+## 1. Qué llevar
+- Necesitas un [[iron_pickaxe]] o mejor. Si picas mineral de diamante con un pico de piedra no suelta nada.
+- Varios picos, un stack de [[torch]], comida y un stack de bloques como roca
+- Un [[water_bucket]] para convertir lava en piedra y apagarte si te prendes fuego
+
+## 2. En qué nivel Y minar
+- Los diamantes empiezan por debajo de Y 16 y son más comunes cuanto más bajas. La mejor altura ronda Y -58.
+- La roca madre empieza en Y -64, así que lo habitual es abrir túneles en horizontal a Y -58.
+- En Java Edition, pulsa F3 para ver tus coordenadas XYZ a la izquierda. El número del medio es tu altura (Y).
+- En Bedrock Edition, activa Mostrar coordenadas en los ajustes del mundo.
+
+## 3. Minería en ramas
+- Cava una escalera hasta Y -58. Nunca caves recto hacia abajo: podrías caer a una cueva o a la lava.
+- Cava un túnel largo de 2 bloques de alto y luego ramas largas a los lados cada 3 bloques.
+- Con 3 bloques entre ramas puedes ver casi todos los minerales que hay entre ellas.
+- Los diamantes rara vez se generan tocando el aire, así que cavar túneles da más que recorrer las paredes de las cuevas.
+
+## 4. Cuidado con la lava
+- La lava es común a esta profundidad. Los espacios de cueva por debajo de Y -55 suelen estar llenos de lava.
+- Si oyes chisporroteo de lava al abrir un hueco, tápalo enseguida.
+- Nunca piques el bloque sobre el que estás. Puede haber lava debajo.
+
+## 5. Cómo conseguir más
+- Un pico con Fortuna suelta varios diamantes por mineral. Fortuna III da de media más de 2.
+- Toque de seda suelta el propio bloque de [[diamond_ore]]. Vuelve a picarlo más tarde con un pico con Fortuna.
+- El [[deepslate_diamond_ore]] es mineral de diamante dentro de pizarra profunda. Se pica igual.
+- Los naufragios, templos del desierto, templos de la jungla y cofres de herrería de las aldeas también pueden tener diamantes.
+
+## 6. Qué fabricar primero
+1. Un [[diamond_pickaxe]]: pica obsidiana, lo que abre el camino al Nether.
+2. Una [[enchanting_table]]: necesita 2 diamantes.
+3. Una [[diamond_sword]] y armadura
+
+> Orden sugerido: pico (3), mesa de encantamientos (2), espada (2), armadura (24). La armadura se puede mejorar a netherita después, así que complétala poco a poco junto con los encantamientos.

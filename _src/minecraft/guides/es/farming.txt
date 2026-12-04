@@ -1,0 +1,37 @@
+Cómo hacer una granja en Minecraft: trigo, zanahorias y animales
+Olvídate de la comida para siempre. Cómo un bloque de agua riega 80 de tierra de cultivo, dónde conseguir semillas, la harina de hueso y cómo criar vacas y gallinas.
+
+La caza da carne, pero se acaba pronto. Una granja te da pan y carne todo el tiempo que juegues.
+
+## 1. Preparar la tierra de cultivo
+- Usa una azada sobre hierba o tierra para ararla. Una [[wooden_hoe]] basta.
+- Un bloque de agua hidrata la tierra hasta 4 bloques de distancia. Pon un solo bloque de agua en el centro de un cuadrado de 9×9 y los 80 bloques a su alrededor se mantienen húmedos.
+- Los cultivos crecen mucho más rápido en tierra húmeda.
+- Los cultivos necesitan luz para crecer. Pon antorchas alrededor para que crezcan también de noche.
+
+## 2. Conseguir semillas y cultivos
+- Al romper hierba a veces caen [[wheat_seeds]].
+- 3 de [[wheat]] forman un [[bread]].
+- Las [[carrot]] y las [[potato]] salen de las granjas de las aldeas, y a veces las sueltan los zombis. Con una basta para plantar y multiplicar.
+- Las [[beetroot_seeds]] salen de granjas de aldea y cofres.
+- Los cultivos maduros cambian de color. Cosecha el trigo cuando se vuelva marrón.
+
+## 3. Crecer más rápido con harina de hueso
+- Un [[bone]] de esqueleto da 3 de [[bone_meal]].
+- Usar harina de hueso en un cultivo lo hace crecer varias etapas de golpe.
+- Un [[composter]] también convierte semillas y cultivos sobrantes en harina de hueso.
+
+## 4. Caña de azúcar, calabazas y sandías
+- Planta la [[sugar_cane]] en arena o tierra justo al lado del agua. Se necesita para el papel, así que cultívala si quieres libros y mapas.
+- Las [[pumpkin_seeds]] y [[melon_seeds]] necesitan un bloque de tierra libre al lado donde crezca el fruto. Deja un hueco entre filas.
+
+## 5. Granjas de animales
+Construye un corral con vallas y lleva a los animales dentro. Te siguen si sostienes su comida favorita.
+- Vacas y ovejas: [[wheat]]
+- Cerdos: [[carrot]], [[potato]] o [[beetroot]]
+- Gallinas: cualquier semilla
+- Alimenta a dos animales, aparecen corazones y nace una cría. Los padres pueden volver a criar tras 5 minutos.
+- Una [[oak_fence_gate]] facilita entrar y salir.
+- Usa [[shears]] con las ovejas para seguir consiguiendo lana sin matarlas.
+
+> Orden sugerido: un campo de trigo de 9×9 el primer día, luego un corral de vacas, después caña de azúcar y por último zanahorias y patatas. Con eso, la comida está resuelta.

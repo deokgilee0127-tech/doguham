@@ -1,0 +1,41 @@
+Como sobreviver ao primeiro dia no Minecraft: o que fazer nos primeiros 20 minutos
+Um plano passo a passo para o seu primeiro dia no Minecraft, de socar árvores até dormir numa cama, para passar a primeira noite em segurança.
+
+Um dia no Minecraft dura cerca de 20 minutos. O dia dura uns 10 minutos e, depois do pôr do sol, vêm cerca de 7 minutos de noite. À noite aparecem zumbis, esqueletos, creepers e aranhas, então a meta do primeiro dia é ter uma arma, um abrigo e uma cama antes de escurecer.
+
+## 1. Comece pela madeira
+- Segure o botão de ataque num tronco para pegar [[oak_log]]. No começo, junte pelo menos 10.
+- Coloque um tronco na grade 2×2 do inventário para ganhar 4 [[oak_planks]].
+- Com 4 tábuas, faça uma [[crafting_table]] e coloque no chão. Agora você pode usar a grade 3×3.
+- Duas tábuas, uma em cima da outra, viram 4 [[stick]].
+
+## 2. Minere pedra com uma picareta de madeira
+- Faça uma [[wooden_pickaxe]] com 3 tábuas e 2 gravetos.
+- Cave um pouco e vai aparecer pedra cinza. Ao minerar, ela solta [[cobblestone]].
+- Faça logo uma [[stone_pickaxe]], uma [[stone_sword]] e um [[stone_axe]]. São bem mais rápidos e resistentes que os de madeira.
+- Faça também uma [[furnace]] com 8 pedregulhos.
+
+## 3. Pegue comida e lã
+- Vacas, porcos, galinhas e ovelhas soltam carne. Asse na fornalha para matar mais a fome. [[cooked_beef]] e [[cooked_porkchop]] são os melhores.
+- Junte 3 [[white_wool]] das ovelhas. É o material da cama.
+- Maçãs às vezes caem quando você quebra folhas de carvalho.
+
+## 4. Faça uma cama
+- 3 lãs e 3 tábuas fazem uma [[white_bed]].
+- Durma nela à noite para pular direto para a manhã. Ela também define seu ponto de renascimento.
+- Qualquer cor serve, desde que as 3 lãs sejam da mesma cor.
+
+## 5. Faça tochas
+- 1 [[coal]] e 1 graveto fazem 4 [[torch]]. O carvão vem da pedra com pontinhos pretos.
+- Sem carvão? Asse troncos na fornalha para fazer [[charcoal]]. Funciona igual ao carvão.
+- Monstros aparecem no escuro. Tochas dentro e em volta do abrigo impedem que a maioria apareça por perto.
+
+## 6. Sobreviva à primeira noite
+- Sem tempo? Cave na encosta de um morro e feche a entrada. Um buraco simples já resolve.
+- Creepers explodem quando chegam perto. Se ouvir um chiado, afaste-se rápido.
+- Aranhas sobem paredes, então feche o teto também.
+
+> Checklist do primeiro dia: ferramentas de pedra, uma fornalha, mais de 10 carnes assadas, uma cama e mais de 10 tochas. Com isso, o segundo dia é para construir uma casa de verdade e procurar ferro.
+
+## A partir do segundo dia
+De manhã, construa uma casa de verdade, comece uma fazenda e vá procurar ferro. Os próximos guias continuam daqui.
