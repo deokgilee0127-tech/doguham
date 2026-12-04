@@ -1,0 +1,74 @@
+<!--META{
+"title":"청약 가점 계산기 | 무주택기간, 부양가족, 통장 가입기간 84점 만점",
+"desc":"무주택기간(32점), 부양가족 수(35점), 청약통장 가입기간(17점)을 넣으면 청약 가점을 84점 만점으로 바로 계산해요. 배우자 통장 기간 합산(최대 3점), 무주택기간 시작일 기준, 항목별 점수표까지 정리했어요.",
+"css":".band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.htbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.htbl th,.htbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:left}.htbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:10px;width:100%}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}.ck{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:8px;cursor:pointer}.ck input{width:18px;height:18px;accent-color:var(--acc)}",
+"faq":[
+["청약 가점 만점은 몇 점인가요?","84점이에요. 무주택기간 32점, 부양가족 수 35점, 청약통장 가입기간 17점을 더해요. 민영주택 가점제 일반공급에서 이 점수가 높은 순으로 당첨자를 뽑아요."],
+["무주택기간은 언제부터 세나요?","만 30세가 된 날부터 세요. 30세 전에 혼인신고를 했다면 혼인신고일부터 세요. 그 뒤에 집을 가졌다가 팔았다면 마지막으로 무주택자가 된 날부터 다시 세요."],
+["30세 미만 미혼이면 무주택기간 점수는?","0점이에요. 무주택기간은 만 30세나 혼인신고일부터 계산하기 때문에, 30세 미만이면서 혼인한 적이 없으면 기간이 시작되지 않아요. 집을 가진 사람도 0점이에요."],
+["부양가족에는 누가 들어가나요?","청약하는 사람과 같은 주민등록표에 있는 배우자, 직계존속(부모, 조부모), 직계비속(자녀, 손자녀)이 들어가요. 부모는 3년 이상 같은 주민등록표에 있어야 하고, 30세 이상 미혼 자녀는 1년 이상 함께 등록돼 있어야 해요. 본인은 세지 않아요."],
+["배우자 청약통장 기간도 합산되나요?","2024년 3월 25일부터 배우자의 청약통장 가입기간 점수의 50%를 최대 3점까지 더해 줘요. 다만 본인과 배우자 점수를 합쳐도 통장 항목은 17점을 넘을 수 없어요."],
+["가점이 낮으면 어떻게 하나요?","추첨제 물량이 있는 단지(85㎡ 초과, 비규제지역 일부 등)를 노리거나, 신혼부부·생애최초·청년 특별공급처럼 가점이 아닌 다른 기준으로 뽑는 공급을 알아보세요. 공급 방식은 단지마다 입주자 모집공고에서 확인해야 해요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>청약 가점 계산기</h1>
+    <p class="lead">무주택기간, 부양가족 수, 청약통장 가입기간을 넣으면 84점 만점 기준 내 청약 가점을 계산해요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="nh">무주택기간</label><div class="inp"><input id="nh" inputmode="decimal" value="7"><span class="u">년</span></div>
+      <label class="ck"><input type="checkbox" id="zero"> 집이 있거나, 만 30세 미만이면서 혼인한 적 없음</label></div>
+    <div class="field"><label for="fam">부양가족 수 (본인 제외)</label><div class="inp"><input id="fam" inputmode="numeric" value="2"><span class="u">명</span></div></div>
+    <div class="field"><label for="acc">내 청약통장 가입기간</label><div class="inp"><input id="acc" inputmode="decimal" value="8"><span class="u">년</span></div></div>
+    <div class="field"><label for="sp">배우자 청약통장 가입기간 (없으면 0)</label><div class="inp"><input id="sp" inputmode="decimal" value="0"><span class="u">년</span></div></div>
+    <p class="hint">기간은 소수로 넣어도 돼요. 6개월이면 0.5년이에요. 배우자 점수는 50%에서 소수점을 버려 계산했어요.</p>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">내 청약 가점</span><span class="v" id="rV">-<small>점</small></span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint" id="rNote">84점 만점이에요. 실제 점수는 청약홈에서 입주자 모집공고일 기준으로 확인하세요.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>항목별 점수표</h2>
+    <h3>무주택기간 (최대 32점)</h3>
+    <div class="tblwrap"><table class="htbl"><thead><tr><th>기간</th><th>점수</th></tr></thead><tbody id="t1"></tbody></table></div>
+    <h3>부양가족 수 (최대 35점)</h3>
+    <div class="tblwrap"><table class="htbl"><thead><tr><th>부양가족</th><th>점수</th></tr></thead><tbody id="t2"></tbody></table></div>
+    <h3>청약통장 가입기간 (최대 17점)</h3>
+    <div class="tblwrap"><table class="htbl"><thead><tr><th>기간</th><th>점수</th></tr></thead><tbody id="t3"></tbody></table></div>
+
+    <h2>점수를 올리는 방법</h2>
+    <p><b>통장은 일찍</b>: 가입기간 점수는 15년이 지나야 17점 만점이에요. 아직 통장이 없는 가족이 있다면 일찍 만들어 두는 게 좋아요. 배우자 통장 기간도 50%까지 더해져요.</p>
+    <p><b>부양가족 1명이 5점</b>: 가장 크게 움직이는 항목이에요. 부모님을 부양가족으로 넣으려면 3년 이상 같은 주민등록표에 있어야 해요.</p>
+    <p><b>무주택기간은 1년에 2점</b>: 해마다 저절로 오르니, 오래 무주택이면 시간이 편이에요.</p>
+    <p>이 계산기는 주택공급에 관한 규칙의 가점 기준을 바탕으로 만든 참고용이에요. 부양가족 인정 여부, 무주택 판단(소형·저가 주택 예외 등)은 상황마다 달라서 실제 청약 전에는 청약홈 가점 계산과 모집공고를 꼭 확인하세요. 대출 이자는 <a href="{L:loan}">대출 이자 계산기</a>, 취득세는 <a href="{L:acqtax}">주택 취득세 계산기</a>, 중개수수료는 <a href="{L:brokerage}">부동산 중개수수료 계산기</a>에서 볼 수 있어요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const f=id=>{const v=parseFloat(String($(id).value).replace(/,/g,''));return isFinite(v)&&v>0?v:0};
+  const pNH=y=>Math.min(32,2*(Math.floor(y)+1));
+  const pF=n=>Math.min(35,5+5*Math.floor(n));
+  const pA=y=>y<=0?0:y<0.5?1:y<1?2:Math.min(17,Math.floor(y)+2);
+  function calc(){const z=$('zero').checked;$('nh').disabled=z;
+    const a=z?0:pNH(f('nh')),b=pF(f('fam')),me=pA(f('acc')),spb=Math.min(3,Math.floor(pA(f('sp'))/2)),c=Math.min(17,me+spb),t=a+b+c;
+    const v=$('rV');v.innerHTML=t+'<small>점</small>';S.bump(v);$('bar').style.width=(t/84*100)+'%';
+    $('rLines').innerHTML=[['무주택기간',a+' / 32점'],['부양가족 수',b+' / 35점'],['통장 가입기간',`${c} / 17점`+(spb?` (배우자 +${Math.min(spb,17-me)})`:'')],['만점까지',(84-t)+'점']].map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    S.store.set('cy',JSON.stringify(['nh','fam','acc','sp'].map(i=>$(i).value).concat(z?1:0)))}
+  try{const s=JSON.parse(S.store.get('cy','null'));if(s){['nh','fam','acc','sp'].forEach((i,k)=>$(i).value=s[k]);$('zero').checked=!!s[4]}}catch(e){}
+  ['nh','fam','acc','sp','zero'].forEach(i=>$(i).addEventListener('input',calc));
+  const row=(k,v)=>`<tr><td>${k}</td><td>${v}점</td></tr>`;
+  let h=row('30세 미만 미혼, 유주택',0)+row('1년 미만',2);for(let y=1;y<15;y++)h+=row(`${y}년 이상 ~ ${y+1}년 미만`,pNH(y));h+=row('15년 이상',32);$('t1').innerHTML=h;
+  h='';for(let n=0;n<=6;n++)h+=row(n===6?'6명 이상':n+'명',pF(n));$('t2').innerHTML=h;
+  h=row('6개월 미만',1)+row('6개월 ~ 1년 미만',2);for(let y=1;y<15;y++)h+=row(`${y}년 이상 ~ ${y+1}년 미만`,pA(y));h+=row('15년 이상',17);$('t3').innerHTML=h;
+  calc();
+});
+</script>
