@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>학점 계산기 | 평점 평균 4.5, 4.3 만점, 전공 평점</title>
+<meta name="description" content="과목별 학점과 성적을 넣으면 전체 평점 평균과 전공 평점을 계산해요. 4.5 만점과 4.3 만점 모두, P/F 과목 제외, 4.5와 4.3 단순 환산까지.">
+<meta property="og:title" content="학점 계산기 | 평점 평균 4.5, 4.3 만점, 전공 평점">
+<meta property="og:description" content="과목별 학점과 성적을 넣으면 전체 평점 평균과 전공 평점을 계산해요. 4.5 만점과 4.3 만점 모두, P/F 과목 제외, 4.5와 4.3 단순 환산까지.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/gpa/">
+<meta property="og:site_name" content="떡도구">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://tteokdogu.com/gpa/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c4401a">
+<link rel="apple-touch-icon" href="/assets/pwa/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.gl{display:grid;gap:8px}.gl .row{display:grid;grid-template-columns:1.4fr .8fr 1fr auto;gap:6px;align-items:center}.gl select{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;padding:0 8px}.gl .inp{min-height:46px}.gl label.mj{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--mute);white-space:nowrap}.gl label.mj input{width:18px;height:18px;accent-color:var(--acc)}.addb{margin-top:6px;background:none;border:1px dashed var(--line);border-radius:10px;padding:10px;color:var(--mute);font:inherit;cursor:pointer;width:100%}.gtbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.gtbl th,.gtbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:center}.gtbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>떡도구</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller">셀러 도구</a><a href="../#life" aria-current=page>생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>학점 계산기</h1>
+    <p class="lead">과목별 학점과 성적을 넣으면 평점 평균과 전공 평점을 계산해요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field">
+      <label>만점 기준</label>
+      <div class="seg" id="sSeg"><button type="button" data-s="45" aria-pressed="true">4.5 만점</button><button type="button" data-s="43" aria-pressed="false">4.3 만점</button></div>
+    </div>
+    <div class="field">
+      <label>과목 (이름, 학점, 성적, 전공)</label>
+      <div class="gl" id="gl"></div>
+      <button type="button" class="addb" id="add">+ 과목 더하기</button>
+    </div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">평점 평균</span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint" id="rNote"></p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>성적별 점수</h2>
+    <div class="tblwrap"><table class="gtbl"><thead><tr><th>성적</th><th>A+</th><th>A0</th><th>A-</th><th>B+</th><th>B0</th><th>B-</th><th>C+</th><th>C0</th><th>C-</th><th>D+</th><th>D0</th><th>F</th></tr></thead><tbody>
+      <tr><td>4.5 만점</td><td>4.5</td><td>4.0</td><td>-</td><td>3.5</td><td>3.0</td><td>-</td><td>2.5</td><td>2.0</td><td>-</td><td>1.5</td><td>1.0</td><td>0</td></tr>
+      <tr><td>4.3 만점</td><td>4.3</td><td>4.0</td><td>3.7</td><td>3.3</td><td>3.0</td><td>2.7</td><td>2.3</td><td>2.0</td><td>1.7</td><td>1.3</td><td>1.0</td><td>0</td></tr>
+    </tbody></table></div>
+    <div class="formula">평점 평균 = 합계(학점 × 성적 점수) ÷ 합계(학점)   (P 과목 제외)
+전공 평점 = 전공 과목만 같은 방법으로 계산
+단순 환산 = 내 평점 × 바꿀 만점 ÷ 지금 만점</div>
+    <p>4.5 만점에서 A-, B- 같은 마이너스 등급을 쓰는 학교도 있어요(보통 A- 3.75처럼). 학교 기준이 다르면 결과도 조금 달라질 수 있어요.</p>
+    <p>이 계산기는 일반적인 대학 성적 기준으로 만든 참고용이에요. 공식 평점은 학교 포털의 성적표를 확인하세요. 넣은 과목은 이 기기 브라우저에만 저장돼요.</p>
+    <div class="more"><a href="../yearend/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연말정산 환급금 계산기</a><a href="../cartax/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>자동차세 계산기</a><a href="../parental/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>육아휴직 급여 계산기</a><a href="../bonus/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>성과급 세금 계산기</a><a href="../salary/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연봉 실수령액 계산기</a><a href="../insurance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>4대보험 계산기</a><a href="../age/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>만나이 계산기</a><a href="../percent/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퍼센트 계산기</a><a href="../loan/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>대출 이자 계산기</a><a href="../wage/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>시급, 주휴수당 계산기</a><a href="../severance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퇴직금 계산기</a><a href="../avgprice/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>물타기 계산기</a><a href="../interest/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>예금, 적금 이자 계산기</a><a href="../shorts/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>유튜브 쇼츠 차단 방법</a><a href="../count/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>글자수 세기</a><a href="../discharge/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>전역일 계산기</a><a href="../duedate/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>출산예정일 계산기</a><a href="../dday/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>D-day 계산기</a><a href="../unemployment/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>실업급여 계산기</a><a href="../leave/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연차 계산기</a><a href="../acqtax/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>주택 취득세 계산기</a><a href="../brokerage/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>부동산 중개수수료 계산기</a><a href="../pyeong/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>평수 계산기</a><a href="../bmi/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>BMI 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>평점 평균은 어떻게 계산하나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>과목마다 (학점 × 성적 점수)를 더한 뒤 전체 학점으로 나눠요. 예를 들어 3학점 A+(4.5)와 2학점 B0(3.0)이면 (13.5 + 6.0) ÷ 5 = 3.9예요.</p></details><details><summary>P/F 과목은 평점에 들어가나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>P(통과)나 F가 아닌 NP 과목은 보통 평점 계산에서 빠지고 이수 학점에만 들어가요. 이 계산기에서도 P를 고르면 평점 계산에서 빼요. F는 0점으로 평점에 들어가요.</p></details><details><summary>4.5 만점을 4.3 만점으로 바꾸려면?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>단순 비례로는 내 평점 × 4.3 ÷ 4.5예요. 하지만 학교마다 등급별 점수가 달라서, 정확한 환산은 학교가 정한 표나 성적증명서의 백분위를 쓰는 게 맞아요.</p></details><details><summary>4.3 만점은 성적 점수가 어떻게 되나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>보통 A+ 4.3, A0 4.0, A- 3.7, B+ 3.3, B0 3.0, B- 2.7처럼 0.3 간격이에요. 4.5 만점은 A+ 4.5, A0 4.0, B+ 3.5처럼 0.5 간격이에요.</p></details><details><summary>재수강하면 어떻게 되나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>대부분 학교는 재수강한 과목의 이전 성적을 지우고 새 성적만 반영해요. 이 계산기에서는 이전 성적 줄을 지우고 새 성적을 넣으면 돼요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "평점 평균은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "과목마다 (학점 × 성적 점수)를 더한 뒤 전체 학점으로 나눠요. 예를 들어 3학점 A+(4.5)와 2학점 B0(3.0)이면 (13.5 + 6.0) ÷ 5 = 3.9예요."}}, {"@type": "Question", "name": "P/F 과목은 평점에 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "P(통과)나 F가 아닌 NP 과목은 보통 평점 계산에서 빠지고 이수 학점에만 들어가요. 이 계산기에서도 P를 고르면 평점 계산에서 빼요. F는 0점으로 평점에 들어가요."}}, {"@type": "Question", "name": "4.5 만점을 4.3 만점으로 바꾸려면?", "acceptedAnswer": {"@type": "Answer", "text": "단순 비례로는 내 평점 × 4.3 ÷ 4.5예요. 하지만 학교마다 등급별 점수가 달라서, 정확한 환산은 학교가 정한 표나 성적증명서의 백분위를 쓰는 게 맞아요."}}, {"@type": "Question", "name": "4.3 만점은 성적 점수가 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 A+ 4.3, A0 4.0, A- 3.7, B+ 3.3, B0 3.0, B- 2.7처럼 0.3 간격이에요. 4.5 만점은 A+ 4.5, A0 4.0, B+ 3.5처럼 0.5 간격이에요."}}, {"@type": "Question", "name": "재수강하면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "대부분 학교는 재수강한 과목의 이전 성적을 지우고 새 성적만 반영해요. 이 계산기에서는 이전 성적 줄을 지우고 새 성적을 넣으면 돼요."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const G45={'A+':4.5,'A0':4,'B+':3.5,'B0':3,'C+':2.5,'C0':2,'D+':1.5,'D0':1,'F':0,'P':null};
+  const G43={'A+':4.3,'A0':4,'A-':3.7,'B+':3.3,'B0':3,'B-':2.7,'C+':2.3,'C0':2,'C-':1.7,'D+':1.3,'D0':1,'F':0,'P':null};
+  let SC=S.store.get('gp_s','45');
+  const box=$('gl');
+  function opts(sel){const G=SC==='45'?G45:G43;return Object.keys(G).map(k=>`<option${k===sel?' selected':''}>${k}</option>`).join('')}
+  function row(n,c,g,m){const d=document.createElement('div');d.className='row';d.innerHTML=`<div class="inp"><input class="gn" value="${n||''}" placeholder="과목" aria-label="과목 이름"></div><div class="inp"><input class="gc" inputmode="numeric" value="${c||''}" placeholder="학점" aria-label="학점"></div><select class="gg" aria-label="성적">${opts(g||'A+')}</select><label class="mj"><input type="checkbox" class="gm"${m?' checked':''}>전공</label>`;box.appendChild(d);d.querySelectorAll('input,select').forEach(i=>i.addEventListener(i.tagName==='SELECT'||i.type==='checkbox'?'change':'input',calc))}
+  let saved=null;try{saved=JSON.parse(S.store.get('gp_rows','null'))}catch(e){}
+  (saved&&saved.length?saved:[['전공기초',3,'A+',1],['교양영어',2,'B+',0],['자료구조',3,'A0',1],['통계학',3,'B0',0],['채플',1,'P',0],['',3,'A+',0]]).forEach(r=>row(...r));
+  $('add').onclick=()=>{if(box.children.length<30){row('',3,'A+',0);calc()}};
+  function calc(){
+    S.seg('sSeg','s',SC);S.store.set('gp_s',SC);
+    const G=SC==='45'?G45:G43,MAX=SC==='45'?4.5:4.3;
+    const rows=[...box.querySelectorAll('.row')].map(r=>({n:r.querySelector('.gn').value,c:parseFloat(r.querySelector('.gc').value)||0,g:r.querySelector('.gg').value,m:r.querySelector('.gm').checked}));
+    S.store.set('gp_rows',JSON.stringify(rows.map(r=>[r.n,r.c||'',r.g,r.m?1:0])));
+    let pts=0,cr=0,mp=0,mc=0,earned=0,pc=0;
+    for(const r of rows){if(!r.c)continue;const v=G[r.g];if(r.g!=='F')earned+=r.c;if(v===null||v===undefined){if(r.g==='P')pc+=r.c;continue}pts+=v*r.c;cr+=r.c;if(r.m){mp+=v*r.c;mc+=r.c}}
+    const gpa=cr?pts/cr:0,mg=mc?mp/mc:0;
+    const fl=x=>(Math.floor(x*100)/100).toFixed(2);
+    const v=$('rV');v.innerHTML=fl(gpa)+`<small> / ${MAX}</small>`;S.bump(v);
+    const other=SC==='45'?4.3:4.5;
+    const L=[['평점에 들어간 학점',cr+'학점'],['이수 학점 (P 포함, F 제외)',earned+'학점'],['전공 평점',mc?fl(mg)+' ('+mc+'학점)':'-'],['백분율 (평점 ÷ 만점)',(gpa/MAX*100).toFixed(1)+'%'],[other+' 만점 단순 환산',fl(gpa*other/MAX)]];
+    $('rLines').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    $('rNote').textContent=(pc?`P 과목 ${pc}학점은 평점에서 뺐어요. `:'')+'소수점 셋째 자리에서 버렸어요. 학교에 따라 반올림할 수도 있어요.';
+  }
+  $('sSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;SC=b.dataset.s;box.querySelectorAll('.gg').forEach(s=>{const cur=s.value;const G=SC==='45'?G45:G43;s.innerHTML=opts(cur in G?cur:cur[0]+'0')});calc()};
+  calc();
+});
+</script>
+<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../about/">사이트 소개</a> <a href="../privacy/">개인정보처리방침</a> <a href="../contact/">문의하기</a></nav><span>떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
