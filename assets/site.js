@@ -51,3 +51,4 @@ window.Site=(()=>{
     const it=f10(Math.max(0,t-Math.min(c,lim))/12);return{it,lit:f10(it*.1)}}
   return {$,won,num,money,toast,copy,save,store,seg,bump,shrink,zip,R26,ins,incomeTax};
 })();
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
