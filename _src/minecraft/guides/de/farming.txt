@@ -1,0 +1,37 @@
+Eine Farm anlegen in Minecraft: Weizen, Karotten und Tiere
+Nie mehr Sorgen ums Essen. Wie ein Wasserblock 80 Ackerblöcke bewässert, wo es Samen gibt, Knochenmehl und wie du Kühe und Hühner züchtest.
+
+Jagen bringt Fleisch, aber das ist schnell aufgebraucht. Eine Farm versorgt dich mit Brot und Fleisch, solange du spielst.
+
+## 1. Ackerboden anlegen
+- Benutz eine Hacke auf Gras oder Erde, um sie umzugraben. Eine [[wooden_hoe]] reicht.
+- Ein Wasserblock bewässert Ackerboden bis zu 4 Blöcke weit. Setz einen einzigen Wasserblock in die Mitte eines 9×9-Felds und alle 80 Blöcke drumherum bleiben feucht.
+- Auf feuchtem Ackerboden wachsen Pflanzen viel schneller.
+- Pflanzen brauchen Licht. Stell Fackeln ums Feld, damit sie auch nachts wachsen.
+
+## 2. Samen und Pflanzen besorgen
+- Gras abbauen liefert manchmal [[wheat_seeds]].
+- 3 [[wheat]] ergeben ein [[bread]].
+- [[carrot]] und [[potato]] gibt es auf Dorffeldern, und Zombies lassen sie manchmal fallen. Eine reicht zum Pflanzen und Vermehren.
+- [[beetroot_seeds]] findest du auf Dorffeldern und in Truhen.
+- Reife Pflanzen ändern die Farbe. Ernte Weizen, wenn er braun ist.
+
+## 3. Schneller wachsen mit Knochenmehl
+- Ein [[bone]] von einem Skelett ergibt 3 [[bone_meal]].
+- Knochenmehl lässt eine Pflanze mehrere Stufen auf einmal wachsen.
+- Ein [[composter]] macht aus übrigen Samen und Pflanzen ebenfalls Knochenmehl.
+
+## 4. Zuckerrohr, Kürbisse und Melonen
+- Pflanze [[sugar_cane]] auf Sand oder Erde direkt neben Wasser. Du brauchst es für Papier, also bau es an, wenn du Bücher und Karten willst.
+- [[pumpkin_seeds]] und [[melon_seeds]] brauchen einen freien Erdblock daneben, auf dem die Frucht wachsen kann. Lass zwischen den Reihen Platz.
+
+## 5. Tierfarmen
+Bau ein eingezäuntes Gehege und lock die Tiere hinein. Tiere folgen dir, wenn du ihr Lieblingsfutter in der Hand hältst.
+- Kühe und Schafe: [[wheat]]
+- Schweine: [[carrot]], [[potato]] oder [[beetroot]]
+- Hühner: beliebige Samen
+- Füttere zwei Tiere, Herzen erscheinen und ein Junges wird geboren. Die Eltern können nach 5 Minuten wieder züchten.
+- Ein [[oak_fence_gate]] macht das Rein und Raus leicht.
+- Schere Schafe mit einer [[shears]], dann bekommst du immer wieder Wolle, ohne sie zu töten.
+
+> Empfohlene Reihenfolge: ein 9×9-Weizenfeld am ersten Tag, dann ein Kuhgehege, dann Zuckerrohr und zuletzt Karotten und Kartoffeln. Danach ist Essen kein Thema mehr.

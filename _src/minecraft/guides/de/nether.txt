@@ -1,0 +1,36 @@
+In den Nether in Minecraft: Portal bauen und überleben
+Wie du ein Netherportal baust, was du mitnehmen solltest, wie du mit Piglins umgehst, Netherfestungen und Bastionsruinen findest und an Netherit kommst.
+
+Der Nether ist eine Dimension voller Lava und Feuer. Er ist gefährlich, aber Materialien wie Lohenruten und Netherit gibt es nur hier, also musst du früher oder später hin.
+
+## 1. Das Portal bauen
+- Bau einen Rahmen aus [[obsidian]], 4 Blöcke breit und 5 hoch. Ohne die Ecken brauchst du nur 10 Obsidian.
+- Zünde das Innere mit einem [[flint_and_steel]] an und ein lila Portal öffnet sich.
+- Obsidian baust du mit einer [[diamond_pickaxe]] ab. Noch keine? Du kannst auch Wasser auf Lavaquellen in Rahmenform gießen.
+- Feuerzeug = 1 [[iron_ingot]] + 1 [[flint]]. Kies lässt manchmal Feuerstein fallen.
+
+## 2. Was du mitnimmst
+- Ein Teil Goldrüstung: Schon ein [[golden_helmet]] sorgt dafür, dass Piglins nicht zuerst angreifen.
+- Einen Stapel Blöcke, Essen, einen [[bow]] mit Pfeilen und einen Schild
+- Ein Trank der Feuerresistenz rettet dich, wenn du in Lava fällst.
+- Betten explodieren im Nether. Versuch dort niemals zu schlafen.
+
+## 3. Gefahren im Nether
+- Ghasts: weiße schwebende Wesen, die Feuerbälle schießen. Schlag den Feuerball mit einem Schwert oder Pfeil zurück.
+- Piglins: Sie greifen an, wenn du keine Goldrüstung trägst. Wirf ihnen einen [[gold_ingot]] zu und sie tauschen, zum Beispiel gegen [[ender_pearl]] und Tränke der Feuerresistenz.
+- Lavaseen: Schleich beim Brückenbauen, dann fällst du nicht herunter.
+- Koordinaten: 1 Block im Nether entspricht 8 Blöcken in der Oberwelt. Darum reisen Spieler weite Strecken gern durch den Nether.
+
+## 4. Netherfestungen
+- Große Bauwerke aus dunkelroten Ziegeln. Sie haben Spawner für [[blaze]].
+- Lohen lassen [[blaze_rod]] fallen. Du brauchst sie für einen [[brewing_stand]] und [[ender_eye]], also sammle reichlich.
+- [[nether_wart]] wächst in Festungen. Sie ist die Basis fast aller Tränke.
+- Witherskelette lassen manchmal ihren Schädel fallen. Mit 3 davon beschwörst du den Wither.
+
+## 5. Bastionsruinen und Netherit
+- Riesige Burgen aus schwarzem Stein. Voller Piglins, mit Goldblöcken und einer [[netherite_upgrade_smithing_template]] in den Truhen.
+- [[ancient_debris]] ist selten und liegt meist zwischen Y 8 und 22. Schmilz ihn zu [[netherite_scrap]].
+- 4 Netheritplatten + 4 Goldbarren = [[netherite_ingot]]
+- Am [[smithing_table]] kombinierst du einen Diamantgegenstand, einen Netheritbarren und die Aufwertungsvorlage zu Netheritausrüstung. Die Verzauberungen bleiben.
+
+> Halte den ersten Besuch kurz: Schau dich nahe am Portal um und geh zurück. Schreib dir die Portal-Koordinaten auf und setz Fackeln auf deinem Weg, damit du zurückfindest.

@@ -1,0 +1,40 @@
+Verzaubern in Minecraft: 15 Bücherregale richtig aufstellen und die besten Verzauberungen
+Wie du einen Zaubertisch baust, 15 Bücherregale für Verzauberungen der Stufe 30 aufstellst, Verzauberungen am Amboss kombinierst und welche Verzauberungen auf welche Ausrüstung gehören.
+
+Verzaubern macht die gleiche Diamantspitzhacke viel schneller und haltbarer. Ab dem mittleren Spiel macht verzauberte Ausrüstung einen großen Unterschied.
+
+## 1. Einen Zaubertisch bauen
+- [[enchanting_table]] = 1 [[book]] + 2 [[diamond]] + 4 [[obsidian]]
+- Obsidian entsteht, wenn Wasser auf eine Lavaquelle trifft. Nur eine [[diamond_pickaxe]] kann es abbauen.
+- Ein Buch besteht aus 3 [[paper]] und 1 [[leather]]. 3 [[sugar_cane]] ergeben 3 Papier.
+
+## 2. Mit 15 Bücherregalen auf Stufe 30
+- Ein Zaubertisch allein bietet nur niedrige Verzauberungen. Du brauchst [[bookshelf]] drumherum, um höhere Stufen freizuschalten.
+- Bücherregal = 6 Bretter + 3 Bücher
+- Umgib den Tisch mit 15 Bücherregalen und lass genau einen Block Platz zwischen Tisch und Regalen.
+- Einfachste Anordnung: Tisch in die Mitte, Regale in einem 5×5-Ring einen Block hoch aufstellen (mit einer Lücke als Eingang) und dann ein paar obendrauf stapeln, bis es 15 sind.
+- Eine Fackel oder ein Teppich zwischen Tisch und Regal blockiert dieses Regal.
+
+## 3. So verzauberst du
+- Leg deinen Gegenstand und [[lapis_lazuli]] hinein, dann siehst du drei Optionen. Die unterste ist die stärkste und braucht Stufe 30 und 3 Lapislazuli.
+- Du gibst nur 1 bis 3 Stufen aus, musst aber mindestens die angezeigte Stufe haben, um die Option zu wählen.
+- Gefallen dir die Optionen nicht? Verzaubere einmal irgendetwas und die Liste ändert sich.
+
+## 4. Verzauberungen am Amboss kombinieren
+- Leg einen Gegenstand und ein [[enchanted_book]] in einen [[anvil]], um die Verzauberung des Buchs auf den Gegenstand zu übertragen.
+- Zwei gleiche Bücher ergeben die nächste Stufe. Zum Beispiel ergeben zwei Bücher Effizienz IV ein Buch Effizienz V.
+- Jede Amboss-Nutzung erhöht die Kosten. Wird es zu teuer, geht nichts mehr, also kombiniere zuerst die Bücher und übertrage sie dann auf einmal.
+- Entferne unerwünschte Verzauberungen mit einem [[grindstone]] und bekomm etwas Erfahrung zurück.
+
+## 5. Die besten Verzauberungen je Gegenstand
+- Spitzhacke: Effizienz V, Glück III (für Erze) oder Behutsamkeit, Haltbarkeit III, Reparatur
+- Schwert: Schärfe V, Plünderung III, Schwungkraft III, Haltbarkeit III, Reparatur
+- Bogen: Stärke V, Unendlichkeit, Flamme. Unendlichkeit und Reparatur gehen nicht zusammen auf einen Bogen.
+- Rüstung: Schutz IV, Haltbarkeit III, Reparatur. Atmung und Wasseraffinität auf den Helm, Federfall auf die Stiefel
+- Schaufel und Axt: Effizienz V, Haltbarkeit III, Reparatur
+
+## 6. Schnell Erfahrung sammeln
+- Erze abbauen (Kohle, Redstone, Lapislazuli, Diamant), Gegenstände aus dem Ofen nehmen, Monster besiegen, mit Dorfbewohnern handeln und Tiere züchten bringt Erfahrung.
+- Höhere Stufen brauchen mehr Erfahrung für die nächste, also nutz deine Verzauberung der Stufe 30, sobald du über 30 bist.
+
+> Reparatur gibt es nie am Zaubertisch. Du bekommst sie vom Bibliothekar, beim Angeln oder aus Truhen in Bauwerken.

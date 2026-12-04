@@ -1,0 +1,41 @@
+Survivre au premier jour dans Minecraft : quoi faire pendant les 20 premières minutes
+Un plan étape par étape pour votre premier jour dans Minecraft, de la coupe du bois jusqu'au lit, pour passer la première nuit en sécurité.
+
+Une journée dans Minecraft dure environ 20 minutes. Le jour dure à peu près 10 minutes, puis vient une nuit d'environ 7 minutes après le coucher du soleil. La nuit, zombies, squelettes, creepers et araignées sortent, donc votre objectif du premier jour est d'avoir une arme, un abri et un lit avant qu'il fasse noir.
+
+## 1. Commencez par le bois
+- Maintenez le bouton d'attaque sur un tronc pour obtenir de la [[oak_log]]. Au début, récoltez-en au moins 10.
+- Placez une bûche dans la grille 2×2 de l'inventaire pour obtenir 4 [[oak_planks]].
+- Avec 4 planches, fabriquez un [[crafting_table]] et posez-le. Vous avez maintenant accès à la grille 3×3.
+- Deux planches l'une sur l'autre donnent 4 [[stick]].
+
+## 2. Minez de la pierre avec une pioche en bois
+- Fabriquez une [[wooden_pickaxe]] avec 3 planches et 2 bâtons.
+- Creusez un peu et de la pierre grise apparaît. En la minant, vous obtenez de la [[cobblestone]].
+- Fabriquez tout de suite une [[stone_pickaxe]], une [[stone_sword]] et une [[stone_axe]]. Elles sont bien plus rapides et solides que le bois.
+- Fabriquez aussi un [[furnace]] avec 8 pierres taillées.
+
+## 3. Trouvez de la nourriture et de la laine
+- Vaches, cochons, poules et moutons donnent de la viande. Faites-la cuire au four pour qu'elle nourrisse davantage. Le [[cooked_beef]] et la [[cooked_porkchop]] sont les meilleurs.
+- Récupérez 3 [[white_wool]] sur les moutons. C'est le matériau du lit.
+- Les pommes tombent parfois quand on casse des feuilles de chêne.
+
+## 4. Fabriquez un lit
+- 3 laines et 3 planches donnent un [[white_bed]].
+- Dormez-y la nuit pour passer directement au matin. Il devient aussi votre point de réapparition.
+- Toutes les couleurs conviennent, tant que les 3 laines sont de la même couleur.
+
+## 5. Fabriquez des torches
+- 1 [[coal]] et 1 bâton donnent 4 [[torch]]. Le charbon se trouve dans la pierre parsemée de points noirs.
+- Pas de charbon ? Faites cuire des bûches au four pour obtenir du [[charcoal]]. Il fonctionne exactement comme le charbon.
+- Les monstres apparaissent dans le noir. Des torches dans et autour de votre abri empêchent la plupart d'apparaître à proximité.
+
+## 6. Passez la première nuit
+- Pas le temps ? Creusez dans le flanc d'une colline et bouchez l'entrée. Un simple trou suffit.
+- Les creepers explosent quand ils s'approchent. Si vous entendez un sifflement, reculez vite.
+- Les araignées grimpent aux murs, alors fermez aussi le toit.
+
+> Liste du premier jour : outils en pierre, un four, plus de 10 viandes cuites, un lit et plus de 10 torches. Avec ça, le deuxième jour sert à construire une vraie maison et à chercher du fer.
+
+## À partir du deuxième jour
+Le matin, construisez une vraie maison, lancez une ferme et partez chercher du fer. Les guides suivants reprennent à partir de là.

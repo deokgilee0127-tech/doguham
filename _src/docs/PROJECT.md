@@ -75,6 +75,14 @@ Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인
 - 새 언어 추가: `LANGS`에 한 줄 + `i18n/<언어>.json`(en.json 복사해서 번역). 새 도구: `TOOLS`에 한 줄 + 틀 + 모든 json에 키
 - 브랜드 표기는 모든 언어 Tteokdogu
 
+## 크래프트 도감 (마인크래프트, 2026-12-04 작성, 애드센스 승인 후 main 병합)
+
+- 주소: `/minecraft/<아이템ID>/`(한국어), `/<언어>/minecraft/<아이템ID>/`(7개 언어), 공략 `/minecraft/guide/<slug>/`
+- 원본 `_src/minecraft/`: `prep.py`(데이터 받기 → data.json), `icons.py`(게임 텍스처 → `assets/mc/<id>.png`), `build_mc.py`(페이지 생성, build.py가 자동 호출), `cats.py`(홈 목록 14개 묶음), `gstr.py`(공략 화면 문구)
+- 공략 글: `_src/minecraft/guides/<언어>/<slug>.txt`. 1줄 제목, 2줄 설명, 나머지 본문. `## 제목`, `- 목록`, `1. 순서`, `> 팁`, `[[아이템ID]]`(그림+링크 자동). 목록과 단계는 `guides/index.json`(level 1 초보, 2 중수, 3 고수)
+- 아이템 그림은 게임 텍스처(DG 결정, 위험 감수). 신고가 오면 `assets/mc/` 를 지우고 빌드하면 색 네모로 돌아간다
+- 모장 규정: 공식 아님 문구 필수, 제목에서 Minecraft를 주 브랜드처럼 쓰지 않기(브랜드는 크래프트 도감)
+
 ## 별도 정적 페이지 (빌드 대상 아님)
 
 - `apps/tablecraft/` (index, privacy, terms): 구글 시트 부가기능 Tablecraft의 영어 소개·개인정보처리방침·이용약관. 마켓플레이스 등록에 필요해서 손으로 쓴 HTML을 최상위에 직접 둔다. 부가기능 코드는 프로젝트 파일 `sheets-addons/tablecraft/`

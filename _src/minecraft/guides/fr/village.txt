@@ -1,0 +1,48 @@
+Créer un village dans Minecraft : faire naître des villageois et attribuer les métiers
+Créez votre propre village en faisant se reproduire des villageois. Conditions de lits et de nourriture, les 13 blocs de métier, golems de fer, soigner les zombies villageois et protéger le village.
+
+Les villages permettent d'échanger contre de l'équipement en diamant et des livres enchantés, ce qui en fait l'un des lieux les plus importants en milieu de partie. Vous pouvez agrandir un village existant ou en créer un nouveau près de chez vous.
+
+## 1. Ce qui fait un village
+- Des villageois et des lits qu'ils peuvent occuper forment un village.
+- Amenez vos deux premiers villageois depuis un village proche. On ne peut pas utiliser de laisse sur un villageois, donc transportez-les dans un [[oak_boat]] ou un [[minecart]].
+- Vous pouvez aussi obtenir des villageois en soignant des zombies villageois, comme expliqué plus bas.
+
+## 2. Faire naître des villageois
+Les villageois ont des bébés tout seuls quand deux conditions sont réunies.
+- Un lit libre : il faut un lit en plus pour le bébé, avec au moins 2 blocs vides au-dessus.
+- De la nourriture : un villageois a besoin de 3 [[bread]], ou de 12 [[carrot]], [[potato]] ou [[beetroot]]. Il suffit de les lui lancer.
+- Un fermier récolte les champs et partage la nourriture avec les autres, donc la reproduction continue d'elle-même.
+
+## 3. Attribuer les métiers avec les blocs de métier
+Placez l'un de ces blocs près d'un villageois sans métier et il prend cette profession.
+- [[composter]] Fermier
+- [[lectern]] Bibliothécaire (livres enchantés)
+- [[blast_furnace]] Armurier
+- [[smithing_table]] Outilleur
+- [[grindstone]] Fabricant d'armes
+- [[smoker]] Boucher
+- [[cartography_table]] Cartographe
+- [[brewing_stand]] Prêtre
+- [[barrel]] Pêcheur
+- [[fletching_table]] Archer
+- [[cauldron]] Tanneur
+- [[stonecutter]] Maçon
+- [[loom]] Berger
+Dès que vous avez fait un seul échange avec un villageois, son métier est fixé. Avant cela, cassez et replacez le bloc pour changer ses offres jusqu'à obtenir celle que vous voulez.
+
+## 4. Cloches et golems de fer
+- Une [[bell]] est le point de rassemblement des villageois pendant la journée. Placez-en une au centre du village.
+- Quand assez de villageois vivent ensemble, un [[iron_golem]] apparaît pour les protéger. Pour en construire un, empilez 4 blocs de fer en forme de T et posez une [[carved_pumpkin]] dessus.
+
+## 5. Soigner les zombies villageois
+- Touchez un zombie villageois avec une potion jetable de faiblesse, puis donnez-lui une [[golden_apple]]. Quelques minutes plus tard, il redevient villageois.
+- Les villageois soignés font de grosses réductions, c'est pourquoi beaucoup de joueurs les soignent exprès.
+- Gardez-le sous un toit pendant le soin pour qu'il ne brûle pas au soleil.
+
+## 6. Protéger le village
+- La nuit, les zombies peuvent transformer les villageois en zombies villageois. Éclairez tout le village avec des torches et clôturez-le.
+- Raids : un groupe d'illageois attaque le village. Boire une fiole sinistre puis entrer dans un village en déclenche un. Si vous gagnez, vous obtenez Héros du village, qui fait baisser les prix.
+- Utilisez des portillons à la place des portes pour que les zombies ne puissent pas les casser.
+
+> Commencez avec 2 villageois, 3 lits et quelques piles de pain. Installez d'abord un fermier et un bibliothécaire, et le village grandira tout seul pendant que vous cherchez de bons livres enchantés.

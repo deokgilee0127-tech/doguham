@@ -1,0 +1,37 @@
+Faire une ferme dans Minecraft : blé, carottes et animaux
+Ne vous souciez plus jamais de la nourriture. Comment un bloc d'eau hydrate 80 blocs de terre labourée, où trouver des graines, la poudre d'os et l'élevage des vaches et des poules.
+
+La chasse donne de la viande, mais elle s'épuise vite. Une ferme vous fournit du pain et de la viande aussi longtemps que vous jouez.
+
+## 1. Préparer la terre
+- Utilisez une houe sur de l'herbe ou de la terre pour la labourer. Une [[wooden_hoe]] suffit.
+- Un bloc d'eau hydrate la terre jusqu'à 4 blocs de distance. Posez un seul bloc d'eau au centre d'un carré de 9×9 et les 80 blocs autour restent humides.
+- Les cultures poussent beaucoup plus vite sur de la terre humide.
+- Les cultures ont besoin de lumière. Placez des torches autour pour qu'elles poussent aussi la nuit.
+
+## 2. Trouver des graines et des cultures
+- Casser de l'herbe donne parfois des [[wheat_seeds]].
+- 3 [[wheat]] donnent un [[bread]].
+- Les [[carrot]] et les [[potato]] se trouvent dans les champs des villages, et les zombies en lâchent parfois. Une seule suffit pour planter et multiplier.
+- Les [[beetroot_seeds]] viennent des champs de village et des coffres.
+- Les cultures mûres changent de couleur. Récoltez le blé quand il devient brun.
+
+## 3. Pousser plus vite avec de la poudre d'os
+- Un [[bone]] de squelette donne 3 [[bone_meal]].
+- La poudre d'os fait pousser une culture de plusieurs étapes d'un coup.
+- Un [[composter]] transforme aussi les graines et cultures en trop en poudre d'os.
+
+## 4. Canne à sucre, citrouilles et pastèques
+- Plantez la [[sugar_cane]] sur du sable ou de la terre juste à côté de l'eau. Elle sert à faire du papier, donc cultivez-la si vous voulez des livres et des cartes.
+- Les [[pumpkin_seeds]] et les [[melon_seeds]] ont besoin d'un bloc de terre libre à côté pour que le fruit pousse. Laissez un espace entre les rangées.
+
+## 5. Élevage
+Construisez un enclos et amenez-y les animaux. Ils vous suivent quand vous tenez leur nourriture préférée.
+- Vaches et moutons : [[wheat]]
+- Cochons : [[carrot]], [[potato]] ou [[beetroot]]
+- Poules : n'importe quelles graines
+- Nourrissez deux animaux, des cœurs apparaissent et un petit naît. Les parents peuvent se reproduire à nouveau après 5 minutes.
+- Un [[oak_fence_gate]] facilite les allées et venues.
+- Utilisez des [[shears]] sur les moutons pour récupérer de la laine sans les tuer.
+
+> Ordre conseillé : un champ de blé de 9×9 le premier jour, puis un enclos à vaches, puis de la canne à sucre et enfin des carottes et des pommes de terre. Après ça, la nourriture n'est plus un problème.

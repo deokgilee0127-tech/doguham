@@ -1,0 +1,36 @@
+Aller dans le Nether dans Minecraft : construire le portail et survivre
+Comment construire un portail du Nether, quoi emporter, gérer les piglins, trouver les forteresses et les vestiges de bastion, et obtenir de la netherite.
+
+Le Nether est une dimension pleine de lave et de feu. C'est dangereux, mais des matériaux comme les bâtons de blaze et la netherite ne se trouvent que là, donc tôt ou tard il faut y aller.
+
+## 1. Construire le portail
+- Faites un cadre en [[obsidian]] de 4 blocs de large et 5 de haut. Sans les coins, 10 obsidiennes suffisent.
+- Allumez l'intérieur avec un [[flint_and_steel]] et un portail violet s'ouvre.
+- Minez l'obsidienne avec une [[diamond_pickaxe]]. Pas encore de pioche en diamant ? Vous pouvez aussi verser de l'eau sur des sources de lave en forme de cadre.
+- Briquet = 1 [[iron_ingot]] + 1 [[flint]]. Le gravier donne parfois du silex.
+
+## 2. Quoi emporter
+- Une pièce d'armure en or : porter un simple [[golden_helmet]] empêche les piglins d'attaquer en premier.
+- Une pile de blocs, de la nourriture, un [[bow]] avec des flèches et un bouclier
+- Une potion de résistance au feu vous sauve si vous tombez dans la lave.
+- Les lits explosent dans le Nether. N'essayez jamais d'y dormir.
+
+## 3. Les dangers du Nether
+- Ghasts : de grandes créatures blanches qui crachent des boules de feu. Renvoyez la boule avec une épée ou une flèche.
+- Piglins : ils attaquent si vous ne portez pas d'or. Lancez-leur un [[gold_ingot]] et ils troquent, en donnant par exemple des [[ender_pearl]] et des potions de résistance au feu.
+- Océans de lave : accroupissez-vous en construisant un pont pour ne pas tomber.
+- Coordonnées : 1 bloc dans le Nether équivaut à 8 blocs à la surface. C'est pourquoi on voyage souvent loin en passant par le Nether.
+
+## 4. Les forteresses du Nether
+- De grands bâtiments en briques rouge sombre. Elles contiennent des générateurs de [[blaze]].
+- Les blazes lâchent des [[blaze_rod]]. Il en faut pour un [[brewing_stand]] et pour les [[ender_eye]], alors récoltez-en beaucoup.
+- Les [[nether_wart]] poussent dans les forteresses. C'est la base de presque toutes les potions.
+- Les wither squelettes lâchent parfois leur crâne. Réunissez-en 3 pour invoquer le Wither.
+
+## 5. Vestiges de bastion et netherite
+- D'immenses châteaux en pierre noire. Pleins de piglins, avec des blocs d'or et un [[netherite_upgrade_smithing_template]] dans les coffres.
+- Les [[ancient_debris]] sont rares et se trouvent surtout entre Y 8 et 22. Faites-les fondre pour obtenir des [[netherite_scrap]].
+- 4 fragments de netherite + 4 lingots d'or = [[netherite_ingot]]
+- Sur une [[smithing_table]], combinez un objet en diamant, un lingot de netherite et le modèle d'amélioration pour obtenir un équipement en netherite. Les enchantements sont conservés.
+
+> Faites une première visite courte : regardez autour du portail et revenez. Notez les coordonnées du portail et posez des torches sur votre chemin pour retrouver la sortie.
