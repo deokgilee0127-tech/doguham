@@ -1,0 +1,102 @@
+<!--META{
+"title":"사인 누끼 따기 | 서명 배경 투명하게, 전자서명 PNG 무료 만들기",
+"desc":"종이에 쓴 사인을 찍어 올리면 배경을 지워 투명 PNG로 만들어 줘요. 손가락이나 마우스로 바로 그려도 돼요. 글씨 색 바꾸기, 여백 자동 자르기, 서버 업로드 없이 브라우저에서 처리해요.",
+"css":".mode{margin-bottom:10px}.drop{display:block;width:100%;box-sizing:border-box;border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;background:var(--surface)}.drop.on{border-color:var(--acc)}.drop b{display:block;font-size:17px;color:inherit}.drop span{display:block;margin-top:4px;font-size:14px;color:var(--mute)}.pad{width:100%;height:220px;border-radius:14px;background:#fff;border:1px solid var(--line);touch-action:none;display:block;cursor:crosshair}.row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.row button,.dlb{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:inherit;color:inherit;cursor:pointer;width:100%}.dlb{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700;margin-top:10px}.dlb:disabled{opacity:.4;cursor:default}.prev{border-radius:14px;min-height:140px;display:grid;place-items:center;padding:12px;background-color:#fff;background-image:linear-gradient(45deg,#eee 25%,transparent 25%,transparent 75%,#eee 75%),linear-gradient(45deg,#eee 25%,transparent 25%,transparent 75%,#eee 75%);background-size:16px 16px;background-position:0 0,8px 8px}.prev canvas{max-width:100%;max-height:260px}.colors{display:flex;gap:8px;margin-top:6px}.colors button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);cursor:pointer}.colors button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}.sl{width:100%;accent-color:var(--acc)}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}",
+"faq":[
+["사인 사진은 어떻게 찍어야 잘 되나요?","흰 종이에 검은색이나 파란색 펜으로 진하게 쓰고, 그림자가 지지 않게 밝은 곳에서 위에서 똑바로 찍으세요. 종이가 화면에 가득 차게 찍으면 더 깨끗하게 나와요. 회색 얼룩이 남으면 '배경 지우는 정도'를 오른쪽으로 옮겨 보세요."],
+["사진이 서버로 올라가나요?","아니요. 사진은 지금 쓰는 브라우저 안에서만 처리되고 어디에도 올라가지 않아요. 창을 닫으면 사라져요."],
+["만든 사인은 어디에 쓰나요?","한글, 워드, PDF 문서, 계약서, 견적서, 이메일 서명에 이미지로 넣을 수 있어요. 배경이 투명해서 문서 위에 겹쳐 놓아도 흰 네모가 생기지 않아요."],
+["법적 효력이 있는 전자서명인가요?","아니요. 이 도구는 서명 모양을 이미지로 만드는 것뿐이에요. 공인 전자서명이나 본인 인증이 필요한 계약은 해당 기관이나 전자계약 서비스의 절차를 따라야 해요."],
+["도장도 배경을 지울 수 있나요?","돼요. 빨간 도장을 흰 종이에 찍어 올리고 글씨 색을 '원래 색'으로 두면 빨간색 그대로 투명 PNG가 돼요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>사인 누끼 따기</h1>
+    <p class="lead">종이에 쓴 사인 사진을 올리면 배경을 지워 투명 PNG로 만들어 드려요. 화면에 바로 그려도 돼요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="seg mode" id="mSeg"><button type="button" data-m="photo" aria-pressed="true">사진 올리기</button><button type="button" data-m="draw" aria-pressed="false">직접 그리기</button></div>
+    <div id="photoBox">
+      <div class="drop" id="drop" role="button" tabindex="0"><b>사인 사진 고르기</b><span>또는 여기로 끌어 놓기, 캡처는 Ctrl+V로 붙여넣기</span><input type="file" id="file" accept="image/*" hidden></div>
+      <div class="field" style="margin-top:12px"><label for="th">배경 지우는 정도 <b id="thv"></b></label><input type="range" class="sl" id="th" min="0" max="100" value="50"></div>
+    </div>
+    <div id="drawBox" style="display:none">
+      <canvas class="pad" id="pad"></canvas>
+      <div class="row"><button type="button" id="undo">한 획 지우기</button><button type="button" id="clr">모두 지우기</button></div>
+      <div class="field" style="margin-top:12px"><label for="pw">펜 굵기</label><input type="range" class="sl" id="pw" min="2" max="12" value="5"></div>
+    </div>
+    <div class="field" style="margin-top:8px"><label>글씨 색</label><div class="colors" id="cols"><button type="button" data-c="#111111" style="background:#111" aria-label="검정" aria-pressed="true"></button><button type="button" data-c="#1d3fa8" style="background:#1d3fa8" aria-label="파랑" aria-pressed="false"></button><button type="button" data-c="#c4241b" style="background:#c4241b" aria-label="빨강" aria-pressed="false"></button><button type="button" data-c="orig" style="background:conic-gradient(#111,#1d3fa8,#c4241b,#111)" aria-label="원래 색" aria-pressed="false"></button></div></div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">투명 PNG 미리보기</span></div>
+    <div class="prev"><canvas id="out" width="10" height="10"></canvas></div>
+    <button type="button" class="dlb" id="dl" disabled>투명 PNG 저장</button>
+    <p class="hint" id="info">사진을 올리거나 서명을 그리면 여기에 나와요. 여백은 자동으로 잘라요.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>한글, 워드에 사인 넣는 방법</h2>
+    <p><b>한글</b>: 입력 > 그림에서 저장한 PNG를 넣고, 그림을 누른 뒤 배치를 '글 앞으로'로 바꾸면 서명란 위에 자유롭게 옮길 수 있어요.</p>
+    <p><b>워드</b>: 삽입 > 그림으로 넣고, 레이아웃 옵션에서 '텍스트 앞'을 고르면 돼요.</p>
+    <p><b>PDF</b>: PDF 편집 프로그램의 이미지 추가나 서명 기능에서 PNG를 고르세요. 배경이 투명해서 계약서 선 위에 겹쳐도 자연스러워요.</p>
+
+    <h2>더 깨끗하게 만드는 요령</h2>
+    <p>볼펜보다 굵은 사인펜이 잘 나와요. 사진에 종이 밖 책상이 함께 찍혔다면 먼저 휴대폰 사진 편집에서 종이만 남게 잘라 주세요. 로고나 상품 사진 배경을 지울 때는 <a href="{L:nukki}">누끼 따기</a>를, 사진 용량을 줄일 때는 <a href="{L:compress}">이미지 용량 줄이기</a>를 쓰세요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  let mode='photo',col='#111111',src=null,strokes=[],curS=null;const out=$('out'),pad=$('pad');
+  function hex(c){return [1,3,5].map(i=>parseInt(c.substr(i,2),16))}
+  function otsu(h,n){let sum=0;for(let i=0;i<256;i++)sum+=i*h[i];let sB=0,wB=0,best=0,t=128;for(let i=0;i<256;i++){wB+=h[i];if(!wB)continue;const wF=n-wB;if(!wF)break;sB+=i*h[i];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>best){best=v;t=i}}return t}
+  function finish(c,w,h){const d=c.getContext('2d').getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    if(x1<0){out.width=10;out.height=10;$('dl').disabled=true;$('info').textContent='글씨를 찾지 못했어요. 배경 지우는 정도를 왼쪽으로 옮겨 보세요.';return}
+    const p=Math.round(Math.max(x1-x0,y1-y0)*0.04)+4;x0=Math.max(0,x0-p);y0=Math.max(0,y0-p);x1=Math.min(w-1,x1+p);y1=Math.min(h-1,y1+p);
+    out.width=x1-x0+1;out.height=y1-y0+1;out.getContext('2d').drawImage(c,x0,y0,out.width,out.height,0,0,out.width,out.height);
+    $('dl').disabled=false;$('info').textContent=`${out.width} × ${out.height}px 투명 PNG예요. 여백은 자동으로 잘랐어요.`}
+  function procPhoto(){if(!src)return;let w=src.naturalWidth,h=src.naturalHeight;const k=Math.min(1,2400/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(src,0,0,w,h);const im=x.getImageData(0,0,w,h),d=im.data;
+    // local background estimate by block max to handle shadows
+    const B=32,bw=Math.ceil(w/B),bh=Math.ceil(h/B),bg=new Float32Array(bw*bh);const L=new Uint8Array(w*h);
+    for(let i=0;i<w*h;i++)L[i]=(d[i*4]*299+d[i*4+1]*587+d[i*4+2]*114)/1000;
+    for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){const v=[];for(let y=by*B;y<Math.min(h,by*B+B);y+=2)for(let xx=bx*B;xx<Math.min(w,bx*B+B);xx+=2)v.push(L[y*w+xx]);v.sort((a,b)=>a-b);bg[by*bw+bx]=v[Math.floor(v.length*0.9)]||255}
+    const N=new Uint8Array(w*h),hist=new Uint32Array(256);
+    for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const fx=Math.min(bw-1,Math.max(0,xx/B-0.5)),fy=Math.min(bh-1,Math.max(0,y/B-0.5)),ix=Math.floor(fx),iy=Math.floor(fy),ax=fx-ix,ay=fy-iy,ix2=Math.min(bw-1,ix+1),iy2=Math.min(bh-1,iy+1);
+      const b=(bg[iy*bw+ix]*(1-ax)+bg[iy*bw+ix2]*ax)*(1-ay)+(bg[iy2*bw+ix]*(1-ax)+bg[iy2*bw+ix2]*ax)*ay;const i=y*w+xx;const v=Math.max(0,Math.min(255,Math.round(L[i]/Math.max(b,1)*255)));N[i]=v;hist[v]++}
+    const t0=otsu(hist,w*h),s=+$('th').value,t=Math.max(20,Math.min(250,t0+(s-50)*1.6));$('thv').textContent=s;
+    const rgb=col==='orig'?null:hex(col),soft=18;
+    for(let i=0;i<w*h;i++){const v=N[i];let a=v>=t?0:v<=t-soft*2?255:Math.round((t-v)/(soft*2)*255);
+      if(rgb){d[i*4]=rgb[0];d[i*4+1]=rgb[1];d[i*4+2]=rgb[2]}d[i*4+3]=a}
+    x.putImageData(im,0,0);finish(c,w,h)}
+  function load(f){if(!f||!/^image\//.test(f.type))return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{src=im;procPhoto()};im.src=u}
+  $('file').onchange=e=>load(e.target.files[0]);
+  const dr=$('drop');dr.addEventListener('click',e=>{if(e.target!==$('file'))$('file').click()});dr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}});['dragover','dragenter'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.add('on')}));['dragleave','drop'].forEach(ev=>dr.addEventListener(ev,()=>dr.classList.remove('on')));
+  dr.addEventListener('drop',e=>{e.preventDefault();load(e.dataTransfer.files[0])});
+  addEventListener('paste',e=>{const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));if(it){if(mode!=='photo')setMode('photo');load(it.getAsFile())}});
+  $('th').addEventListener('input',procPhoto);
+  // drawing
+  let ctx,dpr=1;function sizePad(){dpr=window.devicePixelRatio||1;const r=pad.getBoundingClientRect();if(!r.width)return;pad.width=Math.round(r.width*dpr);pad.height=Math.round(r.height*dpr);redraw()}
+  function redraw(){ctx=pad.getContext('2d');ctx.clearRect(0,0,pad.width,pad.height);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=col==='orig'?'#111':col;
+    for(const s of strokes){ctx.lineWidth=s.w*dpr;ctx.beginPath();s.p.forEach(([x,y],i)=>i?ctx.lineTo(x*dpr,y*dpr):ctx.moveTo(x*dpr,y*dpr));if(s.p.length===1)ctx.lineTo(s.p[0][0]*dpr+0.1,s.p[0][1]*dpr);ctx.stroke()}}
+  function exportDraw(){if(!strokes.length){out.width=10;out.height=10;$('dl').disabled=true;$('info').textContent='위 칸에 서명을 그려 보세요.';return}finish(pad,pad.width,pad.height)}
+  const pos=e=>{const r=pad.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);curS={w:+$('pw').value,p:[pos(e)]};strokes.push(curS);redraw()});
+  pad.addEventListener('pointermove',e=>{if(!curS)return;curS.p.push(pos(e));redraw()});
+  const end=()=>{if(curS){curS=null;exportDraw()}};pad.addEventListener('pointerup',end);pad.addEventListener('pointercancel',end);
+  $('undo').onclick=()=>{strokes.pop();redraw();exportDraw()};$('clr').onclick=()=>{strokes=[];redraw();exportDraw()};
+  function setMode(m){mode=m;S.seg('mSeg','m',m);$('photoBox').style.display=m==='photo'?'':'none';$('drawBox').style.display=m==='draw'?'':'none';
+    if(m==='draw'){sizePad();exportDraw()}else if(src)procPhoto();else{out.width=10;out.height=10;$('dl').disabled=true}}
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
+  $('cols').onclick=e=>{const b=e.target.closest('button');if(!b)return;col=b.dataset.c;for(const x of $('cols').children)x.setAttribute('aria-pressed',String(x===b));if(mode==='photo')procPhoto();else{redraw();exportDraw()}};
+  addEventListener('resize',()=>{if(mode==='draw')sizePad()});
+  $('dl').onclick=()=>out.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sign.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png');
+  $('thv').textContent=50;
+});
+</script>
