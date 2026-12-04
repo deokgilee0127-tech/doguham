@@ -1,0 +1,84 @@
+<!--META{
+"title":"2027년 공휴일 달력 | 대체공휴일, 연휴 10번, 인쇄용 달력",
+"desc":"2027년 공휴일과 대체공휴일을 달력으로 한눈에 보고 인쇄할 수 있어요. 설 연휴 4일, 3일 이상 연휴 10번, 연차 2일로 9일 쉬는 방법, 공휴일 72일과 휴일 119일까지.",
+"css":".cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:8px 0}.mon{background:var(--surface);border-radius:14px;padding:12px 12px 8px}.mon h3{margin:0 0 6px;font-size:16px}.mon table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}.mon th{font-weight:600;color:var(--mute);font-size:11px;padding:2px 0}.mon td{text-align:center;padding:5px 0;border-radius:8px;font-family:'IBM Plex Mono',monospace}.mon td.su,.mon th.su{color:#d0402b}.mon td.sa,.mon th.sa{color:#3a66c4}.mon td.ho{background:#d0402b;color:#fff;font-weight:700}.mon td.sub{background:#f2b8ab;color:#7a1f10;font-weight:700}.mon td.td{outline:2px solid var(--acc)}.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px}.htbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.htbl th,.htbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:left}.htbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.pbtn{display:inline-block;margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;border:0;font:inherit;cursor:pointer}@media print{.wrap.calc{display:block;max-width:none}.inputs{max-width:none}header,footer,.head .lead,.result,.band,.pbtn,.legend,nav,#faq,.faq{display:none!important}.cal{grid-template-columns:repeat(3,1fr);gap:8px}.mon{background:#fff;border:1px solid #ccc;padding:6px;break-inside:avoid}body{background:#fff}}",
+"faq":[
+["2027년 공휴일은 모두 며칠인가요?","일요일을 포함한 관공서 공휴일은 72일이에요. 토요일까지 쉬는 주 5일 근무자 기준 휴일은 119일이에요(우주항공청 2027년 월력요항 기준)."],
+["2027년 설 연휴는 언제인가요?","설날은 2월 7일(일)이고, 연휴는 2월 6일(토)부터 8일(월)까지예요. 설날이 일요일과 겹쳐서 2월 9일(화)이 대체공휴일이 돼 모두 4일 쉬어요."],
+["2027년 추석 연휴는 언제인가요?","추석은 9월 15일(수)이고, 연휴는 9월 14일(화)부터 16일(목)까지 3일이에요. 13일(월)과 17일(금)에 연차를 쓰면 9월 11일부터 19일까지 9일을 쉴 수 있어요."],
+["노동절과 제헌절도 쉬나요?","2026년부터 노동절(5월 1일)과 제헌절(7월 17일)이 관공서 공휴일이 됐어요. 2027년에는 둘 다 토요일이라 5월 3일(월), 7월 19일(월)이 대체공휴일이에요."],
+["대체공휴일은 어떤 날 생기나요?","설날과 추석 연휴는 일요일과 겹칠 때, 어린이날과 국경일(삼일절, 제헌절, 광복절, 개천절, 한글날), 부처님오신날, 기독탄신일, 노동절은 토요일이나 일요일과 겹칠 때 그다음 평일이 대체공휴일이 돼요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>2027년 공휴일 달력</h1>
+    <p class="lead">2027년 공휴일과 대체공휴일을 달력으로 정리했어요. 공휴일 72일, 3일 이상 연휴는 10번이에요. 아래 버튼으로 달력만 인쇄할 수 있어요.</p>
+    <button type="button" class="pbtn" id="pr">달력 인쇄하기</button>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="legend"><span><i style="background:#d0402b"></i>공휴일</span><span><i style="background:#f2b8ab"></i>대체공휴일</span><span><i style="outline:2px solid var(--acc)"></i>오늘</span></div>
+    <div class="cal" id="cal"></div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">다음 공휴일</span><span class="v" id="rV" style="font-size:24px;white-space:normal;line-height:1.3">-</span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint">공휴일 72일 = 일요일 52일 + 그 밖의 공휴일 20일. 주 5일 근무 기준 휴일 119일.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>2027년 공휴일 목록</h2>
+    <div class="tblwrap"><table class="htbl"><thead><tr><th>날짜</th><th>이름</th></tr></thead><tbody id="hl"></tbody></table></div>
+
+    <h2>3일 이상 연휴 10번</h2>
+    <div class="tblwrap"><table class="htbl"><thead><tr><th>기간</th><th>연휴</th><th>일수</th></tr></thead><tbody>
+      <tr><td>1월 1일 ~ 3일 (금~일)</td><td>신정</td><td>3일</td></tr>
+      <tr><td>2월 6일 ~ 9일 (토~화)</td><td>설 연휴 + 대체공휴일</td><td>4일</td></tr>
+      <tr><td>2월 27일 ~ 3월 1일 (토~월)</td><td>삼일절</td><td>3일</td></tr>
+      <tr><td>5월 1일 ~ 3일 (토~월)</td><td>노동절 + 대체공휴일</td><td>3일</td></tr>
+      <tr><td>7월 17일 ~ 19일 (토~월)</td><td>제헌절 + 대체공휴일</td><td>3일</td></tr>
+      <tr><td>8월 14일 ~ 16일 (토~월)</td><td>광복절 + 대체공휴일</td><td>3일</td></tr>
+      <tr><td>9월 14일 ~ 16일 (화~목)</td><td>추석 연휴</td><td>3일</td></tr>
+      <tr><td>10월 2일 ~ 4일 (토~월)</td><td>개천절 + 대체공휴일</td><td>3일</td></tr>
+      <tr><td>10월 9일 ~ 11일 (토~월)</td><td>한글날 + 대체공휴일</td><td>3일</td></tr>
+      <tr><td>12월 25일 ~ 27일 (토~월)</td><td>기독탄신일 + 대체공휴일</td><td>3일</td></tr>
+    </tbody></table></div>
+
+    <h2>연차 쓰면 길게 쉬는 날</h2>
+    <p><b>설</b>: 2월 10일(수) ~ 12일(금) 3일 연차를 쓰면 2월 6일부터 14일까지 9일을 쉬어요.</p>
+    <p><b>추석</b>: 9월 13일(월), 17일(금) 2일 연차를 쓰면 9월 11일부터 19일까지 9일을 쉬어요.</p>
+    <p><b>5월 초</b>: 5월 4일(화) 하루 연차를 쓰면 5월 1일(토)부터 5일(수) 어린이날까지 5일을 쉬어요.</p>
+    <p>연차가 몇 개 남았는지는 <a href="{L:leave}">연차 계산기</a>에서 계산해 볼 수 있어요.</p>
+    <p>이 달력은 2026년 6월 우주항공청이 발표한 2027년 월력요항을 바탕으로 정리했어요. 선거일이나 임시공휴일이 새로 정해지면 바뀔 수 있어요. 민간 회사는 근로기준법에 따라 관공서 공휴일을 유급휴일로 쉬지만, 회사 규정을 함께 확인하세요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const Y=2027,W='일월화수목금토';
+  const H=[['01-01','신정'],['02-06','설날 연휴'],['02-07','설날'],['02-08','설날 연휴'],['02-09','대체공휴일 (설날)',1],['03-01','삼일절'],['05-01','노동절'],['05-03','대체공휴일 (노동절)',1],['05-05','어린이날'],['05-13','부처님오신날'],['06-06','현충일'],['07-17','제헌절'],['07-19','대체공휴일 (제헌절)',1],['08-15','광복절'],['08-16','대체공휴일 (광복절)',1],['09-14','추석 연휴'],['09-15','추석'],['09-16','추석 연휴'],['10-03','개천절'],['10-04','대체공휴일 (개천절)',1],['10-09','한글날'],['10-11','대체공휴일 (한글날)',1],['12-25','기독탄신일'],['12-27','대체공휴일 (기독탄신일)',1]];
+  const M={};H.forEach(([d,n,s])=>M[d]={n,s});
+  const now=new Date(),tk=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  let html='';
+  for(let m=1;m<=12;m++){
+    const first=new Date(Y,m-1,1).getDay(),nd=new Date(Y,m,0).getDate();
+    let r='<tr>'+'<td></td>'.repeat(first),c=first;
+    for(let d=1;d<=nd;d++){const k=`${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,h=M[k],wd=(first+d-1)%7;
+      const cls=[wd===0?'su':wd===6?'sa':'',h?(h.s?'sub':'ho'):'',`${Y}-${k}`===tk?'td':''].filter(Boolean).join(' ');
+      r+=`<td class="${cls}"${h?` title="${h.n}"`:''}>${d}</td>`;c++;if(c%7===0&&d<nd)r+='</tr><tr>'}
+    r+='</tr>';
+    html+=`<div class="mon"><h3>${m}월</h3><table><thead><tr>${[...W].map((w,i)=>`<th class="${i===0?'su':i===6?'sa':''}">${w}</th>`).join('')}</tr></thead><tbody>${r}</tbody></table></div>`}
+  $('cal').innerHTML=html;
+  $('hl').innerHTML=H.map(([d,n])=>{const [mm,dd]=d.split('-').map(Number),dt=new Date(Y,mm-1,dd);return `<tr><td>${mm}월 ${dd}일 (${W[dt.getDay()]})</td><td>${n}</td></tr>`}).join('');
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const up=H.map(([d,n])=>{const [mm,dd]=d.split('-').map(Number);return {dt:new Date(Y,mm-1,dd),n}}).filter(x=>x.dt>=today);
+  if(up.length){const x=up[0],dl=Math.round((x.dt-today)/864e5);$('rV').textContent=`${x.dt.getMonth()+1}월 ${x.dt.getDate()}일 (${W[x.dt.getDay()]}) ${x.n}`;
+    $('rLines').innerHTML=[['남은 날',dl?'D-'+dl:'오늘'],['2027년 공휴일','72일'],['평일과 겹친 공휴일','15일'],['가장 긴 연휴','설 4일 (2/6~2/9)']].map(([k,v])=>`<li><span>${k}</span><span>${v}</span></li>`).join('')}
+  else $('rV').textContent='2027년 공휴일이 모두 지났어요';
+  $('pr').onclick=()=>print();
+});
+</script>
