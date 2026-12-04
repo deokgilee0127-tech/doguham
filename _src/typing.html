@@ -1,0 +1,82 @@
+<!--META{
+"title":"타자 연습 | 한글 타수, 영어 WPM, 정확도 측정",
+"desc":"설치 없이 바로 하는 무료 타자 연습. 문장을 따라 치면 한글 타수(분당 타수)와 영어 WPM, 정확도를 바로 보여 줘요. 틀린 글자 표시, 최고 기록 저장, 타수 기준표까지.",
+"css":".tgt{background:var(--surface);border-radius:14px;padding:18px 16px;font-size:21px;line-height:1.7;min-height:96px;word-break:keep-all}.tgt span.ok{color:var(--mute)}.tgt span.no{color:#fff;background:#d0402b;border-radius:3px}.tgt span.cur{border-bottom:3px solid var(--acc)}.tin{width:100%;font:inherit;font-size:20px;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;margin-top:10px;box-sizing:border-box}.tin:focus{outline:2px solid var(--acc);border-color:transparent}.trow{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-top:8px}.trow b{font-family:'IBM Plex Mono',monospace;color:inherit}.tbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.tbtns button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:inherit;color:inherit;cursor:pointer}.htbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.htbl th,.htbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:left}.htbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}",
+"faq":[
+["한글 타수는 어떻게 계산하나요?","1분 동안 누른 자판 수예요. 한 글자를 자음과 모음으로 나눠서 세요. 예를 들어 '한'은 ㅎ, ㅏ, ㄴ 3타, '꽃'은 ㄲ, ㅗ, ㅊ 3타, '왜'는 ㅇ, ㅗ, ㅐ 3타예요. 띄어쓰기와 문장 부호도 1타로 세요."],
+["평균 타수는 얼마인가요?","한글 기준으로 사무직 성인은 보통 200~300타 정도예요. 300타가 넘으면 빠른 편이고, 400타 이상이면 아주 빠른 편이에요. 자격시험이나 회사마다 요구하는 기준은 다를 수 있어요."],
+["WPM은 무엇인가요?","Words Per Minute, 1분에 친 단어 수예요. 영어 타자에서는 띄어쓰기를 포함한 5글자를 1단어로 쳐서 계산해요. 일반 성인은 40 WPM 안팎이에요."],
+["정확도는 어떻게 계산하나요?","문장의 글자 중 맞게 친 글자의 비율이에요. 틀린 글자는 빨갛게 표시돼요. 정확도가 95%보다 낮다면 속도를 조금 줄이고 정확하게 치는 연습부터 해 보세요."],
+["휴대폰에서도 되나요?","돼요. 다만 휴대폰 키보드는 자판 배열과 자동 완성 때문에 PC보다 타수가 다르게 나와요. 같은 기기끼리 비교하는 게 정확해요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>타자 연습</h1>
+    <p class="lead">위 문장을 아래 칸에 그대로 따라 치세요. 다 치고 엔터를 누르면 타수와 정확도가 나와요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><div class="seg" id="lgSeg"><button type="button" data-g="ko" aria-pressed="true">한글</button><button type="button" data-g="en" aria-pressed="false">영어</button></div></div>
+    <div class="tgt" id="tgt" aria-live="polite"></div>
+    <input class="tin" id="tin" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="따라 치기">
+    <div class="trow"><span>지금 속도 <b id="now">0</b><span id="unit1">타</span></span><span>문장 <b id="no">1</b> / 10</span></div>
+    <div class="tbtns"><button type="button" id="skip">다른 문장</button><button type="button" id="reset">처음부터</button></div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">평균 타수</span><span class="v" id="rV">-<small id="unit2">타</small></span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint">기록은 이 기기 브라우저에만 저장돼요.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>타수 기준표 (한글)</h2>
+    <div class="tblwrap"><table class="htbl"><thead><tr><th>분당 타수</th><th>수준</th></tr></thead><tbody>
+      <tr><td>100타 미만</td><td>처음 배우는 단계</td></tr>
+      <tr><td>100 ~ 200타</td><td>자판을 보며 치는 단계</td></tr>
+      <tr><td>200 ~ 300타</td><td>보통 (사무 업무에 충분)</td></tr>
+      <tr><td>300 ~ 400타</td><td>빠름</td></tr>
+      <tr><td>400타 이상</td><td>아주 빠름</td></tr>
+    </tbody></table></div>
+
+    <h2>빨리 늘리는 요령</h2>
+    <p><b>손가락 자리 지키기</b>: 왼손 검지는 ㄹ(F), 오른손 검지는 ㅓ(J)에 두세요. 두 자판에 있는 작은 돌기가 기준이에요. 자기 자리의 자판만 맡으면 화면을 보며 칠 수 있어요.</p>
+    <p><b>속도보다 정확도</b>: 틀린 글자를 지우는 시간이 생각보다 커요. 정확도 98% 이상을 유지하며 천천히 올리는 게 결국 빨라요.</p>
+    <p><b>하루 10분</b>: 몰아서 한 시간보다 매일 10분이 손에 더 잘 붙어요. 문장 10개 한 바퀴가 3~5분쯤이에요.</p>
+    <p>문장은 떡도구가 직접 쓴 연습용 문장이에요. 쓴 글이 몇 자인지는 <a href="{L:count}">글자수 세기</a>에서 볼 수 있어요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const T={ko:['아침에 마신 따뜻한 보리차 한 잔이 하루를 천천히 열어 줘요.','버스를 놓쳤지만 덕분에 길가의 단풍을 오래 볼 수 있었어요.','작은 화분에 물을 주는 일이 생각보다 큰 위로가 될 때가 있어요.','점심은 김치찌개와 계란말이, 오늘은 밥을 한 공기 더 먹었어요.','주말마다 동네 도서관에 들러 읽고 싶던 책을 두 권씩 빌려요.','비 오는 날에는 창가에 앉아 빗소리를 들으며 일기를 써요.','새로 산 운동화가 발에 꼭 맞아서 오늘은 만 보를 넘게 걸었어요.','회의가 일찍 끝나서 남은 시간에 밀린 메일을 모두 정리했어요.','할머니가 보내 주신 귤 상자를 열자 방 안 가득 상큼한 향이 퍼졌어요.','오랜만에 친구와 통화하다 보니 어느새 한 시간이 훌쩍 지났어요.','달리기를 마치고 마시는 시원한 물 한 모금은 언제나 최고예요.','계획표를 너무 빽빽하게 짜면 오히려 하나도 지키기 어려워요.','고양이가 키보드 위에 올라와 앉는 바람에 글이 엉망이 됐어요.','장을 보러 가기 전에 냉장고부터 열어 보면 돈을 아낄 수 있어요.','눈이 오는 저녁에는 붕어빵 가게 앞에 사람들이 길게 줄을 서요.','처음 해 보는 일은 서툰 게 당연하니 너무 조급해하지 않아도 돼요.','산책길에 만난 강아지가 꼬리를 흔들며 한참 동안 따라왔어요.','책상 위를 깨끗이 치우고 나니 머릿속까지 맑아지는 느낌이에요.','여행 가방을 쌀 때는 꼭 필요한 것만 넣어야 어깨가 가벼워요.','오늘 배운 것을 짧게라도 적어 두면 내일의 나에게 큰 도움이 돼요.'],
+    en:['A warm cup of tea makes a slow morning feel just right.','The bus left early, so I walked home under the yellow trees.','Small daily habits often matter more than big plans.','Please save your work before you close the window.','Our team finished the report a full day before the deadline.','Rain tapped on the roof while I read my favorite book.','Practice a little every day and your fingers will remember.','The cat sat on the keyboard and typed a very long word.','Check the fridge before you go shopping to save money.','A clean desk can make it easier to start a hard task.','We planted tomatoes in spring and ate them all summer.','Good questions are often more useful than quick answers.','The new shoes fit so well that I walked ten thousand steps.','Write down one thing you learned today before you sleep.','Fresh bread from the corner bakery smells amazing at seven.']};
+  const CJ=[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],JU=[1,1,1,1,1,1,1,1,1,2,2,2,1,1,2,2,2,1,1,2,1],JO=[0,1,1,2,1,2,2,1,1,2,2,2,2,2,2,2,1,1,2,1,1,1,1,1,1,1,1,1];
+  function strokes(s){let n=0;for(const ch of s){const c=ch.charCodeAt(0)-0xAC00;if(c>=0&&c<11172){n+=1+JU[Math.floor(c/28)%21]+JO[c%28]}else n+=1}return n}
+  let g=S.store.get('ty_g','ko'),order=[],idx=0,t0=0,done=[],cur='';
+  function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  const unit=()=>g==='ko'?'타':'WPM';
+  const speed=(chars,ms)=>{const min=ms/60000;if(min<=0)return 0;return g==='ko'?Math.round(strokes(chars)/min):Math.round(chars.length/5/min)};
+  function draw(){const v=$('tin').value;$('tgt').innerHTML=[...cur].map((c,i)=>{const cls=i<v.length?(v[i]===c?'ok':(i===v.length-1&&g==='ko'?'':'no')):(i===v.length?'cur':'');return `<span class="${cls}">${c===' '?'&nbsp;':c.replace(/</g,'&lt;')}</span>`}).join('');$('no').textContent=Math.min(idx+1,10)}
+  function start(){order=shuffle(T[g]).slice(0,10);idx=0;done=[];next(true);show()}
+  function next(first){cur=order[idx]||'';$('tin').value='';t0=0;$('now').textContent=0;draw();if(!first)$('tin').focus()}
+  function show(){const best=parseInt(S.store.get('ty_best_'+g,'0'),10)||0;$('unit1').textContent=unit();
+    if(!done.length){$('rV').innerHTML=`-<small>${unit()}</small>`;$('rLines').innerHTML=`<li><span>내 최고 기록</span><span>${best?best+' '+unit():'아직 없음'}</span></li>`;$('rK').textContent=g==='ko'?'평균 타수':'평균 WPM';return}
+    const sp=Math.round(done.reduce((a,d)=>a+d.sp,0)/done.length),acc=(done.reduce((a,d)=>a+d.acc,0)/done.length).toFixed(1);
+    const v=$('rV');v.innerHTML=sp+`<small>${unit()}</small>`;S.bump(v);
+    $('rLines').innerHTML=[['친 문장',done.length+'개'],['평균 정확도',acc+'%'],['가장 빠른 문장',Math.max(...done.map(d=>d.sp))+' '+unit()],['내 최고 기록',(best||'-')+' '+unit()]].map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('')}
+  $('tin').addEventListener('input',()=>{if(!t0&&$('tin').value)t0=performance.now();draw();const ms=performance.now()-t0;if(t0&&ms>1500)$('now').textContent=speed($('tin').value,ms)});
+  $('tin').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;e.preventDefault();const v=$('tin').value;if(!t0||v.length<Math.floor(cur.length*0.6))return;
+    const ms=performance.now()-t0;let ok=0;for(let i=0;i<cur.length;i++)if(v[i]===cur[i])ok++;
+    const acc=ok/Math.max(cur.length,v.length)*100,sp=Math.round(speed(v,ms)*Math.min(1,acc/100));done.push({sp,acc});
+    const best=parseInt(S.store.get('ty_best_'+g,'0'),10)||0;if(acc>=90&&sp>best)S.store.set('ty_best_'+g,String(sp));
+    idx++;if(idx>=10){show();$('tgt').innerHTML='10문장 완료! 처음부터 버튼으로 다시 할 수 있어요.';$('tin').value='';return}show();next()});
+  $('skip').onclick=()=>{order[idx]=shuffle(T[g].filter(s=>!order.includes(s)))[0]||order[idx];next()};
+  $('reset').onclick=()=>{start();$('tin').focus()};
+  $('lgSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.g;S.seg('lgSeg','g',g);S.store.set('ty_g',g);start()};
+  S.seg('lgSeg','g',g);start();
+});
+</script>
