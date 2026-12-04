@@ -191,6 +191,8 @@ def run(out_dir, site, adsense, verify_head=''):
            ('clay', 'hsl(215 12% 65%)'), ('brick', 'hsl(10 50% 45%)'), ('nether', 'hsl(355 45% 30%)'), ('snow', 'hsl(200 30% 96%)'), ('ice', 'hsl(205 70% 78%)'), ('tnt', 'hsl(0 75% 48%)'),
            ('gunpowder', 'hsl(0 0% 40%)'), ('dirt', 'hsl(28 40% 35%)'), ('apple', 'hsl(0 70% 50%)'), ('carrot', 'hsl(28 90% 55%)'), ('melon', 'hsl(100 50% 40%)'), ('pumpkin', 'hsl(30 85% 50%)')]
 
+    ICONS = set(f[:-4] for f in os.listdir(os.path.join(HERE, '..', '..', 'assets', 'mc'))) if os.path.isdir(os.path.join(HERE, '..', '..', 'assets', 'mc')) else set()
+
     def color(n):
         for k, c in PAL:
             if k in n:
@@ -249,14 +251,18 @@ def run(out_dir, site, adsense, verify_head=''):
 
         def foot(r, path):
             langs = ''.join(f'<a href="{r}{"" if c2 == "ko" else c2 + "/"}minecraft/{path}" hreflang="{h2}"{" aria-current=true" if c2 == code else ""}>{n2}</a>' for c2, h2, _, n2 in LANGS)
-            return f'''<footer><div class="wrap"><nav class="langs" aria-label="Language">{langs}</nav><span class="mcdisc">{S['disc'].format(v=V)}</span><span>{S['src']}</span><span>{S['brand']}. Jueun Company. contact@tteokdogu.com</span></div></footer>
+            return f'''<footer><div class="wrap"><nav class="langs" aria-label="Language">{langs}</nav><span class="mcdisc">{S['disc'].format(v=V)}</span><span>{S['src']} Item textures: Mojang Studios.</span><span>{S['brand']}. Jueun Company. contact@tteokdogu.com</span></div></footer>
 <script src="{r}assets/site.js"></script>'''
+
+        def chip(i, rr=None):
+            return f'<img src="{rr or root}assets/mc/{i}.png" alt="" width="20" height="20" loading="lazy">' if i in ICONS else ''
 
         def cell(i, r):
             if not i:
                 return '<span class="c e"></span>'
             n = esc(nm(i))
-            inner = f'<b style="--c:{color(i)}"></b><em>{n}</em>'
+            ic = f'<img src="{root}assets/mc/{i}.png" alt="" width="36" height="36" loading="lazy">' if i in ICONS else f'<b style="--c:{color(i)}"></b>'
+            inner = f'{ic}<em>{n}</em>'
             return f'<a class="c" href="{r}{i}/" title="{n}">{inner}</a>' if i in slug_set else f'<span class="c" title="{n}">{inner}</span>'
 
         def grid(rec, res, r):
@@ -343,7 +349,7 @@ def run(out_dir, site, adsense, verify_head=''):
                 parts.append(f'<section class="blk"><h2>{S["tool"]}</h2><p>{S["tool_p"].format(t=esc(nm(best)))}</p></section>')
             us = sorted((u for u in used.get(it, set()) if u in I), key=lambda x: nm(x))
             if us:
-                links = ''.join(f'<a href="{r}{u}/">{esc(nm(u))}</a>' for u in us[:60] if u in slug_set)
+                links = ''.join(f'<a href="{r}{u}/">{chip(u)}{esc(nm(u))}</a>' for u in us[:60] if u in slug_set)
                 parts.append(f'<section class="blk"><h2>{S["uses"]}</h2><div class="ulist">{links}</div></section>')
             d = I[it]
             inf = f'<li><span>{S["stack"]}</span><span>{d["stack"]}</span></li>'
@@ -365,7 +371,7 @@ def run(out_dir, site, adsense, verify_head=''):
             page = head(S['title'].format(n=n), S['desc'].format(n=n, v=V), root, it + '/') + top(root, r) + f'''
 <main class="wrap mc">
   <nav class="crumb"><a href="{r}">{S['guide']}</a> / <span>{esc(n)}</span></nav>
-  <div class="head rise"><h1>{esc(S['h1'].format(n=n))}</h1><p class="lead">{S['lead']}</p><p class="also">{other}</p></div>
+  <div class="head rise">{f'<img class="big" src="{root}assets/mc/{it}.png" alt="{esc(n)}" width="64" height="64">' if it in ICONS else ''}<h1>{esc(S['h1'].format(n=n))}</h1><p class="lead">{S['lead']}</p><p class="also">{other}</p></div>
   <div class="cols">
     <div class="main">{''.join(parts)}</div>
     <aside class="side2"><h2>{S['info']}</h2><ul class="lines">{inf}</ul></aside>
@@ -381,7 +387,7 @@ def run(out_dir, site, adsense, verify_head=''):
         r = '../' if code == 'ko' else '../../'
         idx = [[s, nm(s)] for s in slugs]
         idx_sorted = sorted(idx, key=lambda x: x[1].lower())
-        pop = ''.join(f'<a href="{s}/">{esc(nm(s))}</a>' for s in POPULAR if s in slug_set)
+        pop = ''.join(f'<a href="{s}/">{chip(s, "../" if code == "ko" else "../../")}{esc(nm(s))}</a>' for s in POPULAR if s in slug_set)
         allx = ''.join(f'<a href="{s}/">{esc(n)}</a>' for s, n in idx_sorted)
         hub = head(S['hub_title'], S['hub_desc'].format(n=len(slugs)), r, '') + top(r, './') + f'''
 <main class="wrap mc">
@@ -409,7 +415,7 @@ CSS = '''.mc{padding-top:clamp(16px,3vw,36px);padding-bottom:56px}.mc .head{marg
 .blk{background:var(--surface);border-radius:14px;padding:clamp(18px,2.4vw,26px);margin-bottom:14px}.blk h2{font-size:19px;margin-bottom:14px}.blk h3{font-size:15px;color:var(--mute);margin:14px 0 6px}.blk p{margin:8px 0 0;color:var(--mute)}
 .cg{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0}.g3{display:grid;grid-template-columns:repeat(3,72px);gap:4px;background:var(--sunk);padding:6px;border-radius:10px}
 .c{width:72px;height:72px;border-radius:8px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;padding:4px;overflow:hidden;text-align:center}.c.e{background:color-mix(in srgb,var(--surface) 55%,transparent)}
-a.c:hover{outline:2px solid var(--acc)}.c b{width:20px;height:20px;border-radius:5px;background:var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0/.14);flex:none}.c em{font-style:normal;font-size:11px;line-height:1.2;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+a.c:hover{outline:2px solid var(--acc)}.c img,.ulist img,.big{image-rendering:pixelated;flex:none}.ulist a{display:inline-flex;align-items:center;gap:6px}.big{display:block;margin:0 0 10px;width:56px;height:56px}.c b{width:20px;height:20px;border-radius:5px;background:var(--c);box-shadow:inset 0 0 0 1px rgb(0 0 0/.14);flex:none}.c em{font-style:normal;font-size:11px;line-height:1.2;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 .ar{width:26px;height:26px;color:var(--mute)}.res{position:relative}.res .c{width:84px;height:84px;background:var(--acc-soft)}.res .cnt{position:absolute;right:6px;bottom:4px;font:600 13px 'IBM Plex Mono',monospace}
 .alt{font-size:14.5px}.alt a,.chips2 a{color:var(--acc)}.ulist{display:flex;flex-wrap:wrap;gap:6px}.ulist a{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;text-decoration:none;background:var(--bg)}.ulist a:hover{border-color:var(--acc);color:var(--acc)}
 .ulist.all a{font-size:13px;padding:4px 8px}.srcl{list-style:none;margin:0;padding:0}.srcl li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.srcl li:first-child{border-top:0}.srcl a{color:var(--acc)}.tg{color:var(--mute);font-size:13px;text-align:right}
