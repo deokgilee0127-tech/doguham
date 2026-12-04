@@ -1,0 +1,33 @@
+Como pescar no Minecraft: dicas para tesouros e melhores encantamentos
+Como fazer a vara, perceber quando o peixe morde, o que dá para pescar, dicas para dias de chuva e os melhores encantamentos de pesca.
+
+Pescar é um jeito tranquilo de conseguir comida e tesouros. Dá até para pescar itens raros como livros de Remendo e etiquetas.
+
+## 1. Fazendo a vara
+- [[fishing_rod]] = 3 [[stick]] + 2 [[string]]
+- Linha cai de aranhas e de teias quebradas.
+
+## 2. Como pescar
+1. Olhe para a água e clique direito para lançar a boia.
+2. Bolhas vêm em direção à boia e ela afunda. É a mordida.
+3. Clique direito na hora para puxar. Se demorar, o peixe escapa.
+- Com o som ligado, dá para ouvir o barulho na água.
+
+## 3. O que dá para pescar
+- Peixes: [[cod]], [[salmon]], [[tropical_fish]], [[pufferfish]] (baiacu é venenoso se comido)
+- Tesouros: [[enchanted_book]], [[name_tag]], [[saddle]], [[nautilus_shell]], [[bow]] e varas encantados
+- Lixo: botas de couro, gravetos, ossos, tigelas e afins
+- Bacalhau e salmão assados na fornalha são ótima comida.
+
+## 4. Dicas para tesouros
+- É preciso água aberta de uns 5×4×5 em volta da boia para sair tesouro. Em poças pequenas nunca sai.
+- Na chuva os peixes mordem mais rápido.
+- Pesque onde dá para ver o céu. Debaixo de telhado demora mais.
+
+## 5. Melhores encantamentos de pesca
+- Isca: mordidas mais rápidas.
+- Sorte do mar: mais tesouros.
+- Inquebrável e Remendo: dura muito mais.
+- Encante numa [[enchanting_table]] ou numa [[anvil]].
+
+> Com Isca III e Sorte do mar III, pescando em mar aberto num dia de chuva, o livro de Remendo aparece rapidinho.

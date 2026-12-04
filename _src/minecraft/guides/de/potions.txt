@@ -1,0 +1,41 @@
+Tränke brauen in Minecraft: Braustand und Zutatenliste
+Braustand bauen, der Basis-Trank Seltsamer Trank, Zutaten für jeden Effekt, Effekte verlängern oder verstärken und Wurftränke, alles an einem Ort.
+
+Tränke halten dich an gefährlichen Orten am Leben. Feuerresistenz für den Nether, Nachtsicht für Höhlen sowie Stärke und Regeneration für Kämpfe sind besonders nützlich.
+
+## 1. Vorbereitung
+- [[brewing_stand]] = 1 [[blaze_rod]] + 3 [[cobblestone]]. Lohenruten gibt es in Netherfestungen.
+- Brennstoff: [[blaze_powder]]. Eins reicht für 20 Brauvorgänge.
+- Füll [[glass_bottle]] mit Wasser. 3 [[glass]] ergeben 3 Flaschen.
+- [[nether_wart]]: die Basis fast aller Tränke. Auf Seelensand gepflanzt wächst sie immer nach.
+
+## 2. Grundablauf
+1. Leg Wasserflaschen in die 3 unteren Felder.
+2. Gib [[nether_wart]] oben hinein, dann entsteht ein Seltsamer Trank.
+3. Gib eine Effektzutat zum Seltsamen Trank und du bekommst den gewünschten Trank.
+
+## 3. Zutaten nach Effekt (zum Seltsamen Trank)
+- Feuerresistenz: [[magma_cream]]
+- Nachtsicht: [[golden_carrot]]
+- Schnelligkeit: [[sugar]]
+- Heilung: [[glistering_melon_slice]]
+- Regeneration: [[ghast_tear]]
+- Stärke: [[blaze_powder]]
+- Sprungkraft: [[rabbit_foot]]
+- Unterwasseratmung: [[pufferfish]]
+- Sanfter Fall: [[phantom_membrane]]
+- Vergiftung: [[spider_eye]]
+
+## 4. Tränke verändern
+- [[redstone]] verlängert die Wirkung.
+- [[glowstone_dust]] macht sie stärker, aber kürzer. Nicht mit Redstone kombinierbar.
+- [[fermented_spider_eye]] kehrt die Wirkung um. Nachtsicht wird zu Unsichtbarkeit, Heilung zu Schaden, Schnelligkeit zu Langsamkeit.
+- [[gunpowder]] macht einen Wurftrank daraus. Mit [[dragon_breath]] danach wird ein Verweiltrank, der eine Wolke hinterlässt.
+
+## 5. Tränke, die du dabeihaben solltest
+- Nether-Ausflüge: Feuerresistenz (8 Minuten mit Redstone)
+- Ozeanmonumente: Unterwasseratmung und Nachtsicht
+- Enderdrache: Sanfter Fall, Heilung, Stärke
+- Notfälle: Ein Wurftrank der Heilung wirkt schneller als ein getrunkener.
+
+> Fang mit Feuerresistenz an. Magmacreme droppen Magmawürfel im Nether, und du kannst sie auch aus einem Schleimball und Lohenstaub herstellen.

@@ -1,0 +1,41 @@
+Cómo hacer pociones en Minecraft: soporte para pociones y tabla de ingredientes
+Cómo hacer el soporte para pociones, la poción rara básica, ingredientes por efecto, cómo alargar o potenciar efectos y las pociones arrojadizas, todo junto.
+
+Las pociones te mantienen vivo en sitios peligrosos. Resistencia al fuego para el Nether, visión nocturna para las cuevas, y fuerza y regeneración para pelear son especialmente útiles.
+
+## 1. Preparación
+- [[brewing_stand]] = 1 [[blaze_rod]] + 3 [[cobblestone]]. Las varas de blaze salen en las fortalezas del Nether.
+- Combustible: [[blaze_powder]]. Uno sirve para 20 destilaciones.
+- Llena [[glass_bottle]] con agua. 3 [[glass]] dan 3 frascos.
+- [[nether_wart]]: la base de casi todas las pociones. Plántala en arena de almas para tener siempre.
+
+## 2. Pasos básicos
+1. Pon frascos de agua en las 3 casillas de abajo.
+2. Añade [[nether_wart]] arriba para hacer una Poción rara.
+3. Añade un ingrediente de efecto a la Poción rara para obtener la poción que quieres.
+
+## 3. Ingredientes por efecto (sobre una Poción rara)
+- Resistencia al fuego: [[magma_cream]]
+- Visión nocturna: [[golden_carrot]]
+- Rapidez: [[sugar]]
+- Curación: [[glistering_melon_slice]]
+- Regeneración: [[ghast_tear]]
+- Fuerza: [[blaze_powder]]
+- Salto: [[rabbit_foot]]
+- Respiración acuática: [[pufferfish]]
+- Caída lenta: [[phantom_membrane]]
+- Veneno: [[spider_eye]]
+
+## 4. Cambiar pociones
+- Añade [[redstone]] para que el efecto dure más.
+- Añade [[glowstone_dust]] para que sea más fuerte pero más corto. No se combina con la redstone.
+- Añade [[fermented_spider_eye]] para invertir el efecto. Visión nocturna pasa a invisibilidad, curación a daño, rapidez a lentitud.
+- Añade [[gunpowder]] para hacerla arrojadiza. Si luego añades [[dragon_breath]], será persistente y dejará una nube.
+
+## 5. Pociones que conviene llevar
+- Viajes al Nether: Resistencia al fuego (8 minutos con redstone)
+- Monumentos oceánicos: Respiración acuática y Visión nocturna
+- Ender Dragon: Caída lenta, Curación, Fuerza
+- Emergencias: una poción arrojadiza de curación actúa más rápido que bebida.
+
+> Empieza por la resistencia al fuego. La crema de magma la sueltan los cubos de magma del Nether, y también se fabrica con una bola de slime y polvo de blaze.

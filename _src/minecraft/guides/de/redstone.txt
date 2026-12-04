@@ -1,0 +1,34 @@
+Redstone-Grundlagen in Minecraft: von Signalen bis zu automatischen Türen und Farmen
+Einfach erklärt, wie Redstone-Staub, Fackeln, Verstärker, Komparatoren, Kolben und Beobachter funktionieren, dazu 3 erste Bauten zum Ausprobieren.
+
+Redstone ist die Elektrik von Minecraft. Es wirkt schwierig, aber sobald du verstehst, dass Signale an- und ausgehen, kannst du praktische Maschinen wie automatische Türen und Farmen bauen.
+
+## 1. Signalquellen
+- [[lever]]: bleibt an, wenn du ihn umlegst.
+- [[stone_button]]: geht kurz an und wieder aus.
+- [[stone_pressure_plate]]: an, solange etwas darauf steht. Ideal vor Türen.
+- [[redstone_torch]]: immer an, geht aber aus, wenn der Block, an dem sie hängt, ein Signal bekommt. Zum Umkehren von Signalen.
+- [[daylight_detector]]: tagsüber an. Damit baust du Lampen, die nachts leuchten.
+
+## 2. Signale weiterleiten
+- [[redstone]]-Staub auf dem Boden ist eine Leitung. Das Signal reicht 15 Blöcke weit und wird schwächer.
+- [[repeater]]: bringt ein schwaches Signal wieder auf 15. Rechtsklick ändert die Verzögerung.
+- [[comparator]]: gibt ein Signal je nachdem, wie voll eine Truhe oder ein Ofen ist.
+
+## 3. Was auf Signale reagiert
+- [[piston]]: schiebt den Block davor, wenn er ein Signal bekommt.
+- [[sticky_piston]]: schiebt und zieht den Block zurück, wenn das Signal endet. Für Geheimtüren.
+- [[observer]]: sendet einen kurzen Impuls, wenn sich der Block davor ändert. Das Herz automatischer Farmen.
+- [[iron_door]], [[redstone_lamp]], [[dispenser]] und [[hopper]] reagieren ebenfalls auf Signale.
+
+## 4. Erste Bauten
+1. Automatische Tür: Leg Druckplatten auf beide Seiten einer [[iron_door]]. Sie öffnet sich beim Durchgehen und schließt sich hinter dir.
+2. Automatische Zuckerrohrfarm: Pflanz [[sugar_cane]] neben Wasser und setz auf Höhe des zweiten Blocks einen Kolben, der zum Rohr zeigt. Lass einen Beobachter auf das Wachsen des dritten Blocks achten und verbinde sein Signal mit dem Kolben: Jedes Mal, wenn es nachwächst, schneidet der Kolben es ab. Sammle die Drops mit einem Trichter darunter.
+3. Nachtlicht: Rechtsklick auf einen [[daylight_detector]] schaltet ihn in den Nachtmodus. Verbinde ihn mit einer [[redstone_lamp]].
+
+## 5. Typische Fehler
+- Prüf, ob der Staub wirklich verbunden ist. Er führt auch treppenartig Blöcke hoch und runter.
+- Verstärker haben eine Richtung. Das Signal läuft nur in Pfeilrichtung.
+- Durchsichtige Blöcke wie Glas leiten kein Signal.
+
+> Am schnellsten lernst du Redstone, indem du einen Bau nachbaust und dann eine Sache nach der anderen änderst. Im Kreativmodus musst du dich nicht um Material sorgen.

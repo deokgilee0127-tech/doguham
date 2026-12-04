@@ -22,6 +22,9 @@ FLATWORDS = ('pane', '_bars', 'ladder', 'rail', 'torch', 'lantern', 'chain', 'co
              'button', 'pressure_plate', 'carpet', 'candle', 'dead_bush', 'mushroom', 'fungus', 'roots', 'sprouts', 'bamboo', 'big_dripleaf', 'small_dripleaf')
 
 
+sys.path.insert(0, HERE)
+import plans as _PL
+PLAN_IDS = set(v for p in _PL.PLANS.values() for v in p['key'].values())
 CHESTS = {'chest': 'normal', 'trapped_chest': 'trapped', 'ender_chest': 'ender'}
 
 
@@ -135,6 +138,36 @@ def chest(p):
     return box(t.crop((28, 0, 42, 14)), side(0), front, 14 / 16, 14 / 16, 15 / 16)
 
 
+def stairs(top, side):
+    w, h, H = 29.5, 14.75, 34
+    cx, y0 = 32, 0.5
+    P = lambda u, v, z: (cx - w + u * w + v * w, y0 + h - u * h + v * h + z * H)
+    out = Image.new('RGBA', (S, S))
+    lo, hi = side.crop((0, 8, 16, 16)), side.crop((0, 0, 16, 8))
+    out.alpha_composite(face2(top.crop((0, 8, 16, 16)), P(0, .5, .5), (w, -h), (w / 2, h / 2)))
+    out.alpha_composite(face2(lo, P(0, 0, .5), (w, h), (0, H / 2), 0.82))
+    out.alpha_composite(face2(lo, P(0, 1, .5), (w, -h), (0, H / 2), 0.62))
+    out.alpha_composite(face2(top.crop((0, 0, 16, 8)), P(0, 0, 0), (w, -h), (w / 2, h / 2)))
+    out.alpha_composite(face2(side.crop((0, 0, 8, 8)), P(0, 0, 0), (w / 2, h / 2), (0, H / 2), 0.82))
+    out.alpha_composite(face2(hi, P(0, .5, 0), (w, -h), (0, H / 2), 0.62))
+    return out
+
+
+def topview(n, top):
+    """도면용 위에서 본 그림(32px)"""
+    im = top.copy()
+    if n.endswith('_stairs'):
+        dark = ImageEnhance.Brightness(im.convert('RGB')).enhance(0.45); dark.putalpha(im.getchannel('A'))
+        im.paste(dark.crop((0, 8, 16, 16)), (0, 8))
+        for x in range(16):
+            im.putpixel((x, 8), (20, 14, 8, 255)); im.putpixel((x, 7), (255, 255, 255, 120))
+    elif n.endswith('_slab'):
+        im = ImageEnhance.Brightness(im.convert('RGB')).enhance(1.15).convert('RGBA')
+        for x in range(16):
+            im.putpixel((x, 8), (0, 0, 0, 90))
+    return im.resize((32, 32), Image.NEAREST)
+
+
 def flat(im):
     return im.resize((S, S), Image.NEAREST)
 
@@ -182,7 +215,13 @@ def main():
         if 'leaves' in n and n not in NOTINT:
             tint_top = next((v for k, v in GREEN.items() if k in n), GREEN['leaves'])
         tint_side = tint_top if 'leaves' in n else None
-        return n, cube(load(top, tint_top), load(front, tint_side), load(side, tint_side), n.endswith('_slab'))
+        T, F, Sd = load(top, tint_top), load(front, tint_side), load(side, tint_side)
+        if n in PLAN_IDS:
+            os.makedirs(os.path.join(OUT, 'top'), exist_ok=True)
+            topview(n, T).save(os.path.join(OUT, 'top', n + '.png'), optimize=True)
+        if n.endswith('_stairs'):
+            return n, stairs(T, Sd)
+        return n, cube(T, F, Sd, n.endswith('_slab'))
 
     done = 0
     with cf.ThreadPoolExecutor(32) as ex:

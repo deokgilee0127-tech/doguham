@@ -7,6 +7,7 @@ import os, json, html, hashlib
 import cats as CT, re
 from gstr import G
 import ores as OR
+import plans as PL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANGS = [('ko', 'ko', 'ko_KR', '한국어'), ('en', 'en', 'en_US', 'English'), ('ja', 'ja', 'ja_JP', '日本語'),
@@ -496,12 +497,38 @@ N.hidden=!!hit.length;R.innerHTML=hit.map(([s,n])=>'<a href="'+s+'/"><img src="{
                     raise SystemExit(f'unknown item [[{i}]] in guide ({code})')
                 return re.sub(r'\[\[([a-z0-9_]+)\]\]', item, t)
 
+            def plan(name):
+                p = PL.PLANS[name]
+                nums = {'wall': 0, 'roof': 0}
+                lays = ''
+                for kind, rows in p['layers']:
+                    if kind == 'floor':
+                        lab = GS['floor']
+                    else:
+                        nums[kind] += 1
+                        lab = GS[kind].format(n=nums[kind])
+                    def pc(ch):
+                        if ch == '.':
+                            return '<i></i>'
+                        k = p['key'][ch]
+                        tv = os.path.exists(os.path.join(HERE, '..', '..', 'assets', 'mc', 'top', k + '.png'))
+                        return f'<i class="{"tv" if tv else "ic"}"><img src="{gr}assets/mc/{"top/" if tv else ""}{k}.png" alt="" loading="lazy"></i>'
+                    cells = ''.join(pc(ch) for row in rows for ch in row)
+                    lays += f'<figure class="lay"><figcaption>{esc(lab)}</figcaption><div class="pg" style="grid-template-columns:repeat({len(rows[0])},1fr);max-width:{len(rows[0]) * 30}px">{cells}</div></figure>'
+                mats = ''.join(f'<li>{chip(k, gr)}<span>{esc(nm(k))}</span><b class="mono">{v}</b></li>' for k, v in sorted(PL.count(name).items(), key=lambda kv: -kv[1]))
+                return f'<div class="plan"><p class="pnote">{esc(GS["pnote"])}</p><div class="lays">{lays}</div><h3>{GS["mat"]}</h3><ul class="pmat">{mats}</ul></div>'
+
             def body(b):
                 out = []
                 for blk in re.split(r'\n\s*\n', b):
                     ls = [l.strip() for l in blk.strip().split('\n') if l.strip()]
                     if not ls:
                         continue
+                    if ls[0].startswith('%% '):
+                        out.append(plan(ls[0][3:].strip()))
+                        ls = ls[1:]
+                        if not ls:
+                            continue
                     if ls[0].startswith('## '):
                         out.append(f'<h2>{inline(ls[0][3:])}</h2>')
                         ls = ls[1:]
@@ -563,7 +590,8 @@ N.hidden=!!hit.length;R.innerHTML=hit.map(([s,n])=>'<a href="'+s+'/"><img src="{
     return urls
 
 
-CSS = '''.ybar{margin:14px 0 6px}.yt{position:relative;height:14px;border-radius:7px;background:var(--line)}.yt b{position:absolute;top:0;bottom:0;border-radius:7px;background:color-mix(in srgb,var(--acc) 45%,transparent)}.yt .pk{position:absolute;top:-4px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--acc)}.yt .z{position:absolute;top:0;bottom:0;width:2px;background:var(--mute);opacity:.5}.yl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px;font-family:'IBM Plex Mono',monospace}.olist{margin:10px 0 0;padding-left:18px;line-height:1.7}.otool{display:flex;gap:10px;align-items:center;font-weight:600;margin:0}.otool img{flex:none}.blk .hint{font-size:13px;color:var(--mute);margin:10px 0 0}
+CSS = '''.plan{margin:8px 0 24px}.pnote{font-size:14px;color:var(--mute)}.lays{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:12px 0}.lay{margin:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card,transparent)}.lay figcaption{font-size:13px;font-weight:600;margin-bottom:6px}.pg{display:grid;gap:1px}.pg i{aspect-ratio:1;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:2px;display:block}.pg img{width:100%;height:100%;display:block;image-rendering:pixelated}.pg .ic{background:color-mix(in srgb,#7fb8e6 30%,transparent)}.pg .ic img{padding:1px;box-sizing:border-box}.pmat{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 16px}.pmat li{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}.pmat span{flex:1}
+.ybar{margin:14px 0 6px}.yt{position:relative;height:14px;border-radius:7px;background:var(--line)}.yt b{position:absolute;top:0;bottom:0;border-radius:7px;background:color-mix(in srgb,var(--acc) 45%,transparent)}.yt .pk{position:absolute;top:-4px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--acc)}.yt .z{position:absolute;top:0;bottom:0;width:2px;background:var(--mute);opacity:.5}.yl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px;font-family:'IBM Plex Mono',monospace}.olist{margin:10px 0 0;padding-left:18px;line-height:1.7}.otool{display:flex;gap:10px;align-items:center;font-weight:600;margin:0}.otool img{flex:none}.blk .hint{font-size:13px;color:var(--mute);margin:10px 0 0}
 .mc{padding-top:clamp(16px,3vw,36px);padding-bottom:56px}.mc .head{margin-bottom:24px}.crumb{font-size:14px;color:var(--mute);margin-bottom:12px}.crumb a{color:var(--mute)}.also{font-size:13.5px;color:var(--mute);margin:8px 0 0}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,3vw,40px);align-items:start}.side2{position:sticky;top:16px;background:var(--surface);border-radius:14px;padding:20px;display:grid;gap:8px}.side2 h2{font-size:17px}
 .blk{background:var(--surface);border-radius:14px;padding:clamp(18px,2.4vw,26px);margin-bottom:14px}.blk h2{font-size:19px;margin-bottom:14px}.blk h3{font-size:15px;color:var(--mute);margin:14px 0 6px}.blk p{margin:8px 0 0;color:var(--mute)}

@@ -1,0 +1,33 @@
+How to build an iron farm in Minecraft: 3 villagers and 1 zombie
+How an iron farm spawns iron golems automatically, what you need, step-by-step building and common mistakes. Java Edition.
+
+An iron farm piles up [[iron_ingot]]s while you do nothing. Rails, hoppers, anvils and buckets all take lots of iron, and now you can make as many as you like.
+
+## 1. How it works
+- Villagers panic when they see a zombie, and when 3 panicked villagers gather they summon an [[iron_golem]].
+- Each villager must have slept in a bed recently, so every villager needs its own bed.
+- Kill the golems with lava and they drop 3 to 5 iron ingots and a [[poppy]].
+- This works in Java Edition. Bedrock Edition has different rules.
+
+## 2. What you need
+- 3 villagers and 3 beds ([[white_bed]])
+- 1 zombie and a [[name_tag]]. A named zombie never despawns.
+- Plenty of [[glass]] and two or three stacks of any blocks
+- 1 [[lava_bucket]] and a few [[oak_sign]]s
+- 1 or 2 [[hopper]]s and a [[chest]]
+
+## 3. Building steps
+1. Pick a flat spot a little away from the village. Move villagers in an [[oak_boat]] or with a [[minecart]] and [[rail]]s.
+2. Build a raised pod for the 3 villagers and place the 3 beds next to them. The villagers must be able to reach the beds.
+3. Next to the pod, build a glass-walled cell for the zombie. Villagers only need to see it through the glass. The zombie must never reach them.
+4. Under the pod, lay a wide floor where golems can spawn. Golems spawn on solid blocks near the villagers.
+5. Use water to push golems to the middle. Put signs on the walls above the collection spot and pour lava on top of them. The signs hold the lava in place.
+6. Put a hopper under the spot where the golems stand, and connect a chest under or beside it.
+
+## 4. Troubleshooting
+- No golems: check there are 3 villagers, that all of them slept, and that they can see the zombie.
+- Zombie burning in daylight: cover its cell with blocks.
+- Golems spawning in the wrong place: cover other floors nearby with slabs or glass.
+- Villagers turning into zombies: the zombie can reach them somewhere. Check the walls again.
+
+> One iron farm makes a golem every few minutes. Start small, and once it works, build a second one to double the output.

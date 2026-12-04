@@ -1,0 +1,36 @@
+Planos de casas en Minecraft: 2 casas con planos capa por capa
+Dos casas que puedes construir colocando los bloques tal como aparecen en planos vistos desde arriba, capa por capa: una casa inicial de 7×7 y una cabaña de troncos de 9×7, con la lista completa de materiales.
+
+Si no sabes por dónde empezar, copia un plano. Cada casilla es un bloque. Empieza por el suelo y sube capa por capa.
+
+## 1. Cómo leer los planos
+- Cada imagen es una capa vista desde arriba.
+- La fila de abajo es la fachada, donde está la puerta.
+- Las casillas vacías se quedan vacías.
+- Puertas y camas ocupan dos bloques. Coloca la puerta una vez en el bloque de abajo y la mitad de arriba aparece sola.
+
+## 2. Casa inicial de 7×7 (roble)
+Una casa pequeña que puedes terminar antes de la primera noche. Todo es madera y piedra, así que los materiales son fáciles de conseguir.
+
+%% starter
+
+- Coloca las escaleras del tejado de forma que bajen hacia fuera. Si las colocas agachado es más fácil controlar la dirección.
+- Dentro hay una [[red_bed]], 2 [[chest]], una [[crafting_table]], un [[furnace]] y un [[lantern]].
+- Un [[oak_log]] da 4 tablones. Con unos 55 troncos haces toda la casa, contando pilares, tablones y escaleras.
+
+## 3. Cabaña de troncos de 9×7 (abeto)
+Base de ladrillos de piedra, pilares de tronco de abeto, paredes claras de tablones de abedul y un tejado de escaleras oscuras. Sigue al pie de la letra la regla de mezclar materiales.
+
+%% cabin
+
+- El tejado es a dos aguas: sube desde delante y detrás hacia el centro. Rellena los triángulos de los lados con tablones de abedul.
+- Remata la fila de arriba con [[dark_oak_slab]].
+- Las ventanas son [[glass_pane]]. 6 [[glass]] dan 16 paneles.
+- 4 [[stone]] dan 4 ladrillos de piedra. Funde piedra labrada en un horno para conseguir piedra.
+
+## 4. Hazla tuya
+- Solo con cambiar el tipo de madera cambia todo el ambiente. Prueba cerezo, roble oscuro o mangle.
+- Una escalera delante de la puerta hace de porche.
+- Añade un huerto de 3×3 al lado y te olvidas de la comida.
+
+> Construye la primera tal cual el plano y cambia tamaños y materiales en la siguiente. Recuerda el orden: base, pilares, paredes, tejado, y podrás construir cualquier casa.

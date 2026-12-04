@@ -1,0 +1,33 @@
+Pêcher dans Minecraft : astuces pour les trésors et meilleurs enchantements
+Fabriquer une canne, repérer une touche, ce qu'on peut pêcher, astuces des jours de pluie et meilleurs enchantements pour la pêche.
+
+La pêche est un moyen tranquille d'obtenir nourriture et trésors. On peut même pêcher des objets rares comme des livres Raccommodage et des étiquettes.
+
+## 1. Fabriquer une canne
+- [[fishing_rod]] = 3 [[stick]] + 2 [[string]]
+- La ficelle tombe des araignées et des toiles d'araignée cassées.
+
+## 2. Comment pêcher
+1. Regardez l'eau et faites clic droit pour lancer le flotteur.
+2. Des bulles s'approchent du flotteur, puis il plonge. C'est une touche.
+3. Faites aussitôt clic droit pour ramener. Trop tard, et le poisson s'échappe.
+- Avec le son, on entend aussi le plouf.
+
+## 3. Ce qu'on peut pêcher
+- Poissons : [[cod]], [[salmon]], [[tropical_fish]], [[pufferfish]] (le poisson-globe est toxique si on le mange)
+- Trésors : [[enchanted_book]], [[name_tag]], [[saddle]], [[nautilus_shell]], [[bow]] et cannes enchantés
+- Déchets : bottes en cuir, bâtons, os, bols, etc.
+- La morue et le saumon cuits au four font de bons repas.
+
+## 4. Astuces pour les trésors
+- Il faut une eau dégagée d'environ 5×4×5 autour du flotteur pour avoir des trésors. Jamais dans une petite flaque.
+- Sous la pluie, ça mord plus vite.
+- Pêchez là où le ciel est visible. Sous un toit, ça mord plus lentement.
+
+## 5. Meilleurs enchantements de pêche
+- Appât : touches plus rapides.
+- Chance de la mer : plus de trésors.
+- Solidité et Raccommodage : dure bien plus longtemps.
+- Enchantez sur une [[enchanting_table]] ou avec une [[anvil]].
+
+> Avec Appât III et Chance de la mer III, en pleine mer un jour de pluie, le livre Raccommodage arrive étonnamment vite.

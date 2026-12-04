@@ -1,0 +1,36 @@
+Plantas de casas no Minecraft: 2 casas com planta camada por camada
+Duas casas que você constrói colocando os blocos exatamente como nas plantas vistas de cima, camada por camada: uma casa inicial 7×7 e uma cabana de troncos 9×7, com a lista completa de materiais.
+
+Se não sabe por onde começar, copie uma planta. Cada quadrado é um bloco. Comece pelo piso e suba uma camada por vez.
+
+## 1. Como ler as plantas
+- Cada imagem é uma camada vista de cima.
+- A fileira de baixo é a frente da casa, onde fica a porta.
+- Quadrados vazios ficam vazios.
+- Portas e camas ocupam dois blocos. Coloque a porta uma vez no bloco de baixo e a metade de cima aparece sozinha.
+
+## 2. Casa inicial 7×7 (carvalho)
+Uma casa pequena que dá para terminar antes da primeira noite. Tudo é madeira e pedra, então os materiais são fáceis de conseguir.
+
+%% starter
+
+- Coloque as escadas do telhado descendo para fora. Colocar agachado facilita acertar a direção.
+- Dentro há uma [[red_bed]], 2 [[chest]], uma [[crafting_table]], uma [[furnace]] e uma [[lantern]].
+- Um [[oak_log]] dá 4 tábuas. Com cerca de 55 troncos você faz a casa inteira, contando pilares, tábuas e escadas.
+
+## 3. Cabana de troncos 9×7 (pinheiro)
+Base de tijolos de pedra, pilares de tronco de pinheiro, paredes claras de tábuas de bétula e telhado de escadas escuras. Segue à risca a regra de misturar materiais.
+
+%% cabin
+
+- O telhado é de duas águas: sobe da frente e de trás até o meio. Preencha os triângulos das laterais com tábuas de bétula.
+- Termine a fileira de cima com [[dark_oak_slab]].
+- As janelas são [[glass_pane]]. 6 [[glass]] dão 16 painéis.
+- 4 [[stone]] dão 4 tijolos de pedra. Asse pedregulho na fornalha para conseguir pedra.
+
+## 4. Deixe com a sua cara
+- Só trocar o tipo de madeira já muda todo o clima. Teste cerejeira, carvalho escuro ou mangue.
+- Uma escada na frente da porta vira uma varanda.
+- Coloque uma horta 3×3 do lado e a comida deixa de ser problema.
+
+> Construa a primeira exatamente como a planta e mude tamanhos e materiais na próxima. Lembre a ordem: base, pilares, paredes, telhado, e você constrói qualquer casa.
