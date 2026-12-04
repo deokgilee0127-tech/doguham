@@ -51,7 +51,7 @@ python3 -m http.server 8768      # 저장소 최상위에서
 ```
 Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인해 왔다.
 
-## 도구 목록 (32개 페이지)
+## 도구 목록 (33개 페이지)
 
 | 묶음 | slug | 이름 |
 |---|---|---|
@@ -60,7 +60,7 @@ Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인
 | 셀러 | detail | 상세페이지 크기 조절 (판매처 가로폭, 긴 이미지 나누기) |
 | 셀러 | compress | 이미지 용량 줄이기 (300KB, 500KB, 1MB, 2MB, 직접 입력) |
 | 셀러 | vat | 부가세 계산기 |
-| 생활 | brokerage, yearend, cartax, parental, bonus, salary, insurance, age, percent, loan, wage, severance, interest, shorts, count, dday, unemployment, leave, pyeong, bmi | 부동산 중개수수료, 연말정산 환급금, 자동차세, 육아휴직 급여, 성과급 세금, 연봉 실수령액, 4대보험, 만나이, 퍼센트, 대출 이자, 시급·주휴수당, 퇴직금, 예적금 이자, 유튜브 쇼츠 차단, 글자수, D-day, 실업급여, 연차, 평수, BMI |
+| 생활 | acqtax, brokerage, yearend, cartax, parental, bonus, salary, insurance, age, percent, loan, wage, severance, interest, shorts, count, dday, unemployment, leave, pyeong, bmi | 주택 취득세, 부동산 중개수수료, 연말정산 환급금, 자동차세, 육아휴직 급여, 성과급 세금, 연봉 실수령액, 4대보험, 만나이, 퍼센트, 대출 이자, 시급·주휴수당, 퇴직금, 예적금 이자, 유튜브 쇼츠 차단, 글자수, D-day, 실업급여, 연차, 평수, BMI |
 | AI | prompt, aitone, aiphoto | 프롬프트 생성기, AI 말투 점검기, 상품 사진 프롬프트 |
 | 안내 | about, privacy, contact | 사이트 소개, 개인정보처리방침, 문의하기 (애드센스 심사용) |
 
