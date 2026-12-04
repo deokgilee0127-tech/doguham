@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동차세 계산기 2027 | 연납 할인, 배기량별 세금, 차령 경감</title>
+<meta name="description" content="배기량과 차량 등록 연도를 넣으면 1년 자동차세와 지방교육세, 1월·3월·6월·9월 연납 할인액을 계산해요. 경차, 중형, 대형, 전기차, 오래된 차 경감까지 반영.">
+<meta property="og:title" content="자동차세 계산기 2027 | 연납 할인, 배기량별 세금, 차령 경감">
+<meta property="og:description" content="배기량과 차량 등록 연도를 넣으면 1년 자동차세와 지방교육세, 1월·3월·6월·9월 연납 할인액을 계산해요. 경차, 중형, 대형, 전기차, 오래된 차 경감까지 반영.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/cartax/">
+<meta property="og:site_name" content="떡도구">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://tteokdogu.com/cartax/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c4401a">
+<link rel="apple-touch-icon" href="/assets/pwa/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.ctbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.ctbl th,.ctbl td{padding:9px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.ctbl th:first-child,.ctbl td:first-child{text-align:left}.ctbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.ctbl td{font-family:'IBM Plex Mono',monospace}.ctbl td:first-child{font-family:inherit}.ctbl td.now{background:var(--acc-soft);font-weight:600}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>떡도구</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller">셀러 도구</a><a href="../#life" aria-current=page>생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>자동차세 계산기</h1>
+    <p class="lead">배기량과 처음 등록한 연도를 넣으면 1년 자동차세와 연납했을 때 아끼는 돈을 계산해요. 비영업용 승용차 기준이에요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field">
+      <label>차 종류</label>
+      <div class="seg" id="tSeg"><button type="button" data-t="cc" aria-pressed="true">일반 승용차</button><button type="button" data-t="ev" aria-pressed="false">전기차, 수소차</button></div>
+    </div>
+    <div class="field" id="ccWrap"><label for="cc">배기량</label><div class="inp"><input id="cc" inputmode="numeric" value="1998" style="font-size:22px;min-height:58px"><span class="u">cc</span></div></div>
+    <div class="two">
+      <div class="field"><label for="yr">최초 등록 연도</label><div class="inp"><input id="yr" inputmode="numeric" value="2021"><span class="u">년</span></div></div>
+      <div class="field"><label for="ty">세금 내는 연도</label><div class="inp"><input id="ty" inputmode="numeric" value="2027"><span class="u">년</span></div></div>
+    </div>
+    <div class="field">
+      <label>연납 신청 달</label>
+      <div class="seg" id="mSeg"><button type="button" data-m="1" aria-pressed="true">1월</button><button type="button" data-m="3" aria-pressed="false">3월</button><button type="button" data-m="6" aria-pressed="false">6월</button><button type="button" data-m="9" aria-pressed="false">9월</button></div>
+    </div>
+    <div class="field"><label for="rate">연납 할인율 (2026년 5%)</label><div class="inp"><input id="rate" inputmode="decimal" value="5"><span class="u">%</span></div></div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">1년 자동차세 (지방교육세 포함)</span><span class="v" id="rV">0<small>원</small></span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint" id="rNote"></p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>자동차세 계산 방법</h2>
+    <p>비영업용 승용차는 배기량에 cc당 세율을 곱하고, 오래된 차는 경감한 뒤, 그 30%를 지방교육세로 더해요. 6월과 12월에 반씩 나눠 내요.</p>
+    <div class="formula">자동차세 = 배기량(cc) × cc당 세율 × (1 - 차령 경감률)
+지방교육세 = 자동차세 × 30%
+1년 합계 = 자동차세 + 지방교육세
+연납 할인 = 1년 합계 × 할인율 × (납부 기한 다음 날부터 12월 31일까지 일수 ÷ 365)</div>
+
+    <h2>배기량별 세율과 1년 세금</h2>
+    <p>새 차(1~2년차) 기준이에요. 내 차와 비슷한 줄을 표시했어요.</p>
+    <div class="tblwrap"><table class="ctbl" id="ctbl"><thead><tr><th>배기량</th><th>cc당 세율</th><th>1년 합계</th></tr></thead><tbody>
+      <tr><td>1,000cc 이하 (경차)</td><td>80원</td><td>104,000원</td></tr>
+      <tr><td>1,600cc 이하 (소형, 준중형)</td><td>140원</td><td>291,200원</td></tr>
+      <tr><td>2,000cc 안팎 (중형)</td><td>200원</td><td>519,480원</td></tr>
+      <tr><td>2,500cc 안팎 (준대형)</td><td>200원</td><td>649,740원</td></tr>
+      <tr><td>3,300cc 안팎 (대형)</td><td>200원</td><td>868,920원</td></tr>
+      <tr><td>전기차, 수소차</td><td>연 10만 원</td><td>130,000원</td></tr>
+    </tbody></table></div>
+    <p>1,600cc 줄은 1,600cc, 중형은 1,998cc, 준대형은 2,499cc, 대형은 3,342cc로 계산했어요.</p>
+
+    <h2>오래된 차 경감</h2>
+    <p>3년차부터 매년 5%씩 줄어요. 예를 들어 2021년에 처음 등록한 차는 2027년에 7년차라 25% 줄어요. 12년차부터는 50%로 더 줄지 않아요.</p>
+
+    <h2>연납으로 아끼는 법</h2>
+    <p><b>1. 1월에 내세요.</b> 같은 할인율이라도 남은 기간이 길수록 많이 깎아 줘요. 9월에 내면 1월의 4분의 1 정도만 할인돼요.</p>
+    <p><b>2. 한 번 연납하면 다음 해에는 고지서가 와요.</b> 따로 신청하지 않아도 1월에 연납 고지서가 오니, 기한 안에 내기만 하면 돼요.</p>
+    <p><b>3. 카드 혜택도 같이 챙기세요.</b> 지방세는 신용카드 무이자 할부나 포인트 납부가 되는 경우가 많아요.</p>
+    <p>이 계산기는 지방세법의 비영업용 승용차 세율을 바탕으로 만든 참고용이에요. 영업용, 승합, 화물차는 세율이 달라요. 실제 금액은 위택스 고지서에서 확인하세요. 2027년 연납 할인율은 2026년 12월 기준으로 아직 발표 전이라, 바뀌면 위 할인율 칸을 고쳐서 계산하면 돼요.</p>
+    <div class="more"><a href="../yearend/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연말정산 환급금 계산기</a><a href="../salary/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연봉 실수령액 계산기</a><a href="../insurance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>4대보험 계산기</a><a href="../age/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>만나이 계산기</a><a href="../percent/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퍼센트 계산기</a><a href="../loan/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>대출 이자 계산기</a><a href="../wage/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>시급, 주휴수당 계산기</a><a href="../severance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퇴직금 계산기</a><a href="../interest/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>예금, 적금 이자 계산기</a><a href="../count/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>글자수 세기</a><a href="../dday/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>D-day 계산기</a><a href="../unemployment/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>실업급여 계산기</a><a href="../leave/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연차 계산기</a><a href="../pyeong/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>평수 계산기</a><a href="../bmi/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>BMI 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>자동차세 연납은 언제 신청하나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>1월, 3월, 6월, 9월에 신청할 수 있어요. 1월에 내는 게 할인이 가장 커요. 위택스(wetax.go.kr), 서울은 이택스(etax.seoul.go.kr), 지자체 ARS나 구청에서 신청하고 그 달 말까지 내면 돼요. 작년에 연납했다면 1월에 고지서가 자동으로 와요.</p></details><details><summary>연납 할인은 몇 %인가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>2026년에는 연세액 기준 5%를 남은 기간만큼 할인했어요. 1월에 내면 실제로는 약 4.6%, 3월은 약 3.8%, 6월은 약 2.5%, 9월은 약 1.3%예요. 2027년 할인율은 정부 발표에 따라 바뀔 수 있어서, 계산기에서 할인율을 직접 바꿔 볼 수 있게 했어요.</p></details><details><summary>연납하고 차를 팔면 손해인가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>아니요. 차를 팔거나 폐차하면 남은 기간 자동차세를 돌려받아요. 위택스나 이택스에서 환급 신청하면 되고, 지자체가 먼저 안내해 주기도 해요.</p></details><details><summary>전기차 자동차세는 얼마인가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>전기차와 수소차는 배기량이 없어서 1년 10만 원에 지방교육세 30%를 더해 13만 원이에요. 연납하면 여기서도 똑같이 할인돼요.</p></details><details><summary>오래된 차는 자동차세가 줄어드나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>네. 비영업용 승용차는 3년차부터 매년 5%씩 줄어서 12년차 이후에는 최대 50%까지 줄어요. 차령은 최초 등록 연도를 1년차로 세요.</p></details><details><summary>경차도 자동차세를 내나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>네. 1,000cc 이하 경차는 cc당 80원이라 1,000cc면 1년 8만 원, 지방교육세까지 10만 4천 원이에요. 다른 차보다 훨씬 적어요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "자동차세 연납은 언제 신청하나요?", "acceptedAnswer": {"@type": "Answer", "text": "1월, 3월, 6월, 9월에 신청할 수 있어요. 1월에 내는 게 할인이 가장 커요. 위택스(wetax.go.kr), 서울은 이택스(etax.seoul.go.kr), 지자체 ARS나 구청에서 신청하고 그 달 말까지 내면 돼요. 작년에 연납했다면 1월에 고지서가 자동으로 와요."}}, {"@type": "Question", "name": "연납 할인은 몇 %인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년에는 연세액 기준 5%를 남은 기간만큼 할인했어요. 1월에 내면 실제로는 약 4.6%, 3월은 약 3.8%, 6월은 약 2.5%, 9월은 약 1.3%예요. 2027년 할인율은 정부 발표에 따라 바뀔 수 있어서, 계산기에서 할인율을 직접 바꿔 볼 수 있게 했어요."}}, {"@type": "Question", "name": "연납하고 차를 팔면 손해인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 차를 팔거나 폐차하면 남은 기간 자동차세를 돌려받아요. 위택스나 이택스에서 환급 신청하면 되고, 지자체가 먼저 안내해 주기도 해요."}}, {"@type": "Question", "name": "전기차 자동차세는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "전기차와 수소차는 배기량이 없어서 1년 10만 원에 지방교육세 30%를 더해 13만 원이에요. 연납하면 여기서도 똑같이 할인돼요."}}, {"@type": "Question", "name": "오래된 차는 자동차세가 줄어드나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 비영업용 승용차는 3년차부터 매년 5%씩 줄어서 12년차 이후에는 최대 50%까지 줄어요. 차령은 최초 등록 연도를 1년차로 세요."}}, {"@type": "Question", "name": "경차도 자동차세를 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 1,000cc 이하 경차는 cc당 80원이라 1,000cc면 1년 8만 원, 지방교육세까지 10만 4천 원이에요. 다른 차보다 훨씬 적어요."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  let T=S.store.get('ct_t','cc'),M=S.store.get('ct_m','1');
+  for(const id of['cc','yr','ty','rate']){const x=S.store.get('ct_'+id,null);if(x!==null)$(id).value=x}
+  const DL={1:[1,31],3:[3,31],6:[6,30],9:[9,30]};
+  function calc(){
+    S.seg('tSeg','t',T);S.seg('mSeg','m',M);S.store.set('ct_t',T);S.store.set('ct_m',M);for(const id of['cc','yr','ty','rate'])S.store.set('ct_'+id,$(id).value);
+    $('ccWrap').style.display=T==='cc'?'':'none';
+    const cc=S.num($('cc')),ty=S.num($('ty'))||2027,yr=S.num($('yr'))||ty,rate=Math.max(0,parseFloat($('rate').value)||0)/100;
+    const age=Math.max(1,ty-yr+1),red=T==='ev'?0:Math.min(.5,Math.max(0,age-2)*.05);
+    const per=cc<=1000?80:cc<=1600?140:200;
+    const base=T==='ev'?100000:Math.floor(cc*per*(1-red)/10)*10;
+    const edu=Math.floor(base*.3/10)*10,tot=base+edu;
+    const [mm,dd]=DL[M],leap=(ty%4===0&&ty%100!==0)||ty%400===0,yd=leap?366:365;
+    const days=Math.round((Date.UTC(ty,11,31)-Date.UTC(ty,mm-1,dd))/864e5);
+    const disc=Math.floor(tot*rate*days/yd/10)*10;
+    const v=$('rV');v.innerHTML=S.won(tot)+'<small>원</small>';S.bump(v);
+    const L=[];
+    if(T==='cc')L.push(['cc당 세율',per+'원']),L.push(['차령',`${age}년차${red>0?` (${Math.round(red*100)}% 경감)`:''}`]);
+    L.push(['자동차세',S.won(base)+'원'],['지방교육세 (30%)',S.won(edu)+'원'],['6월, 12월 각각',S.won(tot/2)+'원'],[`${M}월 연납 할인`,'-'+S.won(disc)+'원']);
+    $('rLines').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('')+`<li class="sum"><span>${M}월에 연납하면</span><span>${S.won(tot-disc)}원</span></li>`;
+    $('rNote').textContent=`${M}월 말까지 내면 남은 ${days}일분에 할인율 ${(rate*100).toFixed(1).replace('.0','')}%를 적용해 실제로 약 ${(rate*days/yd*100).toFixed(2)}% 깎여요. 비영업용 승용차 기준 참고용이에요.`;
+    const rows=$('ctbl').tBodies[0].rows;for(const r of rows)r.cells[2].classList.remove('now');
+    const idx=T==='ev'?5:cc<=1000?0:cc<=1600?1:cc<=2200?2:cc<=2900?3:4;rows[idx].cells[2].classList.add('now');
+  }
+  for(const id of['cc','yr','ty','rate'])$(id).addEventListener('input',calc);
+  $('tSeg').onclick=e=>{const b=e.target.closest('button');if(b){T=b.dataset.t;calc()}};
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.m;calc()}};
+  calc();
+});
+</script>
+<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../about/">사이트 소개</a> <a href="../privacy/">개인정보처리방침</a> <a href="../contact/">문의하기</a></nav><span>떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
