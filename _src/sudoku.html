@@ -1,0 +1,105 @@
+<!--META{
+"title":"스도쿠 무료 게임 | 쉬움부터 어려움까지, 매번 새 퍼즐",
+"desc":"설치 없이 바로 하는 무료 스도쿠. 쉬움, 보통, 어려움, 매우 어려움 4단계, 매번 새로 만드는 정답이 하나뿐인 퍼즐, 메모, 힌트, 실수 표시, 자동 저장까지. 휴대폰과 PC 모두 돼요.",
+"css":".sd-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin:4px 0 8px}.sd-top b{color:var(--ink,inherit);font-family:'IBM Plex Mono',monospace}.board{display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;width:100%;max-width:480px;margin:0 auto;border:2px solid currentColor;border-radius:10px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}.board div{display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:clamp(18px,5.4vw,26px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;position:relative;background:var(--surface)}.board div:nth-child(9n){border-right:0}.board div:nth-child(n+73){border-bottom:0}.board div.br{border-right:2px solid currentColor}.board div.bb{border-bottom:2px solid currentColor}.board div.giv{font-weight:700}.board div.usr{color:var(--acc)}.board div.peer{background:color-mix(in srgb,var(--acc) 7%,var(--surface))}.board div.same{background:color-mix(in srgb,var(--acc) 22%,var(--surface))}.board div.sel{background:color-mix(in srgb,var(--acc) 35%,var(--surface))}.board div.err{color:#d0402b;text-decoration:underline}.board .nt{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font-size:clamp(8px,2.2vw,11px);color:var(--mute);line-height:1}.board .nt span{display:grid;place-items:center}.pad{width:100%;display:grid;grid-template-columns:repeat(9,1fr);gap:5px;max-width:480px;margin:12px auto 0}.pad button,.tools button{width:100%;padding:0;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:20px;font-family:'IBM Plex Mono',monospace;color:inherit;cursor:pointer}.pad button.done{opacity:.3}.tools{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:480px;margin:8px auto 0}.tools button{font-size:14px;font-family:inherit}.tools button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}.win{width:100%;box-sizing:border-box;display:none;text-align:center;padding:14px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;margin:10px auto 0;max-width:480px}.win.on{display:block}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}",
+"faq":[
+["스도쿠 규칙은 무엇인가요?","9×9 칸에 1부터 9까지 숫자를 채우는 퍼즐이에요. 가로 한 줄, 세로 한 줄, 굵은 선으로 나뉜 3×3 상자 안에 같은 숫자가 두 번 들어가면 안 돼요."],
+["퍼즐마다 정답이 하나뿐인가요?","네. 퍼즐을 만들 때 정답이 하나만 나오는지 확인한 뒤 보여 줘요. 그래서 찍지 않고 논리만으로 풀 수 있어요."],
+["메모 기능은 어떻게 쓰나요?","메모 버튼을 켜고 숫자를 누르면 칸에 작은 숫자로 후보를 적어 둘 수 있어요. 숫자를 확정하면 같은 줄, 같은 상자의 같은 메모는 자동으로 지워져요."],
+["게임이 저장되나요?","풀던 퍼즐은 이 기기 브라우저에 자동 저장돼요. 창을 닫았다 다시 열어도 이어서 풀 수 있어요."],
+["난이도는 어떻게 다른가요?","처음 보이는 숫자 개수가 달라요. 쉬움은 약 40개, 보통 약 32개, 어려움 약 27개, 매우 어려움은 정답이 하나로 남는 한 최대한 많이 지워요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>스도쿠</h1>
+    <p class="lead">칸을 누르고 아래 숫자를 눌러 채우세요. 키보드 숫자와 화살표도 돼요. 매번 새 퍼즐을 만들어요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field">
+      <div class="seg" id="lvSeg" style="grid-auto-flow:row;grid-template-columns:repeat(4,1fr)"><button type="button" data-l="easy" aria-pressed="true">쉬움</button><button type="button" data-l="mid" aria-pressed="false">보통</button><button type="button" data-l="hard" aria-pressed="false">어려움</button><button type="button" data-l="exp" aria-pressed="false">매우 어려움</button></div>
+    </div>
+    <div class="sd-top"><span>실수 <b id="mis">0</b></span><span>시간 <b id="tm">00:00</b></span><span>남은 칸 <b id="left">0</b></span></div>
+    <div class="board" id="bd" aria-label="스도쿠 판"></div>
+    <div class="pad" id="pad"></div>
+    <div class="tools"><button type="button" id="tNote" aria-pressed="false">메모</button><button type="button" id="tErase">지우기</button><button type="button" id="tHint">힌트</button><button type="button" id="tNew">새 게임</button></div>
+    <div class="win" id="win"></div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">내 기록</span><span class="v" id="rV" style="font-size:24px">-</span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint">기록은 이 기기 브라우저에만 저장돼요.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>스도쿠 푸는 요령</h2>
+    <p><b>한 칸에 한 숫자만 남는 곳 찾기</b>: 한 칸을 골라 같은 줄, 같은 열, 같은 상자에 이미 있는 숫자를 빼 보세요. 하나만 남으면 그 숫자가 정답이에요.</p>
+    <p><b>한 숫자가 들어갈 곳 찾기</b>: 숫자 하나(예: 5)를 정하고, 어떤 상자에서 5가 들어갈 수 있는 칸이 하나뿐인지 보세요. 쉬움과 보통은 이 두 가지로 거의 다 풀려요.</p>
+    <p><b>메모 쓰기</b>: 어려움부터는 칸마다 후보를 메모해 두고, 같은 줄에서 두 칸에만 들어가는 숫자 쌍을 찾아 다른 칸의 후보를 지워 나가요.</p>
+    <p>숫자를 하나 누르면 판에서 같은 숫자가 모두 강조돼서, 그 숫자가 빠진 줄과 상자를 찾기 쉬워요. 퍼즐은 브라우저 안에서 바로 만들어지고 어떤 정보도 서버로 보내지 않아요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const LV={easy:40,mid:32,hard:27,exp:17},LN={easy:'쉬움',mid:'보통',hard:'어려움',exp:'매우 어려움'};
+  let G=null,sel=-1,note=false,timer=0;
+  const rc=i=>[Math.floor(i/9),i%9],bx=i=>Math.floor(Math.floor(i/9)/3)*3+Math.floor((i%9)/3);
+  const peers=i=>{const [r,c]=rc(i),b=bx(i),o=[];for(let j=0;j<81;j++){if(j===i)continue;const [r2,c2]=rc(j);if(r2===r||c2===c||bx(j)===b)o.push(j)}return o};
+  const PE=Array.from({length:81},(_,i)=>peers(i));
+  function ok(g,i,v){for(const j of PE[i])if(g[j]===v)return false;return true}
+  function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  function fill(g){const i=g.indexOf(0);if(i<0)return true;for(const v of shuf([1,2,3,4,5,6,7,8,9]))if(ok(g,i,v)){g[i]=v;if(fill(g))return true;g[i]=0}return false}
+  function count(g,lim){let best=-1,bc=10;for(let i=0;i<81;i++)if(!g[i]){let c=0;for(let v=1;v<=9;v++)if(ok(g,i,v))c++;if(c<bc){bc=c;best=i;if(!c)return 0}}if(best<0)return 1;let n=0;for(let v=1;v<=9&&n<lim;v++)if(ok(g,best,v)){g[best]=v;n+=count(g,lim-n);g[best]=0}return n}
+  function make(lv){const sol=Array(81).fill(0);fill(sol);const p=sol.slice();const order=shuf([...Array(81).keys()]);let clues=81;const target=LV[lv];
+    for(const i of order){if(clues<=target)break;const v=p[i];p[i]=0;if(count(p.slice(),2)!==1)p[i]=v;else clues--}
+    return {lv,sol,giv:p.map(v=>v>0),cur:p.slice(),notes:Array.from({length:81},()=>[]),mis:0,t:0,done:false}}
+  function save(){try{S.store.set('sd_game',JSON.stringify(G))}catch(e){}}
+  function stats(){let s={};try{s=JSON.parse(S.store.get('sd_stats','{}'))||{}}catch(e){}return s}
+  const mmss=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+  function showStats(){const s=stats();const L=Object.keys(LN).map(k=>[LN[k],s[k]?`${s[k].n}번, 최고 ${mmss(s[k].best)}`:'아직 없음']);$('rLines').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');const tot=Object.values(s).reduce((a,x)=>a+x.n,0);$('rV').textContent=tot?`${tot}판 완료`:'-'}
+  function start(lv){G=make(lv);sel=-1;$('win').classList.remove('on');save();draw()}
+  function tick(){clearInterval(timer);timer=setInterval(()=>{if(G&&!G.done&&!document.hidden){G.t++;$('tm').textContent=mmss(G.t);if(G.t%5===0)save()}},1000)}
+  const bd=$('bd');bd.innerHTML=Array.from({length:81},(_,i)=>{const [r,c]=rc(i);return `<div data-i="${i}" class="${c===2||c===5?'br ':''}${r===2||r===5?'bb':''}"></div>`}).join('');
+  const cells=[...bd.children];
+  $('pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
+  function draw(){
+    S.seg('lvSeg','l',G.lv);
+    const sv=sel>=0?G.cur[sel]:0,pe=sel>=0?new Set(PE[sel]):new Set();
+    cells.forEach((el,i)=>{const v=G.cur[i];let cl=el.className.replace(/\b(giv|usr|peer|same|sel|err)\b/g,'').trim();
+      if(G.giv[i])cl+=' giv';else if(v)cl+=' usr';
+      if(v&&!G.giv[i]&&v!==G.sol[i])cl+=' err';
+      if(i===sel)cl+=' sel';else if(sv&&v===sv)cl+=' same';else if(pe.has(i))cl+=' peer';
+      el.className=cl;
+      el.innerHTML=v?v:(G.notes[i].length?`<div class="nt">${[1,2,3,4,5,6,7,8,9].map(n=>`<span>${G.notes[i].includes(n)?n:''}</span>`).join('')}</div>`:'')});
+    const cnt=Array(10).fill(0);G.cur.forEach((v,i)=>{if(v&&v===G.sol[i])cnt[v]++});
+    $('pad').querySelectorAll('button').forEach(b=>b.classList.toggle('done',cnt[+b.dataset.n]>=9));
+    $('mis').textContent=G.mis;$('tm').textContent=mmss(G.t);$('left').textContent=G.cur.filter((v,i)=>v!==G.sol[i]).length;
+    $('tNote').setAttribute('aria-pressed',note);showStats();
+  }
+  function put(n){if(sel<0||G.done||G.giv[sel])return;
+    if(note){const a=G.notes[sel];if(!G.cur[sel]){const k=a.indexOf(n);k<0?a.push(n):a.splice(k,1)}}
+    else{if(G.cur[sel]===n)return;G.cur[sel]=n;G.notes[sel]=[];if(n!==G.sol[sel])G.mis++;else for(const j of PE[sel]){const k=G.notes[j].indexOf(n);if(k>=0)G.notes[j].splice(k,1)}}
+    check();save();draw()}
+  function check(){if(G.cur.every((v,i)=>v===G.sol[i])){G.done=true;const s=stats(),k=G.lv;s[k]=s[k]||{n:0,best:0};s[k].n++;if(!s[k].best||G.t<s[k].best)s[k].best=G.t;S.store.set('sd_stats',JSON.stringify(s));const w=$('win');w.textContent=`완성했어요! ${LN[G.lv]} ${mmss(G.t)}, 실수 ${G.mis}번. 새 게임을 눌러 다음 판을 시작하세요.`;w.classList.add('on')}}
+  bd.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-i]');if(!c)return;sel=+c.dataset.i;draw()});
+  $('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)put(+b.dataset.n)});
+  $('tNote').onclick=()=>{note=!note;draw()};
+  $('tErase').onclick=()=>{if(sel>=0&&!G.giv[sel]){G.cur[sel]=0;G.notes[sel]=[];save();draw()}};
+  $('tHint').onclick=()=>{let i=sel;if(i<0||G.giv[i]||G.cur[i]===G.sol[i]){i=G.cur.findIndex((v,k)=>v!==G.sol[k]);}if(i<0)return;sel=i;G.cur[i]=G.sol[i];G.notes[i]=[];G.t+=30;check();save();draw()};
+  $('tNew').onclick=()=>start(G.lv);
+  $('lvSeg').onclick=e=>{const b=e.target.closest('button');if(b)start(b.dataset.l)};
+  addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;
+    if(/^[1-9]$/.test(e.key)){put(+e.key);e.preventDefault()}
+    else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0'){$('tErase').onclick();e.preventDefault()}
+    else if(e.key.startsWith('Arrow')){if(sel<0)sel=0;else{const [r,c]=rc(sel);const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];sel=((r+d[0]+9)%9)*9+((c+d[1]+9)%9)}draw();e.preventDefault()}
+    else if(e.key==='n'||e.key==='N'){note=!note;draw()}});
+  try{const x=JSON.parse(S.store.get('sd_game','null'));if(x&&x.sol&&x.sol.length===81&&!x.done)G=x}catch(e){}
+  if(!G)start('easy');else draw();
+  tick();
+});
+</script>
