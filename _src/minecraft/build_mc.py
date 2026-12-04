@@ -222,7 +222,7 @@ def run(out_dir, site, adsense, verify_head=''):
 <html lang="{hl}">
 <head>
 <meta charset="utf-8">
-<script>(function(h){{if(/(^|\\.)pages\\.dev$|^www\\./.test(h))location.replace("{site}"+location.pathname+location.search+location.hash)}})(location.hostname)</script>
+<script>(function(h){{if(/^doguham\\.pages\\.dev$|^www\\./.test(h))location.replace("{site}"+location.pathname+location.search+location.hash)}})(location.hostname)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
