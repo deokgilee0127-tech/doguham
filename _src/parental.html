@@ -1,0 +1,80 @@
+<!--META{
+"title":"육아휴직 급여 계산기 2026 | 월별 금액, 6+6 부모육아휴직, 총액",
+"desc":"통상임금과 휴직 개월 수를 넣으면 2026년 기준 육아휴직 급여를 달마다 계산해요. 1~3개월 상한 250만 원, 6+6 부모육아휴직제 최대 450만 원, 한부모 특례, 1년 6개월 휴직까지 반영.",
+"css":".ptbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.ptbl th,.ptbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.ptbl th:first-child,.ptbl td:first-child{text-align:left}.ptbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.ptbl td{font-family:'IBM Plex Mono',monospace}.ptbl td:first-child{font-family:inherit}.ptbl td.cap{color:var(--acc)}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}",
+"faq":[
+["2026년 육아휴직 급여는 최대 얼마인가요?","혼자 쓰면 1~3개월은 월 250만 원, 4~6개월은 월 200만 원, 7개월째부터는 월 160만 원이 상한이에요. 부모가 둘 다 쓰는 6+6 부모육아휴직제라면 첫 6개월 상한이 250, 250, 300, 350, 400, 450만 원으로 올라가요."],
+["사후지급금은 이제 없나요?","네. 예전에는 급여의 25%를 남겨 뒀다가 복직 후 6개월을 일해야 줬지만, 2025년부터 폐지돼서 휴직 중에 전액을 받아요."],
+["통상임금은 어떻게 알 수 있나요?","기본급에 매달 고정으로 나오는 수당(직책수당, 고정 식대 등)을 더한 금액이에요. 성과급이나 연장근로수당처럼 달마다 바뀌는 돈은 빠져요. 정확한 금액은 회사 인사팀이나 급여명세서에서 확인하세요."],
+["1년 6개월까지 쓸 수 있나요?","부모가 각각 3개월 이상 육아휴직을 쓰거나, 한부모이거나, 중증장애아동의 부모라면 1년에서 1년 6개월로 늘어나요. 늘어난 6개월은 통상임금 80%, 상한 160만 원이 적용돼요."],
+["육아휴직 급여는 언제부터 신청하나요?","휴직을 시작하고 1개월이 지난 뒤부터, 휴직이 끝난 날 이후 12개월 안에 고용24(work24.go.kr)나 고용센터에서 신청해요. 매달 신청할 수도 있고 몇 달치를 모아서 신청할 수도 있어요."],
+["육아휴직 급여에도 세금이 붙나요?","아니요. 육아휴직 급여는 비과세라 소득세가 없고, 건강보험료는 휴직 기간 동안 크게 줄어들어요. 계산기 금액이 그대로 들어온다고 보면 돼요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>육아휴직 급여 계산기</h1>
+    <p class="lead">월 통상임금과 쉬는 기간을 넣으면 2026년 기준으로 매달 받는 육아휴직 급여와 총액을 계산해요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="w">월 통상임금 (기본급 + 고정 수당)</label><div class="inp"><input id="w" inputmode="numeric" value="3500000" style="font-size:22px;min-height:58px"><span class="u">원</span></div></div>
+    <div class="field"><label for="n">휴직 개월 수</label><div class="inp"><input id="n" inputmode="numeric" value="12"><span class="u">개월</span></div></div>
+    <div class="field">
+      <label>내 상황</label>
+      <div class="seg" id="tSeg" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))"><button type="button" data-t="solo" aria-pressed="true">혼자 사용</button><button type="button" data-t="66" aria-pressed="false">부모 모두 사용 (6+6)</button><button type="button" data-t="single" aria-pressed="false">한부모</button></div>
+    </div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">총 육아휴직 급여</span><span class="v" id="rV">0<small>원</small></span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint" id="rNote"></p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>달마다 받는 금액</h2>
+    <p>상한에 걸린 달은 색으로 표시했어요.</p>
+    <div class="tblwrap"><table class="ptbl"><thead><tr><th>개월</th><th>지급률</th><th>상한</th><th>받는 돈</th></tr></thead><tbody id="mt"></tbody></table></div>
+
+    <h2>2026년 육아휴직 급여 기준</h2>
+    <div class="formula">1~3개월: 통상임금 100%, 상한 250만 원
+4~6개월: 통상임금 100%, 상한 200만 원
+7개월부터: 통상임금 80%, 상한 160만 원
+하한: 월 70만 원
+6+6 부모육아휴직제 첫 6개월 상한: 250 / 250 / 300 / 350 / 400 / 450만 원
+한부모 1~3개월 상한: 300만 원</div>
+    <p><b>6+6 부모육아휴직제</b>는 자녀가 태어나고 18개월 안에 부모가 둘 다 육아휴직을 쓰면, 각자 첫 6개월 동안 상한을 높여 주는 제도예요. 두 사람이 같은 기간에 써도 되고 차례로 써도 돼요. 이 계산기의 금액은 한 사람 기준이라, 부부 합계는 각자 계산해서 더하면 돼요.</p>
+    <p><b>휴직 기간</b>은 자녀 한 명당 부모 각자 1년이 기본이고, 부모가 각각 3개월 이상 쓰면 1년 6개월까지 늘어나요. 나눠서 쓸 수도 있어요.</p>
+
+    <h2>받을 수 있는 조건</h2>
+    <p>만 8세 이하 또는 초등학교 2학년 이하 자녀가 있고, 육아휴직을 30일 이상 쓰며, 휴직 전 고용보험 가입 기간(피보험 단위기간)이 180일 이상이면 받을 수 있어요. 휴직 중에 주 15시간 이상 다른 일을 하면 그 달은 받을 수 없어요.</p>
+    <p>이 계산기는 2026년 12월 기준 고용보험법과 고용노동부 발표를 바탕으로 만든 참고용이에요. 실제 금액은 고용센터에서 통상임금을 확인해 정해요. 문의는 고용노동부 고객상담센터 1350으로 할 수 있어요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  let T=S.store.get('pl_t','solo');
+  for(const id of['w','n']){const x=S.store.get('pl_'+id,null);if(x!==null)$(id).value=x}
+  const MIN=700000,CAP66=[250,250,300,350,400,450].map(x=>x*1e4);
+  function capOf(m){if(T==='66'&&m<=6)return CAP66[m-1];if(m<=3)return T==='single'?3e6:2.5e6;if(m<=6)return 2e6;return 1.6e6}
+  function calc(){
+    S.seg('tSeg','t',T);S.store.set('pl_t',T);for(const id of['w','n'])S.store.set('pl_'+id,$(id).value);
+    const w=S.num($('w')),n=Math.min(18,Math.max(1,S.num($('n'))||1));
+    let tot=0,rows='',capped=0;
+    for(let m=1;m<=n;m++){const r=m<=6?1:.8,cap=capOf(m),raw=w*r,pay=Math.max(MIN,Math.min(cap,Math.floor(raw)));tot+=pay;const hit=raw>cap;if(hit)capped++;
+      rows+=`<tr><td>${m}개월</td><td>${r*100}%</td><td>${S.won(cap)}</td><td class="${hit?'cap':''}">${S.won(pay)}</td></tr>`}
+    $('mt').innerHTML=rows;
+    const v=$('rV');v.innerHTML=S.won(tot)+'<small>원</small>';S.bump(v);
+    const first=Math.max(MIN,Math.min(capOf(1),w));
+    $('rLines').innerHTML=[['첫 달',S.won(first)+'원'],['한 달 평균',S.won(tot/n)+'원'],['휴직 기간',n+'개월'],['상한에 걸린 달',capped+'개월']].map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('')+`<li class="sum"><span>총액 (비과세)</span><span>${S.won(tot)}원</span></li>`;
+    $('rNote').textContent=(n>12&&T==='solo'?'1년을 넘겨 쓰려면 부모가 각각 3개월 이상 쓰거나 한부모여야 해요. ':'')+(T==='66'?'6+6은 부모가 자녀 생후 18개월 안에 둘 다 쓸 때 적용돼요. 이 금액은 한 사람 기준이에요. ':'')+'사후지급금 없이 휴직 중에 전액 받아요.';
+  }
+  S.money($('w'),calc);$('n').addEventListener('input',calc);
+  $('tSeg').onclick=e=>{const b=e.target.closest('button');if(b){T=b.dataset.t;calc()}};
+  calc();
+});
+</script>
