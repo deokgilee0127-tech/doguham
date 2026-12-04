@@ -22,6 +22,9 @@ FLATWORDS = ('pane', '_bars', 'ladder', 'rail', 'torch', 'lantern', 'chain', 'co
              'button', 'pressure_plate', 'carpet', 'candle', 'dead_bush', 'mushroom', 'fungus', 'roots', 'sprouts', 'bamboo', 'big_dripleaf', 'small_dripleaf')
 
 
+CHESTS = {'chest': 'normal', 'trapped_chest': 'trapped', 'ender_chest': 'ender'}
+
+
 def get(url, path):
     if os.path.exists(path):
         return path if os.path.getsize(path) else None
@@ -80,6 +83,58 @@ def cube(top, left, right, slab=False):
     return out
 
 
+def face2(src, O, U, Vv, shade=1):
+    # 크기가 아무거나인 원본을 평행사변형으로
+    w, h = src.size
+    a, b, c, d = U[0] / w, Vv[0] / h, U[1] / w, Vv[1] / h
+    det = a * d - b * c
+    ia, ib, ic, id_ = d / det, -b / det, -c / det, a / det
+    data = (ia, ib, -(ia * O[0] + ib * O[1]), ic, id_, -(ic * O[0] + id_ * O[1]))
+    im = src.transform((S, S), Image.AFFINE, data, resample=Image.NEAREST)
+    if shade != 1:
+        rgb = ImageEnhance.Brightness(im.convert('RGB')).enhance(shade)
+        rgb.putalpha(im.getchannel('A'))
+        im = rgb
+    return im
+
+
+def box(top, left, right, wu, lv, ht):
+    # wu: 너비(오른쪽 위), lv: 길이(오른쪽 아래), ht: 높이, 블록 단위
+    k = min(58 / ((wu + lv) * 0.866), 60 / (0.5 * wu + 0.5 * lv + ht))
+    du, dv = (0.866 * k, -0.5 * k), (0.866 * k, 0.5 * k)
+    W = (wu + lv) * 0.866 * k
+    Hh = (0.5 * wu + 0.5 * lv + ht) * k
+    P0 = ((S - W) / 2, (S - Hh) / 2 + 0.5 * wu * k)
+    sc = lambda v, f: (v[0] * f, v[1] * f)
+    add = lambda p, q: (p[0] + q[0], p[1] + q[1])
+    out = Image.new('RGBA', (S, S))
+    out.alpha_composite(face2(top, P0, sc(du, wu), sc(dv, lv)))
+    out.alpha_composite(face2(left, P0, sc(dv, lv), (0, ht * k), 0.82))
+    out.alpha_composite(face2(right, add(P0, sc(dv, lv)), sc(du, wu), (0, ht * k), 0.62))
+    return out
+
+
+def bed(p):
+    t = Image.open(p).convert('RGBA')
+    top = Image.new('RGBA', (16, 32))
+    top.paste(t.crop((6, 6, 22, 22)), (0, 0)); top.paste(t.crop((6, 28, 22, 44)), (0, 16))
+    strip = t.crop((22, 22, 38, 28))
+    leg = t.crop((50, 3, 53, 6))
+    side = Image.new('RGBA', (32, 9)); side.paste(strip, (0, 0)); side.paste(strip, (16, 0)); side.paste(leg, (0, 6)); side.paste(leg, (29, 6))
+    end = Image.new('RGBA', (16, 9)); end.paste(strip, (0, 0)); end.paste(leg, (0, 6)); end.paste(leg, (13, 6))
+    return box(top, side, end, 1, 2, 9 / 16)
+
+
+def chest(p):
+    t = Image.open(p).convert('RGBA')
+    def side(x):
+        im = Image.new('RGBA', (14, 15)); im.paste(t.crop((x, 14, x + 14, 19)), (0, 0)); im.paste(t.crop((x, 33, x + 14, 43)), (0, 5))
+        return im
+    front = side(14)
+    front.paste(t.crop((1, 1, 3, 5)), (6, 3))
+    return box(t.crop((28, 0, 42, 14)), side(0), front, 14 / 16, 14 / 16, 15 / 16)
+
+
 def flat(im):
     return im.resize((S, S), Image.NEAREST)
 
@@ -101,6 +156,12 @@ def main():
         if t.startswith('items/') or (own and n not in blocks):
             p = own or tex(t)
             return n, flat(load(p)) if p else None
+        if n.endswith('_bed'):
+            p = get(RAW + 'entity/bed/' + n[:-4] + '.png', os.path.join(CACHE, 'entity/bed/' + n[:-4] + '.png'))
+            return n, bed(p) if p else None
+        if n in CHESTS:
+            p = get(RAW + 'entity/chest/' + CHESTS[n] + '.png', os.path.join(CACHE, 'entity/chest/' + CHESTS[n] + '.png'))
+            return n, chest(p) if p else None
         b = blocks.get(n)
         base = n[:-5] if n.endswith('_slab') else n
         if base.endswith('_stairs'):

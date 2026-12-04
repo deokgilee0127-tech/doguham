@@ -6,6 +6,7 @@ build.py 가 마지막에 run() 을 부르고, 돌려받은 주소를 sitemap.xm
 import os, json, html, hashlib
 import cats as CT, re
 from gstr import G
+import ores as OR
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANGS = [('ko', 'ko', 'ko_KR', '한국어'), ('en', 'en', 'en_US', 'English'), ('ja', 'ja', 'ja_JP', '日本語'),
@@ -150,7 +151,22 @@ POPULAR = ['crafting_table', 'furnace', 'torch', 'chest', 'stick', 'diamond_pick
   'bread', 'enchanting_table', 'anvil', 'brewing_stand', 'piston', 'sticky_piston', 'hopper', 'observer', 'redstone_torch', 'repeater', 'comparator', 'tnt',
   'book', 'bookshelf', 'lantern', 'campfire', 'smithing_table', 'netherite_ingot', 'ender_eye', 'beacon', 'ladder', 'rail', 'powered_rail', 'minecart',
   'oak_boat', 'bucket', 'shears', 'fishing_rod', 'compass', 'clock', 'map', 'iron_door', 'glass_pane', 'gunpowder', 'blaze_rod', 'ender_pearl', 'slime_ball', 'glowstone']
-TIER = ['wooden', 'stone', 'golden', 'iron', 'diamond', 'netherite']
+JOSA = re.compile(r'([가-힣])(은\(는\)|\(으\)로|을\(를\)|이\(가\)|\(이\)에요)')
+
+
+def josa(t):
+    def f(m):
+        c = m.group(1); b = (ord(c) - 0xAC00) % 28; j = m.group(2)
+        if j == '(으)로':
+            return c + ('으로' if b and b != 8 else '로')
+        if j == '(이)에요':
+            return c + ('이에요' if b else '예요')
+        pair = {'은': ('은', '는'), '을': ('을', '를'), '이': ('이', '가')}[j[0]]
+        return c + (pair[0] if b else pair[1])
+    return JOSA.sub(f, t)
+
+
+TIER = ['wooden', 'golden', 'stone', 'copper', 'iron', 'diamond', 'netherite']
 
 
 def run(out_dir, site, adsense, verify_head=''):
@@ -299,6 +315,14 @@ def run(out_dir, site, adsense, verify_head=''):
 
         # 공략 글 읽기
         GS = G[code]
+        OS = OR.T[code]
+
+        def min_tool(b):
+            tl = D['tools'].get(b)
+            if not tl:
+                return None
+            picks = [t for t in tl if t.endswith('_pickaxe')] or tl
+            return min(picks, key=lambda t: next((k for k, p in enumerate(TIER) if t.startswith(p)), 9))
         guides = []
         for g in GIDX:
             fp = os.path.join(HERE, 'guides', code, g['slug'] + '.txt')
@@ -343,6 +367,9 @@ def run(out_dir, site, adsense, verify_head=''):
                     seen = []
                     for b, x in sg['b']:
                         tag = S['silk'] if x['silk'] else ''
+                        mt = min_tool(b)
+                        if mt:
+                            tag = ', '.join(t for t in (OS['up'].format(t=nm(mt)), tag) if t)
                         key = (b, tag)
                         if key in seen:
                             continue
@@ -363,10 +390,25 @@ def run(out_dir, site, adsense, verify_head=''):
                         mr += f'<li><span>{esc(mobn(m))} <small class="mono">×{amt}</small></span><span class="tg">{", ".join(tags)}</span></li>'
                     rows += f'<h3>{S["mob"]}</h3><ul class="srcl">{mr}</ul>'
                 parts.append(f'<section class="blk"><h2>{S["get"]}</h2>{rows}</section>')
+            fam = OR.family(it, [b for b, _ in sg['b']] if sg else [])
+            if fam:
+                dim, ya, yb, yb_, note = OR.ORES[fam]
+                ob = 'ancient_debris' if fam == 'ancient_debris' else fam + '_ore'
+                lines = [OS['rng'].format(a=ya, b=yb)]
+                if yb_:
+                    lines.append(OS['best'].format(y=', '.join(str(v) for v in yb_)))
+                if dim == 'n':
+                    lines.append(OS['nether'])
+                if note:
+                    lines.append(OS[note])
+                if dim == 'o' and ya < 0 and 'deepslate_' + ob in I:
+                    lines.append(OS['deep'].format(d=nm('deepslate_' + ob)))
+                mt = min_tool(ob)
+                tp = f'<p class="otool">{chip("iron_pickaxe" if not mt else mt)}{esc(OS["tool"].format(o=nm(ob), t=nm(mt)))}</p>' if mt else ''
+                parts.insert(0 if it in OR.BLOCK else len(parts), f'<section class="blk"><h2>{OS["h"]}</h2>{tp}{OR.bar(fam, OS["ow"] if dim == "o" else OS["nt"])}<ul class="olist">' + ''.join(f'<li>{esc(t)}</li>' for t in lines) + f'</ul><p class="hint">{esc(OS["f3"])}</p></section>')
             tl = D['tools'].get(it)
-            if tl:
-                picks = [t for t in tl if t.endswith('_pickaxe')] or tl
-                best = min(picks, key=lambda t: next((k for k, p in enumerate(TIER) if t.startswith(p)), 9))
+            if tl and not fam:
+                best = min_tool(it)
                 parts.append(f'<section class="blk"><h2>{S["tool"]}</h2><p>{S["tool_p"].format(t=esc(nm(best)))}</p></section>')
             us = sorted((u for u in used.get(it, set()) if u in I), key=lambda x: nm(x))
             if us:
@@ -403,7 +445,7 @@ def run(out_dir, site, adsense, verify_head=''):
 {faq(qa, r) if qa else ''}''' + foot(root, it + '/') + '\n</body>\n</html>\n'
             p = os.path.join(out_dir, base.strip('/'), it, 'index.html')
             os.makedirs(os.path.dirname(p), exist_ok=True)
-            open(p, 'w', encoding='utf-8').write(page)
+            open(p, 'w', encoding='utf-8').write(josa(page) if code == 'ko' else page)
             urls.append(site + base + it + '/')
 
         # 도감 홈
@@ -521,7 +563,8 @@ N.hidden=!!hit.length;R.innerHTML=hit.map(([s,n])=>'<a href="'+s+'/"><img src="{
     return urls
 
 
-CSS = '''.mc{padding-top:clamp(16px,3vw,36px);padding-bottom:56px}.mc .head{margin-bottom:24px}.crumb{font-size:14px;color:var(--mute);margin-bottom:12px}.crumb a{color:var(--mute)}.also{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+CSS = '''.ybar{margin:14px 0 6px}.yt{position:relative;height:14px;border-radius:7px;background:var(--line)}.yt b{position:absolute;top:0;bottom:0;border-radius:7px;background:color-mix(in srgb,var(--acc) 45%,transparent)}.yt .pk{position:absolute;top:-4px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--acc)}.yt .z{position:absolute;top:0;bottom:0;width:2px;background:var(--mute);opacity:.5}.yl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px;font-family:'IBM Plex Mono',monospace}.olist{margin:10px 0 0;padding-left:18px;line-height:1.7}.otool{display:flex;gap:10px;align-items:center;font-weight:600;margin:0}.otool img{flex:none}.blk .hint{font-size:13px;color:var(--mute);margin:10px 0 0}
+.mc{padding-top:clamp(16px,3vw,36px);padding-bottom:56px}.mc .head{margin-bottom:24px}.crumb{font-size:14px;color:var(--mute);margin-bottom:12px}.crumb a{color:var(--mute)}.also{font-size:13.5px;color:var(--mute);margin:8px 0 0}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,3vw,40px);align-items:start}.side2{position:sticky;top:16px;background:var(--surface);border-radius:14px;padding:20px;display:grid;gap:8px}.side2 h2{font-size:17px}
 .blk{background:var(--surface);border-radius:14px;padding:clamp(18px,2.4vw,26px);margin-bottom:14px}.blk h2{font-size:19px;margin-bottom:14px}.blk h3{font-size:15px;color:var(--mute);margin:14px 0 6px}.blk p{margin:8px 0 0;color:var(--mute)}
 .cg{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0}.g3{display:grid;grid-template-columns:repeat(3,72px);gap:4px;background:var(--sunk);padding:6px;border-radius:10px}
