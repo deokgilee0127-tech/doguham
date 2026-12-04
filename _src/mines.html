@@ -1,0 +1,84 @@
+<!--META{
+"title":"지뢰찾기 무료 게임 | 초급, 중급, 고급, 휴대폰 깃발 모드",
+"desc":"설치 없이 바로 하는 무료 지뢰찾기. 초급 9×9, 중급 16×16, 고급 16×30, 첫 클릭은 항상 안전, 휴대폰은 깃발 모드와 길게 누르기, 숫자 칸 눌러 한 번에 열기, 최고 기록 저장.",
+"css":".mtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin:4px 0 8px}.mtop b{font-family:'IBM Plex Mono',monospace;color:inherit}.mwrap{overflow:auto;max-width:100%;border-radius:10px}.mb{display:grid;gap:2px;user-select:none;-webkit-user-select:none;touch-action:manipulation;width:max-content;margin:0 auto;padding:2px;background:var(--line);border-radius:10px}.mb div{width:var(--cs,32px);height:var(--cs,32px);display:grid;place-items:center;border-radius:5px;background:color-mix(in srgb,var(--acc) 18%,var(--surface));font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:calc(var(--cs,32px)*.52);cursor:pointer}.mb div.o{background:var(--surface)}.mb div.f::after{content:'';width:42%;height:52%;background:#d0402b;clip-path:polygon(0 0,100% 30%,0 60%,0 100%,0 0)}.mb div.x{background:#d0402b}.mb div.x::after{content:'';width:46%;height:46%;border-radius:50%;background:#111}.mb div.m::after{content:'';width:46%;height:46%;border-radius:50%;background:#333}.mb div.bad{outline:2px solid #d0402b}.n1{color:#2f62c4}.n2{color:#2e8b57}.n3{color:#d0402b}.n4{color:#5b3aa8}.n5{color:#9a3412}.n6{color:#0f766e}.n7{color:#111}.n8{color:#666}.mtools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;width:100%}.mtools button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:inherit;color:inherit;cursor:pointer;width:100%}.mtools button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}.mmsg{display:none;text-align:center;padding:12px;border-radius:12px;color:#fff;font-weight:700;margin-top:10px}.mmsg.on{display:block}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}",
+"faq":[
+["지뢰찾기 규칙은?","칸을 열면 숫자가 나와요. 숫자는 그 칸을 둘러싼 8칸 안에 지뢰가 몇 개 있는지 알려 줘요. 지뢰가 없는 칸을 모두 열면 이기고, 지뢰를 열면 져요."],
+["휴대폰에서 깃발은 어떻게 꽂나요?","칸을 길게 누르거나, 아래 깃발 모드 버튼을 켜고 칸을 누르면 깃발이 꽂혀요. PC에서는 마우스 오른쪽 버튼을 눌러요."],
+["숫자 칸을 누르면 어떻게 되나요?","숫자만큼 주변에 깃발을 꽂은 상태에서 숫자 칸을 누르면, 깃발이 없는 나머지 주변 칸이 한 번에 열려요. 깃발을 잘못 꽂았다면 지뢰가 터질 수 있어요."],
+["첫 클릭에 지뢰가 나오기도 하나요?","아니요. 첫 번째로 누른 칸과 그 주변에는 지뢰를 두지 않아서 항상 안전하게 시작해요."],
+["난이도별 크기는?","초급 9×9 지뢰 10개, 중급 16×16 지뢰 40개, 고급 16×30 지뢰 99개예요. 휴대폰에서 고급은 판을 옆으로 밀어서 봐요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>지뢰찾기</h1>
+    <p class="lead">눌러서 칸을 열고, 길게 누르거나 오른쪽 클릭으로 깃발을 꽂으세요. 첫 칸은 항상 안전해요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field">
+      <div class="seg" id="lvSeg"><button type="button" data-l="b" aria-pressed="true">초급</button><button type="button" data-l="i" aria-pressed="false">중급</button><button type="button" data-l="e" aria-pressed="false">고급</button></div>
+    </div>
+    <div class="mtop"><span>남은 지뢰 <b id="ml">0</b></span><span>시간 <b id="mt">0</b>초</span></div>
+    <div class="mwrap"><div class="mb" id="mb"></div></div>
+    <div class="mtools"><button type="button" id="flag" aria-pressed="false">깃발 모드</button><button type="button" id="new">새 게임</button></div>
+    <div class="mmsg" id="msg"></div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">최고 기록</span><span class="v" id="rV" style="font-size:24px">-</span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint">기록은 이 기기 브라우저에만 저장돼요.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>지뢰찾기 잘하는 요령</h2>
+    <p><b>1은 가장 친절한 숫자</b>: 1 주변에 닫힌 칸이 하나뿐이면 그 칸이 지뢰예요. 깃발을 꽂고, 그 1과 맞닿은 다른 숫자들의 남은 칸을 계산해 보세요.</p>
+    <p><b>1-2-1, 1-2-2-1 무늬</b>: 벽을 따라 1-2-1이 보이면 양 끝 1 위가 지뢰, 가운데 2 위는 안전해요. 1-2-2-1이면 가운데 두 2 위가 지뢰예요.</p>
+    <p><b>숫자 칸 눌러 열기</b>: 깃발 수가 숫자와 같아지면 숫자 칸을 눌러 나머지를 한 번에 여세요. 기록이 크게 빨라져요.</p>
+    <p>마지막에 확률로 찍어야 하는 상황도 생길 수 있어요. 그럴 땐 남은 지뢰 수를 보고 지뢰가 적게 몰린 쪽을 골라 보세요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const LV={b:[9,9,10],i:[16,16,40],e:[16,30,99]},LN={b:'초급',i:'중급',e:'고급'};
+  let L=S.store.get('mn_l','b'),R,C,M,mine,open,flag,cnt,started,over,t,timer,flagMode=false,opened;
+  const mb=$('mb');
+  function nb(i){const r=Math.floor(i/C),c=i%C,o=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const rr=r+dr,cc=c+dc;if(rr>=0&&rr<R&&cc>=0&&cc<C)o.push(rr*C+cc)}return o}
+  function stats(){let s={};try{s=JSON.parse(S.store.get('mn_stats','{}'))||{}}catch(e){}return s}
+  function showStats(){const s=stats();$('rLines').innerHTML=Object.keys(LN).map(k=>`<li><span>${LN[k]}</span><span>${s[k]?s[k].best+'초 ('+s[k].w+'승)':'아직 없음'}</span></li>`).join('');$('rV').textContent=s[L]?LN[L]+' '+s[L].best+'초':'-'}
+  function size(){const w=Math.min(mb.parentElement.clientWidth||340,560);const cs=Math.max(26,Math.min(36,Math.floor((w-4)/C)-2));mb.style.setProperty('--cs',cs+'px')}
+  function init(){[R,C,M]=LV[L];S.seg('lvSeg','l',L);S.store.set('mn_l',L);mine=new Uint8Array(R*C);open=new Uint8Array(R*C);flag=new Uint8Array(R*C);cnt=new Uint8Array(R*C);started=false;over=false;t=0;opened=0;clearInterval(timer);
+    mb.style.gridTemplateColumns=`repeat(${C},var(--cs,32px))`;mb.innerHTML=Array.from({length:R*C},(_,i)=>`<div data-i="${i}"></div>`).join('');size();
+    $('msg').classList.remove('on');$('mt').textContent=0;upd();showStats()}
+  function place(safe){const ban=new Set([safe,...nb(safe)]);let k=0;while(k<M){const i=Math.floor(Math.random()*R*C);if(mine[i]||ban.has(i))continue;mine[i]=1;k++}
+    for(let i=0;i<R*C;i++)cnt[i]=nb(i).reduce((a,j)=>a+mine[j],0)}
+  function cell(i){return mb.children[i]}
+  function paint(i){const el=cell(i);el.className='';el.textContent='';if(open[i]){el.classList.add('o');if(mine[i])el.classList.add('x');else if(cnt[i]){el.textContent=cnt[i];el.classList.add('n'+cnt[i])}}else if(flag[i])el.classList.add('f')}
+  function upd(){$('ml').textContent=M-flag.reduce((a,b)=>a+b,0)}
+  function reveal(i){const st=[i];while(st.length){const k=st.pop();if(open[k]||flag[k])continue;open[k]=1;opened++;paint(k);if(!mine[k]&&cnt[k]===0)for(const j of nb(k))if(!open[j])st.push(j)}}
+  function lose(i){over=true;clearInterval(timer);for(let k=0;k<R*C;k++){if(mine[k]&&!flag[k]){open[k]=1;paint(k);if(k!==i)cell(k).className='o m'}if(flag[k]&&!mine[k])cell(k).classList.add('bad')}cell(i).className='o x';const m=$('msg');m.style.background='#b3362b';m.textContent='지뢰가 터졌어요. 새 게임으로 다시 해 보세요.';m.classList.add('on')}
+  function win(){over=true;clearInterval(timer);for(let k=0;k<R*C;k++)if(mine[k]&&!flag[k]){flag[k]=1;paint(k)}upd();const s=stats();s[L]=s[L]||{w:0,best:0};s[L].w++;if(!s[L].best||t<s[L].best)s[L].best=t;S.store.set('mn_stats',JSON.stringify(s));const m=$('msg');m.style.background='#2e8b57';m.textContent=`성공! ${LN[L]} ${t}초`+(s[L].best===t?' (최고 기록)':'');m.classList.add('on');showStats()}
+  function act(i,isFlag){if(over)return;
+    if(isFlag){if(open[i])return;flag[i]^=1;paint(i);upd();return}
+    if(flag[i])return;
+    if(!started){started=true;place(i);timer=setInterval(()=>{t++;$('mt').textContent=t},1000)}
+    if(open[i]){if(!cnt[i])return;const ns=nb(i),f=ns.filter(j=>flag[j]).length;if(f!==cnt[i])return;for(const j of ns)if(!open[j]&&!flag[j]){if(mine[j]){open[j]=1;return lose(j)}reveal(j)}}
+    else{if(mine[i]){open[i]=1;return lose(i)}reveal(i)}
+    if(opened===R*C-M)win()}
+  let press=0,pt=null,longed=false;
+  mb.addEventListener('contextmenu',e=>e.preventDefault());
+  mb.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-i]');if(!c)return;const i=+c.dataset.i;if(e.button===2){act(i,true);return}longed=false;pt=i;clearTimeout(press);if(e.pointerType!=='mouse')press=setTimeout(()=>{longed=true;act(i,true);if(navigator.vibrate)navigator.vibrate(20)},380)});
+  mb.addEventListener('pointerup',e=>{clearTimeout(press);const c=e.target.closest('[data-i]');if(!c||e.button===2)return;const i=+c.dataset.i;if(longed||i!==pt)return;act(i,flagMode&&!open[i])});
+  mb.addEventListener('pointerleave',()=>clearTimeout(press));
+  $('flag').onclick=()=>{flagMode=!flagMode;$('flag').setAttribute('aria-pressed',flagMode)};
+  $('new').onclick=init;
+  $('lvSeg').onclick=e=>{const b=e.target.closest('button');if(b){L=b.dataset.l;init()}};
+  addEventListener('resize',size);
+  init();
+});
+</script>
