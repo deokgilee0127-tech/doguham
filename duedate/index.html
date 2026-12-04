@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>출산예정일 계산기 | 임신 주수, 마지막 생리일로 계산</title>
+<meta name="description" content="마지막 생리 시작일과 생리 주기를 넣으면 출산예정일, 지금 임신 몇 주 며칠인지, 임신 단계와 주요 검사 시기를 계산해요.">
+<meta property="og:title" content="출산예정일 계산기 | 임신 주수, 마지막 생리일로 계산">
+<meta property="og:description" content="마지막 생리 시작일과 생리 주기를 넣으면 출산예정일, 지금 임신 몇 주 며칠인지, 임신 단계와 주요 검사 시기를 계산해요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/duedate/">
+<meta property="og:site_name" content="떡도구">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://tteokdogu.com/duedate/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c4401a">
+<link rel="apple-touch-icon" href="/assets/pwa/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.mtbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.mtbl th,.mtbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:left}.mtbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.mtbl tr.on td{color:var(--acc);font-weight:600}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.bar{width:100%;height:14px;border-radius:8px;background:var(--surface);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .4s}</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>떡도구</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller">셀러 도구</a><a href="../#life" aria-current=page>생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>출산예정일 계산기</h1>
+    <p class="lead">마지막 생리 시작일과 평소 생리 주기를 넣으면 출산예정일과 지금 임신 몇 주인지 계산해요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="d">마지막 생리 시작일</label><div class="inp"><input id="d" type="date" style="font-size:20px;min-height:58px"></div></div>
+    <div class="field"><label for="c">평소 생리 주기</label><div class="inp"><input id="c" inputmode="numeric" value="28"><span class="u">일</span></div></div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">출산예정일</span><span class="v" id="rV" style="font-size:24px;white-space:normal;line-height:1.3">-</span></div>
+    <div class="bar"><i id="rBar" style="width:0"></i></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint" id="rNote"></p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>주요 검사와 날짜</h2>
+    <p>넣은 날짜 기준으로 계산했어요. 지금 해당하는 시기를 색으로 표시했어요. 검사 시기는 병원마다 조금씩 달라요.</p>
+    <div class="tblwrap"><table class="mtbl"><thead><tr><th>시기</th><th>내용</th><th>날짜</th></tr></thead><tbody id="mt"></tbody></table></div>
+
+    <h2>계산 방법</h2>
+    <div class="formula">출산예정일 = 마지막 생리 시작일 + 280일 + (생리 주기 - 28일)
+임신 주수 = (오늘 - 마지막 생리 시작일 - (생리 주기 - 28일)) ÷ 7
+초기: ~13주 6일 / 중기: 14주 ~ 27주 6일 / 후기: 28주 ~</div>
+    <p>이 계산기는 일반적인 계산법으로 만든 참고용이에요. 실제 예정일과 검사 일정은 진료받는 산부인과에서 확인하세요.</p>
+    <div class="more"><a href="../yearend/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연말정산 환급금 계산기</a><a href="../cartax/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>자동차세 계산기</a><a href="../parental/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>육아휴직 급여 계산기</a><a href="../bonus/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>성과급 세금 계산기</a><a href="../salary/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연봉 실수령액 계산기</a><a href="../insurance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>4대보험 계산기</a><a href="../age/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>만나이 계산기</a><a href="../percent/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퍼센트 계산기</a><a href="../loan/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>대출 이자 계산기</a><a href="../wage/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>시급, 주휴수당 계산기</a><a href="../severance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퇴직금 계산기</a><a href="../interest/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>예금, 적금 이자 계산기</a><a href="../shorts/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>유튜브 쇼츠 차단 방법</a><a href="../count/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>글자수 세기</a><a href="../discharge/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>전역일 계산기</a><a href="../dday/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>D-day 계산기</a><a href="../unemployment/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>실업급여 계산기</a><a href="../leave/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연차 계산기</a><a href="../acqtax/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>주택 취득세 계산기</a><a href="../brokerage/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>부동산 중개수수료 계산기</a><a href="../pyeong/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>평수 계산기</a><a href="../bmi/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>BMI 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>출산예정일은 어떻게 계산하나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>마지막 생리 시작일에 280일(40주)을 더하는 네겔레 법칙을 써요. 생리 주기가 28일보다 길거나 짧으면 그 차이만큼 날짜를 늦추거나 당겨요.</p></details><details><summary>임신 주수는 언제부터 세나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>수정된 날이 아니라 마지막 생리 시작일부터 세요. 그래서 임신 사실을 알게 되는 때가 보통 4~5주예요.</p></details><details><summary>예정일에 꼭 태어나나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>예정일 당일에 태어나는 아기는 많지 않아요. 37주부터 42주 전까지를 만삭으로 보고, 이 기간에 태어나면 정상 분만 시기예요.</p></details><details><summary>초음파 예정일과 다르면 어느 쪽을 믿나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>초기 초음파(보통 8~13주)로 잰 아기 크기가 더 정확한 경우가 많아서, 병원에서는 초음파 기준 예정일로 고치기도 해요. 병원에서 알려 준 날짜를 따르세요.</p></details><details><summary>임신 출산 진료비 지원은 얼마인가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>국민행복카드로 임신 1회당 100만 원(다태아는 태아 1명당 100만 원)을 진료비로 쓸 수 있어요. 분만 취약지는 20만 원이 더해져요. 자세한 내용은 국민건강보험공단에서 확인하세요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "출산예정일은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "마지막 생리 시작일에 280일(40주)을 더하는 네겔레 법칙을 써요. 생리 주기가 28일보다 길거나 짧으면 그 차이만큼 날짜를 늦추거나 당겨요."}}, {"@type": "Question", "name": "임신 주수는 언제부터 세나요?", "acceptedAnswer": {"@type": "Answer", "text": "수정된 날이 아니라 마지막 생리 시작일부터 세요. 그래서 임신 사실을 알게 되는 때가 보통 4~5주예요."}}, {"@type": "Question", "name": "예정일에 꼭 태어나나요?", "acceptedAnswer": {"@type": "Answer", "text": "예정일 당일에 태어나는 아기는 많지 않아요. 37주부터 42주 전까지를 만삭으로 보고, 이 기간에 태어나면 정상 분만 시기예요."}}, {"@type": "Question", "name": "초음파 예정일과 다르면 어느 쪽을 믿나요?", "acceptedAnswer": {"@type": "Answer", "text": "초기 초음파(보통 8~13주)로 잰 아기 크기가 더 정확한 경우가 많아서, 병원에서는 초음파 기준 예정일로 고치기도 해요. 병원에서 알려 준 날짜를 따르세요."}}, {"@type": "Question", "name": "임신 출산 진료비 지원은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "국민행복카드로 임신 1회당 100만 원(다태아는 태아 1명당 100만 원)을 진료비로 쓸 수 있어요. 분만 취약지는 20만 원이 더해져요. 자세한 내용은 국민건강보험공단에서 확인하세요."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const day=864e5,W='일월화수목금토';
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  {const x=S.store.get('dd_d',null);$('d').value=x||iso(new Date(today.getTime()-70*day));const c=S.store.get('dd_c',null);if(c)$('c').value=c}
+  const fmt=d=>`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${W[d.getDay()]})`;
+  const sh=d=>`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
+  const MS=[[4,5,'임신 확인','임신 테스트, 첫 병원 방문'],[6,8,'아기 심장 소리','초음파로 심장 박동 확인'],[11,13,'1차 기형아 검사','목덜미 투명대(NT) 초음파, 혈액 검사'],[15,20,'2차 기형아 검사','쿼드 검사(혈액)'],[20,24,'정밀 초음파','아기 기관 구조 확인'],[24,28,'임신성 당뇨 검사','당 부하 검사'],[28,36,'임신 후기','2주마다 진료, 태동 확인'],[37,41,'만삭','언제든 출산할 수 있는 시기']];
+  function calc(){
+    S.store.set('dd_d',$('d').value);S.store.set('dd_c',$('c').value);
+    const v=$('d').value;if(!v)return;
+    const [y,m,dd]=v.split('-').map(Number),lmp=new Date(y,m-1,dd);
+    const cyc=Math.min(45,Math.max(20,S.num($('c'))||28)),adj=cyc-28;
+    const base=new Date(lmp.getTime()+adj*day),due=new Date(base.getTime()+280*day);
+    const ga=Math.round((today-base)/day),wk=Math.floor(ga/7),dy=ga%7,left=Math.round((due-today)/day);
+    const r=$('rV');r.textContent=fmt(due);S.bump(r);
+    $('rBar').style.width=Math.min(100,Math.max(0,ga/280*100)).toFixed(1)+'%';
+    const tri=ga<0?'-':wk<14?'초기 (1삼분기)':wk<28?'중기 (2삼분기)':'후기 (3삼분기)';
+    const L=ga<0?[['상태','마지막 생리일이 미래예요']]:[['오늘 임신 주수',`${wk}주 ${dy}일`],['임신 단계',tri],['예정일까지',left>0?'D-'+left:(left===0?'오늘':'예정일 '+(-left)+'일 지남')],['진행',Math.min(100,ga/280*100).toFixed(0)+'%']];
+    $('rLines').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    $('rNote').textContent=`만삭(37주)은 ${fmt(new Date(base.getTime()+259*day))}부터예요.`+(adj?` 생리 주기 ${cyc}일을 반영해 ${Math.abs(adj)}일 ${adj>0?'늦췄어요':'당겼어요'}.`:'');
+    $('mt').innerHTML=MS.map(([a,b,t,dsc])=>{const on=ga>=a*7&&ga<(b+1)*7;const s=new Date(base.getTime()+a*7*day),e=new Date(base.getTime()+(b*7+6)*day);return `<tr class="${on?'on':''}"><td>${a}~${b}주<br>${t}</td><td>${dsc}</td><td>${sh(s)} ~ ${sh(e)}</td></tr>`}).join('');
+  }
+  $('d').addEventListener('input',calc);$('c').addEventListener('input',calc);
+  calc();
+});
+</script>
+<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../about/">사이트 소개</a> <a href="../privacy/">개인정보처리방침</a> <a href="../contact/">문의하기</a></nav><span>떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

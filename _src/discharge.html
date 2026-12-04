@@ -1,0 +1,81 @@
+<!--META{
+"title":"전역일 계산기 2026 | 육군, 해군, 공군, 해병대, 사회복무요원 복무기간",
+"desc":"입대일과 군 종류를 고르면 전역일, 남은 날, 복무율을 바로 계산해요. 육군 18개월, 해군 20개월, 공군 21개월, 해병대 18개월, 사회복무요원 21개월 기준.",
+"css":".bar{width:100%;height:14px;border-radius:8px;background:var(--surface);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .4s}.ttbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.ttbl th,.ttbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:left}.ttbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}",
+"faq":[
+["전역일은 어떻게 계산하나요?","입대일에 복무기간(개월)을 더하고 하루를 빼요. 예를 들어 육군으로 2026년 3월 2일에 입대하면 18개월 뒤인 2027년 9월 2일의 전날, 9월 1일이 전역일이에요."],
+["휴가를 쓰면 전역이 빨라지나요?","전역일 자체는 바뀌지 않아요. 다만 남은 휴가를 전역 직전에 몰아 쓰는 '말년 휴가'로 부대에 나가는 날은 빨라질 수 있어요."],
+["전역일이 주말이나 공휴일이면요?","전역일은 주말이나 공휴일이어도 그대로예요. 실제로는 그 전 평일에 부대를 나오는 경우가 많으니 부대에 확인하세요."],
+["사회복무요원 복무기간은?","사회복무요원은 21개월이에요. 산업기능요원은 현역 대상 34개월, 보충역 23개월, 전문연구요원은 36개월이에요."],
+["복무기간이 단축되나요?","2026년 12월 기준으로 정해진 추가 단축 계획은 없어요. 예전에 입대한 경우 단축 기간이 적용됐을 수 있으니, 정확한 날짜는 병무청이나 소속 부대에서 확인하세요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>전역일 계산기</h1>
+    <p class="lead">입대일과 복무 형태를 고르면 전역일과 남은 날, 지금까지 복무한 비율을 계산해요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="d">입대일</label><div class="inp"><input id="d" type="date" value="2026-03-02" style="font-size:20px;min-height:58px"></div></div>
+    <div class="field">
+      <label>복무 형태</label>
+      <div class="seg" id="tSeg" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))"><button type="button" data-t="army" aria-pressed="true">육군</button><button type="button" data-t="marine" aria-pressed="false">해병대</button><button type="button" data-t="navy" aria-pressed="false">해군</button><button type="button" data-t="air" aria-pressed="false">공군</button><button type="button" data-t="social" aria-pressed="false">사회복무요원</button><button type="button" data-t="ind" aria-pressed="false">산업기능요원</button></div>
+    </div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">전역일</span><span class="v" id="rV" style="font-size:24px;white-space:normal;line-height:1.3">-</span></div>
+    <div class="bar"><i id="rBar" style="width:0"></i></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint" id="rNote"></p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>군별 복무기간</h2>
+    <div class="tblwrap"><table class="ttbl"><thead><tr><th>복무 형태</th><th>복무기간</th></tr></thead><tbody>
+      <tr><td>육군, 해병대</td><td>18개월</td></tr>
+      <tr><td>해군</td><td>20개월</td></tr>
+      <tr><td>공군</td><td>21개월</td></tr>
+      <tr><td>사회복무요원</td><td>21개월</td></tr>
+      <tr><td>산업기능요원 (현역 대상)</td><td>34개월</td></tr>
+    </tbody></table></div>
+    <div class="formula">전역일 = 입대일 + 복무기간(개월) - 1일
+복무율 = 지금까지 복무한 날 / 전체 복무일 × 100</div>
+
+    <h2>전역 전에 챙길 것</h2>
+    <p>남은 연가와 포상 휴가를 확인해 말년 휴가 일정을 잡고, 전역 후 바로 쓸 수 있도록 예비군 편성 안내와 장병내일준비적금 만기일을 확인하세요. 전역 후에는 예비군 훈련을 보통 8년차까지 받아요.</p>
+    <p>이 계산기는 2026년 12월 기준 병역법 시행령의 복무기간을 바탕으로 만든 참고용이에요. 정확한 전역일은 병무청 누리집이나 소속 부대에서 확인하세요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const MON={army:18,marine:18,navy:20,air:21,social:21,ind:34},NAME={army:'육군',marine:'해병대',navy:'해군',air:'공군',social:'사회복무요원',ind:'산업기능요원'};
+  let T=S.store.get('dc_t','army');{const x=S.store.get('dc_d',null);if(x)$('d').value=x}
+  const day=864e5,W='일월화수목금토';
+  const fmt=d=>`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${W[d.getDay()]})`;
+  function addMonths(d,m){const y=d.getFullYear(),mo=d.getMonth()+m,dd=d.getDate();const last=new Date(y,mo+1,0).getDate();return new Date(y,mo,Math.min(dd,last))}
+  function calc(){
+    S.seg('tSeg','t',T);S.store.set('dc_t',T);S.store.set('dc_d',$('d').value);
+    const v=$('d').value;if(!v){$('rV').textContent='-';return}
+    const [y,m,dd]=v.split('-').map(Number),st=new Date(y,m-1,dd);
+    const end=new Date(addMonths(st,MON[T]).getTime()-day);
+    const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    const total=Math.round((end-st)/day)+1,done=Math.min(total,Math.max(0,Math.round((today-st)/day)+1)),left=Math.round((end-today)/day);
+    const pct=total?done/total*100:0;
+    const r=$('rV');r.textContent=fmt(end);S.bump(r);
+    $('rBar').style.width=pct.toFixed(1)+'%';
+    const L=[['복무 형태',NAME[T]+' '+MON[T]+'개월'],['전체 복무일',S.won(total)+'일'],['복무한 날',S.won(done)+'일'],['복무율',pct.toFixed(1)+'%']];
+    L.push(['남은 날',left>0?'D-'+S.won(left):(left===0?'오늘 전역':'전역 완료')]);
+    $('rLines').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    const half=new Date(st.getTime()+Math.floor(total/2)*day);
+    $('rNote').textContent=today<st?'아직 입대 전이에요. 입대하는 날부터 복무일을 세요.':`복무 절반이 되는 날은 ${fmt(half)}이에요.`;
+  }
+  $('d').addEventListener('input',calc);
+  $('tSeg').onclick=e=>{const b=e.target.closest('button');if(b){T=b.dataset.t;calc()}};
+  calc();
+});
+</script>
