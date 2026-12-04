@@ -4,6 +4,8 @@ data.json (prep.py 가 만듦) → OUT/minecraft/ (한국어), OUT/<lang>/minecr
 build.py 가 마지막에 run() 을 부르고, 돌려받은 주소를 sitemap.xml 에 넣는다.
 모장 사용 규정: 공식처럼 보이지 않게, '마인크래프트'는 부제로만, 공식 아님 문구 필수, 게임 그림 안 씀."""
 import os, json, html, hashlib
+import cats as CT, re
+from gstr import G
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANGS = [('ko', 'ko', 'ko_KR', '한국어'), ('en', 'en', 'en_US', 'English'), ('ja', 'ja', 'ja_JP', '日本語'),
@@ -155,6 +157,7 @@ def run(out_dir, site, adsense, verify_head=''):
     D = json.load(open(os.path.join(HERE, 'data.json'), encoding='utf-8'))
     I, R, V = D['items'], D['recipes'], D['version'].rsplit('.', 1)[0] if D['version'].count('.') > 1 else D['version']
     V = D['version']
+    GIDX = json.load(open(os.path.join(HERE, 'guides', 'index.json'), encoding='utf-8'))
     used, src = {}, {}
     for r, lst in R.items():
         for x in lst:
@@ -213,10 +216,12 @@ def run(out_dir, site, adsense, verify_head=''):
         font = {'ja': 'family=IBM+Plex+Sans+JP:wght@400;500;600;700&', 'zh-tw': 'family=Noto+Sans+TC:wght@400;500;600;700&'}.get(code, '')
         fam = {'ja': '"IBM Plex Sans JP",', 'zh-tw': '"Noto Sans TC",'}.get(code, '')
 
-        def head(title, desc, r, path):
+        def head(title, desc, r, path, avail=None):
+            av = [x for x in LANGS if avail is None or x[0] in avail]
             url = site + base + path
-            alt = ''.join(f'<link rel="alternate" hreflang="{h2}" href="{site}{"/minecraft/" if c2 == "ko" else f"/{c2}/minecraft/"}{path}">\n' for c2, h2, _, _ in LANGS)
-            alt += f'<link rel="alternate" hreflang="x-default" href="{site}/en/minecraft/{path}">\n'
+            alt = ''.join(f'<link rel="alternate" hreflang="{h2}" href="{site}{"/minecraft/" if c2 == "ko" else f"/{c2}/minecraft/"}{path}">\n' for c2, h2, _, _ in av)
+            if any(x[0] == 'en' for x in av):
+                alt += f'<link rel="alternate" hreflang="x-default" href="{site}/en/minecraft/{path}">\n'
             css = CSS + (f'body{{font-family:{fam}"IBM Plex Sans KR",system-ui,sans-serif}}' if fam else '') + ('' if code == 'ko' else ('body{word-break:normal;line-break:strict}' if cjk else 'body{word-break:normal}'))
             return f'''<!DOCTYPE html>
 <html lang="{hl}">
@@ -246,11 +251,11 @@ def run(out_dir, site, adsense, verify_head=''):
             home = r + ('' if code == 'ko' else code + '/')
             return f'''<div class="wrap"><header class="top">
   <a class="mark" href="{home}"><i></i><span>{S['brand']}</span></a>
-  <nav aria-label="{S['guide']}"><a href="{hub}" aria-current=page>{S['guide']}</a><a href="{home}">{S['all']}</a></nav>
+  <nav aria-label="{S['guide']}"><a href="{hub}" aria-current=page>{S['guide']}</a><a href="{hub}guide/">{G[code]['guides']}</a><a href="{home}">{S['all']}</a></nav>
 </header></div>'''
 
-        def foot(r, path):
-            langs = ''.join(f'<a href="{r}{"" if c2 == "ko" else c2 + "/"}minecraft/{path}" hreflang="{h2}"{" aria-current=true" if c2 == code else ""}>{n2}</a>' for c2, h2, _, n2 in LANGS)
+        def foot(r, path, avail=None):
+            langs = ''.join(f'<a href="{r}{"" if c2 == "ko" else c2 + "/"}minecraft/{path}" hreflang="{h2}"{" aria-current=true" if c2 == code else ""}>{n2}</a>' for c2, h2, _, n2 in LANGS if avail is None or c2 in avail)
             return f'''<footer><div class="wrap"><nav class="langs" aria-label="Language">{langs}</nav><span class="mcdisc">{S['disc'].format(v=V)}</span><span>{S['src']} Item textures: Mojang Studios.</span><span>{S['brand']}. Jueun Company. contact@tteokdogu.com</span></div></footer>
 <script src="{r}assets/site.js"></script>'''
 
@@ -291,6 +296,22 @@ def run(out_dir, site, adsense, verify_head=''):
             items = ''.join(f'<details><summary>{esc(q)}<svg class="i"><use href="{root}assets/icons.svg#i-caret-down"/></svg></summary><p>{esc(a)}</p></details>' for q, a in qa)
             ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}, ensure_ascii=False)
             return f'<section class="band" id="faq"><div class="wrap faq reveal"><h2>{S["faq"]}</h2><div>{items}</div></div></section><script type="application/ld+json">{ld}</script>'
+
+        # 공략 글 읽기
+        GS = G[code]
+        guides = []
+        for g in GIDX:
+            fp = os.path.join(HERE, 'guides', code, g['slug'] + '.txt')
+            if os.path.exists(fp):
+                lines = open(fp, encoding='utf-8').read().strip().split('\n')
+                guides.append(dict(g, t=lines[0].strip(), d=lines[1].strip(), b='\n'.join(lines[2:]).strip()))
+        rel = {}
+        for g in guides:
+            for m in set(re.findall(r'\[\[([a-z0-9_]+)\]\]', g['b'])):
+                rel.setdefault(m, []).append(g)
+
+        def gcards(gl, rg, rr):
+            return ''.join(f'<a class="gc" href="{rg}{g["slug"]}/">{chip(g["icon"], rr).replace(chr(34) + "20" + chr(34), chr(34) + "40" + chr(34))}<span><small class="lv lv{g["level"]}">{GS["lv"][g["level"]]}</small><b>{esc(g["t"])}</b><em>{esc(g["d"])}</em></span></a>' for g in gl)
 
         # 아이템 페이지
         for it in slugs:
@@ -351,6 +372,8 @@ def run(out_dir, site, adsense, verify_head=''):
             if us:
                 links = ''.join(f'<a href="{r}{u}/">{chip(u)}{esc(nm(u))}</a>' for u in us[:60] if u in slug_set)
                 parts.append(f'<section class="blk"><h2>{S["uses"]}</h2><div class="ulist">{links}</div></section>')
+            if rel.get(it):
+                parts.append(f'<section class="blk"><h2>{GS["related"]}</h2><div class="gcs">{gcards(rel[it][:4], r + "guide/", root)}</div></section>')
             d = I[it]
             inf = f'<li><span>{S["stack"]}</span><span>{d["stack"]}</span></li>'
             if d.get('dur'):
@@ -388,25 +411,113 @@ def run(out_dir, site, adsense, verify_head=''):
         idx = [[s, nm(s)] for s in slugs]
         idx_sorted = sorted(idx, key=lambda x: x[1].lower())
         pop = ''.join(f'<a href="{s}/">{chip(s, "../" if code == "ko" else "../../")}{esc(nm(s))}</a>' for s in POPULAR if s in slug_set)
-        allx = ''.join(f'<a href="{s}/">{esc(n)}</a>' for s, n in idx_sorted)
+        rr = '../' if code == 'ko' else '../../'
+        groups = {}
+        for s_, n_ in idx_sorted:
+            groups.setdefault(CT.cat(s_, I[s_]), []).append((s_, n_))
+        REP = dict(tools='diamond_pickaxe', armor='iron_chestplate', ores='diamond', food='bread', utility='crafting_table', redstone='redstone',
+                   plants='oak_sapling', materials='string', brewing='brewing_stand', deco='lantern', wood='oak_planks', blocks='stone_bricks', colored='red_wool', misc='music_disc_cat')
+        allx = ''.join(f'<details class="cat"><summary>{chip(REP[k], rr).replace(chr(34) + "20" + chr(34), chr(34) + "28" + chr(34))}<span>{CT.NAMES[code][k]}</span><small>{len(groups[k])}</small><svg class="i"><use href="{rr}assets/icons.svg#i-caret-down"/></svg></summary><div class="ulist">'
+                       + ''.join(f'<a href="{s_}/">{chip(s_, rr)}{esc(n_)}</a>' for s_, n_ in groups[k]) + '</div></details>' for k in CT.CATS if groups.get(k))
         hub = head(S['hub_title'], S['hub_desc'].format(n=len(slugs)), r, '') + top(r, './') + f'''
 <main class="wrap mc">
   <div class="head rise"><h1>{S['hub_h1']}</h1><p class="lead">{S['hub_lead'].format(v=V)}</p></div>
   <div class="srch rise" style="--d:1"><input class="txt" id="q" type="search" placeholder="{S['search']}" autocomplete="off" aria-label="{S['search']}"><div id="res" class="ulist"></div><p class="hint" id="nr" hidden>{S['none']}</p></div>
+  {f'<section class="blk"><h2>{GS["guides"]}</h2><div class="gcs">{gcards(guides, "guide/", rr)}</div></section>' if guides else ''}
   <section class="blk"><h2>{S['popular']}</h2><div class="ulist">{pop}</div></section>
-  <section class="blk"><h2>{S['every'].format(n=len(slugs))}</h2><div class="ulist all">{allx}</div></section>
+  <section class="blk"><h2>{S['every'].format(n=len(slugs))}</h2><div class="cats">{allx}</div></section>
 </main>
 <script>
 (function(){{const X={json.dumps(idx, ensure_ascii=False, separators=(',', ':'))},q=document.getElementById('q'),R=document.getElementById('res'),N=document.getElementById('nr');
 const norm=s=>s.toLowerCase().replace(/[\\s_]/g,'');
 q.addEventListener('input',()=>{{const v=norm(q.value);if(!v){{R.innerHTML='';N.hidden=true;return}}
 const hit=X.filter(([s,n])=>norm(n).includes(v)||s.includes(v)).sort((a,b)=>a[1].length-b[1].length).slice(0,60);
-N.hidden=!!hit.length;R.innerHTML=hit.map(([s,n])=>'<a href="'+s+'/">'+n.replace(/[&<>]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;'}})[c])+'</a>').join('')}});}})();
+N.hidden=!!hit.length;R.innerHTML=hit.map(([s,n])=>'<a href="'+s+'/"><img src="{rr}assets/mc/'+s+'.png" alt="" width="20" height="20" onerror="this.remove()">'+n.replace(/[&<>]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;'}})[c])+'</a>').join('')}});}})();
 </script>''' + foot(r, '') + '\n</body>\n</html>\n'
         p = os.path.join(out_dir, base.strip('/'), 'index.html')
         open(p, 'w', encoding='utf-8').write(hub)
         urls.append(site + base)
-        print('built minecraft', code, len(slugs) + 1)
+        if guides:
+            gr = root + '../'
+
+            def inline(t):
+                t = esc(t, quote=False)
+                t = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
+
+                def item(m):
+                    i = m.group(1)
+                    if i in I:
+                        img = f'<img src="{gr}assets/mc/{i}.png" alt="" width="22" height="22" loading="lazy">' if i in ICONS else ''
+                        return f'<a class="it" href="../../{i}/">{img}{esc(nm(i))}</a>' if i in slug_set else f'<span class="it">{img}{esc(nm(i))}</span>'
+                    if i in D['mobs']:
+                        return esc(mobn(i))
+                    raise SystemExit(f'unknown item [[{i}]] in guide ({code})')
+                return re.sub(r'\[\[([a-z0-9_]+)\]\]', item, t)
+
+            def body(b):
+                out = []
+                for blk in re.split(r'\n\s*\n', b):
+                    ls = [l.strip() for l in blk.strip().split('\n') if l.strip()]
+                    if not ls:
+                        continue
+                    if ls[0].startswith('## '):
+                        out.append(f'<h2>{inline(ls[0][3:])}</h2>')
+                        ls = ls[1:]
+                        if not ls:
+                            continue
+                    kind = lambda l: 'ul' if l.startswith('- ') else 'ol' if re.match(r'\d+\. ', l) else 'tip' if l.startswith('> ') else 'p'
+                    runs = []
+                    for l in ls:
+                        k = kind(l)
+                        if runs and runs[-1][0] == k:
+                            runs[-1][1].append(l)
+                        else:
+                            runs.append((k, [l]))
+                    for k, rl in runs:
+                        if k == 'ul':
+                            out.append('<ul>' + ''.join(f'<li>{inline(l[2:])}</li>' for l in rl) + '</ul>')
+                        elif k == 'ol':
+                            out.append('<ol>' + ''.join(f'<li>{inline(l.split(". ", 1)[1])}</li>' for l in rl) + '</ol>')
+                        elif k == 'tip':
+                            out.append('<aside class="tip">' + inline(' '.join(l[2:] for l in rl)) + '</aside>')
+                        else:
+                            out.append(f'<p>{inline(" ".join(rl))}</p>')
+                return ''.join(out)
+
+            for g in guides:
+                av = [c2 for c2, _, _, _ in LANGS if os.path.exists(os.path.join(HERE, 'guides', c2, g['slug'] + '.txt'))]
+                path = 'guide/' + g['slug'] + '/'
+                others = [x for x in guides if x['slug'] != g['slug']]
+                ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": g['t'], "description": g['d'], "inLanguage": dict((c, h) for c, h, _, _ in LANGS)[code],
+                                 "author": {"@type": "Organization", "name": "Jueun Company"}, "publisher": {"@type": "Organization", "name": S['brand']}}, ensure_ascii=False)
+                page = head(g['t'] + GS['title_suffix'], g['d'], gr, path, av) + top(gr, '../../') + f'''
+<main class="wrap mc">
+  <nav class="crumb"><a href="../../">{S['guide']}</a> / <a href="../">{GS['guides']}</a> / <span>{esc(g['t'])}</span></nav>
+  <div class="head rise">{f'<img class="big" src="{gr}assets/mc/{g["icon"]}.png" alt="" width="56" height="56">' if g['icon'] in ICONS else ''}<small class="lv lv{g['level']}">{GS['lv'][g['level']]}</small><h1>{esc(g['t'])}</h1><p class="lead">{esc(g['d'])}</p></div>
+  <div class="cols">
+    <article class="art blk">{body(g['b'])}</article>
+    <aside class="side2"><h2>{GS['more']}</h2><div class="gcs sm">{gcards(others, '../', gr)}</div></aside>
+  </div>
+</main>
+<script type="application/ld+json">{ld}</script>''' + foot(gr, path, av) + '\n</body>\n</html>\n'
+                pth = os.path.join(out_dir, base.strip('/'), 'guide', g['slug'], 'index.html')
+                os.makedirs(os.path.dirname(pth), exist_ok=True)
+                open(pth, 'w', encoding='utf-8').write(page)
+                urls.append(site + base + path)
+            # 공략 목록
+            gl = ''.join(f'<section class="blk"><h2>{GS["lv"][lv]}</h2><div class="gcs">{gcards([g for g in guides if g["level"] == lv], "", root)}</div></section>' for lv in (1, 2, 3) if any(g['level'] == lv for g in guides))
+            av = [c2 for c2, _, _, _ in LANGS if os.path.isdir(os.path.join(HERE, 'guides', c2))]
+            page = head(GS['idx_title'], GS['idx_desc'], root, 'guide/', av) + top(root, '../') + f'''
+<main class="wrap mc">
+  <nav class="crumb"><a href="../">{S['guide']}</a> / <span>{GS['guides']}</span></nav>
+  <div class="head rise"><h1>{GS['idx_h1']}</h1><p class="lead">{GS['idx_lead']}</p></div>
+  {gl}
+</main>''' + foot(root, 'guide/', av) + '\n</body>\n</html>\n'
+            pth = os.path.join(out_dir, base.strip('/'), 'guide', 'index.html')
+            os.makedirs(os.path.dirname(pth), exist_ok=True)
+            open(pth, 'w', encoding='utf-8').write(page)
+            urls.append(site + base + 'guide/')
+        print('built minecraft', code, len(slugs) + 1, 'guides', len(guides))
     return urls
 
 
@@ -419,6 +530,9 @@ a.c:hover{outline:2px solid var(--acc)}.c img,.ulist img,.big{image-rendering:pi
 .ar{width:26px;height:26px;color:var(--mute)}.res{position:relative}.res .c{width:84px;height:84px;background:var(--acc-soft)}.res .cnt{position:absolute;right:6px;bottom:4px;font:600 13px 'IBM Plex Mono',monospace}
 .alt{font-size:14.5px}.alt a,.chips2 a{color:var(--acc)}.ulist{display:flex;flex-wrap:wrap;gap:6px}.ulist a{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;text-decoration:none;background:var(--bg)}.ulist a:hover{border-color:var(--acc);color:var(--acc)}
 .ulist.all a{font-size:13px;padding:4px 8px}.srcl{list-style:none;margin:0;padding:0}.srcl li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.srcl li:first-child{border-top:0}.srcl a{color:var(--acc)}.tg{color:var(--mute);font-size:13px;text-align:right}
+.cats{display:grid;gap:8px}.cat{border:1px solid var(--line);border-radius:10px;background:var(--bg)}.cat summary{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none;font-weight:600}.cat summary::-webkit-details-marker{display:none}.cat summary img{image-rendering:pixelated}.cat summary small{color:var(--mute);font:500 13px 'IBM Plex Mono',monospace}.cat summary .i{margin-left:auto;width:18px;height:18px;transition:transform .2s}.cat[open] summary .i{transform:rotate(180deg)}.cat .ulist{padding:4px 14px 14px}.cat .ulist a{font-size:13.5px;padding:4px 9px}.gcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.gcs.sm{grid-template-columns:1fr}.gc{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-decoration:none;color:var(--ink)}.gc:hover{border-color:var(--acc)}.gc img{image-rendering:pixelated;flex:none}.gc span{display:grid;gap:3px}.gc b{font-size:15.5px;line-height:1.35}.gc em{font-style:normal;font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gcs.sm .gc em{display:none}
+.lv{display:inline-block;width:max-content;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--acc-soft);color:var(--acc)}.lv2{background:color-mix(in srgb,#2a7de1 14%,transparent);color:#2a7de1}.lv3{background:color-mix(in srgb,#8a3fd1 14%,transparent);color:#8a3fd1}.head .lv{margin-bottom:8px}
+.art{font-size:16.5px;line-height:1.8}.art h2{font-size:21px;margin:30px 0 10px}.art h2:first-child{margin-top:0}.art p{color:var(--ink);margin:10px 0}.art ul,.art ol{margin:8px 0;padding-left:22px}.art li{margin:5px 0}.art .tip{background:var(--acc-soft);border-radius:10px;padding:14px 16px;margin:20px 0;font-weight:500}.it{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--acc);vertical-align:bottom}.it img{image-rendering:pixelated}span.it{color:var(--ink)}
 .srch{margin-bottom:18px;display:grid;gap:12px}.srch input{min-height:54px;font-size:17px;width:100%}#res:empty{display:none}.mcdisc{font-size:12.5px}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.side2{position:static}}@media(max-width:420px){.cg{gap:8px;flex-wrap:nowrap}.g3{grid-template-columns:repeat(3,58px);gap:3px;padding:4px}.c{width:58px;height:58px;padding:3px}.c em{font-size:10px}.ar{width:18px;height:18px;flex:none}.res .c{width:66px;height:66px}}'''
 

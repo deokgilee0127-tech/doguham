@@ -97,7 +97,7 @@ def main():
 
     def one(job):
         n, t = job
-        own = tex('items/' + n)
+        own = tex('items/' + n) or tex('items/' + n + '_00') or (n == 'compass' and tex('items/compass_16'))
         if t.startswith('items/') or (own and n not in blocks):
             p = own or tex(t)
             return n, flat(load(p)) if p else None
@@ -129,6 +129,10 @@ def main():
             if im:
                 im.save(os.path.join(OUT, n + '.png'), optimize=True)
                 done += 1
+    for n, t in (('compass', 'items/compass_00'),):  # 텍스처 목록에 빠진 것
+        p = tex(t)
+        if p:
+            flat(load(p)).save(os.path.join(OUT, n + '.png'), optimize=True)
     print('icons', done, 'of', len(jobs))
 
 

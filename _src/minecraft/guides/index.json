@@ -1,0 +1,12 @@
+[
+  {"slug": "first-day", "level": 1, "icon": "crafting_table"},
+  {"slug": "house", "level": 1, "icon": "oak_door"},
+  {"slug": "farming", "level": 1, "icon": "wheat"},
+  {"slug": "roadmap", "level": 1, "icon": "compass"},
+  {"slug": "diamonds", "level": 2, "icon": "diamond"},
+  {"slug": "village", "level": 2, "icon": "bell"},
+  {"slug": "trading", "level": 2, "icon": "emerald"},
+  {"slug": "enchanting", "level": 2, "icon": "enchanting_table"},
+  {"slug": "nether", "level": 2, "icon": "obsidian"},
+  {"slug": "ender-dragon", "level": 3, "icon": "ender_eye"}
+]
