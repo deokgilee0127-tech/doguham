@@ -7,7 +7,7 @@ Une ferme à fer accumule des [[iron_ingot]] pendant que vous ne faites rien. Ra
 - Les villageois paniquent en voyant un zombie, et quand 3 villageois paniqués sont réunis, ils invoquent un [[iron_golem]].
 - Chaque villageois doit avoir dormi dans un lit récemment, donc chacun a besoin de son lit.
 - Tuez les golems avec de la lave : ils lâchent 3 à 5 lingots de fer et un [[poppy]].
-- Cela fonctionne en Java Edition. La Bedrock Edition a d'autres règles.
+- Cela vaut pour la Java Edition (PC). Pour Nintendo Switch, mobile et Xbox (Bedrock Edition), voir la partie 5.
 
 ## 2. Matériel
 - 3 villageois et 3 lits ([[white_bed]])
@@ -29,5 +29,22 @@ Une ferme à fer accumule des [[iron_ingot]] pendant que vous ne faites rien. Ra
 - Le zombie brûle le jour : couvrez sa cellule avec des blocs.
 - Les golems apparaissent au mauvais endroit : couvrez les autres sols proches de dalles ou de verre.
 - Les villageois deviennent des zombies : le zombie les atteint par une ouverture. Revérifiez les murs.
+
+
+## 5. Nintendo Switch et mobile (Bedrock Edition)
+En Bedrock Edition, pas besoin de zombie. Les golems apparaissent quand les conditions de village sont remplies.
+- Au moins 20 lits et au moins 10 villageois au même endroit.
+- Chaque villageois doit réclamer un lit et pouvoir l'atteindre pour y dormir.
+- Au moins les trois quarts des villageois doivent travailler à leur bloc de métier une fois par jour. Posez un bloc de métier, comme une [[fletching_table]], par villageois.
+- Jusqu'à un golem pour 10 villageois. Avec 20 villageois, jusqu'à 2.
+- Les golems apparaissent sur un sol libre près du centre du village, que le jeu place près des lits et des blocs de métier.
+
+1. Choisissez un endroit loin des autres villages (plus de 100 blocs).
+2. Mettez 20 lits, 20 blocs de métier et 20 villageois dans une pièce fermée. Gardez lits et blocs ensemble pour que le centre du village soit dans la ferme.
+3. Construisez au-dessus ou à côté un large sol, environ 13×13, où les golems apparaîtront.
+4. Poussez les golems d'un côté avec de l'eau et tuez-les avec de la lave retenue par des panneaux. Reliez un entonnoir et un coffre en dessous.
+5. Éclairez la pièce avec des torches pour éviter l'apparition de monstres.
+- La ferme ne tourne que si vous êtes à proximité (dans la distance de simulation).
+- Si des golems apparaissent dehors, retirez les lits ou blocs de métier isolés aux alentours et comblez les grottes en dessous.
 
 > Une ferme à fer fait apparaître un golem toutes les quelques minutes. Commencez petit et, quand elle tourne, construisez-en une deuxième pour doubler la production.

@@ -7,7 +7,7 @@ An iron farm piles up [[iron_ingot]]s while you do nothing. Rails, hoppers, anvi
 - Villagers panic when they see a zombie, and when 3 panicked villagers gather they summon an [[iron_golem]].
 - Each villager must have slept in a bed recently, so every villager needs its own bed.
 - Kill the golems with lava and they drop 3 to 5 iron ingots and a [[poppy]].
-- This works in Java Edition. Bedrock Edition has different rules.
+- This is for Java Edition (PC). For Nintendo Switch, mobile and Xbox (Bedrock Edition), see section 5.
 
 ## 2. What you need
 - 3 villagers and 3 beds ([[white_bed]])
@@ -29,5 +29,22 @@ An iron farm piles up [[iron_ingot]]s while you do nothing. Rails, hoppers, anvi
 - Zombie burning in daylight: cover its cell with blocks.
 - Golems spawning in the wrong place: cover other floors nearby with slabs or glass.
 - Villagers turning into zombies: the zombie can reach them somewhere. Check the walls again.
+
+
+## 5. Nintendo Switch and mobile (Bedrock Edition)
+Bedrock Edition does not need a zombie. Instead, golems spawn when you meet the village conditions.
+- At least 20 beds and at least 10 villagers in one place.
+- Every villager must claim a bed and be able to walk to it and sleep.
+- At least three quarters of the villagers must work at a workstation once a day. Place one workstation, such as a [[fletching_table]], per villager.
+- Up to one golem per 10 villagers. 20 villagers allow up to 2 golems.
+- Golems spawn on open floor near the village center, which the game sets near the beds and workstations.
+
+1. Pick a spot far from other villages (100+ blocks).
+2. Put 20 beds, 20 workstations and 20 villagers in a sealed room. Keep beds and workstations together so the village center lands inside the farm.
+3. Build a wide floor, around 13×13, above or beside it for golems to spawn on.
+4. Use water to push golems to one side and kill them with lava held by signs. Connect a hopper and chest below.
+5. Light the room with torches so no mobs spawn.
+- The farm only runs while you are nearby (within simulation distance).
+- If golems spawn outside the farm, remove stray beds or workstations nearby and fill caves below.
 
 > One iron farm makes a golem every few minutes. Start small, and once it works, build a second one to double the output.
