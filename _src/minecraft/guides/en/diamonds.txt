@@ -1,0 +1,39 @@
+How to find diamonds in Minecraft: best Y level and mining method
+The height where diamonds are most common, and how to mine lots of them safely: reading coordinates, branch mining, dealing with lava and Fortune pickaxes.
+
+Diamonds do not appear just anywhere. They sit deep underground, mostly at a certain height. Get the height right and they are easier to find than you might think.
+
+## 1. What to bring
+- You need an [[iron_pickaxe]] or better. Mining diamond ore with a stone pickaxe drops nothing.
+- Several pickaxes, a stack of [[torch]], food and a stack of blocks such as cobblestone
+- A [[water_bucket]] to turn lava into stone and to put yourself out if you catch fire
+
+## 2. Which Y level to mine at
+- Diamonds start below Y 16 and get more common the deeper you go. The best height is around Y -58.
+- Bedrock starts at Y -64, so the usual plan is to tunnel sideways at Y -58.
+- On Java Edition, press F3 to see your XYZ coordinates on the left. The middle number is your height (Y).
+- On Bedrock Edition, turn on Show Coordinates in the world settings.
+
+## 3. Branch mining
+- Dig a staircase down to Y -58. Never dig straight down: you could drop into a cave or lava.
+- Dig one long tunnel 2 blocks tall, then dig long side branches every 3 blocks.
+- With 3 blocks between branches, you can see almost every ore between them.
+- Diamonds rarely generate where they touch air, so digging tunnels finds more than walking along cave walls.
+
+## 4. Watch out for lava
+- Lava is common at this depth. Open cave spaces below about Y -55 are often filled with lava.
+- If you hear lava sizzling when you break through, block the gap right away.
+- Never mine the block you are standing on. There may be lava underneath.
+
+## 5. How to get more
+- A pickaxe with Fortune drops several diamonds per ore. Fortune III averages more than 2.
+- Silk Touch drops the [[diamond_ore]] block itself. Mine it again later with a Fortune pickaxe.
+- [[deepslate_diamond_ore]] is diamond ore inside deepslate. Mine it the same way.
+- Shipwrecks, desert temples, jungle temples and village blacksmith chests can also hold diamonds.
+
+## 6. What to make first
+1. A [[diamond_pickaxe]]: it mines obsidian, which opens the way to the Nether.
+2. An [[enchanting_table]]: it needs 2 diamonds.
+3. A [[diamond_sword]] and armor
+
+> Suggested order: pickaxe (3), enchanting table (2), sword (2), armor (24). You can upgrade armor to netherite later, so build it up slowly alongside enchanting.

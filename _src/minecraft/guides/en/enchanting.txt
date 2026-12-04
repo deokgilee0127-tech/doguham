@@ -1,0 +1,40 @@
+Minecraft enchanting guide: 15 bookshelf setup and the best enchantments
+How to build an enchanting table, place 15 bookshelves for level 30 enchantments, combine enchantments on an anvil, and which enchantments to put on each item.
+
+Enchanting makes the same diamond pickaxe far faster and tougher. From the mid game on, enchanted gear makes a big difference to survival.
+
+## 1. Build an enchanting table
+- [[enchanting_table]] = 1 [[book]] + 2 [[diamond]] + 4 [[obsidian]]
+- Obsidian forms when water touches a lava source. Only a [[diamond_pickaxe]] can mine it.
+- A book is 3 [[paper]] and 1 [[leather]]. 3 [[sugar_cane]] make 3 paper.
+
+## 2. Reach level 30 with 15 bookshelves
+- An enchanting table on its own only offers low level enchantments. You need [[bookshelf]] around it to unlock higher levels.
+- Bookshelf = 6 planks + 3 books
+- Surround the table with 15 bookshelves, leaving exactly one empty block between the table and the shelves.
+- Easiest layout: put the table in the middle, place shelves around a 5×5 ring one block high (leaving a gap to walk in), then stack a few more on top until you have 15.
+- A torch or carpet between the table and a shelf blocks that shelf.
+
+## 3. How to enchant
+- Put in your item and [[lapis_lazuli]] to see three options. The bottom one is the strongest and needs level 30 and 3 lapis.
+- You only spend 1 to 3 levels, but you must have at least the level shown to pick that option.
+- Do not like the options? Enchant anything once and the list changes.
+
+## 4. Combine enchantments on an anvil
+- Put an item and an [[enchanted_book]] in an [[anvil]] to move the book's enchantment onto the item.
+- Combining two identical books makes the next level. For example, two Efficiency IV books make Efficiency V.
+- Each anvil use raises the cost. When it gets too expensive you can no longer combine, so merge books first and apply them to the item in one go.
+- Remove unwanted enchantments with a [[grindstone]] and get some experience back.
+
+## 5. Best enchantments by item
+- Pickaxe: Efficiency V, Fortune III (for ores) or Silk Touch, Unbreaking III, Mending
+- Sword: Sharpness V, Looting III, Sweeping Edge III, Unbreaking III, Mending
+- Bow: Power V, Infinity, Flame. Infinity and Mending cannot go on the same bow.
+- Armor: Protection IV, Unbreaking III, Mending. Respiration and Aqua Affinity on the helmet, Feather Falling on the boots
+- Shovel and axe: Efficiency V, Unbreaking III, Mending
+
+## 6. Getting experience fast
+- Mining ores (coal, redstone, lapis, diamond), taking items out of a furnace, killing mobs, trading with villagers and breeding animals all give experience.
+- Higher levels need more experience to reach the next one, so spend your level 30 enchant as soon as you pass 30.
+
+> Mending never comes from the enchanting table. Get it from librarian trades, fishing or structure chests.

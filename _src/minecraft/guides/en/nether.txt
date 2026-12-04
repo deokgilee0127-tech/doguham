@@ -1,0 +1,36 @@
+How to go to the Nether in Minecraft: building a portal and surviving
+How to build a Nether portal, what to bring, dealing with piglins, finding Nether fortresses and bastions, and getting netherite.
+
+The Nether is a dimension full of lava and fire. It is dangerous, but materials like blaze rods and netherite only come from here, so sooner or later you have to go.
+
+## 1. Build the portal
+- Build a frame from [[obsidian]], 4 blocks wide and 5 tall. Leave out the corners and you only need 10 obsidian.
+- Light the inside with [[flint_and_steel]] and a purple portal opens.
+- Mine obsidian with a [[diamond_pickaxe]]. No diamond pickaxe yet? You can also pour water onto lava sources in the shape of the frame.
+- Flint and steel = 1 [[iron_ingot]] + 1 [[flint]]. Gravel sometimes drops flint.
+
+## 2. What to bring
+- One piece of gold armor: wearing just a [[golden_helmet]] keeps piglins from attacking first.
+- A stack of blocks, food, a [[bow]] with arrows and a shield
+- A fire resistance potion lets you survive falling into lava.
+- Beds explode in the Nether. Never try to sleep there.
+
+## 3. Nether dangers
+- Ghasts: white floating mobs that shoot fireballs. Hit the fireball back with a sword or an arrow.
+- Piglins: they attack if you have no gold armor. Throw them a [[gold_ingot]] and they barter, giving things like [[ender_pearl]] and fire resistance potions.
+- Lava oceans: sneak while bridging so you do not fall off.
+- Coordinates: 1 block in the Nether equals 8 blocks in the Overworld. That is why players use Nether paths to travel long distances quickly.
+
+## 4. Nether fortresses
+- Large buildings made of dark red bricks. They have spawners for [[blaze]].
+- Blazes drop [[blaze_rod]]. You need them for a [[brewing_stand]] and [[ender_eye]], so collect plenty.
+- [[nether_wart]] grows in fortresses. It is the base of almost every potion.
+- Wither skeletons sometimes drop their skulls. Collect 3 to summon the Wither.
+
+## 5. Bastions and netherite
+- Huge castles made of black stone. They are full of piglins, with gold blocks and a [[netherite_upgrade_smithing_template]] in the chests.
+- [[ancient_debris]] is rare and found mostly around Y 8 to 22. Smelt it to get [[netherite_scrap]].
+- 4 netherite scrap + 4 gold ingots = [[netherite_ingot]]
+- At a [[smithing_table]], combine a diamond item, a netherite ingot and the upgrade template to get netherite gear. Enchantments stay.
+
+> Keep your first trip short: look around near the portal and head back. Write down the portal coordinates and place torches along your path so you can find your way back.
