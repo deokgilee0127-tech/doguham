@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부동산 중개수수료 계산기 2026 | 복비 매매, 전세, 월세 요율표</title>
+<meta name="description" content="거래 금액과 종류를 넣으면 부동산 중개보수(복비) 상한을 계산해요. 주택 매매·전세·월세 요율표, 월세 환산 보증금, 오피스텔 요율, 부가세 포함 금액까지.">
+<meta property="og:title" content="부동산 중개수수료 계산기 2026 | 복비 매매, 전세, 월세 요율표">
+<meta property="og:description" content="거래 금액과 종류를 넣으면 부동산 중개보수(복비) 상한을 계산해요. 주택 매매·전세·월세 요율표, 월세 환산 보증금, 오피스텔 요율, 부가세 포함 금액까지.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/brokerage/">
+<meta property="og:site_name" content="떡도구">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://tteokdogu.com/brokerage/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c4401a">
+<link rel="apple-touch-icon" href="/assets/pwa/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.rtbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.rtbl th,.rtbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.rtbl th:first-child,.rtbl td:first-child{text-align:left}.rtbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.rtbl td{font-family:'IBM Plex Mono',monospace}.rtbl td:first-child{font-family:inherit}.rtbl tr.on td{color:var(--acc);font-weight:600}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}#rentF{display:none}#rentF.on{display:block}</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>떡도구</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller">셀러 도구</a><a href="../#life" aria-current=page>생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>부동산 중개수수료 계산기</h1>
+    <p class="lead">거래 종류와 금액을 넣으면 공인중개사에게 낼 중개보수(복비)의 최대 금액을 계산해요. 2026년 서울, 경기 등 시·도 조례 요율표 기준이에요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field">
+      <label>거래 종류</label>
+      <div class="seg" id="kSeg"><button type="button" data-k="sale" aria-pressed="true">매매</button><button type="button" data-k="jeonse" aria-pressed="false">전세</button><button type="button" data-k="rent" aria-pressed="false">월세</button></div>
+    </div>
+    <div class="field">
+      <label>물건 종류</label>
+      <div class="seg" id="pSeg" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))"><button type="button" data-p="home" aria-pressed="true">주택 (아파트, 빌라)</button><button type="button" data-p="ofc" aria-pressed="false">주거용 오피스텔</button><button type="button" data-p="etc" aria-pressed="false">상가, 토지 등</button></div>
+    </div>
+    <div class="field"><label for="a" id="aL">매매 금액</label><div class="inp"><input id="a" inputmode="numeric" value="500000000" style="font-size:22px;min-height:58px"><span class="u">원</span></div></div>
+    <div class="field" id="rentF"><label for="m">월세</label><div class="inp"><input id="m" inputmode="numeric" value="800000"><span class="u">원</span></div></div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">중개보수 최대 금액</span><span class="v" id="rV">0<small>원</small></span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint" id="rNote"></p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>주택 중개보수 요율표</h2>
+    <p>위에서 고른 거래 종류(매매 또는 임대차)의 표예요. 지금 넣은 금액에 해당하는 칸을 색으로 표시했어요.</p>
+    <div class="tblwrap"><table class="rtbl"><thead><tr><th>거래 금액</th><th id="rtH">매매 상한요율</th><th>한도액</th></tr></thead><tbody id="rt"></tbody></table></div>
+    <p>임대차는 전세와 월세 모두 같은 표를 써요. 주거용 오피스텔(전용 85㎡ 이하)은 금액과 상관없이 매매 0.5%, 임대차 0.4%이고, 상가와 토지, 그 밖의 오피스텔은 0.9% 안에서 협의해요.</p>
+
+    <h2>계산 방법</h2>
+    <div class="formula">중개보수 = 거래 금액 × 상한요율 (한도가 있으면 한도까지)
+월세 거래 금액 = 보증금 + 월세 × 100
+위 금액이 5천만 원 미만이면 = 보증금 + 월세 × 70
+부가세 포함 = 중개보수 × 1.1 (일반과세자 사무소)</div>
+    <p>예를 들어 보증금 1,000만 원에 월세 50만 원이면 1,000만 + 50만 × 100 = 6,000만 원이에요. 5천만 원 이상이라 그대로 쓰고, 6,000만 원 × 0.4% = 24만 원이 상한이에요(한도 30만 원 안).</p>
+
+    <h2>복비를 아끼는 방법</h2>
+    <p>요율표 금액은 상한이라 깎을 수 있어요. 계약서를 쓰기 전에 금액을 정하고 확인·설명서에 적어 두면, 잔금 날 다툼이 없어요. 중개사무소가 간이과세자인데 부가세 10%를 따로 요구하면 받을 수 없는 돈이에요. 상한보다 많이 받는 것은 불법이라 시·군·구청 부동산 담당 부서에 신고할 수 있어요.</p>
+    <p>이 계산기는 2021년 10월 개정된 공인중개사법 시행규칙과 시·도 조례 요율표를 바탕으로 만든 참고용이에요(2026년 12월 기준). 지역 조례에 따라 조금 다를 수 있으니, 정확한 요율은 해당 시·도 누리집에서 확인하세요.</p>
+    <div class="more"><a href="../yearend/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연말정산 환급금 계산기</a><a href="../cartax/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>자동차세 계산기</a><a href="../parental/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>육아휴직 급여 계산기</a><a href="../bonus/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>성과급 세금 계산기</a><a href="../salary/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연봉 실수령액 계산기</a><a href="../insurance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>4대보험 계산기</a><a href="../age/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>만나이 계산기</a><a href="../percent/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퍼센트 계산기</a><a href="../loan/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>대출 이자 계산기</a><a href="../wage/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>시급, 주휴수당 계산기</a><a href="../severance/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>퇴직금 계산기</a><a href="../interest/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>예금, 적금 이자 계산기</a><a href="../shorts/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>유튜브 쇼츠 차단 방법</a><a href="../count/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>글자수 세기</a><a href="../dday/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>D-day 계산기</a><a href="../unemployment/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>실업급여 계산기</a><a href="../leave/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>연차 계산기</a><a href="../pyeong/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>평수 계산기</a><a href="../bmi/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>BMI 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>중개수수료는 꼭 요율표대로 내야 하나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>아니요. 요율표는 받을 수 있는 최대치(상한)예요. 공인중개사와 그 안에서 협의해 정하고, 계약 전에 중개대상물 확인·설명서의 보수 칸에 금액을 적어요. 계약 전에 미리 금액을 정해 두는 게 좋아요.</p></details><details><summary>월세 중개수수료는 어떻게 계산하나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>보증금에 월세 × 100을 더한 금액을 거래 금액으로 봐요. 이렇게 나온 금액이 5천만 원 미만이면 월세 × 70으로 다시 계산해요. 그 금액에 임대차 요율을 곱해요.</p></details><details><summary>부가세는 따로 내나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>일반과세자인 중개사무소는 중개보수의 10%를 부가세로 따로 받을 수 있어요. 간이과세자는 10%를 받으면 안 되고 실제 부담은 약 4% 수준이에요. 사무소에 붙은 사업자등록증으로 확인할 수 있어요.</p></details><details><summary>오피스텔 복비는 주택과 다른가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>전용 85㎡ 이하이고 부엌, 화장실, 목욕 시설을 갖춘 주거용 오피스텔은 매매 0.5%, 임대차 0.4%가 상한이에요. 그 밖의 오피스텔과 상가, 토지는 거래 금액의 0.9% 안에서 협의해요.</p></details><details><summary>중개수수료는 언제 내나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>보통 잔금을 치르는 날 내요. 계약금만 낸 단계에서 전액을 요구하면 협의할 수 있어요. 낸 뒤에는 현금영수증을 받아 두세요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "중개수수료는 꼭 요율표대로 내야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 요율표는 받을 수 있는 최대치(상한)예요. 공인중개사와 그 안에서 협의해 정하고, 계약 전에 중개대상물 확인·설명서의 보수 칸에 금액을 적어요. 계약 전에 미리 금액을 정해 두는 게 좋아요."}}, {"@type": "Question", "name": "월세 중개수수료는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "보증금에 월세 × 100을 더한 금액을 거래 금액으로 봐요. 이렇게 나온 금액이 5천만 원 미만이면 월세 × 70으로 다시 계산해요. 그 금액에 임대차 요율을 곱해요."}}, {"@type": "Question", "name": "부가세는 따로 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "일반과세자인 중개사무소는 중개보수의 10%를 부가세로 따로 받을 수 있어요. 간이과세자는 10%를 받으면 안 되고 실제 부담은 약 4% 수준이에요. 사무소에 붙은 사업자등록증으로 확인할 수 있어요."}}, {"@type": "Question", "name": "오피스텔 복비는 주택과 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "전용 85㎡ 이하이고 부엌, 화장실, 목욕 시설을 갖춘 주거용 오피스텔은 매매 0.5%, 임대차 0.4%가 상한이에요. 그 밖의 오피스텔과 상가, 토지는 거래 금액의 0.9% 안에서 협의해요."}}, {"@type": "Question", "name": "중개수수료는 언제 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 잔금을 치르는 날 내요. 계약금만 낸 단계에서 전액을 요구하면 협의할 수 있어요. 낸 뒤에는 현금영수증을 받아 두세요."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const E=1e4;
+  const SALE=[[5000*E,.006,25*E],[20000*E,.005,80*E],[90000*E,.004,0],[120000*E,.005,0],[150000*E,.006,0],[Infinity,.007,0]];
+  const LEASE=[[5000*E,.005,20*E],[10000*E,.004,30*E],[60000*E,.003,0],[120000*E,.004,0],[150000*E,.005,0],[Infinity,.006,0]];
+  const LBL=['5천만 원 미만','5천만 ~ 2억 원','2억 ~ 9억 원','9억 ~ 12억 원','12억 ~ 15억 원','15억 원 이상'];
+  const LBL2=['5천만 원 미만','5천만 ~ 1억 원','1억 ~ 6억 원','6억 ~ 12억 원','12억 ~ 15억 원','15억 원 이상'];
+  let K=S.store.get('br_k','sale'),P=S.store.get('br_p','home');
+  for(const id of['a','m']){const x=S.store.get('br_'+id,null);if(x!==null)$(id).value=x}
+  const pct=r=>(Math.round(r*1000)/10)+'%';
+  function band(T,v){for(let i=0;i<T.length;i++)if(v<T[i][0])return i;return T.length-1}
+  function calc(){
+    S.seg('kSeg','k',K);S.seg('pSeg','p',P);S.store.set('br_k',K);S.store.set('br_p',P);for(const id of['a','m'])S.store.set('br_'+id,$(id).value);
+    $('rentF').classList.toggle('on',K==='rent');
+    $('aL').textContent=K==='sale'?'매매 금액':(K==='jeonse'?'전세 보증금':'월세 보증금');
+    const a=S.num($('a')),m=K==='rent'?S.num($('m')):0;
+    let base=a,conv='';
+    if(K==='rent'){base=a+m*100;conv='보증금 + 월세 × 100';if(base<5000*E){base=a+m*70;conv='보증금 + 월세 × 70 (5천만 원 미만)'}}
+    const lease=K!=='sale';let rate,cap=0,bi=-1;
+    if(P==='home'){const T=lease?LEASE:SALE;bi=band(T,base);rate=T[bi][1];cap=T[bi][2]}
+    else if(P==='ofc')rate=lease?.004:.005;else rate=.009;
+    let fee=Math.floor(base*rate);if(cap&&fee>cap)fee=cap;
+    const vat=Math.floor(fee*.1);
+    const v=$('rV');v.innerHTML=S.won(fee)+'<small>원</small>';S.bump(v);
+    const L=[];
+    if(K==='rent')L.push(['거래 금액 환산',S.won(base)+'원']);else L.push(['거래 금액',S.won(base)+'원']);
+    L.push(['상한요율',pct(rate)+(P==='etc'?' 이내 협의':'')]);
+    L.push(['한도액',cap?S.won(cap)+'원':'없음']);
+    L.push(['부가세 10% (일반과세자)','+'+S.won(vat)+'원']);
+    $('rLines').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('')+`<li class="sum"><span>부가세 포함 최대</span><span>${S.won(fee+vat)}원</span></li>`;
+    $('rNote').textContent=(K==='rent'?'환산 기준: '+conv+'. ':'')+'이 금액은 상한이라 중개사와 협의해 낮출 수 있어요.';
+    $('rtH').textContent=lease?'임대차 상한요율':'매매 상한요율';
+    $('rt').innerHTML=(lease?LEASE:SALE).map((s,i)=>`<tr class="${P==='home'&&i===bi?'on':''}"><td>${lease?LBL2[i]:LBL[i]}</td><td>${pct(s[1])}</td><td>${s[2]?S.won(s[2])+'원':'-'}</td></tr>`).join('');
+  }
+  S.money($('a'),calc);S.money($('m'),calc);
+  $('kSeg').onclick=e=>{const b=e.target.closest('button');if(b){K=b.dataset.k;calc()}};
+  $('pSeg').onclick=e=>{const b=e.target.closest('button');if(b){P=b.dataset.p;calc()}};
+  calc();
+});
+</script>
+<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../about/">사이트 소개</a> <a href="../privacy/">개인정보처리방침</a> <a href="../contact/">문의하기</a></nav><span>떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
