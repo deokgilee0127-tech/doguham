@@ -1,0 +1,81 @@
+<!--META{
+"title":"띠 계산기 | 2027년 정미년 붉은 양띠, 띠별 나이표와 간지",
+"desc":"태어난 해를 넣으면 띠와 간지(육십갑자), 색깔을 바로 알려 줘요. 2027년은 정미년 붉은 양띠예요. 띠별 출생연도와 나이표, 1~2월생 띠 기준(설날, 입춘)까지 정리했어요.",
+"css":".ttbig{display:flex;gap:14px;align-items:center}.ttbig .gz{font-size:46px;font-weight:700;line-height:1;font-family:'IBM Plex Sans KR',sans-serif}.ttbig .hz{font-size:15px;color:var(--mute);margin-top:6px}.ttgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}.ttgrid div{background:var(--surface);border-radius:10px;padding:10px 12px;line-height:1.5}.ttgrid div b{display:block}.ttgrid div.on{outline:2px solid var(--acc)}.ttgrid small{color:var(--mute);font-family:'IBM Plex Mono',monospace;font-size:12.5px;word-break:break-all}.htbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.htbl th,.htbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:left}.htbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}",
+"faq":[
+["2027년은 무슨 띠인가요?","2027년은 정미년(丁未年)이에요. 정(丁)은 붉은색을 뜻해서 붉은 양띠의 해라고 불러요. 2027년 설날(2월 7일) 또는 입춘(2월 4일)부터 정미년으로 봐요."],
+["1월이나 2월 초에 태어나면 띠가 다른가요?","띠는 양력 1월 1일이 아니라 음력 설날이나 입춘에 바뀌어요. 일상에서는 설날 기준을 많이 쓰고, 사주에서는 입춘 기준을 써요. 그래서 1월생과 2월 초 생일이면 앞 해의 띠일 수 있어요."],
+["띠 색깔은 어떻게 정해지나요?","간지의 앞 글자(천간)로 정해져요. 갑·을은 푸른색, 병·정은 붉은색, 무·기는 노란색, 경·신은 흰색, 임·계는 검은색이에요. 그래서 2026년 병오년은 붉은 말, 2027년 정미년은 붉은 양이에요."],
+["같은 간지는 몇 년마다 돌아오나요?","천간 10개와 지지 12개가 짝을 지어 60년마다 같은 간지가 돌아와요. 태어난 해의 간지가 다시 돌아오는 만 60세 생일을 환갑(회갑)이라고 해요."],
+["띠별 나이표의 나이는 무슨 나이인가요?","표의 나이는 2027년 생일이 지난 뒤의 만 나이예요. 생일 전이라면 한 살을 빼면 돼요. 정확한 만 나이는 만나이 계산기에서 확인할 수 있어요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>띠 계산기</h1>
+    <p class="lead">태어난 해를 넣으면 띠와 간지, 띠 색깔을 알려 드려요. 2027년은 정미년, 붉은 양띠의 해예요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="grp">
+      <b>태어난 해 (양력)</b>
+      <div class="inp"><input id="y" inputmode="numeric" value="1990" aria-label="태어난 연도"><span class="u">년</span></div>
+    </div>
+    <div class="grp">
+      <b>태어난 달</b>
+      <div class="seg" id="mSeg"><button type="button" data-m="n" aria-pressed="true">2월 중순 이후</button><button type="button" data-m="e" aria-pressed="false">1월 ~ 2월 초</button></div>
+    </div>
+    <p class="hint" id="eNote" style="display:none">1월 ~ 2월 초생은 그해 설날이나 입춘 전이면 앞 해의 띠예요. 두 띠를 함께 보여 드려요.</p>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">내 띠</span><div class="ttbig"><div><div class="gz" id="rV">-</div><div class="hz" id="rH"></div></div></div></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint" id="rNote"></p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>2027년 띠별 나이표</h2>
+    <p>2027년 생일이 지난 뒤의 만 나이예요. 내 띠는 테두리로 표시돼요.</p>
+    <div class="ttgrid" id="grid"></div>
+
+    <h2>2027년 정미년은 어떤 해인가요</h2>
+    <p>육십갑자의 44번째 해예요. 천간 정(丁)은 오행으로 불, 색으로는 붉은색이고, 지지 미(未)는 양을 뜻해요. 그래서 붉은 양의 해라고 불러요. 앞선 정미년은 1967년, 다음 정미년은 2087년이에요.</p>
+
+    <h2>최근 해의 간지</h2>
+    <div class="tblwrap"><table class="htbl"><thead><tr><th>해</th><th>간지</th><th>띠</th></tr></thead><tbody id="yt"></tbody></table></div>
+
+    <h2>띠가 바뀌는 날</h2>
+    <p>띠는 양력 1월 1일에 바뀌지 않아요. 일상에서는 <b>음력 설날</b>, 사주와 명리학에서는 <b>입춘(보통 2월 4일 무렵)</b>을 기준으로 봐요. 2027년은 입춘이 2월 4일, 설날이 2월 7일이라 2027년 1월 1일부터 2월 3일 사이에 태어난 아기는 어느 기준이든 2026년 병오년 말띠예요.</p>
+    <p>만 나이와 연 나이는 <a href="{L:age}">만나이 계산기</a>에서, 2027년 연휴는 <a href="{L:holidays}">2027년 공휴일 달력</a>에서 볼 수 있어요. 띠와 간지는 전통 풍습으로 재미와 참고용으로 봐 주세요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const G='갑을병정무기경신임계',GH='甲乙丙丁戊己庚辛壬癸',J='자축인묘진사오미신유술해',JH='子丑寅卯辰巳午未申酉戌亥';
+  const A=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+  const C=['푸른','푸른','붉은','붉은','노란','노란','흰','흰','검은','검은'];
+  const Y=2027;let mode='n';
+  const md=(a,b)=>((a%b)+b)%b;
+  const gz=y=>{const g=md(y-4,10),j=md(y-4,12);return {g,j,k:G[g]+J[j],h:GH[g]+JH[j],a:A[j],c:C[g]}};
+  function grid(sel){let h='';for(let j=0;j<12;j++){const ys=[];for(let y=Y;y>=1930;y--)if(md(y-4,12)===j)ys.push(y);
+      h+=`<div class="${j===sel?'on':''}"><b>${A[j]}띠 (${J[j]})</b><small>${ys.map(y=>`${y}년 ${Y-y}세`).join(', ')}</small></div>`}
+    $('grid').innerHTML=h}
+  function calc(){const y=parseInt($('y').value,10);$('eNote').style.display=mode==='e'?'block':'none';
+    if(!(y>=1900&&y<=2100)){$('rV').textContent='-';$('rH').textContent='';$('rLines').innerHTML='';$('rNote').textContent='1900 ~ 2100년 사이로 넣어 주세요.';grid(-1);return}
+    const a=gz(y),p=gz(y-1);
+    $('rV').textContent=a.a+'띠';S.bump($('rV'));$('rH').textContent=`${a.k}년 (${a.h}年), ${a.c} ${a.a}`;
+    const L=[['간지',`${a.k} (${a.h})`],['띠 색깔',a.c+' '+a.a],['육십갑자 순서',(md(y-4,60)+1)+'번째'],['같은 띠 해',[y-24,y-12,y+12,y+24].join(', ')],['환갑 (만 60세)',(y+60)+'년'],['2027년 만 나이',Y-y>=0?`생일 지나면 ${Y-y}세`:'-']];
+    $('rLines').innerHTML=L.map(([k,v])=>`<li><span>${k}</span><span>${v}</span></li>`).join('');
+    $('rNote').textContent=mode==='e'?`설날이나 입춘 전에 태어났다면 앞 해 ${p.k}년 ${p.c} ${p.a}띠예요.`:'1월 ~ 2월 초생이면 위에서 "1월 ~ 2월 초"를 눌러 앞 해 띠도 확인하세요.';
+    grid(a.j);S.store.set('tt_y',String(y))}
+  $('y').value=S.store.get('tt_y','1990');
+  $('y').addEventListener('input',calc);
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;S.seg('mSeg','m',mode);calc()};
+  $('yt').innerHTML=Array.from({length:9},(_,i)=>{const y=2022+i,a=gz(y);return `<tr><td>${y}년</td><td>${a.k} (${a.h})</td><td>${a.c} ${a.a}</td></tr>`}).join('');
+  calc();
+});
+</script>
