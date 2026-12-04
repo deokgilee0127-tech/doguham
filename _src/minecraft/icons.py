@@ -168,6 +168,72 @@ def topview(n, top):
     return im.resize((32, 32), Image.NEAREST)
 
 
+def render_plan(name, k=0.8):
+    """집 완성 모습(아이소메트릭). 블록 아이콘을 쌓아서 그림"""
+    p = _PL.PLANS[name]
+    L = p['layers']; R = len(L[0][1]); C = len(L[0][1][0]); Z = len(L)
+    w, h, H = 29.5 * k, 14.75 * k, 34 * k
+    Wd = int((R + C) * w + 64 * k) + 8
+    Ht = int((R + C) * h + Z * H + 64 * k) + 8
+    out = Image.new('RGBA', (Wd, Ht))
+    ox, oy = 4, int(C * h + (Z - 1) * H) + 4
+    icon = lambda n: Image.open(os.path.join(OUT, n + '.png')).convert('RGBA').resize((int(64 * k), int(64 * k)), Image.LANCZOS)
+    cache = {}
+    def ic(n):
+        if n not in cache:
+            cache[n] = icon(n)
+        return cache[n]
+    B = (ox + (32 - 29.5) * k, oy + (0.5 + 14.75) * k)
+    scr = lambda u, v, Zt: (B[0] + (u + v) * w, B[1] + (v - u) * h - (Zt - 1) * H)
+    door_done = set()
+    for z, (kind, rows) in enumerate(L):
+        cells = [(r, c, rows[r][c]) for r in range(R) for c in range(C) if rows[r][c] != '.']
+        cells.sort(key=lambda t: (t[0] - t[1]))
+        for r, c, ch in cells:
+            n = p['key'][ch]
+            if n.endswith(('_bed', 'lantern')):
+                continue
+            if n.endswith('_door'):
+                if (r, c) in door_done:
+                    continue
+                door_done.add((r, c))
+                b = n[:-5]
+                t1, t2 = tex('blocks/' + b + '_door_top'), tex('blocks/' + b + '_door_bottom')
+                src = Image.new('RGBA', (16, 32)); src.paste(load(t1), (0, 0)); src.paste(load(t2), (0, 16))
+                f = face2_big(src, scr(c, r + 0.85, z + 2), (w, -h), (0, 2 * H), (Wd, Ht), 0.7)
+                out.alpha_composite(f)
+                continue
+            if n == 'glass_pane':
+                g = load(tex('blocks/glass'))
+                if r in (0, R - 1):
+                    f = face2_big(g, scr(c, r + 0.5, z + 1), (w, -h), (0, H), (Wd, Ht), 0.9)
+                else:
+                    f = face2_big(g, scr(c + 0.5, r, z + 1), (w, h), (0, H), (Wd, Ht), 0.9)
+                out.alpha_composite(f)
+                continue
+            if n.endswith('_stairs'):
+                n = n[:-7] + ('_planks' if not n.startswith(('stone', 'cobble')) else '')
+            x0, y0 = scr(c, r, z + 1)
+            out.alpha_composite(ic(n), (int(round(x0 - (32 - 29.5) * k)), int(round(y0 - (0.5 + 14.75) * k))))
+    os.makedirs(os.path.join(OUT, 'plan'), exist_ok=True)
+    out = out.crop(out.getbbox())
+    out.save(os.path.join(OUT, 'plan', name + '.png'), optimize=True)
+
+
+def face2_big(src, O, U, Vv, size, shade=1):
+    w, h = src.size
+    a, b, c, d = U[0] / w, Vv[0] / h, U[1] / w, Vv[1] / h
+    det = a * d - b * c
+    ia, ib, ic, id_ = d / det, -b / det, -c / det, a / det
+    data = (ia, ib, -(ia * O[0] + ib * O[1]), ic, id_, -(ic * O[0] + id_ * O[1]))
+    im = src.transform(size, Image.AFFINE, data, resample=Image.NEAREST)
+    if shade != 1:
+        rgb = ImageEnhance.Brightness(im.convert('RGB')).enhance(shade)
+        rgb.putalpha(im.getchannel('A'))
+        im = rgb
+    return im
+
+
 def flat(im):
     return im.resize((S, S), Image.NEAREST)
 
@@ -233,6 +299,8 @@ def main():
         p = tex(t)
         if p:
             flat(load(p)).save(os.path.join(OUT, n + '.png'), optimize=True)
+    for name in _PL.PLANS:
+        render_plan(name)
     print('icons', done, 'of', len(jobs))
 
 

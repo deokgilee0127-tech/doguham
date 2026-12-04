@@ -167,6 +167,27 @@ def josa(t):
     return JOSA.sub(f, t)
 
 
+def _hashes():
+    import hashlib as _h
+    base = os.path.join(HERE, '..', '..', 'assets', 'mc')
+    H = {}
+    for root_, _, fs in os.walk(base):
+        for f in fs:
+            if f.endswith('.png'):
+                rel = os.path.relpath(os.path.join(root_, f), base)[:-4].replace(os.sep, '/')
+                H[rel] = _h.md5(open(os.path.join(root_, f), 'rb').read()).hexdigest()[:6]
+    return H
+
+
+IH = _hashes() if os.path.isdir(os.path.join(HERE, '..', '..', 'assets', 'mc')) else {}
+IHALL = hashlib.md5(''.join(sorted(IH.values())).encode()).hexdigest()[:6]
+
+
+def bust(t):
+    t = re.sub(r'assets/mc/((?:top/|plan/)?[a-z0-9_]+)\.png', lambda m: m.group(0) + ('?v=' + IH[m.group(1)] if m.group(1) in IH else ''), t)
+    return t.replace("+s+'.png\"", "+s+'.png?v=" + IHALL + "\"")
+
+
 TIER = ['wooden', 'golden', 'stone', 'copper', 'iron', 'diamond', 'netherite']
 
 
@@ -446,7 +467,7 @@ def run(out_dir, site, adsense, verify_head=''):
 {faq(qa, r) if qa else ''}''' + foot(root, it + '/') + '\n</body>\n</html>\n'
             p = os.path.join(out_dir, base.strip('/'), it, 'index.html')
             os.makedirs(os.path.dirname(p), exist_ok=True)
-            open(p, 'w', encoding='utf-8').write(josa(page) if code == 'ko' else page)
+            open(p, 'w', encoding='utf-8').write(bust(josa(page) if code == 'ko' else page))
             urls.append(site + base + it + '/')
 
         # 도감 홈
@@ -478,7 +499,7 @@ const hit=X.filter(([s,n])=>norm(n).includes(v)||s.includes(v)).sort((a,b)=>a[1]
 N.hidden=!!hit.length;R.innerHTML=hit.map(([s,n])=>'<a href="'+s+'/"><img src="{rr}assets/mc/'+s+'.png" alt="" width="20" height="20" onerror="this.remove()">'+n.replace(/[&<>]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;'}})[c])+'</a>').join('')}});}})();
 </script>''' + foot(r, '') + '\n</body>\n</html>\n'
         p = os.path.join(out_dir, base.strip('/'), 'index.html')
-        open(p, 'w', encoding='utf-8').write(hub)
+        open(p, 'w', encoding='utf-8').write(bust(hub))
         urls.append(site + base)
         if guides:
             gr = root + '../'
@@ -516,7 +537,8 @@ N.hidden=!!hit.length;R.innerHTML=hit.map(([s,n])=>'<a href="'+s+'/"><img src="{
                     cells = ''.join(pc(ch) for row in rows for ch in row)
                     lays += f'<figure class="lay"><figcaption>{esc(lab)}</figcaption><div class="pg" style="grid-template-columns:repeat({len(rows[0])},1fr);max-width:{len(rows[0]) * 30}px">{cells}</div></figure>'
                 mats = ''.join(f'<li>{chip(k, gr)}<span>{esc(nm(k))}</span><b class="mono">{v}</b></li>' for k, v in sorted(PL.count(name).items(), key=lambda kv: -kv[1]))
-                return f'<div class="plan"><p class="pnote">{esc(GS["pnote"])}</p><div class="lays">{lays}</div><h3>{GS["mat"]}</h3><ul class="pmat">{mats}</ul></div>'
+                done = f'<figure class="pdone"><img src="{gr}assets/mc/plan/{name}.png" alt="{esc(GS["done"])}" loading="lazy"><figcaption>{esc(GS["done"])}</figcaption></figure>' if os.path.exists(os.path.join(HERE, '..', '..', 'assets', 'mc', 'plan', name + '.png')) else ''
+                return f'<div class="plan">{done}<p class="pnote">{esc(GS["pnote"])}</p><div class="lays">{lays}</div><h3>{GS["mat"]}</h3><ul class="pmat">{mats}</ul></div>'
 
             def body(b):
                 out = []
@@ -571,7 +593,7 @@ N.hidden=!!hit.length;R.innerHTML=hit.map(([s,n])=>'<a href="'+s+'/"><img src="{
 <script type="application/ld+json">{ld}</script>''' + foot(gr, path, av) + '\n</body>\n</html>\n'
                 pth = os.path.join(out_dir, base.strip('/'), 'guide', g['slug'], 'index.html')
                 os.makedirs(os.path.dirname(pth), exist_ok=True)
-                open(pth, 'w', encoding='utf-8').write(page)
+                open(pth, 'w', encoding='utf-8').write(bust(josa(page) if code == 'ko' else page))
                 urls.append(site + base + path)
             # 공략 목록
             gl = ''.join(f'<section class="blk"><h2>{GS["lv"][lv]}</h2><div class="gcs">{gcards([g for g in guides if g["level"] == lv], "", root)}</div></section>' for lv in (1, 2, 3) if any(g['level'] == lv for g in guides))
@@ -584,13 +606,14 @@ N.hidden=!!hit.length;R.innerHTML=hit.map(([s,n])=>'<a href="'+s+'/"><img src="{
 </main>''' + foot(root, 'guide/', av) + '\n</body>\n</html>\n'
             pth = os.path.join(out_dir, base.strip('/'), 'guide', 'index.html')
             os.makedirs(os.path.dirname(pth), exist_ok=True)
-            open(pth, 'w', encoding='utf-8').write(page)
+            open(pth, 'w', encoding='utf-8').write(bust(josa(page) if code == 'ko' else page))
             urls.append(site + base + 'guide/')
         print('built minecraft', code, len(slugs) + 1, 'guides', len(guides))
     return urls
 
 
-CSS = '''.plan{margin:8px 0 24px}.pnote{font-size:14px;color:var(--mute)}.lays{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:12px 0}.lay{margin:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card,transparent)}.lay figcaption{font-size:13px;font-weight:600;margin-bottom:6px}.pg{display:grid;gap:1px}.pg i{aspect-ratio:1;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:2px;display:block}.pg img{width:100%;height:100%;display:block;image-rendering:pixelated}.pg .ic{background:color-mix(in srgb,#7fb8e6 30%,transparent)}.pg .ic img{padding:1px;box-sizing:border-box}.pmat{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 16px}.pmat li{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}.pmat span{flex:1}
+CSS = '''.pdone{margin:8px 0 16px;padding:16px;border:1px solid var(--line);border-radius:10px;text-align:center;background:linear-gradient(color-mix(in srgb,#7fb8e6 18%,transparent),transparent)}.pdone img{max-width:100%;width:380px;height:auto;image-rendering:pixelated}.pdone figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.plan{margin:8px 0 24px}.pnote{font-size:14px;color:var(--mute)}.lays{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:12px 0}.lay{margin:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card,transparent)}.lay figcaption{font-size:13px;font-weight:600;margin-bottom:6px}.pg{display:grid;gap:1px}.pg i{aspect-ratio:1;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:2px;display:block}.pg img{width:100%;height:100%;display:block;image-rendering:pixelated}.pg .ic{background:color-mix(in srgb,#7fb8e6 30%,transparent)}.pg .ic img{padding:1px;box-sizing:border-box}.pmat{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 16px}.pmat li{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}.pmat span{flex:1}
 .ybar{margin:14px 0 6px}.yt{position:relative;height:14px;border-radius:7px;background:var(--line)}.yt b{position:absolute;top:0;bottom:0;border-radius:7px;background:color-mix(in srgb,var(--acc) 45%,transparent)}.yt .pk{position:absolute;top:-4px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--acc)}.yt .z{position:absolute;top:0;bottom:0;width:2px;background:var(--mute);opacity:.5}.yl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px;font-family:'IBM Plex Mono',monospace}.olist{margin:10px 0 0;padding-left:18px;line-height:1.7}.otool{display:flex;gap:10px;align-items:center;font-weight:600;margin:0}.otool img{flex:none}.blk .hint{font-size:13px;color:var(--mute);margin:10px 0 0}
 .mc{padding-top:clamp(16px,3vw,36px);padding-bottom:56px}.mc .head{margin-bottom:24px}.crumb{font-size:14px;color:var(--mute);margin-bottom:12px}.crumb a{color:var(--mute)}.also{font-size:13.5px;color:var(--mute);margin:8px 0 0}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,3vw,40px);align-items:start}.side2{position:sticky;top:16px;background:var(--surface);border-radius:14px;padding:20px;display:grid;gap:8px}.side2 h2{font-size:17px}
