@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcul IMC | Calculer son indice de masse corporelle et son poids idéal</title>
+<meta name="description" content="Calculateur d'IMC gratuit en unités métriques ou impériales. Obtenez votre indice de masse corporelle, votre catégorie selon l'OMS et la fourchette de poids santé pour votre taille.">
+<meta property="og:title" content="Calcul IMC | Calculer son indice de masse corporelle et son poids idéal">
+<meta property="og:description" content="Calculateur d'IMC gratuit en unités métriques ou impériales. Obtenez votre indice de masse corporelle, votre catégorie selon l'OMS et la fourchette de poids santé pour votre taille.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/fr/bmi/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://tteokdogu.com/fr/bmi/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/bmi/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/bmi/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/bmi/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/bmi/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/bmi/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/bmi/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/bmi/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/bmi/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/bmi/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body{word-break:normal}.inp input{padding-right:66px}.inp .u{font-size:13px}.gauge{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#7aa7d9 0 20%,#5aa469 20% 45%,#e0b341 45% 65%,#e08a3c 65% 80%,#d4572e 80% 90%,#a8321b 90%);margin:6px 0 2px}.gauge i{position:absolute;top:-5px;width:4px;height:22px;border-radius:2px;background:var(--ink);transform:translateX(-50%);transition:left .4s cubic-bezier(.16,1,.3,1)}.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.tbl th,.tbl td{padding:9px 10px;border-top:1px solid var(--line);text-align:left}.tbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tbl td:first-child{font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl tr.now td{background:var(--acc-soft)}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+<script>window.SITE_T={"copied": "Copié", "copyFail": "Copie bloquée. Sélectionnez et copiez à la main.", "zipFail": "Impossible de créer le ZIP. Enregistrez les images une par une."}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="Groupes d'outils"><a href="../#calc" aria-current=page>Calculatrices</a><a href="../#image">Images</a><a href="../#korea">Corée</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>Calcul IMC</h1><p class="lead">Entrez votre taille et votre poids pour voir votre indice de masse corporelle, sa catégorie et la fourchette de poids santé pour votre taille.</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="seg" id="uSeg"><button type="button" data-u="m" aria-pressed="true">Métrique (cm, kg)</button><button type="button" data-u="i" aria-pressed="false">Impérial (ft, lb)</button></div>
+    <div class="two" id="mBox">
+      <div class="field"><label for="hc">Taille</label><div class="inp"><input id="hc" inputmode="decimal" value="170"><span class="u">cm</span></div></div>
+      <div class="field"><label for="wk">Poids</label><div class="inp"><input id="wk" inputmode="decimal" value="65"><span class="u">kg</span></div></div>
+    </div>
+    <div id="iBox" hidden>
+      <div class="two">
+        <div class="field"><label for="hf">Taille (ft)</label><div class="inp"><input id="hf" inputmode="decimal" value="5"><span class="u">ft</span></div></div>
+        <div class="field"><label for="hi">Taille (in)</label><div class="inp"><input id="hi" inputmode="decimal" value="7"><span class="u">in</span></div></div>
+      </div>
+      <div class="field" style="margin-top:8px"><label for="wl">Poids</label><div class="inp"><input id="wl" inputmode="decimal" value="145"><span class="u">lb</span></div></div>
+    </div>
+    <p class="warn" id="err" hidden></p>
+    <p class="hint">Pour les adultes de 18 ans et plus. Le résultat est indicatif et ne remplace pas un diagnostic.</p>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">BMI</span><span class="v" id="rV">0</span></div>
+    <div class="gauge"><i id="gi" style="left:0"></i></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>Comment se calcule l'IMC</h2><p>L'IMC compare votre poids à votre taille. Facile à mesurer, il sert aux médecins de premier repère pour la maigreur et le surpoids.</p>
+  <div class="formula">IMC = poids (kg) / taille (m)²
+Poids santé = 18,5 × taille² à 24,9 × taille²</div>
+  <h2>Catégories d'IMC de l'OMS</h2><p>Voici les catégories de l'Organisation mondiale de la santé pour les adultes. Votre résultat est surligné.</p>
+  <div class="tblwrap"><table class="tbl" id="tbl"><thead><tr><th>BMI</th><th>Catégorie</th></tr></thead><tbody>
+    <tr><td>&lt; 18.5</td><td>Maigreur</td></tr><tr><td>18.5 - 24.9</td><td>Poids normal</td></tr><tr><td>25 - 29.9</td><td>Surpoids</td></tr><tr><td>30 - 34.9</td><td>Obésité modérée</td></tr><tr><td>35 - 39.9</td><td>Obésité sévère</td></tr><tr><td>&ge; 40</td><td>Obésité morbide</td></tr>
+  </tbody></table></div>
+  <h2>Les limites de l'IMC</h2><p>L'IMC ne distingue pas les muscles de la graisse : un sportif peut avoir un IMC élevé, une personne peu musclée un IMC normal. Le tour de taille est un bon complément.</p>
+  <div class="more"><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calcul de pourcentage</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calcul d'âge</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Jours entre deux dates</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Simulateur de prêt</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calcul d'intérêts composés</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Convertisseur de surface</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Compteur de mots</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Tous les outils</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>Questions fréquentes</h2><div><details><summary>Quel est un IMC normal ?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Chez l'adulte, l'OMS considère un IMC de 18,5 à 24,9 comme un poids normal. En dessous de 18,5, c'est la maigreur, de 25 à 29,9 le surpoids et à partir de 30 l'obésité.</p></details><details><summary>L'IMC est-il différent pour les hommes et les femmes ?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>La formule et les catégories adultes sont les mêmes. À IMC égal, les femmes ont en général plus de masse grasse, c'est pourquoi l'IMC n'est qu'un repère.</p></details><details><summary>Peut-on l'utiliser pour un enfant ?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Non. Chez l'enfant et l'adolescent, l'IMC se compare aux courbes de corpulence selon l'âge et le sexe.</p></details><details><summary>Qu'est-ce que le BMI Prime ?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>C'est l'IMC divisé par 25, la limite haute du poids normal. Une valeur inférieure à 1,0 signifie que vous êtes sous le seuil du surpoids.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est un IMC normal ?", "acceptedAnswer": {"@type": "Answer", "text": "Chez l'adulte, l'OMS considère un IMC de 18,5 à 24,9 comme un poids normal. En dessous de 18,5, c'est la maigreur, de 25 à 29,9 le surpoids et à partir de 30 l'obésité."}}, {"@type": "Question", "name": "L'IMC est-il différent pour les hommes et les femmes ?", "acceptedAnswer": {"@type": "Answer", "text": "La formule et les catégories adultes sont les mêmes. À IMC égal, les femmes ont en général plus de masse grasse, c'est pourquoi l'IMC n'est qu'un repère."}}, {"@type": "Question", "name": "Peut-on l'utiliser pour un enfant ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Chez l'enfant et l'adolescent, l'IMC se compare aux courbes de corpulence selon l'âge et le sexe."}}, {"@type": "Question", "name": "Qu'est-ce que le BMI Prime ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est l'IMC divisé par 25, la limite haute du poids normal. Une valeur inférieure à 1,0 signifie que vous êtes sous le seuil du surpoids."}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"c0": "Maigreur", "c1": "Poids normal", "c2": "Surpoids", "c3": "Obésité modérée", "c4": "Obésité sévère", "c5": "Obésité morbide", "err": "Vérifiez votre taille et votre poids.", "cat": "Catégorie", "range": "Poids santé", "toNormal": "Jusqu'au poids santé", "prime": "BMI Prime"};
+  let U=S.store.get('ibmi_u',document.documentElement.lang==='en'&&/US|LR|MM/.test(navigator.language)?'i':'m');
+  const C=[[18.5,T.c0],[25,T.c1],[30,T.c2],[35,T.c3],[40,T.c4],[1e9,T.c5]];
+  const pos=b=>{const P=[[15,0],[18.5,20],[25,45],[30,65],[35,80],[40,90],[45,100]];b=Math.max(15,Math.min(45,b));for(let i=1;i<P.length;i++)if(b<=P[i][0]){const[a0,p0]=P[i-1],[a1,p1]=P[i];return p0+(b-a0)/(a1-a0)*(p1-p0)}return 100};
+  function calc(){S.seg('uSeg','u',U);S.store.set('ibmi_u',U);$('mBox').hidden=U!=='m';$('iBox').hidden=U!=='i';
+    let H,W;if(U==='m'){H=S.pnum($('hc').value)/100;W=S.pnum($('wk').value)}else{H=((S.pnum($('hf').value)||0)*12+(S.pnum($('hi').value)||0))*0.0254;W=S.pnum($('wl').value)*0.45359237}
+    const err=$('err');if(!(H>0.5&&H<2.6&&W>10&&W<400)){err.hidden=false;err.textContent=T.err;return}err.hidden=true;
+    const b=W/H/H,i=C.findIndex(([c])=>b<c),lo=18.5*H*H,hi=24.9*H*H;
+    const wt=kg=>U==='m'?S.fmt(kg,1,1)+' kg':S.fmt(kg/0.45359237,1,1)+' lb';
+    $('rK').textContent='BMI · '+C[i][1];const v=$('rV');v.textContent=S.fmt(b,1,1);S.bump(v);$('gi').style.left=pos(b)+'%';
+    const L=[[T.cat,C[i][1]],[T.range,wt(lo)+' - '+wt(hi)]];
+    if(W>hi)L.push([T.toNormal,'-'+wt(W-hi)]);else if(W<lo)L.push([T.toNormal,'+'+wt(lo-W)]);
+    L.push([T.prime,S.fmt(b/25,2,2)]);
+    $('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    [...$('tbl').tBodies[0].rows].forEach((r,j)=>r.classList.toggle('now',j===i));
+  }
+  for(const id of['hc','wk','hf','hi','wl'])$(id).addEventListener('input',calc);
+  $('uSeg').onclick=e=>{const b=e.target.closest('button');if(b){U=b.dataset.u;calc()}};calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/bmi/" hreflang="en">English</a><a href="../../ja/bmi/" hreflang="ja">日本語</a><a href="../../zh-tw/bmi/" hreflang="zh-tw">繁體中文</a><a href="../../es/bmi/" hreflang="es">Español</a><a href="../../pt/bmi/" hreflang="pt">Português</a><a href="../../de/bmi/" hreflang="de">Deutsch</a><a href="../../fr/bmi/" hreflang="fr" aria-current="true">Français</a><a href="../../bmi/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="Groupes d'outils"><a href="../about/">À propos</a> <a href="../privacy/">Confidentialité</a> <a href="../contact/">Contact</a></nav><span>Tteokdogu. Des outils gratuits qui marchent tout de suite. Tous les calculs et retouches d'images restent dans votre navigateur.</span><span>Les résultats sont des estimations indicatives. Vérifiez les chiffres importants avec un professionnel.</span><span>Édité par Jueun Company. contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

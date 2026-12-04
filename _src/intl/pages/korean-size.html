@@ -1,0 +1,57 @@
+<!--CSS
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:center;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0;white-space:normal}.tbl td:first-child{font-weight:600;color:var(--acc)}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:4px 10px;margin-top:16px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.band .prose{max-width:860px}
+-->
+<main class="wrap calc">
+  <div class="head rise"><h1>{t:h1}</h1><p class="lead">{t:lead}</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="grp"><b>{t:shoe}</b><div class="seg" id="sSeg"><button type="button" data-s="kr" aria-pressed="true">KR mm</button><button type="button" data-s="usm" aria-pressed="false">US M</button><button type="button" data-s="usw" aria-pressed="false">US W</button><button type="button" data-s="uk" aria-pressed="false">UK</button><button type="button" data-s="eu" aria-pressed="false">EU</button></div></div>
+    <div class="field"><label for="sz">{t:pick}</label><div class="inp sel"><select id="sz"></select></div></div>
+    <p class="hint">{t:hint}</p>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">{t:krsize}</span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>{t:s1}</h2><p>{t:s1p}</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>{t:kr} mm</th><th>US M</th><th>US W</th><th>UK</th><th>EU</th><th>JP cm</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <h2>{t:s2}</h2><p>{t:s2p}</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>{t:kr}</th><th>{t:kr} ({t:num})</th><th>{t:intl}</th><th>US</th><th>UK</th><th>EU</th><th>JP</th></tr></thead><tbody>
+    <tr><td>44</td><td>85</td><td>XS</td><td>0-2</td><td>4-6</td><td>32-34</td><td>5</td></tr>
+    <tr><td>55</td><td>90</td><td>S</td><td>4</td><td>8</td><td>36</td><td>7</td></tr>
+    <tr><td>66</td><td>95</td><td>M</td><td>6-8</td><td>10-12</td><td>38</td><td>9</td></tr>
+    <tr><td>77</td><td>100</td><td>L</td><td>10-12</td><td>14-16</td><td>40-42</td><td>11-13</td></tr>
+    <tr><td>88</td><td>105</td><td>XL</td><td>14</td><td>18</td><td>44</td><td>15</td></tr>
+  </tbody></table></div>
+  <h2>{t:s3}</h2><p>{t:s3p}</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>{t:kr}</th><th>{t:intl}</th><th>{t:chest} (cm)</th><th>US / UK ({t:chest}, in)</th><th>EU</th></tr></thead><tbody>
+    <tr><td>90</td><td>S</td><td>86-91</td><td>34-36</td><td>44-46</td></tr>
+    <tr><td>95</td><td>M</td><td>91-96</td><td>38-40</td><td>48-50</td></tr>
+    <tr><td>100</td><td>L</td><td>96-101</td><td>42-44</td><td>52-54</td></tr>
+    <tr><td>105</td><td>XL</td><td>101-106</td><td>46</td><td>56</td></tr>
+    <tr><td>110</td><td>XXL</td><td>106-111</td><td>48</td><td>58</td></tr>
+    <tr><td>115</td><td>3XL</td><td>111-116</td><td>50</td><td>60</td></tr>
+  </tbody></table></div>
+  <h2>{t:s4}</h2><p>{t:s4p}</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>{t:waist} (in)</th><th>{t:waist} (cm)</th><th>{t:intl}</th></tr></thead><tbody>
+    <tr><td>26</td><td>66</td><td>XS</td></tr><tr><td>27</td><td>68.5</td><td>S</td></tr><tr><td>28</td><td>71</td><td>S</td></tr><tr><td>29</td><td>73.5</td><td>M</td></tr><tr><td>30</td><td>76</td><td>M</td></tr><tr><td>31</td><td>78.5</td><td>L</td></tr><tr><td>32</td><td>81</td><td>L</td></tr><tr><td>33</td><td>84</td><td>XL</td></tr><tr><td>34</td><td>86</td><td>XL</td></tr><tr><td>36</td><td>91</td><td>XXL</td></tr>
+  </tbody></table></div>
+  <p>{t:note}</p>
+  {MORE}
+</div></section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={T};
+  const EU={220:35,225:35.5,230:36,235:37,240:38,245:38.5,250:39.5,255:40,260:41,265:42,270:42.5,275:43,280:44,285:44.5,290:45,295:46,300:46.5};
+  const R=Object.keys(EU).map(Number).map(mm=>({kr:mm,usm:(mm-250)/10+7,usw:(mm-230)/10+6,uk:(mm-250)/10+6,eu:EU[mm],jp:mm/10}));
+  const f=x=>S.fmt(x,1);let SYS=S.store.get('iks_s','kr'),IDX=S.store.get('iks_i',6);
+  $('tb').innerHTML=R.map(r=>`<tr><td>${r.kr}</td><td>${f(r.usm)}</td><td>${f(r.usw)}</td><td>${f(r.uk)}</td><td>${f(r.eu)}</td><td>${f(r.jp)}</td></tr>`).join('');
+  function opts(){S.seg('sSeg','s',SYS);$('sz').innerHTML=R.map((r,i)=>`<option value="${i}">${SYS==='kr'?r.kr+' mm':f(r[SYS])}</option>`).join('');$('sz').value=IDX}
+  function calc(){IDX=+$('sz').value;S.store.set('iks_i',IDX);S.store.set('iks_s',SYS);const r=R[IDX];
+    const v=$('rV');v.innerHTML=`${r.kr}<small>mm</small>`;S.bump(v);
+    $('rL').innerHTML=[['US '+T.men,f(r.usm)],['US '+T.women,f(r.usw)],['UK',f(r.uk)],['EU',f(r.eu)],['JP',f(r.jp)+' cm']].map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    [...$('tb').rows].forEach((tr,i)=>tr.style.background=i===IDX?'var(--acc-soft)':'')}
+  $('sSeg').onclick=e=>{const b=e.target.closest('button');if(b){SYS=b.dataset.s;opts();calc()}};$('sz').addEventListener('change',calc);opts();calc();
+});
+</script>

@@ -1,5 +1,6 @@
 /* 떡도구 공통 스크립트: 숫자 입력, 저장, 복사, 알림, 등장 모션 */
 window.Site=(()=>{
+  const L=window.SITE_T||{};
   const $=id=>document.getElementById(id);
   const won=n=>(Math.round(n)).toLocaleString('ko-KR');
   const num=el=>{const v=String(el.value).replace(/[^\d.-]/g,'');return v===''||v==='-'?0:Number(v)};
@@ -9,7 +10,7 @@ window.Site=(()=>{
     el.addEventListener('input',()=>{fmt();onChange&&onChange()});fmt();
   }
   let tt;function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)}
-  async function copy(text){try{await navigator.clipboard.writeText(text);toast('복사했어요')}catch{toast('복사가 막혀 있어요. 직접 선택해서 복사하세요')}}
+  async function copy(text){try{await navigator.clipboard.writeText(text);toast(L.copied||'복사했어요')}catch{toast(L.copyFail||'복사가 막혀 있어요. 직접 선택해서 복사하세요')}}
   /* 파일 저장: Claude 미리보기에서는 저장 기능, 일반 사이트에서는 바로 내려받기 */
   let dlp=null;if(window.claude?.use)dlp=window.claude.use('downloads').catch(()=>null);
   async function save(blob,name){
@@ -34,7 +35,7 @@ window.Site=(()=>{
   let zipLib=null;
   const root=(document.currentScript?.src||'').replace(/assets\/site\.js.*$/,'');
   const loadZip=()=>zipLib||(zipLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=root+'assets/jszip.min.js';sc.onload=()=>res(window.JSZip);sc.onerror=()=>{zipLib=null;rej()};document.head.appendChild(sc)}));
-  async function zip(parts,name){try{const JSZip=await loadZip();const z=new JSZip();for(const p of parts)z.file(p.name,p.blob);const b=await z.generateAsync({type:'blob'});return save(b,`${name}.zip`)}catch{toast('ZIP을 만들지 못했어요. 한 장씩 저장해 주세요');return false}}
+  async function zip(parts,name){try{const JSZip=await loadZip();const z=new JSZip();for(const p of parts)z.file(p.name,p.blob);const b=await z.generateAsync({type:'blob'});return save(b,`${name}.zip`)}catch{toast(L.zipFail||'ZIP을 만들지 못했어요. 한 장씩 저장해 주세요');return false}}
   /* 급여 계산 공용 (2026년 기준). 근로자 부담분 기준, 보험료는 10원 미만 버림 */
   const R26={np:.0475,npMin:410000,npMax:6590000,hi:.03595,lt:.1314,ei:.009};
   const f10=x=>Math.floor(x/10+1e-7)*10;
@@ -49,5 +50,13 @@ window.Site=(()=>{
     const c=t<=1.3e6?t*.55:715000+(t-1.3e6)*.3;
     const lim=g<=3.3e7?740000:g<=7e7?Math.max(660000,740000-(g-3.3e7)*.008):g<=1.2e8?Math.max(500000,660000-(g-7e7)*.5):Math.max(200000,500000-(g-1.2e8)*.5);
     const it=f10(Math.max(0,t-Math.min(c,lim))/12);return{it,lit:f10(it*.1)}}
-  return {$,won,num,money,toast,copy,save,store,seg,bump,shrink,zip,R26,ins,incomeTax};
+  /* 다국어판 공용: 쉼표 소수점도 읽는 숫자 변환, 언어별 숫자 표시 */
+  function pnum(v){let s=String(v).replace(/[\s\u00a0\u202f']/g,'');const c=s.includes(','),d=s.includes('.');
+    if(c&&d)s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
+    else if(c)s=/^-?\d{1,3}(,\d{3})+$/.test(s)?s.replace(/,/g,''):s.replace(',','.');
+    else if(d&&/^-?\d{1,3}(\.\d{3}){2,}$/.test(s))s=s.replace(/\./g,'');
+    else if(d&&/^-?\d{1,3}\.\d{3}$/.test(s)&&/,/.test(new Intl.NumberFormat(document.documentElement.lang||'en').format(1.5)))s=s.replace('.','');
+    const n=parseFloat(s.replace(/[^\d.-]/g,''));return isFinite(n)?n:NaN}
+  const fmt=(n,d=2,min=0)=>new Intl.NumberFormat(document.documentElement.lang||'en',{maximumFractionDigits:d,minimumFractionDigits:min}).format(n);
+  return {pnum,fmt,$,won,num,money,toast,copy,save,store,seg,bump,shrink,zip,R26,ins,incomeTax};
 })();

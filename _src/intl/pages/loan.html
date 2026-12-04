@@ -1,0 +1,46 @@
+<!--CSS
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}.tbl th,.tbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tbl td:first-child,.tbl th:first-child{text-align:left}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:4px 10px;margin-top:16px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.band .prose{max-width:820px}
+-->
+<main class="wrap calc">
+  <div class="head rise"><h1>{t:h1}</h1><p class="lead">{t:lead}</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="p">{t:amount}</label><div class="inp"><input id="p" inputmode="decimal" value="200,000"></div></div>
+    <div class="two">
+      <div class="field"><label for="r">{t:rate}</label><div class="inp"><input id="r" inputmode="decimal" value="6.5"><span class="u">%</span></div></div>
+      <div class="field"><label for="n">{t:term}</label><div class="inp"><input id="n" inputmode="numeric" value="30"><span class="u">{t:yrs}</span></div></div>
+    </div>
+    <div class="grp"><b>{t:method}</b><div class="seg" id="mSeg"><button type="button" data-m="a" aria-pressed="true">{t:ma}</button><button type="button" data-m="p" aria-pressed="false">{t:mp}</button></div><p class="hint" id="mH"></p></div>
+    <div class="field"><label for="f">{t:freq}</label><div class="inp sel"><select id="f"><option value="12">{t:monthly}</option><option value="26">{t:biweekly}</option><option value="52">{t:weekly}</option></select></div></div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">{t:payment}</span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>{t:sched}</h2>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>{t:year}</th><th>{t:paid}</th><th>{t:principal}</th><th>{t:interest}</th><th>{t:balance}</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <h2>{t:s1}</h2><p>{t:s1p}</p>
+  <div class="formula">{t:formula}</div>
+  <h2>{t:s2}</h2><p>{t:s2p}</p>
+  {MORE}
+</div></section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={T};let M='a';
+  const m2=x=>S.fmt(x,2,2);
+  function calc(){S.seg('mSeg','m',M);$('mH').textContent=M==='a'?T.maH:T.mpH;
+    const P=S.pnum($('p').value),R=S.pnum($('r').value)/100,Y=S.pnum($('n').value),F=+$('f').value,N=Math.round(Y*F),i=R/F;
+    if(!(P>0&&N>0&&N<=1200&&R>=0)){$('rV').textContent='-';$('rL').innerHTML='';$('tb').innerHTML='';return}
+    let bal=P,tot=0,ti=0,first=0,last=0,rows=[],yr={p:0,i:0,t:0};const pay=i?P*i/(1-Math.pow(1+i,-N)):P/N,pr=P/N;
+    for(let k=1;k<=N;k++){const it=bal*i,pp=M==='a'?Math.min(bal,pay-it):pr,amt=pp+it;bal=Math.max(0,bal-pp);tot+=amt;ti+=it;if(k===1)first=amt;last=amt;yr.p+=pp;yr.i+=it;yr.t+=amt;
+      if(k%F===0||k===N){rows.push([Math.ceil(k/F),yr.t,yr.p,yr.i,bal]);yr={p:0,i:0,t:0}}}
+    const v=$('rV');v.textContent=m2(M==='a'?pay:first);S.bump(v);$('rK').textContent=M==='a'?T.payment:T.firstPay;
+    const L=[[T.totalInt,m2(ti)],[T.totalPaid,m2(tot)],[T.nPay,S.fmt(N,0)]];if(M==='p')L.unshift([T.lastPay,m2(last)]);
+    $('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    $('tb').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${m2(r[1])}</td><td>${m2(r[2])}</td><td>${m2(r[3])}</td><td>${m2(r[4])}</td></tr>`).join('');
+  }
+  for(const id of['p','r','n','f'])$(id).addEventListener('input',calc);
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.m;calc()}};calc();
+});
+</script>
