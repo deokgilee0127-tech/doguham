@@ -28,6 +28,7 @@ T = {
   hub_desc='로블록스 인기 게임 블록스 피스 열매 가격과 레벨 순서, 숲속에서의 99일 밤 제작대 조합법, 입양하세요 네온 펫 만드는 법을 표로 정리했어요.',
   hub_h1='로블록스 공략 모음', hub_lead='많이 하는 로블록스 게임의 조합법, 가격표, 레벨 순서를 표로 정리했어요. 여러 공략 사이트를 서로 맞춰 보고 확인한 날짜를 함께 적어요.',
   rod='낚싯대', price='가격(C$)', where='파는 곳', free='무료', start='처음부터 가짐', travel='떠돌이 상인(Travelling Merchant)',
+  style='격투 스타일', seacol='바다', npc='배우는 곳(NPC)', frag='조각', cls='직업', dia='다이아몬드', startitem='시작 아이템',
   more='다른 공략', checked='확인한 날짜 {d}. 게임 업데이트로 값이 바뀔 수 있어요.',
   fruit='열매', type='종류', rarity='등급', beli='베리', robux='로벅스', island='섬', level='레벨', item='아이템', mats='재료', tier='제작대 {n}단계', anvil='도구 작업대(모루)',
   types=dict(natural='자연계', elemental='원소계', beast='동물계'), rar=dict(mythical='신화', legendary='전설', rare='희귀', uncommon='고급', common='일반'),
@@ -38,6 +39,7 @@ T = {
   hub_desc='Blox Fruits fruit prices and level order, 99 Nights in the Forest crafting recipes, and how to make neon pets in Adopt Me, in clear tables.',
   hub_h1='Roblox guides', hub_lead='Recipes, price lists and level routes for popular Roblox games, in tables. We cross-check several guide sites and show the date we checked.',
   rod='Rod', price='Price (C$)', where='Where', free='Free', start='Starter rod', travel='Travelling Merchant',
+  style='Fighting style', seacol='Sea', npc='Teacher (NPC)', frag='Fragments', cls='Class', dia='Diamonds', startitem='Starting items',
   more='More guides', checked='Checked on {d}. Values can change with game updates.',
   fruit='Fruit', type='Type', rarity='Rarity', beli='Beli', robux='Robux', island='Island', level='Level', item='Item', mats='Materials', tier='Crafting Bench {n}', anvil='Tool Workshop (anvil)',
   types=dict(natural='Natural', elemental='Elemental', beast='Beast'), rar=dict(mythical='Mythical', legendary='Legendary', rare='Rare', uncommon='Uncommon', common='Common'),
@@ -48,6 +50,7 @@ T = {
   hub_desc='ブロックスフルーツの実の値段とレベル上げの順番、森の中の99夜のクラフトレシピ、アダプトミーのネオンペットの作り方を表でまとめました。',
   hub_h1='ロブロックス攻略まとめ', hub_lead='人気のロブロックスゲームのレシピ、価格表、レベル上げルートを表にしました。複数の攻略サイトを照らし合わせ、確認した日付も書いています。',
   rod='釣り竿', price='価格(C$)', where='売っている場所', free='無料', start='最初から持っている', travel='旅商人(Travelling Merchant)',
+  style='格闘スタイル', seacol='海', npc='教えてくれるNPC', frag='フラグメント', cls='クラス', dia='ダイヤ', startitem='初期アイテム',
   more='ほかの攻略', checked='{d} 確認。ゲームのアップデートで変わることがあります。',
   fruit='実', type='タイプ', rarity='レア度', beli='ベリー', robux='Robux', island='島', level='レベル', item='アイテム', mats='素材', tier='作業台 レベル{n}', anvil='ツール作業台(金床)',
   types=dict(natural='自然系', elemental='自然元素系', beast='動物系'), rar=dict(mythical='神話', legendary='伝説', rare='レア', uncommon='アンコモン', common='コモン'),
@@ -58,6 +61,7 @@ T = {
   hub_desc='Blox Fruits 果實價格與練等順序、森林中的99夜合成配方、Adopt Me 霓虹寵物做法，用表格整理。',
   hub_h1='Roblox 攻略合集', hub_lead='熱門 Roblox 遊戲的配方、價格表和練等路線，整理成表格。我們比對多個攻略網站，並標出確認日期。',
   rod='釣竿', price='價格（C$）', where='購買地點', free='免費', start='一開始就有', travel='旅行商人（Travelling Merchant）',
+  style='格鬥風格', seacol='海域', npc='教學 NPC', frag='碎片', cls='職業', dia='鑽石', startitem='初始物品',
   more='其他攻略', checked='{d} 確認。遊戲更新後數值可能改變。',
   fruit='果實', type='類型', rarity='稀有度', beli='Beli', robux='Robux', island='島嶼', level='等級', item='物品', mats='材料', tier='工作台 {n} 級', anvil='工具工作台（鐵砧）',
   types=dict(natural='自然系', elemental='元素系', beast='動物系'), rar=dict(mythical='神話', legendary='傳說', rare='稀有', uncommon='罕見', common='普通'),
@@ -68,6 +72,7 @@ T = {
   hub_desc='Precios de frutas y orden de niveles de Blox Fruits, recetas de crafteo de 99 Nights in the Forest y cómo hacer mascotas neón en Adopt Me, en tablas claras.',
   hub_h1='Guías de Roblox', hub_lead='Recetas, listas de precios y rutas de nivel de juegos populares de Roblox, en tablas. Comparamos varias webs de guías y mostramos la fecha de revisión.',
   rod='Caña', price='Precio (C$)', where='Dónde', free='Gratis', start='Caña inicial', travel='Mercader ambulante (Travelling Merchant)',
+  style='Estilo de lucha', seacol='Mar', npc='Maestro (NPC)', frag='Fragmentos', cls='Clase', dia='Diamantes', startitem='Objetos iniciales',
   more='Más guías', checked='Revisado el {d}. Los valores pueden cambiar con las actualizaciones.',
   fruit='Fruta', type='Tipo', rarity='Rareza', beli='Beli', robux='Robux', island='Isla', level='Nivel', item='Objeto', mats='Materiales', tier='Mesa de crafteo {n}', anvil='Taller de herramientas (yunque)',
   types=dict(natural='Natural', elemental='Elemental', beast='Bestia'), rar=dict(mythical='Mítica', legendary='Legendaria', rare='Rara', uncommon='Poco común', common='Común'),
@@ -78,6 +83,7 @@ T = {
   hub_desc='Preços das frutas e ordem de níveis do Blox Fruits, receitas de crafting do 99 Nights in the Forest e como fazer pets neon no Adopt Me, em tabelas.',
   hub_h1='Guias de Roblox', hub_lead='Receitas, tabelas de preço e rotas de nível de jogos populares do Roblox, em tabelas. Comparamos vários sites de guias e mostramos a data da checagem.',
   rod='Vara', price='Preço (C$)', where='Onde', free='Grátis', start='Vara inicial', travel='Mercador viajante (Travelling Merchant)',
+  style='Estilo de luta', seacol='Mar', npc='Professor (NPC)', frag='Fragmentos', cls='Classe', dia='Diamantes', startitem='Itens iniciais',
   more='Mais guias', checked='Verificado em {d}. Os valores podem mudar com atualizações.',
   fruit='Fruta', type='Tipo', rarity='Raridade', beli='Beli', robux='Robux', island='Ilha', level='Nível', item='Item', mats='Materiais', tier='Bancada {n}', anvil='Oficina de ferramentas (bigorna)',
   types=dict(natural='Natural', elemental='Elemental', beast='Fera'), rar=dict(mythical='Mítica', legendary='Lendária', rare='Rara', uncommon='Incomum', common='Comum'),
@@ -88,6 +94,7 @@ T = {
   hub_desc='Fruchtpreise und Level-Reihenfolge in Blox Fruits, Crafting-Rezepte in 99 Nights in the Forest und Neon-Haustiere in Adopt Me, übersichtlich in Tabellen.',
   hub_h1='Roblox-Anleitungen', hub_lead='Rezepte, Preislisten und Level-Routen beliebter Roblox-Spiele in Tabellen. Wir gleichen mehrere Guide-Seiten ab und nennen das Prüfdatum.',
   rod='Angel', price='Preis (C$)', where='Wo', free='Gratis', start='Startangel', travel='Reisender Händler (Travelling Merchant)',
+  style='Kampfstil', seacol='Meer', npc='Lehrer (NPC)', frag='Fragmente', cls='Klasse', dia='Diamanten', startitem='Startgegenstände',
   more='Weitere Anleitungen', checked='Geprüft am {d}. Werte können sich mit Updates ändern.',
   fruit='Frucht', type='Typ', rarity='Seltenheit', beli='Beli', robux='Robux', island='Insel', level='Level', item='Gegenstand', mats='Material', tier='Werkbank Stufe {n}', anvil='Werkzeugwerkstatt (Amboss)',
   types=dict(natural='Natürlich', elemental='Elementar', beast='Bestie'), rar=dict(mythical='Mythisch', legendary='Legendär', rare='Selten', uncommon='Ungewöhnlich', common='Gewöhnlich'),
@@ -98,6 +105,7 @@ T = {
   hub_desc="Prix des fruits et ordre des niveaux de Blox Fruits, recettes de craft de 99 Nights in the Forest et comment faire des animaux néon dans Adopt Me, en tableaux.",
   hub_h1='Guides Roblox', hub_lead="Recettes, listes de prix et parcours de niveau des jeux Roblox populaires, en tableaux. Nous comparons plusieurs sites de guides et indiquons la date de vérification.",
   rod='Canne', price='Prix (C$)', where='Où', free='Gratuit', start='Canne de départ', travel='Marchand ambulant (Travelling Merchant)',
+  style='Style de combat', seacol='Mer', npc='Maître (PNJ)', frag='Fragments', cls='Classe', dia='Diamants', startitem='Objets de départ',
   more='Autres guides', checked='Vérifié le {d}. Les valeurs peuvent changer avec les mises à jour.',
   fruit='Fruit', type='Type', rarity='Rareté', beli='Beli', robux='Robux', island='Île', level='Niveau', item='Objet', mats='Matériaux', tier='Établi niveau {n}', anvil="Atelier d'outils (enclume)",
   types=dict(natural='Naturel', elemental='Élémentaire', beast='Bête'), rar=dict(mythical='Mythique', legendary='Légendaire', rare='Rare', uncommon='Peu commun', common='Commun'),
@@ -210,6 +218,12 @@ def run(out_dir, site, adsense):
             if a[0] == 'rods':
                 rows = [[f'<b>{esc(n)}</b>', f'<span class="mono">{num(c)}</span>' if c else S['free'], esc(S['start'] if w == 'start' else S['travel'] if w == 'travel' else w)] for n, c, w in DT.RODS]
                 return table([S['rod'], S['price'], S['where']], rows, 'num2') + f'<p class="chk">{S["checked"].format(d=DT.FRUITS_CHECKED)}</p>'
+            if a[0] == 'styles':
+                rows = [[f'<b>{esc(n)}</b>', f'<span class="mono">{sea}</span>', esc(npc), f'<span class="mono">{num(b)}</span>' if b else '-', f'<span class="mono">{num(f)}</span>' if f else '-'] for n, sea, npc, b, f in DT.STYLES]
+                return table([S['style'], S['seacol'], S['npc'], S['beli'], S['frag']], rows, 'num45')
+            if a[0] == 'classes':
+                rows = [[f'<b>{esc(n)}</b>', f'<span class="mono">{num(c)}</span>', esc(it)] for n, c, it in DT.CLASSES]
+                return table([S['cls'], S['dia'], S['startitem']], rows, 'num2')
             if a[0] == 'checked':
                 return f'<p class="chk">{S["checked"].format(d=a[1])}</p>'
             raise SystemExit('unknown directive ' + name)
@@ -306,7 +320,7 @@ CSS = '''
 .en{font-size:.82em;color:var(--mute);font-weight:500}.tw{overflow-x:auto;margin:10px 0 6px;border:1px solid var(--line);border-radius:10px}
 .rt{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}.rt th,.rt td{padding:8px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:top}.rt thead th{border-top:0;background:var(--sunk);font-size:13.5px;color:var(--mute);font-weight:600;white-space:nowrap}
 .rt.num2 td:nth-child(2),.rt.num2 th:nth-child(2){text-align:right;white-space:nowrap}.rt.num45 td:nth-child(4),.rt.num45 td:nth-child(5),.rt.num45 th:nth-child(4),.rt.num45 th:nth-child(5){text-align:right;white-space:nowrap}.rt tbody tr:hover{background:color-mix(in srgb,var(--acc) 5%,transparent)}
-.rr{font-weight:600;font-size:13.5px}.rr.mythical{color:#c0392b}.rr.legendary{color:#b9770e}.rr.rare{color:#2a7de1}.rr.uncommon{color:#2f8f4e}.rr.common{color:var(--mute)}
+.rt.num45{min-width:560px}.rr{font-weight:600;font-size:13.5px}.rr.mythical{color:#c0392b}.rr.legendary{color:#b9770e}.rr.rare{color:#2a7de1}.rr.uncommon{color:#2f8f4e}.rr.common{color:var(--mute)}
 .art h3{font-size:16.5px;margin:22px 0 6px;color:var(--ink)}.chk{font-size:13px;color:var(--mute)!important;margin:4px 0 14px!important}
 @media(prefers-color-scheme:dark){.rr.mythical{color:#ff7a6b}.rr.legendary{color:#f0b54a}.rr.rare{color:#6aaef5}.rr.uncommon{color:#5cc98a}}'''
 

@@ -113,3 +113,30 @@ RODS = [
     ('Steady Rod', 7000, 'Roslit Bay'), ('Nocturnal Rod', 11000, 'Vertigo'), ('Fortune Rod', 12750, 'Roslit Bay'), ('Rapid Rod', 14000, 'Roslit Bay'),
     ('Magnet Rod', 15000, 'Terrapin Island'), ('Midas Rod', 55000, 'travel'), ("King's Rod", 120000, 'Keepers Altar'), ('Destiny Rod', 190000, 'The Arch'),
 ]
+
+# Blox Fruits 격투 스타일 (이름, 바다, 가르치는 NPC, 베리, 조각)
+# 출처: techwiser.com/blox-fruits-fighting-styles-how-learn-guide (2025-09-06), blox-fruits.fandom.com/wiki/Fighting_Styles 의 총합(베리 25,400,000, 조각 31,500)과 일치 확인. 2026-12-05.
+STYLES = [
+    ('Dark Step', 1, 'Dark Step Teacher (Pirate Village)', 150000, 0), ('Electric', 1, 'Mad Scientist (Skylands)', 500000, 0),
+    ('Water Kung Fu', 1, 'Water Kung Fu Teacher (Underwater City)', 750000, 0), ('Dragon Breath', 2, 'Sabi (Kingdom of Rose)', 0, 1500),
+    ('Superhuman', 2, 'Martial Arts Master (Snow Mountain)', 3000000, 0), ('Death Step', 2, 'Phoeyu, the Reformed (Ice Castle)', 2500000, 5000),
+    ('Sharkman Karate', 2, 'Daigrock, the Sharkman (Forgotten Island)', 2500000, 5000), ('Electric Claw', 3, 'Previous Hero (Floating Turtle)', 3000000, 5000),
+    ('Dragon Talon', 3, 'Uzoth (Hydra Island)', 3000000, 5000), ('Godhuman', 3, 'Ancient Monk (Floating Turtle)', 5000000, 5000),
+    ('Sanguine Art', 3, 'Shafi (Tiki Outpost)', 5000000, 5000),
+]
+
+# 99 Nights 직업 (이름, 다이아몬드, 시작 아이템). 이벤트 한정 직업은 뺌.
+# 출처: beebom.com/99-nights-in-the-forest-classes-explained (2026-02-08 갱신). 앞쪽 7개는 sportskeeda 와 값 일치. 2026-12-05 확인.
+CLASSES = [
+    ('Camper', 10, 'Flashlight'), ('Scavenger', 25, '-'), ('Base Defender', 40, 'Defense Blueprint x2'), ('Medic', 40, 'Bandage x2'),
+    ('Cook', 40, 'Seasoning'), ('Hunter', 40, 'Bear Trap x2'), ('Decorator', 40, 'Hammer'), ('Support', 45, 'Bandage'),
+    ('Brute', 50, 'Brute Shield'), ('Fisherman', 50, 'Fishing Rod'), ('Gambler', 55, 'Random starter item'),
+    ('Ranger', 70, 'Flashlight, Revolver, Ammo x18'), ('Lumberjack', 70, 'Good Axe'), ('Zookeeper', 70, 'Taming Whistle'),
+    ('Farmer', 80, 'Watering Can'), ('Explorer', 80, 'Compass, Map'), ('Brawler', 100, 'Leather Body'), ('Alien', 100, 'Ray Gun'),
+    ('Berserker', 100, 'Med Kit'), ('Undead', 100, 'Bandage'), ('Grenadier', 100, 'Dynamite, Impact Grenade x6'),
+    ('Chef', 150, "Chef's Station Blueprint, Recipe Book"), ('Feaster', 150, 'Stew x5'), ('Blacksmith', 200, 'Hammer'),
+    ('Poison Master', 200, 'Blow Pipe, Poison Armor'), ('Fire Bandit', 200, 'Infernal Crossbow, Wildfire Potion'), ('Nightcrawler', 200, 'Shadow Dagger'),
+    ('Beastmaster', 400, 'Good Taming Flute'), ('Assassin', 500, 'Katana, Throwing Knives x120'), ('Cyborg', 600, 'Alien Armour, Laser Cannon'),
+    ('Pyromaniac', 600, 'Flamethrower'), ('Big Game Hunter', 600, 'Rifle, Ammo x12'), ('Necromancer', 600, 'Cultist Staff'),
+    ('Vampire', 600, 'Vampire Cloak, Scythe'), ('Gunslinger', 600, 'Trusty Revolver, Ammo x60'),
+]

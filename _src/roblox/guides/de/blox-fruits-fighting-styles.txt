@@ -1,0 +1,31 @@
+Alle Kampfstile in Blox Fruits: wo man sie lernt, Preise und Godhuman-Voraussetzungen
+Alle 12 Kampfstile in Blox Fruits mit dem NPC, der sie lehrt, Preisen in Beli und Fragmenten sowie den Voraussetzungen für Superhuman, Death Step, Godhuman, Sanguine Art und die anderen Aufbaustile.
+
+Kampfstile sind deine Techniken mit bloßen Händen. Sie funktionieren unabhängig von deiner Frucht, also lohnt sich das Training mit jeder Frucht. Alle starten mit dem Grundstil Combat.
+
+## Preisliste der Kampfstile
+%% styles
+%% checked 2026-12-05
+
+- Alle Stile zu lernen kostet insgesamt 25.400.000 Beli und 31.500 Fragmente.
+- Einen früher gelernten Stil erneut zu lernen ist gratis, und die Meisterschaft bleibt beim Wechsel erhalten.
+- Der Grundstil Combat verschwindet, sobald du einen anderen Stil lernst, und kann nicht erneut gelernt werden.
+
+## Voraussetzungen der Aufbaustile
+- **Superhuman**: Meisterschaft 300+ in allen vier: Dark Step, Electric, Water Kung Fu und Dragon Breath.
+- **Death Step**: Dark-Step-Meisterschaft 400+ und der Library Key, den der Awakened Ice Admiral droppt.
+- **Sharkman Karate**: Water-Kung-Fu-Meisterschaft 400+ und ein Water Key für Daigrock.
+- **Electric Claw**: Electric-Meisterschaft 400+ und die Quest des Previous Hero (in unter 30 Sekunden zur Villa).
+- **Dragon Talon**: Dragon-Breath-Meisterschaft 400+ und eine Fire Essence für Uzoth.
+- **Godhuman**: im Dritten Meer Meisterschaft 400+ in allen Stilen außer Sanguine Art und Combat, dazu 10 Dragon Scales, 20 Fish Tails, 10 Mystic Droplets und 20 Magma Ore.
+- **Sanguine Art**: Shafi ein Leviathan Heart geben, dazu 20 Demonic Wisps, 20 Vampire Fangs und 2 Dark Fragments.
+
+## Trainingsreihenfolge
+1. Lerne im Ersten Meer Dark Step, Electric und Water Kung Fu und steigere jeweils die Meisterschaft.
+2. Lerne im Zweiten Meer Dragon Breath, bring alle vier auf 300 und lerne Superhuman.
+3. Mit Meisterschaft 400 geht es weiter zu Death Step, Sharkman Karate, Electric Claw und Dragon Talon.
+4. Bring im Dritten Meer alles auf 400, sammle das Material und lerne Godhuman.
+
+> Meisterschaft steigt, wenn du Gegner mit diesem Stil besiegst. Rüste beim Leveln den Stil aus, den du trainieren willst, dann kommst du bei beidem voran.
+
+Rassen findest du in {{blox-fruits-races}}, Level-Inseln in {{blox-fruits-levels}}.

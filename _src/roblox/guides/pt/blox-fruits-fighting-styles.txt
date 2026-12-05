@@ -1,0 +1,31 @@
+Todos os estilos de luta do Blox Fruits: onde aprender, preços e requisitos do Godhuman
+Os 12 estilos de luta do Blox Fruits com o NPC que ensina cada um, preços em Beli e Fragmentos, e os requisitos de Superhuman, Death Step, Godhuman, Sanguine Art e dos outros estilos avançados.
+
+Estilos de luta são suas técnicas de mão vazia. Eles funcionam separados da fruta, então vale treinar qualquer que seja a sua fruta. Todo mundo começa com o estilo básico, Combat.
+
+## Preços dos estilos de luta
+%% styles
+%% checked 2026-12-05
+
+- Aprender todos os estilos custa ao todo 25.400.000 Beli e 31.500 Fragmentos.
+- Reaprender um estilo que você já teve é grátis, e a maestria continua quando você troca.
+- O estilo básico Combat some quando você aprende outro e não pode ser reaprendido.
+
+## Requisitos dos estilos avançados
+- **Superhuman**: maestria 300+ nos quatro: Dark Step, Electric, Water Kung Fu e Dragon Breath.
+- **Death Step**: maestria 400+ em Dark Step e a Library Key que o Awakened Ice Admiral dropa.
+- **Sharkman Karate**: maestria 400+ em Water Kung Fu e entregar uma Water Key ao Daigrock.
+- **Electric Claw**: maestria 400+ em Electric e a missão do Previous Hero (chegar à mansão em menos de 30 segundos).
+- **Dragon Talon**: maestria 400+ em Dragon Breath e entregar uma Fire Essence ao Uzoth.
+- **Godhuman**: no Terceiro Mar, maestria 400+ em todos os estilos menos Sanguine Art e Combat, mais 10 Dragon Scales, 20 Fish Tails, 10 Mystic Droplets e 20 Magma Ore.
+- **Sanguine Art**: entregar ao Shafi um Leviathan Heart, mais 20 Demonic Wisps, 20 Vampire Fangs e 2 Dark Fragments.
+
+## Ordem de treino
+1. No Primeiro Mar, aprenda Dark Step, Electric e Water Kung Fu e suba a maestria de cada um.
+2. No Segundo Mar, aprenda Dragon Breath, leve os quatro a 300 e aprenda Superhuman.
+3. Com maestria 400 você passa para Death Step, Sharkman Karate, Electric Claw e Dragon Talon.
+4. No Terceiro Mar, leve tudo a 400, junte os materiais e aprenda Godhuman.
+
+> A maestria sobe ao derrotar inimigos com aquele estilo. Equipe o estilo que quer treinar enquanto faz missões de nível e avance nas duas coisas de uma vez.
+
+Para raças veja {{blox-fruits-races}}, e para ilhas de nível {{blox-fruits-levels}}.

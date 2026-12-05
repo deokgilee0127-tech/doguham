@@ -1,0 +1,31 @@
+Blox Fruits 格鬥風格全整理：在哪學、價格、Godhuman 條件
+Blox Fruits 12 種格鬥風格的教學 NPC、Beli 和碎片價格，以及 Superhuman、Death Step、Godhuman、Sanguine Art 等進階風格的條件，用表格整理。
+
+格鬥風格是徒手戰鬥的技能。它和果實分開使用，所以不管用哪顆果實，持續練都很有幫助。一開始每個人都有基本風格 Combat。
+
+## 格鬥風格價格表
+%% styles
+%% checked 2026-12-05
+
+- 學完全部風格總共需要 2,540 萬 Beli 和 31,500 個碎片。
+- 學過的風格之後重新學是免費的，切換後熟練度也會保留。
+- 基本風格 Combat 在學了其他風格後就會消失，無法再學。
+
+## 進階風格條件
+- **Superhuman**：Dark Step、Electric、Water Kung Fu、Dragon Breath 四種熟練度都要 300 以上。
+- **Death Step**：Dark Step 熟練度 400 以上，加上覺醒 Ice Admiral 掉落的 Library Key。
+- **Sharkman Karate**：Water Kung Fu 熟練度 400 以上，把 Water Key 交給 Daigrock。
+- **Electric Claw**：Electric 熟練度 400 以上，完成 Previous Hero 的任務（30 秒內跑到豪宅）。
+- **Dragon Talon**：Dragon Breath 熟練度 400 以上，把 Fire Essence 交給 Uzoth。
+- **Godhuman**：在第三片海，除了 Sanguine Art 和 Combat 以外的所有風格熟練度 400 以上。材料是 Dragon Scale 10 個、Fish Tail 20 個、Mystic Droplet 10 個、Magma Ore 20 個。
+- **Sanguine Art**：把 Leviathan Heart 交給 Shafi，另外需要 Demonic Wisp 20 個、Vampire Fang 20 個、Dark Fragment 2 個。
+
+## 練習順序
+1. 在第一片海學 Dark Step、Electric、Water Kung Fu，分別練熟練度。
+2. 在第二片海學 Dragon Breath，四種都練到 300 後學 Superhuman。
+3. 熟練度練到 400，就能進階到 Death Step、Sharkman Karate、Electric Claw、Dragon Talon。
+4. 在第三片海把全部練到 400，收集材料後學 Godhuman。
+
+> 用該風格打倒敵人就會增加熟練度。做練等任務時裝備想練的風格，兩邊可以一起進步。
+
+種族請看{{blox-fruits-races}}，練等島嶼請看{{blox-fruits-levels}}。
