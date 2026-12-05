@@ -8,6 +8,7 @@ import cats as CT, re
 from gstr import G
 import ores as OR
 import plans as PL
+import how as HW
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANGS = [('ko', 'ko', 'ko_KR', '한국어'), ('en', 'en', 'en_US', 'English'), ('ja', 'ja', 'ja_JP', '日本語'),
@@ -212,7 +213,7 @@ def run(out_dir, site, adsense, verify_head=''):
     for k, v in smelt_in.items():
         for s in v:
             used.setdefault(s, set())
-    slugs = sorted(i for i in I if i in R or i in src or i in used or i in smelt_in)
+    slugs = sorted(i for i in I if not HW.skip(i))
     slug_set = set(slugs)
     urls = []
     esc = html.escape
@@ -445,8 +446,14 @@ def run(out_dir, site, adsense, verify_head=''):
             if d.get('food'):
                 inf += f'<li><span>{S["food"]}</span><span>{d["food"][0]} / {d["food"][1]}</span></li>'
             inf += f'<li><span>ID</span><span>minecraft:{it}</span></li>'
-            if not (recs or sg or it in smelt_in):
+            hk = HW.note(it)
+            HS = HW.T[code]
+            none_ = not (recs or sg or it in smelt_in)
+            if hk:
+                parts.insert(0 if none_ else len(parts), f'<section class="blk"><h2>{HS["h"]}</h2><p>{esc(HS[hk])}</p></section>')
+            elif none_:
                 parts.insert(0, f'<section class="blk"><p>{S["nothing"]}</p></section>')
+            inf += f'<li><span>{HS["give"]}</span><span><code class="cmd">/give @s {it}</code></span></li>'
             qa = []
             if recs:
                 qa.append((S['q1'].format(n=n), S['a1'].format(list=ingredients(recs[0]), y=S['yields'].format(c=recs[0]['n']))))
@@ -613,7 +620,7 @@ N.hidden=!!hit.length;R.innerHTML=hit.map(([s,n])=>'<a href="'+s+'/"><img src="{
     return urls
 
 
-CSS = '''.art code.cmd{font-family:'IBM Plex Mono',monospace;font-size:.9em;background:color-mix(in srgb,var(--line) 70%,transparent);padding:2px 6px;border-radius:6px;word-break:normal;overflow-wrap:anywhere;user-select:all;line-height:1.9}
+CSS = '''code.cmd{font-family:'IBM Plex Mono',monospace;font-size:.9em;background:color-mix(in srgb,var(--line) 70%,transparent);padding:2px 6px;border-radius:6px;word-break:normal;overflow-wrap:anywhere;user-select:all;line-height:1.9}
 .pdone{margin:8px 0 16px;padding:16px;border:1px solid var(--line);border-radius:10px;text-align:center;background:linear-gradient(color-mix(in srgb,#7fb8e6 18%,transparent),transparent)}.pdone img{max-width:100%;width:380px;height:auto;image-rendering:pixelated}.pdone figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 .plan{margin:8px 0 24px}.pnote{font-size:14px;color:var(--mute)}.lays{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:12px 0}.lay{margin:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card,transparent)}.lay figcaption{font-size:13px;font-weight:600;margin-bottom:6px}.pg{display:grid;gap:1px}.pg i{aspect-ratio:1;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:2px;display:block}.pg img{width:100%;height:100%;display:block;image-rendering:pixelated}.pg .ic{background:color-mix(in srgb,#7fb8e6 22%,transparent)}.pg .ic img{padding:1px;box-sizing:border-box}.pmat{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 16px}.pmat li{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}.pmat span{flex:1}
 .ybar{margin:14px 0 6px}.yt{position:relative;height:14px;border-radius:7px;background:var(--line)}.yt b{position:absolute;top:0;bottom:0;border-radius:7px;background:color-mix(in srgb,var(--acc) 45%,transparent)}.yt .pk{position:absolute;top:-4px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--acc)}.yt .z{position:absolute;top:0;bottom:0;width:2px;background:var(--mute);opacity:.5}.yl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px;font-family:'IBM Plex Mono',monospace}.olist{margin:10px 0 0;padding-left:18px;line-height:1.7}.otool{display:flex;gap:10px;align-items:center;font-weight:600;margin:0}.otool img{flex:none}.blk .hint{font-size:13px;color:var(--mute);margin:10px 0 0}
