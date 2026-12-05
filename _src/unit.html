@@ -1,0 +1,88 @@
+<!--META{
+"title":"단위 변환기 | 인치 cm, 피트, 파운드 kg, 온스, 화씨 섭씨 바로 변환",
+"desc":"인치를 cm로, 피트를 미터로, 파운드를 kg으로, 화씨를 섭씨로 바로 바꿔요. 길이, 무게, 온도, 부피, 넓이 단위를 한 화면에서 변환하고 TV 인치별 가로세로 크기표, 키 피트 환산표도 있어요.",
+"css":".pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.pair select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 10px;margin-top:6px}.allu{display:grid;gap:0}.utbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.utbl th,.utbl td{padding:9px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.utbl th:first-child,.utbl td:first-child{text-align:left}.utbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.utbl td{font-family:'IBM Plex Mono',monospace}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}",
+"faq":[
+["1인치는 몇 cm인가요?","1인치는 정확히 2.54cm예요. 그래서 인치에 2.54를 곱하면 cm, cm를 2.54로 나누면 인치가 나와요. 예를 들어 32인치 바지 허리는 약 81.3cm예요."],
+["1파운드는 몇 kg인가요?","1파운드(lb)는 약 0.4536kg이에요. 반대로 1kg은 약 2.2046파운드예요. 해외 직구 배송비나 운동 기구 무게를 볼 때 자주 써요."],
+["화씨를 섭씨로 바꾸는 법은?","섭씨 = (화씨 - 32) × 5 ÷ 9 예요. 화씨 100도는 약 37.8도, 화씨 32도는 0도예요. 반대로 화씨 = 섭씨 × 9 ÷ 5 + 32 예요."],
+["TV 65인치는 가로 몇 cm인가요?","TV 인치는 화면 대각선 길이예요. 16:9 화면 65인치는 대각선 약 165cm, 가로 약 144cm, 세로 약 81cm예요. 테두리와 받침대는 빼고 잰 값이라 실제 제품은 조금 더 커요."],
+["5피트 6인치는 키가 몇 cm인가요?","1피트는 12인치, 30.48cm예요. 5피트 6인치는 5 × 30.48 + 6 × 2.54 = 약 167.6cm예요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>단위 변환기</h1>
+    <p class="lead">종류를 고르고 숫자를 넣으면 다른 단위로 바로 바뀌어요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field">
+      <label>종류</label>
+      <div class="seg" id="kSeg"><button type="button" data-k="len" aria-pressed="true">길이</button><button type="button" data-k="wt" aria-pressed="false">무게</button><button type="button" data-k="tmp" aria-pressed="false">온도</button><button type="button" data-k="vol" aria-pressed="false">부피</button><button type="button" data-k="area" aria-pressed="false">넓이</button></div>
+    </div>
+    <div class="field"><label for="v">숫자</label><div class="inp"><input id="v" inputmode="decimal" value="1" style="font-size:22px;min-height:58px"></div></div>
+    <div class="pair">
+      <div class="field"><label for="from">이 단위를</label><select id="from"></select></div>
+      <div class="field"><label for="to">이 단위로</label><select id="to"></select></div>
+    </div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK"></span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint">결과를 누르면 복사돼요. 소수점 아래는 반올림한 값이에요.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>자주 쓰는 변환 공식</h2>
+    <div class="formula">1인치 = 2.54cm, 1피트 = 30.48cm, 1마일 = 1.609km
+1파운드 = 0.4536kg, 1온스 = 28.35g
+섭씨 = (화씨 - 32) × 5 ÷ 9
+1갤런(미국) = 3.785L, 1평 = 3.3058㎡</div>
+
+    <h2>TV 인치별 화면 크기 (16:9)</h2>
+    <p>TV 인치는 화면 대각선이에요. 테두리를 뺀 화면 크기라 실제 제품은 1~3cm쯤 더 커요.</p>
+    <div class="tblwrap"><table class="utbl" id="tv"><thead><tr><th>인치</th><th>대각선</th><th>가로</th><th>세로</th></tr></thead><tbody></tbody></table></div>
+
+    <h2>키 피트, 인치 환산표</h2>
+    <div class="tblwrap"><table class="utbl" id="ht"><thead><tr><th>피트·인치</th><th>cm</th><th>피트·인치</th><th>cm</th></tr></thead><tbody></tbody></table></div>
+
+    <h2>바지 허리 인치</h2>
+    <p>바지 허리 28인치는 약 71cm, 30인치는 76cm, 32인치는 81cm, 34인치는 86cm, 36인치는 91cm예요. 2인치마다 약 5cm씩 커진다고 기억하면 편해요. 평과 제곱미터는 <a href="{L:pyeong}">평수 계산기</a>에서 더 자세히 볼 수 있어요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const U={
+    len:{name:'길이',u:[['mm','밀리미터',.001],['cm','센티미터',.01],['m','미터',1],['km','킬로미터',1000],['in','인치',.0254],['ft','피트',.3048],['yd','야드',.9144],['mi','마일',1609.344],['자','자(척)',10/33]],d:['in','cm']},
+    wt:{name:'무게',u:[['g','그램',1],['kg','킬로그램',1000],['t','톤',1e6],['oz','온스',28.349523125],['lb','파운드',453.59237],['근','근(600g)',600],['돈','돈(3.75g)',3.75]],d:['lb','kg']},
+    tmp:{name:'온도',u:[['C','섭씨 ℃'],['F','화씨 ℉'],['K','켈빈 K']],d:['F','C']},
+    vol:{name:'부피',u:[['mL','밀리리터',.001],['L','리터',1],['cc','시시',.001],['gal','갤런(미국)',3.785411784],['qt','쿼트(미국)',.946352946],['floz','액량 온스(미국)',.0295735295625],['cup','컵(미국)',.2365882365],['되','되(1.8L)',1.8]],d:['gal','L']},
+    area:{name:'넓이',u:[['㎡','제곱미터',1],['평','평',400/121],['㎢','제곱킬로미터',1e6],['ha','헥타르',1e4],['a','아르',100],['ft2','제곱피트',.09290304],['ac','에이커',4046.8564224]],d:['평','㎡']}
+  };
+  let K=S.store.get('un_k','len');
+  const toC=(v,u)=>u==='C'?v:u==='F'?(v-32)*5/9:v-273.15, fromC=(c,u)=>u==='C'?c:u==='F'?c*9/5+32:c+273.15;
+  function conv(v,a,b){const g=U[K];if(K==='tmp')return fromC(toC(v,a),b);const fa=g.u.find(x=>x[0]===a)[2],fb=g.u.find(x=>x[0]===b)[2];return v*fa/fb}
+  const fmt=x=>{if(!isFinite(x))return '-';const a=Math.abs(x);const d=a>=1000?2:a>=1?4:a>=.001?6:10;return (+x.toFixed(d)).toLocaleString('ko-KR',{maximumFractionDigits:d})};
+  function fill(){const g=U[K];const o=g.u.map(x=>`<option value="${x[0]}">${x[1]} (${x[0]})</option>`).join('');$('from').innerHTML=o;$('to').innerHTML=o;
+    const sv=S.store.get('un_'+K,null);$('from').value=sv?sv[0]:g.d[0];$('to').value=sv?sv[1]:g.d[1]}
+  function calc(){S.seg('kSeg','k',K);const v=parseFloat(String($('v').value).replace(/,/g,''))||0,a=$('from').value,b=$('to').value;S.store.set('un_'+K,[a,b]);S.store.set('un_k',K);
+    const g=U[K],un=x=>g.u.find(y=>y[0]===x);
+    $('rK').textContent=`${fmt(v)} ${un(a)[1]}는`;$('rV').innerHTML=`${fmt(conv(v,a,b))}<small>${b}</small>`;
+    $('rLines').innerHTML=g.u.filter(x=>x[0]!==a).map(x=>`<li data-c="${fmt(conv(v,a,x[0]))}" style="cursor:pointer"><span>${x[1]}</span><span>${fmt(conv(v,a,x[0]))} ${x[0]}</span></li>`).join('')}
+  $('kSeg').onclick=e=>{const b=e.target.closest('button');if(b){K=b.dataset.k;fill();calc()}};
+  $('v').addEventListener('input',calc);$('from').onchange=calc;$('to').onchange=calc;
+  $('rLines').onclick=e=>{const l=e.target.closest('li');if(l)S.copy(l.dataset.c.replace(/,/g,''))};
+  $('rV').style.cursor='pointer';$('rV').onclick=()=>S.copy($('rV').firstChild.textContent.replace(/,/g,''));
+  const k=Math.hypot(16,9);
+  $('tv').querySelector('tbody').innerHTML=[24,32,43,50,55,65,75,77,85,98,100].map(i=>{const d=i*2.54;return `<tr><td>${i}인치</td><td>${d.toFixed(1)}cm</td><td>${(d*16/k).toFixed(1)}cm</td><td>${(d*9/k).toFixed(1)}cm</td></tr>`}).join('');
+  const hs=[];for(let ft=4;ft<=6;ft++)for(let i=0;i<12;i++)if(ft*12+i>=56&&ft*12+i<=79)hs.push([ft,i]);
+  const half=Math.ceil(hs.length/2),cm=([f,i])=>((f*12+i)*2.54).toFixed(1);
+  $('ht').querySelector('tbody').innerHTML=hs.slice(0,half).map((h,j)=>{const h2=hs[j+half];return `<tr><td>${h[0]}′${h[1]}″</td><td>${cm(h)}</td><td>${h2?h2[0]+'′'+h2[1]+'″':''}</td><td>${h2?cm(h2):''}</td></tr>`}).join('');
+  fill();calc();
+});
+</script>
