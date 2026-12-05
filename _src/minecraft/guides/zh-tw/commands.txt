@@ -1,0 +1,45 @@
+Minecraft 指令（作弊碼）大全：Switch、手機、電腦
+拿物品、改時間和天氣、傳送、找村莊、死亡不掉落等常用指令整理。基岩版（Switch、手機）和 Java 版（電腦）不同的地方也一起寫出來了。
+
+Minecraft 的作弊碼就是在聊天欄輸入的指令。不用切換創造模式，也能拿到想要的物品、把晚上變白天，或迷路時傳送回家。
+
+## 1. 開啟作弊
+- Nintendo Switch、手機（基岩版）：在世界設定裡開啟**啟用作弊**。
+- 電腦（Java 版）：建立世界時開啟**允許作弊**。已經建好的世界，可以選「在區域網路上開放」並允許作弊，期間內就能使用。
+- 注意：基岩版一旦開啟作弊，這個世界就**再也拿不到成就。**重要的世界請先複製一份再試。
+
+## 2. 怎麼輸入指令
+- 打開聊天欄，用 `/` 開頭輸入。Switch 按十字鍵右，電腦按 T 打開聊天欄。
+- `@s` 是自己，`@a` 是所有玩家，`@e` 是所有生物和實體。
+- 輸入時下方會出現自動完成清單，不確定拼法就從清單選。
+
+## 3. 常用指令
+- 切換模式：`/gamemode creative`、`/gamemode survival`
+- 變白天：`/time set day`，變晚上：`/time set night`
+- 停雨：`/weather clear`
+- 拿物品：`/give @s diamond 64`，寫物品 ID 和數量。ID 在本圖鑑每個物品頁下方的基本資訊裡。例如：[[diamond]]、[[golden_apple]]、[[elytra]]
+- 往上傳送：`/tp @s ~ ~10 ~`（目前位置往上 10 格）。知道座標就用 `/tp @s 100 70 -200`
+- 找村莊：基岩版 `/locate structure village`，Java 版 `/locate structure #minecraft:village`。再傳送到顯示的座標。
+- 經驗 30 等：基岩版 `/xp 30L @s`，Java 版 `/xp add @s 30 levels`
+- 附魔手上的物品：`/enchant @s sharpness 5`
+- 清除附近殭屍：`/kill @e[type=zombie]`
+
+## 4. 給自己效果
+- 夜視：基岩版 `/effect @s night_vision 99999 0 true`，Java 版 `/effect give @s night_vision infinite 0 true`
+- 清除所有效果：基岩版 `/effect @s clear`，Java 版 `/effect clear @s`
+- 其他效果只要換名字：迅捷 speed、回復 regeneration、水下呼吸 water_breathing。
+
+## 5. 修改遊戲規則
+最受歡迎的是死亡不掉落（保留物品欄）。基岩版和最新 Java 版（1.21.11）的規則名稱不同。
+- 死亡保留物品：基岩版 `/gamerule keepinventory true`，Java 版 `/gamerule keep_inventory true`
+- 停止時間（永遠白天）：基岩版 `/gamerule dodaylightcycle false`，Java 版 `/gamerule advance_time false`
+- 固定天氣：基岩版 `/gamerule doweathercycle false`，Java 版 `/gamerule advance_weather false`
+- 苦力怕不破壞地形：基岩版 `/gamerule mobgriefing false`，Java 版 `/gamerule mob_griefing false`
+- 畫面顯示座標（基岩版）：`/gamerule showcoordinates true`
+- 想恢復就把 true 和 false 對調再輸入一次。
+
+## 6. 查看種子碼
+- Java 版：`/seed`
+- 基岩版：世界設定畫面上就有種子碼。告訴朋友就能建立一樣地形的世界。
+
+> 作弊碼最適合卡關時稍微幫一下。一開始就全部拿到會少了收集的樂趣，所以很多人只開保留物品欄和座標顯示。

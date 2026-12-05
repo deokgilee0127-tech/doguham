@@ -1,0 +1,45 @@
+Comandos e cheats do Minecraft: Nintendo Switch, celular e PC
+Os comandos mais úteis para pegar itens, mudar hora e clima, se teletransportar, achar vilas e não perder o inventário ao morrer, com as diferenças entre Bedrock (Switch, celular) e Java (PC).
+
+Cheats no Minecraft são comandos digitados no chat. Sem ir para o criativo, você pega qualquer item, transforma noite em dia ou volta para casa quando se perde.
+
+## 1. Ativando os cheats
+- Nintendo Switch e celular (Bedrock): ative **Ativar trapaças** nas configurações do mundo.
+- PC (Java): ative **Permitir trapaças** ao criar o mundo. Num mundo já criado, abra para LAN e permita trapaças; vale até você sair.
+- Atenção: na Bedrock, depois de ativar os cheats, esse mundo **nunca mais ganha conquistas.** Faça uma cópia dos mundos que você ama antes.
+
+## 2. Como digitar um comando
+- Abra o chat e comece com `/`. No Switch, aperte o direcional para a direita. No PC, aperte T.
+- `@s` é você, `@a` todos os jogadores e `@e` todas as criaturas e entidades.
+- Sugestões aparecem enquanto você digita. Escolha da lista se não souber a grafia.
+
+## 3. Comandos mais usados
+- Mudar o modo: `/gamemode creative`, `/gamemode survival`
+- Virar dia: `/time set day`, noite: `/time set night`
+- Parar a chuva: `/weather clear`
+- Pegar itens: `/give @s diamond 64`, com o ID do item e a quantidade. Toda página de item deste guia mostra o ID em Informações. Exemplos: [[diamond]], [[golden_apple]], [[elytra]]
+- Subir: `/tp @s ~ ~10 ~` (10 blocos acima de você). Com coordenadas: `/tp @s 100 70 -200`
+- Achar uma vila: Bedrock `/locate structure village`, Java `/locate structure #minecraft:village`. Depois teleporte para as coordenadas mostradas.
+- 30 níveis de XP: Bedrock `/xp 30L @s`, Java `/xp add @s 30 levels`
+- Encantar o item na mão: `/enchant @s sharpness 5`
+- Remover zumbis por perto: `/kill @e[type=zombie]`
+
+## 4. Dando efeitos a si mesmo
+- Visão noturna: Bedrock `/effect @s night_vision 99999 0 true`, Java `/effect give @s night_vision infinite 0 true`
+- Limpar todos os efeitos: Bedrock `/effect @s clear`, Java `/effect clear @s`
+- Para outros efeitos troque o nome: speed, regeneration, water_breathing etc.
+
+## 5. Regras do jogo
+A mais popular é manter o inventário ao morrer. Bedrock e a Java mais recente (1.21.11) usam nomes diferentes.
+- Manter itens ao morrer: Bedrock `/gamerule keepinventory true`, Java `/gamerule keep_inventory true`
+- Parar o tempo (sempre dia): Bedrock `/gamerule dodaylightcycle false`, Java `/gamerule advance_time false`
+- Fixar o clima: Bedrock `/gamerule doweathercycle false`, Java `/gamerule advance_weather false`
+- Creepers sem destruir blocos: Bedrock `/gamerule mobgriefing false`, Java `/gamerule mob_griefing false`
+- Mostrar coordenadas na tela (Bedrock): `/gamerule showcoordinates true`
+- Para desfazer, digite a mesma regra trocando true por false.
+
+## 6. Ver a seed
+- Java: `/seed`
+- Bedrock: a seed aparece nas configurações do mundo. Passe para os amigos e eles criam um mundo com o mesmo terreno.
+
+> Cheats funcionam melhor como uma ajudinha quando você trava. Pegar tudo de uma vez tira a graça de coletar, então muita gente só ativa manter inventário e coordenadas.

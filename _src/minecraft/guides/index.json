@@ -13,6 +13,8 @@
   {"slug": "nether", "level": 2, "icon": "obsidian"},
   {"slug": "redstone", "level": 2, "icon": "redstone"},
   {"slug": "potions", "level": 2, "icon": "brewing_stand"},
+  {"slug": "commands", "level": 2, "icon": "command_block"},
+  {"slug": "infinite", "level": 2, "icon": "water_bucket"},
   {"slug": "ender-dragon", "level": 3, "icon": "ender_eye"},
   {"slug": "iron-farm", "level": 3, "icon": "iron_ingot"}
 ]

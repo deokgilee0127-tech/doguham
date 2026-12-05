@@ -1,0 +1,46 @@
+Unendliche Ressourcen in Minecraft: Wasser, Lava, Bruchstein, Eisen und Blumen ohne Ende
+Unendliches Wasser, unendliche Lava, Bruchsteingenerator, Eisenfarm, Blumen vervielfältigen und Schnee ohne Ende: einmal bauen, für immer nutzen. Funktioniert auch auf Nintendo Switch und Handy.
+
+Minecraft hat viele Wege, nach einmaligem Aufbau endlos Material zu bekommen. Das sind keine Bugs, sondern normale Spielregeln, also machen Updates sie nicht kaputt.
+
+## 1. Unendliches Wasser
+- Grab ein 2×2-Loch und gieß einen [[water_bucket]] in zwei gegenüberliegende Ecken.
+- Alle vier Felder werden Wasserquellen und füllen sich nach jedem Schöpfen wieder.
+- Ein 1×3-Graben mit Wasser an beiden Enden geht auch. Aus der Mitte schöpfst du endlos.
+
+## 2. Unendliche Lava
+- Setz einen Block in die Luft und eine Lavaquelle darauf.
+- Häng [[pointed_dripstone]] unter diesen Block und stell einen [[cauldron]] darunter.
+- Mit der Zeit tropft Lava hinein und füllt den Kessel. Mit einem Eimer abschöpfen; ein Eimer schmilzt 100 Items im Ofen.
+
+## 3. Unendlicher Bruchstein (Generator)
+- Wenn fließende Lava auf fließendes Wasser trifft, entsteht [[cobblestone]].
+- Grab einen kurzen Graben, gieß Lava an ein Ende und Wasser ans andere, damit sie sich in der Mitte treffen.
+- Bau den Bruchstein ab und er erscheint sofort neu. Du brauchst nur eine Spitzhacke.
+- Bonus: Lava, die über [[soul_soil]] neben [[blue_ice]] fließt, erzeugt [[basalt]].
+
+## 4. Unendliches Eisen
+- Eine Eisenfarm erzeugt automatisch Eisengolems und sammelt Eisen.
+- Java- und Bedrock-Farmen werden unterschiedlich gebaut. Details im Eisenfarm-Guide.
+- Mit viel Eisen baust du [[hopper]], [[rail]] und [[anvil]] ohne Sorgen.
+
+## 5. Blumen und Farbstoffe vervielfältigen
+- Benutz [[bone_meal]] an einer hohen Blume ([[sunflower]], Flieder, Rosenstrauch, Pfingstrose) und es droppt eine weitere.
+- Mit mehr Knochenmehl droppen immer mehr. Ideal, wenn du viel Farbstoff brauchst.
+- Knochenmehl auf Gras lässt kleine Blumen und Gras wachsen.
+
+## 6. Unendlicher Schnee
+- Stapel 2 [[snow_block]] und setz einen [[carved_pumpkin]] obendrauf, dann entsteht ein Schneegolem.
+- Er hinterlässt eine Schneespur. Schaufle sie für endlos [[snowball]].
+- In heißen Wüsten und im Nether schmilzt er, halte ihn also an einem kalten Ort oder unter einem Dach.
+
+## 7. Endlos Essen und Erfahrung
+- Zuckerrohr und Bambus wachsen in automatischen Farmen immer weiter. Siehe Redstone-Grundlagen.
+- Bauern-Dorfbewohner pflanzen und ernten selbst. Eine Truhe mit Trichter in der Nähe sammelt die Ernte.
+- Findest du einen Monsterspawner, mauere ihn ein und bau eine Erfahrungsfarm. So hast du schnell Level zum Verzaubern.
+
+## 8. Und Bugs?
+- Es gibt Maschinen, die Bugs nutzen, um TNT oder Sand zu vervielfältigen, aber Updates machen sie oft ohne Vorwarnung kaputt.
+- Viele funktionieren nur in Java oder nur in Bedrock, daher nennt dieser Guide nur Methoden, die überall gehen.
+
+> Bau zuerst: unendliches Wasser (eine Minute), dann einen Bruchsteingenerator, dann eine Eisenfarm. Mit diesen dreien wird Überleben viel leichter.
