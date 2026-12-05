@@ -25,7 +25,7 @@ GAMES = {
 T = {
 'ko': dict(brand='떡도구', guide='로블록스 공략', all='도구 전체', guides='공략',
   hub_title='로블록스 공략 모음: 블록스 피스, 99일 밤, 입양하세요 | 떡도구',
-  hub_desc='로블록스 인기 게임 블록스 피스 열매 가격과 레벨 순서, 숲속에서의 99일 밤 제작대 조합법, 입양하세요 네온 펫 만드는 법을 표로 정리했어요.',
+  hub_desc='로블록스 인기 게임 공략 모음. 블록스 피스 열매 가격·레벨·종족·격투 스타일, 숲속에서의 99일 밤 조합법·직업, 입양하세요 네온 펫, 머더 미스터리 2, 피쉬 낚싯대를 표로 정리했어요.',
   hub_h1='로블록스 공략 모음', hub_lead='많이 하는 로블록스 게임의 조합법, 가격표, 레벨 순서를 표로 정리했어요. 여러 공략 사이트를 서로 맞춰 보고 확인한 날짜를 함께 적어요.',
   rod='낚싯대', price='가격(C$)', where='파는 곳', free='무료', start='처음부터 가짐', travel='떠돌이 상인(Travelling Merchant)',
   style='격투 스타일', seacol='바다', npc='배우는 곳(NPC)', frag='조각', cls='직업', dia='다이아몬드', startitem='시작 아이템',
@@ -36,7 +36,7 @@ T = {
   disc='로블록스(Roblox Corporation)나 각 게임 개발사의 공식 서비스가 아니고, 관련이나 승인도 없어요. 게임 이름은 각 소유자의 상표예요. 정보는 여러 공략 자료를 대조해 정리한 참고용이에요.'),
 'en': dict(brand='Tteokdogu', guide='Roblox Guides', all='All tools', guides='Guides',
   hub_title='Roblox guides: Blox Fruits, 99 Nights in the Forest, Adopt Me | Tteokdogu',
-  hub_desc='Blox Fruits fruit prices and level order, 99 Nights in the Forest crafting recipes, and how to make neon pets in Adopt Me, in clear tables.',
+  hub_desc='Roblox guides in clear tables: Blox Fruits fruits, levels, races and fighting styles, 99 Nights in the Forest recipes and classes, Adopt Me neon pets, Murder Mystery 2 and Fisch rods.',
   hub_h1='Roblox guides', hub_lead='Recipes, price lists and level routes for popular Roblox games, in tables. We cross-check several guide sites and show the date we checked.',
   rod='Rod', price='Price (C$)', where='Where', free='Free', start='Starter rod', travel='Travelling Merchant',
   style='Fighting style', seacol='Sea', npc='Teacher (NPC)', frag='Fragments', cls='Class', dia='Diamonds', startitem='Starting items',
