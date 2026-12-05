@@ -254,3 +254,51 @@ def note(i):
         if f(i):
             return k
     return None
+
+# Bedrock (Switch, mobile, Xbox, Windows) ids that differ from Java. None = not in Bedrock.
+_COL = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray',
+        'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black']
+BEDROCK = dict(
+    rooted_dirt='dirt_with_roots', nether_quartz_ore='quartz_ore', waxed_copper_block='waxed_copper',
+    flowering_azalea_leaves='azalea_leaves_flowered', cobweb='web', dead_bush='deadbush',
+    small_dripleaf='small_dripleaf_block', stone_slab='normal_stone_slab', bricks='brick_block',
+    spawner='mob_spawner', cobblestone_stairs='stone_stairs', snow_block='snow',
+    jack_o_lantern='lit_pumpkin', melon='melon_block', lily_pad='waterlily', nether_bricks='nether_brick',
+    end_stone_bricks='end_bricks', terracotta='hardened_clay', dirt_path='grass_path',
+    prismarine_brick_stairs='prismarine_bricks_stairs', magma_block='magma',
+    red_nether_bricks='red_nether_brick', light_gray_glazed_terracotta='silver_glazed_terracotta',
+    end_stone_brick_stairs='end_brick_stairs', slime_block='slime', note_block='noteblock',
+    oak_button='wooden_button', oak_pressure_plate='wooden_pressure_plate', oak_door='wooden_door',
+    oak_trapdoor='trapdoor', oak_fence_gate='fence_gate', powered_rail='golden_rail',
+    item_frame='frame', glow_item_frame='glow_frame', map='empty_map', frogspawn='frog_spawn',
+    furnace_minecart=None, spectral_arrow=None, tipped_arrow=None,
+)
+for _i, _c in enumerate(_COL):
+    BEDROCK[_c + '_bed'] = f'bed 1 {_i}'
+    BEDROCK[_c + '_banner'] = f'banner 1 {15 - _i}'
+
+GL = {
+    'ko': ('스위치·폰·Xbox 명령어', '자바 PC 명령어', '베드락(스위치·폰)엔 없는 아이템'),
+    'en': ('Bedrock command (Switch, mobile, Xbox)', 'Java PC command', 'Not in Bedrock (Switch, mobile)'),
+    'ja': ('統合版コマンド(Switch・スマホ)', 'Java版コマンド', '統合版(Switch・スマホ)にはありません'),
+    'zh-tw': ('基岩版指令(Switch、手機)', 'Java 版指令', '基岩版(Switch、手機)沒有這個物品'),
+    'es': ('Comando Bedrock (Switch, móvil)', 'Comando Java PC', 'No existe en Bedrock (Switch, móvil)'),
+    'pt': ('Comando Bedrock (Switch, celular)', 'Comando Java PC', 'Não existe na Bedrock (Switch, celular)'),
+    'de': ('Bedrock-Befehl (Switch, Handy)', 'Java-PC-Befehl', 'Gibt es nicht in Bedrock (Switch, Handy)'),
+    'fr': ('Commande Bedrock (Switch, mobile)', 'Commande Java PC', 'N\'existe pas en Bedrock (Switch, mobile)'),
+}
+
+
+def give_rows(it, code, give_label):
+    """Sidebar <li> rows for the /give command."""
+    li = lambda a, b: f'<li><span>{a}</span><span>{b}</span></li>'
+    cmd = lambda x: f'<code class="cmd">/give @s {x}</code>'
+    if it not in BEDROCK:
+        return li(give_label, cmd(it))
+    gb, gj, nb = GL[code]
+    b = BEDROCK[it]
+    if b is None:
+        if it == 'tipped_arrow':
+            return li(gj, cmd(it))
+        return li(gj, cmd(it)) + li(gb, nb)
+    return li(gb, cmd(b)) + li(gj, cmd(it))

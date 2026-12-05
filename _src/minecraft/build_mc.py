@@ -453,7 +453,7 @@ def run(out_dir, site, adsense, verify_head=''):
                 parts.insert(0 if none_ else len(parts), f'<section class="blk"><h2>{HS["h"]}</h2><p>{esc(HS[hk])}</p></section>')
             elif none_:
                 parts.insert(0, f'<section class="blk"><p>{S["nothing"]}</p></section>')
-            inf += f'<li><span>{HS["give"]}</span><span><code class="cmd">/give @s {it}</code></span></li>'
+            inf += HW.give_rows(it, code, HS["give"])
             qa = []
             if recs:
                 qa.append((S['q1'].format(n=n), S['a1'].format(list=ingredients(recs[0]), y=S['yields'].format(c=recs[0]['n']))))
