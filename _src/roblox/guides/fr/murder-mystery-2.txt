@@ -1,0 +1,34 @@
+Comment jouer à Murder Mystery 2 : règles de chaque rôle et astuces pour gagner
+Guide débutant de Roblox Murder Mystery 2 (MM2) : les trois rôles (Innocent, Shérif, Meurtrier), comment chaque camp gagne, à quoi servent les pièces et des astuces pour chaque rôle.
+
+Dans Murder Mystery 2, chaque manche consiste à démasquer l'unique Meurtrier caché. Les rôles sont tirés au hasard au début de la manche et ne se choisissent pas.
+
+## Les trois rôles
+| Rôle | Joueurs | Ce que vous faites | Comment gagner |
+|---|---|---|---|
+| Innocent | Tous les autres | Se cacher, survivre, trouver le Meurtrier | Au moins un Innocent survit jusqu'à la fin du temps, ou le Meurtrier tombe |
+| Shérif (Sheriff) | 1 | Tirer sur le Meurtrier avec le pistolet | Comme les Innocents |
+| Meurtrier (Murderer) | 1 | Éliminer tout le monde au couteau | Tous éliminés avant la fin du temps |
+
+## Règles à connaître
+- Si le Shérif tire sur un Innocent, le Shérif est éliminé aussi. Ne tirez que si vous êtes sûr.
+- Quand le Shérif tombe, le pistolet reste au sol. N'importe quel Innocent peut le ramasser, et ce joueur s'appelle le Héros (Hero).
+- Le couteau du Meurtrier frappe au corps à corps et peut aussi être lancé.
+- Vous pouvez ramasser des pièces pendant la manche. Entre les manches, on les dépense en boutique en skins de couteau et de pistolet, entre autres.
+
+## Astuces pour les Innocents
+- Se cacher seul dans un coin fait de vous une cible facile. Restez près des autres ou dans des endroits à deux sorties.
+- Continuez à regarder autour de vous en ramassant les pièces. Éloignez-vous de quiconque fonce sur vous.
+- Si vous voyez le pistolet au sol, regardez qui est autour avant de courir. Le Meurtrier attend souvent tout près.
+
+## Astuces pour le Shérif
+- Ne tirez pas tout de suite. Attendez de voir quelqu'un sortir le couteau ou éliminer un joueur.
+- Le Meurtrier vise d'abord le Shérif. Gardez le dos au mur et une vue dégagée.
+- Connaître la carte permet de couvrir les cachettes et les chemins du Meurtrier.
+
+## Astuces pour le Meurtrier
+- Au début, comportez-vous comme un Innocent et découvrez qui est le Shérif.
+- Éliminez d'abord les joueurs isolés et ne sortez jamais le couteau devant un groupe.
+- Un couteau lancé touche à distance, parfait pour attraper un Shérif qui fuit.
+
+> Chaque carte a ses cachettes et raccourcis. Voyez vos premières manches comme un entraînement sur la carte et vous progresserez vite.

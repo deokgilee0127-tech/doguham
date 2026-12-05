@@ -1,0 +1,34 @@
+Murder Mystery 2 spielen: Regeln jeder Rolle und Tipps zum Gewinnen
+Anfänger-Guide für Roblox Murder Mystery 2 (MM2): die drei Rollen (Unschuldiger, Sheriff, Mörder), wie jede Seite gewinnt, wofür Münzen da sind und Tipps für jede Rolle.
+
+In Murder Mystery 2 geht es in jeder Runde darum, den einen versteckten Mörder zu finden. Die Rollen werden zu Rundenbeginn zufällig verteilt und lassen sich nicht wählen.
+
+## Die drei Rollen
+| Rolle | Spieler | Was du tust | So gewinnst du |
+|---|---|---|---|
+| Unschuldiger (Innocent) | Alle anderen | Verstecken, überleben, den Mörder finden | Mindestens ein Unschuldiger überlebt bis Zeitende, oder der Mörder fällt |
+| Sheriff | 1 | Den Mörder mit der Pistole erschießen | Wie die Unschuldigen |
+| Mörder (Murderer) | 1 | Alle mit dem Messer ausschalten | Alle sind vor Zeitende raus |
+
+## Regeln, die du kennen musst
+- Trifft der Sheriff einen Unschuldigen, scheidet der Sheriff ebenfalls aus. Schieß nur, wenn du sicher bist.
+- Scheidet der Sheriff aus, fällt die Pistole an Ort und Stelle. Jeder Unschuldige kann sie aufheben, dieser Spieler heißt Held (Hero).
+- Das Messer des Mörders wirkt aus der Nähe und kann auch geworfen werden.
+- Während der Runde kannst du Münzen einsammeln. Zwischen den Runden gibst du sie im Shop für Messer- und Pistolen-Skins und mehr aus.
+
+## Tipps für Unschuldige
+- Wer allein in einer Ecke steht, ist ein leichtes erstes Ziel. Bleib bei anderen oder an Orten mit zwei Ausgängen.
+- Schau dich beim Münzensammeln weiter um. Weiche Spielern aus, die plötzlich auf dich zulaufen.
+- Siehst du die Pistole am Boden, prüfe erst, wer in der Nähe ist. Der Mörder wartet oft direkt daneben.
+
+## Tipps für den Sheriff
+- Nicht sofort schießen. Warte, bis jemand das Messer zieht oder einen Spieler ausschaltet.
+- Der Mörder geht zuerst auf den Sheriff. Halte den Rücken an der Wand und das Sichtfeld weit.
+- Wer die Karte kennt, kann Verstecke und Wege des Mörders absichern.
+
+## Tipps für den Mörder
+- Verhalte dich anfangs wie ein Unschuldiger und finde heraus, wer Sheriff ist.
+- Schalte zuerst Spieler aus, die allein sind, und zieh das Messer nie vor einer Gruppe.
+- Ein geworfenes Messer trifft auch auf Distanz, ideal gegen einen fliehenden Sheriff.
+
+> Jede Karte hat andere Verstecke und Abkürzungen. Sieh die ersten Runden als Kartentraining, dann wirst du schnell besser.

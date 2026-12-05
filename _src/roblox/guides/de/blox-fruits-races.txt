@@ -1,0 +1,47 @@
+Blox Fruits Rassen-Guide: alle 7 Rassen bekommen und V2, V3, V4 erwecken
+Die 7 Rassen in Blox Fruits (Mensch, Hai, Hase, Engel, Ghul, Cyborg, Draco): was sie können, wie man sie bekommt, was ein Wechsel kostet und was du für V2, V3 und V4 brauchst.
+
+Zu Beginn von Blox Fruits wird deine Rasse zufällig bestimmt. Jede Rasse hat andere Grundfähigkeiten und verändert deinen Kampfstil ein wenig. Einige Rassen wurden in einem Update umbenannt, deshalb nutzen viele noch die alten Namen Mink (Hase), Fishman (Hai) und Skypiea (Engel).
+
+## Alle 7 Rassen im Überblick
+| Rasse | Stärken | So bekommst du sie |
+|---|---|---|
+| Mensch (Human) | Viel Schaden und Mobilität, wenig Verteidigung | Zufällig |
+| Hase (Rabbit) | Sehr hohe Geschwindigkeit und Mobilität | Zufällig |
+| Hai (Shark) | Nimmt weniger Schaden, kein Schaden durch Wasser | Zufällig |
+| Engel (Angel) | Luftsprünge und Heilung | Zufällig |
+| Ghul (Ghoul) | Nachts schneller, heilt sich durch Angriffe | Quest (Zweites Meer) |
+| Cyborg | Bonus auf Schaden und Verteidigung | Rätsel-Quest (Zweites Meer) |
+| Draco | Flächenangriffe, stark im Endgame | Quest (Drittes Meer) |
+
+## So wechselst du die Rasse
+- Ab dem Zweiten Meer zahlst du dem NPC Tort **3.000 Fragmente** und bekommst zufällig eine andere Rasse.
+- Im Spielshop kannst du einen Rassenwechsel auch mit Robux kaufen.
+- Zufällig kommen nur Mensch, Hase, Hai oder Engel. Ghul, Cyborg und Draco werden jeweils extra freigeschaltet.
+- Mit Codes für Rassenwechsel geht es gratis, wenn welche erscheinen.
+
+## So bekommst du Ghul
+1. Erreiche Level 1000.
+2. Sammle 100 Ektoplasma von Gegnern auf dem Cursed Ship im Zweiten Meer.
+3. Besorge eine Hellfire Torch, ein sehr seltener Drop des Cursed Captain.
+4. Sprich auf dem Cursed Ship mit Experimic, um Ghul zu werden.
+
+## So bekommst du Cyborg
+1. Besorge im Zweiten Meer eine Fist of Darkness und einen Microchip und mach einen Order-Raid.
+2. Beim Abschließen von Raids kann selten ein Core Brain droppen.
+3. Starte mit dem Core Brain einen weiteren Raid, dann öffnet sich eine versteckte Treppe zum Labor.
+4. Zahle im Labor 2.500 Fragmente, um Cyborg zu werden. Der Rückwechsel von einer anderen Rasse kostet ebenfalls 2.500.
+
+## So bekommst du Draco
+Nur im Dritten Meer. Bring einen Volcanic Orb aus dem Vulkaninsel-Event zum NPC im Dragon Dojo, um Draco zu werden.
+
+## So bekommst du V2 und V3
+1. **V2**: Ab Level 850 und nach Bartilos Quest gibt dir der Alchemist in Green Zone die Blumen-Quest. Sammle eine blaue Blume (nachts), eine rote Blume (tagsüber) und eine gelbe Blume (Gegner-Drop) und zahle 500.000 Beli für V2.
+2. **V3**: Als V2, mit Level 1000 und nach dem Sieg über Don Swan holst du dir bei Arowe in einem versteckten Raum im Kingdom of Rose eine Quest. Die Aufgabe hängt von deiner Rasse ab. Danach zahlst du 2.000.000 Beli für V3.
+
+> Wenn du während der V2- oder V3-Quest das Spiel verlässt oder stirbst, musst du oft von vorn anfangen. Mach sie, wenn du Zeit für einen Durchgang hast.
+
+## V4-Erweckung
+V4 ist Endgame-Inhalt im Dritten Meer. Du brauchst eine V3-Rasse, einen Sieg gegen rip_indras True Form, einen Mirror Fractal vom Dough King und das Blue Gear auf Mirage Island, danach eine Rassenprüfung bei Vollmond. Mit Freunden anderer Rassen geht es leichter.
+
+Wo du am besten levelst, steht in {{blox-fruits-levels}}.

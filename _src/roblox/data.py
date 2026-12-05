@@ -104,3 +104,12 @@ MAT = {
     'antler': dict(ko='컬티스트 왕의 뿔', en='Cultist King Antler', ja='カルト王の角', **{'zh-tw': '邪教王鹿角'}, es='Asta del rey del culto', pt='Chifre do rei cultista', de='Geweih des Kultkönigs', fr='Bois du roi cultiste'),
     'scorp': dict(ko='전갈 껍데기', en='Scorpion Shell', ja='サソリの殻', **{'zh-tw': '蠍子殼'}, es='Caparazón de escorpión', pt='Casca de escorpião', de='Skorpionpanzer', fr='Carapace de scorpion'),
 }
+
+# Fisch 낚싯대 (이름, 가격 C$, 파는 곳). 두 곳 이상 같은 값인 것만.
+# 출처: pcgamesn.com/fisch/rod (2026-01-16 갱신), gameleap.com/articles/roblox-fisch-all-fishing-rods-locations 대조. 2026-12-05 확인.
+RODS = [
+    ('Flimsy Rod', 0, 'start'), ('Training Rod', 300, 'Moosewood'), ('Plastic Rod', 900, 'Moosewood'), ('Carbon Rod', 2000, 'Moosewood'),
+    ('Fast Rod', 4500, 'Moosewood'), ('Long Rod', 4500, 'Moosewood'), ('Lucky Rod', 5250, 'Moosewood'),
+    ('Steady Rod', 7000, 'Roslit Bay'), ('Nocturnal Rod', 11000, 'Vertigo'), ('Fortune Rod', 12750, 'Roslit Bay'), ('Rapid Rod', 14000, 'Roslit Bay'),
+    ('Magnet Rod', 15000, 'Terrapin Island'), ('Midas Rod', 55000, 'travel'), ("King's Rod", 120000, 'Keepers Altar'), ('Destiny Rod', 190000, 'The Arch'),
+]

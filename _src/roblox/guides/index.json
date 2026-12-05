@@ -1,6 +1,30 @@
 [
-  {"slug": "blox-fruits-fruits", "game": "blox-fruits"},
-  {"slug": "blox-fruits-levels", "game": "blox-fruits"},
-  {"slug": "99-nights-crafting", "game": "99-nights"},
-  {"slug": "adopt-me-neon", "game": "adopt-me"}
+  {
+    "slug": "blox-fruits-fruits",
+    "game": "blox-fruits"
+  },
+  {
+    "slug": "blox-fruits-levels",
+    "game": "blox-fruits"
+  },
+  {
+    "slug": "blox-fruits-races",
+    "game": "blox-fruits"
+  },
+  {
+    "slug": "99-nights-crafting",
+    "game": "99-nights"
+  },
+  {
+    "slug": "adopt-me-neon",
+    "game": "adopt-me"
+  },
+  {
+    "slug": "murder-mystery-2",
+    "game": "mm2"
+  },
+  {
+    "slug": "fisch-rods",
+    "game": "fisch"
+  }
 ]

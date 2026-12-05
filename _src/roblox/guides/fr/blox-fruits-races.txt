@@ -1,0 +1,47 @@
+Guide des races Blox Fruits : obtenir les 7 races et éveiller V2, V3 et V4
+Les 7 races de Blox Fruits (Humain, Requin, Lapin, Ange, Goule, Cyborg, Draco) : ce que fait chacune, comment l'obtenir, le coût d'un changement et ce qu'il faut pour V2, V3 et V4.
+
+Au début de Blox Fruits, votre race est tirée au hasard. Chaque race a des capacités de base différentes et change un peu votre façon de combattre. Certaines races ont été renommées lors d'une mise à jour, donc beaucoup de joueurs utilisent encore les anciens noms Mink (Lapin), Fishman (Requin) et Skypiea (Ange).
+
+## Les 7 races en bref
+| Race | Points forts | Comment l'obtenir |
+|---|---|---|
+| Humain (Human) | Gros dégâts et mobilité, faible défense | Au hasard |
+| Lapin (Rabbit) | Vitesse et mobilité très élevées | Au hasard |
+| Requin (Shark) | Subit moins de dégâts, aucun dégât dans l'eau | Au hasard |
+| Ange (Angel) | Sauts en l'air et soin | Au hasard |
+| Goule (Ghoul) | Plus rapide la nuit, se soigne en attaquant | Quête (Deuxième Mer) |
+| Cyborg | Bonus de dégâts et de défense | Quête énigme (Deuxième Mer) |
+| Draco | Attaques de zone, fort en fin de jeu | Quête (Troisième Mer) |
+
+## Changer de race
+- À partir de la Deuxième Mer, payez au PNJ Tort **3 000 Fragments** pour obtenir au hasard une race différente de l'actuelle.
+- Vous pouvez aussi acheter un changement de race en Robux dans la boutique du jeu.
+- Le tirage ne donne que Humain, Lapin, Requin ou Ange. Goule, Cyborg et Draco se débloquent chacun à part.
+- Les codes de changement de race permettent de changer gratuitement quand ils sortent.
+
+## Obtenir la Goule
+1. Atteignez le niveau 1000.
+2. Récoltez 100 Ectoplasmes sur les ennemis du Cursed Ship, dans la Deuxième Mer.
+3. Obtenez une Hellfire Torch, butin très rare du Cursed Captain.
+4. Parlez à Experimic sur le Cursed Ship pour devenir Goule.
+
+## Obtenir le Cyborg
+1. Dans la Deuxième Mer, obtenez un Fist of Darkness et un Microchip et faites un raid Order.
+2. Terminer des raids peut rarement donner un Core Brain.
+3. Lancez un autre raid avec le Core Brain pour ouvrir un escalier caché vers le laboratoire.
+4. Payez 2 500 Fragments au laboratoire pour devenir Cyborg. Revenir depuis une autre race coûte aussi 2 500.
+
+## Obtenir le Draco
+Uniquement dans la Troisième Mer. Apportez un Volcanic Orb de l'événement de l'île volcanique au PNJ du Dragon Dojo pour devenir Draco.
+
+## Passer en V2 et V3
+1. **V2** : au niveau 850 ou plus, après la quête de Bartilo, l'Alchimiste (Alchemist) de Green Zone donne la quête des fleurs. Récoltez une fleur bleue (la nuit), une rouge (le jour) et une jaune (butin d'ennemis), puis payez 500 000 Beli pour la V2.
+2. **V3** : en V2, au niveau 1000 et après avoir battu Don Swan, prenez une quête auprès d'Arowe dans une salle cachée du Kingdom of Rose. La tâche dépend de votre race. Terminez-la et payez 2 000 000 Beli pour la V3.
+
+> Si vous quittez le jeu ou mourez pendant la quête V2 ou V3, il faut souvent tout recommencer. Faites-les quand vous avez le temps de finir d'une traite.
+
+## Éveil V4
+La V4 est du contenu de fin de jeu de la Troisième Mer. Il faut une race V3, une victoire contre la True Form de rip_indra, un Mirror Fractal du Dough King et la Blue Gear de Mirage Island, puis une épreuve de race à la pleine lune. C'est plus simple avec des amis de races différentes.
+
+Pour savoir où monter de niveau, voyez {{blox-fruits-levels}}.

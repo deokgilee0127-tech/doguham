@@ -1,0 +1,47 @@
+Blox Fruits races guide: how to get all 7 races and awaken V2, V3 and V4
+The 7 Blox Fruits races (Human, Shark, Rabbit, Angel, Ghoul, Cyborg, Draco): what each does, how to get it, the cost to reroll, and what you need for V2, V3 and V4.
+
+When you start Blox Fruits, your race is picked at random. Each race has different base abilities, so your race changes how you fight a little. Some races were renamed in an update, so many players still use the old names Mink (Rabbit), Fishman (Shark) and Skypiea (Angel).
+
+## All 7 races at a glance
+| Race | Strengths | How to get |
+|---|---|---|
+| Human | Strong damage and mobility, weak defense | Random |
+| Rabbit | Very high speed and mobility | Random |
+| Shark | Takes less damage, no damage from water | Random |
+| Angel | Air jumps and healing | Random |
+| Ghoul | Faster at night, heals from attacks | Quest (Second Sea) |
+| Cyborg | Bonus damage and defense | Puzzle quest (Second Sea) |
+| Draco | Wide area attacks, strong late game | Quest (Third Sea) |
+
+## How to change race
+- From the Second Sea, pay the NPC Tort **3,000 Fragments** to get a random race different from your current one.
+- You can also buy a race change with Robux in the game shop.
+- Random rolls only give Human, Rabbit, Shark or Angel. Ghoul, Cyborg and Draco each have their own unlock.
+- Race reroll codes let you change for free when they are released.
+
+## How to get Ghoul
+1. Reach level 1000.
+2. Collect 100 Ectoplasm from enemies on the Cursed Ship in the Second Sea.
+3. Get a Hellfire Torch, a very rare drop from the Cursed Captain.
+4. Talk to Experimic on the Cursed Ship to become a Ghoul.
+
+## How to get Cyborg
+1. In the Second Sea, get a Fist of Darkness and a Microchip and run an Order raid.
+2. Clearing raids can drop a rare Core Brain.
+3. Start another raid with the Core Brain to open a hidden staircase to the lab.
+4. Pay 2,500 Fragments in the lab to become a Cyborg. Switching back from another race also costs 2,500.
+
+## How to get Draco
+Only in the Third Sea. Bring a Volcanic Orb from the volcano island event to the NPC at the Dragon Dojo to become a Draco.
+
+## How to get V2 and V3
+1. **V2**: at level 850 or higher, after Bartilo's quest, the Alchemist in Green Zone gives you the flower quest. Collect a blue flower (night), a red flower (day) and a yellow flower (enemy drop), then pay 500,000 Beli for V2.
+2. **V3**: as V2, at level 1000 and after defeating Don Swan, get a quest from Arowe in a hidden room in the Kingdom of Rose. The task depends on your race. Finish it and pay 2,000,000 Beli for V3.
+
+> If you leave the game or die during the V2 or V3 quest, you often have to start over. Do them when you have time to finish in one go.
+
+## V4 awakening
+V4 is Third Sea late-game content. You need a V3 race, a win against rip_indra's True Form, a Mirror Fractal from the Dough King and the Blue Gear on Mirage Island, then a race trial during a full moon. It is easier with friends of different races.
+
+For where to level up, see {{blox-fruits-levels}}.
