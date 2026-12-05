@@ -1,0 +1,29 @@
+99 Nights in the Forest Anfänger-Guide: was du am ersten Tag tust und wie du die Nacht überlebst
+Überlebens-Guide für Neulinge in Roblox 99 Nights in the Forest: was am ersten Tag zu tun ist, Brennstoff für das Lagerfeuer und wie du mit dem Hirsch, der Eule und den Kultisten umgehst.
+
+In 99 Nights in the Forest überlebst du 99 Tage im Wald und suchst dabei vier vermisste Kinder. Tagsüber ist es recht sicher, Bäume zu fällen und Dinge zu sammeln, nachts kommen aber Monster, und du musst im Licht deines Lagers bleiben.
+
+## Was du am ersten Tag tust
+1. Sobald du da bist, **füttere das Lagerfeuer**. Die Nacht kommt schnell.
+2. Fäll ein, zwei Bäume und durchsuche nahe Gebäude nach Brennstoff und Truhen.
+3. Bau die **Map** aus 3 Holz. Sie hilft auch, die Kinder zu finden.
+4. Rüste die Werkbank auf Stufe 2 und baue Compass und Sun Dial.
+5. Jage Hasen für Hasenpfoten. Der Pelt Trader kommt zum ersten Mal am zweiten Tag.
+
+## Das Lagerfeuer am Brennen halten
+- Holzstühle, Kohle und Benzin sind guter Brennstoff.
+- Verbrenne nicht dein ganzes Holz. Werkbank und Bauten brauchen viel davon.
+- Pflanze dort neue Bäume, wo du fällst, damit die Gegend ums Lager nicht kahl wird.
+
+## Gegner in der Nacht
+- **Der Hirsch (The Deer)**: das gefährlichste Nachtmonster. Er macht laute Geräusche, wenn er kommt, also geh zurück ins Licht, sobald du ihn hörst. Am Anfang ein paarmal zu sterben ist normal.
+- **Die Eule (The Owl)**: erscheint nach der fünften Nacht und stößt herab, während du Bäume fällst. Sie ist unbesiegbar, also verschwende keine Munition. Eine Taschenlampe betäubt sie. Ohne Taschenlampe bleibst du nachts im Lager.
+- **Kultisten**: Sie überfallen jede Nacht das Lager und werden mit der Zeit stärker. Ein dichter Ring neu gepflanzter Bäume um das Feuer hilft, sie aufzuhalten.
+
+## Tipps für längeres Überleben
+- Nutze Verbände zum Wiederbeleben von Mitspielern und heb Medkits für große Heilungen auf.
+- Zähme mit der Taming Flute ein paar Wölfe, die bei Überfällen helfen.
+- Gib am Anfang keine Diamanten für teure Klassen aus. Lerne die Grundlagen mit einer billigen Klasse wie Scavenger. Siehe {{99-nights-classes}}.
+- Werkbank Stufe 3 schaltet Crock Pot und Lightning Rod frei. Die Rezepte stehen in {{99-nights-crafting}}.
+
+> Die Karte verändert sich jeden Tag ein wenig. Die Tafel am Start zeigt die ungefähre Richtung der Kinder, schau sie zusammen mit deiner Map an.

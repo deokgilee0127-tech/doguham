@@ -1,0 +1,29 @@
+99 Nights in the Forest beginner guide: what to do on day one and how to survive the night
+A survival guide for new players of Roblox 99 Nights in the Forest: what to do on your first day, campfire fuel, and how to deal with the Deer, the Owl and the cultists.
+
+In 99 Nights in the Forest you survive 99 days in the woods while searching for four missing children. Daytime is fairly safe for chopping trees and gathering, but at night monsters come out and you need to stay near the light of your camp.
+
+## What to do on day one
+1. As soon as you spawn, **feed the campfire**. Night comes quickly.
+2. Chop a tree or two and search nearby buildings for fuel and chests.
+3. Craft the **Map** from 3 wood. It also helps you find where the children are.
+4. Upgrade the bench to level 2 and craft a Compass and a Sun Dial.
+5. Hunt bunnies for Rabbit's Feet. The Pelt Trader first visits on day two.
+
+## Keeping the campfire going
+- Wooden chairs, coal and gasoline make good fuel.
+- Do not burn all your wood. The bench and buildings need a lot of it.
+- Replant trees where you chop them so the area around camp does not turn barren.
+
+## Night enemies
+- **The Deer**: the scariest night monster. It makes loud noises as it comes, so head back to the light when you hear it. Dying to it a few times early on is normal.
+- **The Owl**: appears after the fifth night and swoops at you while you chop trees. It cannot be killed, so do not waste ammo. A flashlight stuns it. Without one, stay at camp at night.
+- **Cultists**: they raid your camp every night and get stronger over time. A tight ring of replanted trees around the campfire helps block them.
+
+## Tips to last longer
+- Use bandages to revive teammates and save medkits for big heals.
+- Tame a few wolves with the Taming Flute to help fight off raids.
+- Do not spend diamonds on pricey classes at first. Learn the basics with a cheap class like Scavenger. See {{99-nights-classes}}.
+- Bench level 3 unlocks the Crock Pot and Lightning Rod. Recipes are in {{99-nights-crafting}}.
+
+> The map shifts a little each day. The board at the start shows the rough direction of the children, so check it together with your Map.
