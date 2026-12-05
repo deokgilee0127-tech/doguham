@@ -1,0 +1,99 @@
+<!--META{
+"title":"사다리타기 | 온라인 사다리 게임, 이름과 결과 직접 입력",
+"desc":"설치 없이 바로 하는 무료 사다리타기. 2명부터 10명까지 이름과 결과(당첨, 꽝, 벌칙)를 적고 출발점을 누르면 길을 따라 내려가요. 모두 한 번에 보기, 결과 복사까지.",
+"css":".lad{width:100%;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}.lwrap{background:var(--surface);border-radius:14px;padding:10px 6px}.names,.prizes{display:grid;gap:4px}.names input,.prizes input{width:100%;min-width:0;text-align:center;font:inherit;font-size:14px;padding:8px 2px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit;box-sizing:border-box}.names button{font:inherit;font-size:14px;padding:8px 2px;border-radius:8px;border:1px solid var(--acc);background:var(--bg);color:var(--acc);cursor:pointer;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.names button.done{background:var(--acc);color:#fff}.prizes div{text-align:center;font-size:14px;padding:8px 2px;border-radius:8px;background:var(--bg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prizes div.hide{color:transparent;background:repeating-linear-gradient(45deg,var(--line),var(--line) 6px,var(--bg) 6px,var(--bg) 12px)}.prizes div.hit{outline:2px solid var(--acc);font-weight:700}.lrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.lrow button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:inherit;color:inherit;cursor:pointer}.lrow button.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}.cnt{display:flex;align-items:center;gap:8px}.cnt button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:20px;cursor:pointer;color:inherit}.cnt b{font-family:'IBM Plex Mono',monospace;font-size:22px;min-width:40px;text-align:center}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}",
+"faq":[
+["사다리타기 결과는 공정한가요?","가로줄은 누를 때마다 컴퓨터가 무작위로 새로 그려요. 사다리를 다 만든 뒤에 결과를 가려 두기 때문에, 출발점을 고를 때는 누구도 결과를 알 수 없어요."],
+["몇 명까지 할 수 있나요?","2명부터 10명까지 돼요. 사람 수를 바꾸면 이름 칸과 결과 칸이 함께 늘어나거나 줄어요."],
+["결과를 미리 못 보게 할 수 있나요?","처음에는 아래 결과 칸이 빗금으로 가려져 있어요. 출발점을 누른 사람의 결과만 하나씩 열리고, '모두 보기'를 누르면 한꺼번에 열려요."],
+["사다리를 새로 만들고 싶어요","'새 사다리'를 누르면 이름과 결과는 그대로 두고 가로줄만 새로 그려요. 결과 순서를 섞고 싶으면 결과 칸 내용을 바꿔 주세요."],
+["입력한 이름은 저장되나요?","다음에 다시 쓰기 편하도록 지금 브라우저에만 저장돼요. 서버로 보내지 않아요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>사다리타기</h1>
+    <p class="lead">위에 이름, 아래에 결과를 적고 이름을 누르면 사다리를 따라 내려가요. 결과는 누르기 전까지 가려져 있어요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label>인원</label><div class="cnt"><button type="button" id="minus" aria-label="한 명 빼기">-</button><b id="nV">4</b><button type="button" id="plus" aria-label="한 명 더하기">+</button><span class="hint" style="margin:0">명</span></div></div>
+    <div class="lwrap">
+      <div class="names" id="names"></div>
+      <canvas class="lad" id="lad" height="300"></canvas>
+      <div class="prizes" id="prizes"></div>
+    </div>
+    <div class="lrow"><button type="button" class="p" id="all">모두 보기</button><button type="button" id="again">새 사다리</button></div>
+    <details style="margin-top:12px" id="edit"><summary style="cursor:pointer;font-weight:600">이름과 결과 고치기</summary>
+      <p class="hint">위 줄은 이름, 아래 줄은 결과예요. 고치면 사다리를 새로 만들어요.</p>
+      <div class="names" id="nIn"></div><div class="prizes" id="pIn" style="margin-top:6px"></div>
+    </details>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">결과</span><span class="v" id="rV" style="font-size:22px;white-space:normal;line-height:1.35">-</span></div>
+    <ul class="lines" id="rLines"></ul>
+    <button type="button" class="lrow" id="copy" style="display:none;width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font:inherit;color:inherit;cursor:pointer;margin-top:10px">결과 복사하기</button>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>사다리타기 규칙</h2>
+    <p>출발점에서 아래로 내려가다가 <b>가로줄을 만나면 반드시 옆으로 건너가요.</b> 건너간 다음에는 다시 아래로 내려가고, 맨 아래에 닿은 칸이 그 사람의 결과예요. 가로줄은 바로 옆줄끼리만 이어지고, 같은 높이에서 한 줄에 두 개가 붙지 않아서 두 사람이 같은 결과에 도착하는 일은 없어요.</p>
+    <h2>이럴 때 써요</h2>
+    <p>점심 메뉴 고르기, 커피 내기, 청소 당번, 발표 순서, 자리 배치, 모임 벌칙 정하기처럼 공평하게 나눠야 할 때 좋아요. 결과 칸에 '당첨', '꽝', '커피 사기'처럼 원하는 말을 적으면 돼요.</p>
+    <p>숫자로 뽑고 싶다면 <a href="{L:reaction}">반응속도 테스트</a>로 승부를 가려 보거나, 시간이 남으면 <a href="{L:mines}">지뢰찾기</a>나 <a href="{L:sudoku}">스도쿠</a>도 해 보세요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const cv=$('lad'),ctx=cv.getContext('2d');
+  const DEF_N=['가','나','다','라','마','바','사','아','자','차'],DEF_P=['당첨','꽝','꽝','꽝','꽝','꽝','꽝','꽝','꽝','꽝'];
+  let st={n:4,names:DEF_N.slice(),prizes:DEF_P.slice()};try{const s=JSON.parse(S.store.get('ld','null'));if(s&&s.n)st=s}catch(e){}
+  let rungs=[],paths={},shown=new Set(),anim=null;const ROWS=12;
+  const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#888';
+  function save(){S.store.set('ld',JSON.stringify(st))}
+  function build(){rungs=[];for(let r=0;r<ROWS;r++){const row=[];let prev=false;for(let c=0;c<st.n-1;c++){const on=!prev&&Math.random()<0.35;row.push(on);prev=on}rungs.push(row)}
+    // make sure every gap has at least one rung
+    for(let c=0;c<st.n-1;c++){if(!rungs.some(row=>row[c])){for(let t=0;t<50;t++){const r=Math.floor(Math.random()*ROWS);if(!rungs[r][c-1]&&!rungs[r][c+1]){rungs[r][c]=true;break}}}}
+    paths={};for(let s=0;s<st.n;s++)paths[s]=trace(s);shown=new Set();ui();draw()}
+  function trace(s){let c=s;const pts=[[c,-1]];for(let r=0;r<ROWS;r++){pts.push([c,r]);if(c<st.n-1&&rungs[r][c]){c++;pts.push([c,r])}else if(c>0&&rungs[r][c-1]){c--;pts.push([c,r])}}pts.push([c,ROWS]);return {end:c,pts}}
+  function geo(){const w=cv.clientWidth,h=Math.max(260,Math.min(420,w*0.75)),dpr=devicePixelRatio||1;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.height=h+'px'}
+    const gx=w/st.n;return {w,h,dpr,X:c=>gx*(c+0.5),Y:r=>(r+1)*h/(ROWS+1)}}
+  function draw(prog){const g=geo();ctx.setTransform(g.dpr,0,0,g.dpr,0,0);ctx.clearRect(0,0,g.w,g.h);ctx.lineCap='round';
+    ctx.strokeStyle=css('--line');ctx.lineWidth=3;
+    for(let c=0;c<st.n;c++){ctx.beginPath();ctx.moveTo(g.X(c),0);ctx.lineTo(g.X(c),g.h);ctx.stroke()}
+    for(let r=0;r<ROWS;r++)for(let c=0;c<st.n-1;c++)if(rungs[r][c]){ctx.beginPath();ctx.moveTo(g.X(c),g.Y(r));ctx.lineTo(g.X(c+1),g.Y(r));ctx.stroke()}
+    const cols=['#c4401a','#2f62c4','#2e8b57','#8a4fc4','#c48a1a','#0f766e','#c42a6b','#4b5563','#1d7fb8','#7a5a14'];
+    for(const s of shown){strokePath(g,s,cols[s%10],1)}
+    if(prog)strokePath(g,prog.s,cols[prog.s%10],prog.t)}
+  function strokePath(g,s,color,t){const pts=paths[s].pts.map(([c,r])=>[g.X(c),r<0?0:r>=ROWS?g.h:g.Y(r)]);let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
+    let left=L*t;ctx.strokeStyle=color;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(...pts[0]);
+    for(let i=1;i<pts.length&&left>0;i++){const d=seg[i-1];if(left>=d){ctx.lineTo(...pts[i]);left-=d}else{const k=left/d;ctx.lineTo(pts[i-1][0]+(pts[i][0]-pts[i-1][0])*k,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*k);left=0}}ctx.stroke()}
+  function grid(el){el.style.gridTemplateColumns=`repeat(${st.n},minmax(0,1fr))`}
+  function ui(){$('nV').textContent=st.n;[$('names'),$('prizes'),$('nIn'),$('pIn')].forEach(grid);
+    $('names').innerHTML=st.names.slice(0,st.n).map((x,i)=>`<button type="button" data-s="${i}" class="${shown.has(i)?'done':''}">${esc(x)||i+1}</button>`).join('');
+    const ends={};for(const s of shown)ends[paths[s].end]=s;
+    $('prizes').innerHTML=st.prizes.slice(0,st.n).map((x,i)=>`<div class="${i in ends?'hit':'hide'}">${esc(x)||'-'}</div>`).join('');
+    const L=[...shown].sort((a,b)=>a-b).map(s=>[st.names[s]||String(s+1),st.prizes[paths[s].end]||'-']);
+    $('rLines').innerHTML=L.map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
+    $('copy').style.display=L.length?'block':'none';
+    if(!L.length)$('rV').textContent='이름을 눌러 보세요'}
+  function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+  function inputs(){$('nIn').innerHTML=st.names.slice(0,st.n).map((x,i)=>`<input data-k="names" data-i="${i}" value="${esc(x)}" maxlength="10" aria-label="이름 ${i+1}">`).join('');
+    $('pIn').innerHTML=st.prizes.slice(0,st.n).map((x,i)=>`<input data-k="prizes" data-i="${i}" value="${esc(x)}" maxlength="10" aria-label="결과 ${i+1}">`).join('')}
+  function go(s){if(anim)return;if(shown.has(s)){return}const t0=performance.now(),D=1400;
+    const step=now=>{const t=Math.min(1,(now-t0)/D);draw({s,t});if(t<1)anim=requestAnimationFrame(step);else{anim=null;shown.add(s);ui();draw();const v=$('rV');v.textContent=`${st.names[s]||s+1}: ${st.prizes[paths[s].end]||'-'}`;S.bump(v)}};anim=requestAnimationFrame(step)}
+  $('names').onclick=e=>{const b=e.target.closest('[data-s]');if(b)go(+b.dataset.s)};
+  $('all').onclick=()=>{if(anim)return;for(let s=0;s<st.n;s++)shown.add(s);ui();draw();$('rV').textContent='모두 공개했어요'};
+  $('again').onclick=()=>{if(anim)return;build()};
+  const setN=n=>{st.n=Math.max(2,Math.min(10,n));save();inputs();build()};
+  $('minus').onclick=()=>setN(st.n-1);$('plus').onclick=()=>setN(st.n+1);
+  $('edit').addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)return;st[t.dataset.k][+t.dataset.i]=t.value.trim();save();build()});
+  $('copy').onclick=()=>{const txt=[...shown].sort((a,b)=>a-b).map(s=>`${st.names[s]||s+1}: ${st.prizes[paths[s].end]||'-'}`).join('\n');S.copy(txt)};
+  addEventListener('resize',()=>draw());
+  inputs();build();
+});
+</script>
