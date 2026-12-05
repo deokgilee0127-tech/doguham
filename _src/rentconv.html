@@ -1,0 +1,95 @@
+<!--META{
+"title":"전월세 전환 계산기 | 전세를 월세로, 월세를 전세로 (2026 법정 전환율 5.25%)",
+"desc":"전세금을 월세로 바꾸면 한 달에 얼마인지, 월세를 전세로 환산하면 얼마인지 바로 계산해요. 기준금리 3.25%에 2%를 더한 법정 전환율 상한 5.25%와 집주인이 제시한 조건이 상한을 넘는지까지 확인해요.",
+"css":".band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.ok{color:#2e8b57;font-weight:700}.over{color:#c0392b;font-weight:700}.rtbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.rtbl th,.rtbl td{padding:9px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.rtbl th:first-child,.rtbl td:first-child{text-align:left}.rtbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.rtbl td{font-family:'IBM Plex Mono',monospace}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}",
+"faq":[
+["전월세 전환율이 뭔가요?","전세 보증금 일부를 월세로 바꿀 때 쓰는 연 이자율이에요. 보증금 차액에 전환율을 곱하고 12로 나누면 한 달 월세가 나와요. 예를 들어 1억 원을 전환율 5.25%로 바꾸면 1억 × 5.25% ÷ 12 = 월 43만 7,500원이에요."],
+["법정 전환율 상한은 얼마인가요?","주택임대차보호법 시행령에 따라 연 10%와 한국은행 기준금리에 2%를 더한 비율 중 낮은 쪽이 상한이에요. 기준금리가 2026년 11월 26일 3.25%로 올라서 지금 상한은 5.25%예요."],
+["상한은 언제 적용되나요?","계약 기간 중이거나 계약을 갱신하면서 보증금 전부나 일부를 월세로 바꿀 때 적용돼요. 새 세입자와 처음 맺는 계약은 당사자끼리 정할 수 있어서 상한이 적용되지 않아요."],
+["집주인이 상한보다 높게 받으면 어떻게 하나요?","갱신이나 계약 중 전환인데 상한을 넘었다면 넘는 부분은 효력이 없어요. 이미 낸 돈은 돌려 달라고 할 수 있어요. 대화로 안 되면 주택임대차분쟁조정위원회(대한법률구조공단 등)에 무료로 조정을 신청할 수 있어요."],
+["시중 전환율은 왜 법정 상한과 다른가요?","실제 계약은 지역, 집 종류, 보증금 크기에 따라 전환율이 달라요. 한국부동산원이 매달 지역별 전월세 전환율을 발표하니 내 지역 평균과 비교해 보세요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>전월세 전환 계산기</h1>
+    <p class="lead">전세를 월세로 바꾸면 한 달에 얼마인지, 월세를 전세로 치면 얼마인지 바로 계산해요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field">
+      <label>무엇을 계산할까요</label>
+      <div class="seg" id="mSeg"><button type="button" data-m="j2w" aria-pressed="true">전세를 월세로</button><button type="button" data-m="w2j" aria-pressed="false">월세를 전세로</button></div>
+    </div>
+    <div class="field" id="fJ"><label for="j">지금 전세금</label><div class="inp"><input id="j" inputmode="numeric" value="300000000" style="font-size:22px;min-height:58px"><span class="u">원</span></div></div>
+    <div class="field"><label for="d" id="dL">바꾼 뒤 보증금</label><div class="inp"><input id="d" inputmode="numeric" value="100000000"><span class="u">원</span></div></div>
+    <div class="field" id="fW"><label for="w">월세</label><div class="inp"><input id="w" inputmode="numeric" value="800000"><span class="u">원</span></div></div>
+    <div class="field">
+      <label for="r">전환율 (연)</label><div class="inp"><input id="r" inputmode="decimal" value="5.25"><span class="u">%</span></div>
+      <div class="chips" id="rq"><button type="button" data-r="5.25">법정 상한 5.25%</button><button type="button" data-r="4.5">4.5%</button><button type="button" data-r="6">6%</button></div>
+    </div>
+    <div class="field" id="fO"><label for="o">집주인이 제시한 월세 (있으면)</label><div class="inp"><input id="o" inputmode="numeric" placeholder="비워 두면 건너뛰어요"><span class="u">원</span></div></div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">한 달 월세</span><span class="v" id="rV">0<small>원</small></span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint" id="rNote">참고용 계산이에요. 실제 계약 조건은 당사자 합의와 계약서를 따라요.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>전월세 전환 공식</h2>
+    <div class="formula">월세 = (전세금 - 바꾼 뒤 보증금) × 전환율 ÷ 12
+전세 환산액 = 보증금 + 월세 × 12 ÷ 전환율</div>
+    <p>전세 3억 원 집을 보증금 1억 원으로 낮추면 2억 원이 월세로 바뀌어요. 전환율 5.25%면 2억 × 5.25% ÷ 12 = 월 87만 5,000원이에요.</p>
+
+    <h2>2026년 법정 전환율 상한 5.25%</h2>
+    <p>주택임대차보호법 시행령 제9조는 보증금을 월세로 바꿀 때 <b>연 10%</b>와 <b>기준금리 + 2%</b> 중 낮은 비율을 넘지 못하게 정해 두었어요. 한국은행이 2026년 11월 26일 기준금리를 3.25%로 올려서 지금 상한은 5.25%예요. 기준금리가 바뀌면 상한도 같이 바뀌어요.</p>
+    <p>이 상한은 계약 기간 중이거나 갱신할 때 적용돼요. 새로 맺는 계약은 시장 가격대로 정해지니, 그때는 한국부동산원이 발표하는 지역 평균 전환율과 비교해 보세요.</p>
+
+    <h2>보증금 1억 원을 월세로 바꾸면</h2>
+    <div class="tblwrap"><table class="rtbl" id="tbl"><thead><tr><th>전환율</th><th>1억 원당 월세</th><th>5천만 원당 월세</th></tr></thead><tbody></tbody></table></div>
+
+    <h2>전세와 월세, 무엇이 나을까요</h2>
+    <p>보증금을 은행에 넣었을 때 받는 이자율이나, 전세대출 금리와 전환율을 비교해 보세요. 전세대출 금리가 전환율보다 낮으면 대출을 받아 전세로 사는 쪽이, 높으면 월세가 유리할 수 있어요. 대출 이자는 <a href="{L:loan}">대출 이자 계산기</a>로, 중개수수료는 <a href="{L:brokerage}">부동산 중개수수료 계산기</a>로 확인할 수 있어요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const CAP=5.25;let M=S.store.get('rc_m','j2w');
+  ['j','d','w','o'].forEach(k=>S.money($(k),calc));
+  const tb=$('tbl').querySelector('tbody');
+  tb.innerHTML=[3,3.5,4,4.5,5,5.25,5.5,6,7].map(r=>`<tr><td>${r}%${r===CAP?' (상한)':''}</td><td>${S.won(1e8*r/100/12)}원</td><td>${S.won(5e7*r/100/12)}원</td></tr>`).join('');
+  function li(a,b){return `<li><span>${a}</span><span>${b}</span></li>`}
+  function calc(){
+    S.seg('mSeg','m',M);S.store.set('rc_m',M);
+    const j2w=M==='j2w';
+    $('fJ').style.display=j2w?'':'none';$('fW').style.display=j2w?'none':'';$('fO').style.display=j2w?'':'none';
+    $('dL').textContent=j2w?'바꾼 뒤 보증금':'월세 보증금';
+    const J=S.num($('j')),D=S.num($('d')),W=S.num($('w')),O=S.num($('o'));
+    let r=parseFloat($('r').value);if(!isFinite(r)||r<=0)r=CAP;
+    const L=[];
+    if(j2w){
+      const diff=Math.max(0,J-D),m=diff*r/100/12;
+      $('rK').textContent='한 달 월세';$('rV').innerHTML=S.won(m)+'<small>원</small>';
+      L.push(li('월세로 바뀌는 금액',S.won(diff)+'원'),li('1년 월세 합계',S.won(m*12)+'원'),li('법정 상한 5.25%로 하면',S.won(diff*CAP/100/12)+'원'));
+      if(D>J)L.push(li('확인','보증금이 전세금보다 커요'));
+      if(O>0&&diff>0){const ir=O*12/diff*100;L.push(li('제시 월세의 전환율',ir.toFixed(2)+'%'));L.push(li('상한 비교',ir>CAP+1e-9?`<span class="over">상한보다 월 ${S.won(O-diff*CAP/100/12)}원 많아요</span>`:'<span class="ok">상한 안이에요</span>'))}
+    }else{
+      const e=D+W*12/(r/100);
+      $('rK').textContent='전세로 치면';$('rV').innerHTML=S.won(e)+'<small>원</small>';
+      L.push(li('월세를 보증금으로 바꾼 금액',S.won(W*12/(r/100))+'원'),li('1년 월세 합계',S.won(W*12)+'원'),li('법정 상한 5.25%로 하면',S.won(D+W*12/(CAP/100))+'원'));
+    }
+    $('rLines').innerHTML=L.join('');
+    S.store.set('rc_v',{j:$('j').value,d:$('d').value,w:$('w').value,r:$('r').value});
+  }
+  const sv=S.store.get('rc_v',null);if(sv){for(const k in sv)if(sv[k]!==undefined&&$(k))$(k).value=sv[k];['j','d','w'].forEach(k=>$(k).dispatchEvent(new Event('input')))}
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.m;calc()}};
+  $('r').addEventListener('input',calc);
+  $('rq').onclick=e=>{const b=e.target.closest('button');if(b){$('r').value=b.dataset.r;calc()}};
+  calc();
+});
+</script>
