@@ -1,0 +1,31 @@
+Blox Fruits Preisliste: alle 42 Früchte mit Seltenheit, Beli- und Robux-Preis
+Alle Früchte aus Blox Fruits in einer Tabelle: Typ, Seltenheit, Beli- und Robux-Preis aller 42 Früchte, dazu wie man Früchte bekommt und welche man zuerst nimmt.
+
+In Blox Fruits bestimmen Früchte deine Kräfte, sie sind also das wichtigste Item im Spiel. Die Tabelle zeigt die Preise beim Fruchthändler (Blox Fruit Dealer), von teuer nach billig sortiert.
+
+## Komplette Preisliste
+%% fruits
+
+## Die drei Fruchttypen
+- **Natürlich (Natural)**: Früchte mit besonderen Fähigkeiten, etwa Control, Gravity, Venom und Quake.
+- **Elementar (Elemental)**: Dein Körper wird zu einem Element wie Feuer, Eis oder Blitz. Viele normale Angriffe gehen durch dich hindurch.
+- **Bestie (Beast)**: Du verwandelst dich in ein Tier oder Monster. Dragon, Kitsune, Yeti und Tiger gehören dazu.
+
+## Seltenheit und Preis
+- Es gibt fünf Seltenheiten: Gewöhnlich, Ungewöhnlich, Selten, Legendär und Mythisch. Je seltener, desto teurer und desto seltener im Händlerbestand.
+- Die teuerste Frucht ist Dragon mit 15.000.000 Beli oder 5.000 Robux.
+- Die billigste ist Rocket für 5.000 Beli, gut zum Üben am Anfang.
+
+## So bekommst du Früchte
+1. **Beim Händler kaufen**: Der Bestand wechselt mit der Zeit. Ist deine Wunschfrucht nicht da, warte auf den nächsten Bestand.
+2. **Auf der Karte finden**: Früchte erscheinen zufällig, zum Beispiel unter Bäumen. Du kannst sie essen oder lagern.
+3. **Tauschen**: Mit anderen Spielern kannst du Früchte tauschen. Handel ist ab dem Zweiten Meer möglich.
+
+## Welche Frucht zuerst
+- Zum Leveln sind elementare Früchte mit großer Reichweite bequem. Light, Magma und Ice sind für ihren Preis beliebt.
+- Mit wenig Beli zuerst eine seltene oder billigere Frucht nutzen und beim Leveln zu einer legendären oder mythischen wechseln.
+- Isst du eine neue Frucht, ist die alte weg. Lagere Früchte, die du behalten willst, vorher ein.
+
+> Preise können sich mit Updates ändern. Prüfe nach einem großen Update die Preise beim Händler im Spiel.
+
+Wo du am besten levelst, steht in {{blox-fruits-levels}}.

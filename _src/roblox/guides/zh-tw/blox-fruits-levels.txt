@@ -1,0 +1,38 @@
+Blox Fruits 練等順序：各島等級表與前往第二、第三片海的方法
+依等級順序整理 Blox Fruits 第一到第三片海的所有島嶼，並一步步說明解鎖第二片海（700 等）和第三片海（1500 等）的任務。
+
+在 Blox Fruits 中，要到符合自己等級的島接任務、打怪升級。最高等級是 2800。只要等級在島嶼範圍內，就能接那座島的任務。
+
+## 各島等級表
+%% islands 1
+%% islands 2
+%% islands 3
+%% checked 2026-12-05
+
+- 第一片海的 Middle Town 是有商店和船的據點，不是任務島。
+- 第三片海的 Castle on the Sea 也是據點，不算練等島。
+
+## 練等技巧
+- 永遠接自己等級能接的最高任務，經驗值差很多。
+- 向島上的任務 NPC 接任務，打完指定的怪後再跟他說話領獎勵。
+- 有雙倍經驗代碼時升級快很多，代碼請看遊戲官方頻道。
+
+## 前往第二片海（700 等）
+1. 在第一片海升到 700 等。
+2. 和 Prison（監獄）主建築外的 Military Detective 對話，拿到鑰匙。
+3. 用鑰匙打開 Frozen Village 洞穴裡上鎖的門，打倒裡面的 Ice Admiral（700 等）。
+4. 和 Middle Town 碼頭的 Experienced Captain 對話，就會前往第二片海。
+
+## 前往第三片海（1500 等）
+1. 在第二片海完成 850 等開始可接的 Bartilo 任務，從咖啡廳開始。
+2. 到 1500 等後，在 Don Swan 的豪宅把價值 100 萬 Beli 以上的果實交給 Trevor，就能進去。
+3. 打倒頭目 Don Swan。
+4. 和 Kingdom of Rose 競技場的 King Red Head 對話，完成接下來和 rip_indra 的戰鬥。
+5. 和 Green Zone 碼頭的 Mr. Captain 對話，就能航向第三片海。
+
+> 價值 100 萬 Beli 以上的果實，就是價格表中 Quake 以上的果實。先留一顆不心疼的會比較方便。
+
+## 第三片海之後
+Tiki Outpost 後方的海分成危險等級 1 到 6，會隨機出現 Mirage Island、Kitsune Island 等特殊島嶼。Mirage Island 是種族 V4 必需的。
+
+要比較練等用的果實，請看{{blox-fruits-fruits}}。

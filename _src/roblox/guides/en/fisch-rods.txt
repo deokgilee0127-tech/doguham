@@ -1,0 +1,25 @@
+Fisch rod order: prices, where to buy and which rod to get first
+Roblox Fisch fishing rods sorted by price, with where to buy each one, such as Moosewood and Roslit Bay, and which rods to buy first while you save money.
+
+In Fisch you catch fish, sell them, and spend the money (C$) on better rods to catch rarer fish. Better rods raise luck, lure speed and control.
+
+## Rod price list
+%% rods
+
+- Moosewood is the starting island. Early rods are sold by the Merchant there.
+- Each island sells different rods, like the blacksmith in Roslit Bay and the shipwright on Terrapin Island.
+- The Midas Rod is only sold when the Travelling Merchant shows up.
+
+## Which rod to buy first
+1. **Start**: catch and sell fish with your Flimsy Rod to build up money.
+2. **2,000 C$**: the Carbon Rod lasts you a long time in the early game.
+3. **Around 5,000 C$**: pick the Lucky Rod for luck or the Fast Rod for faster catches.
+4. **10,000 C$ and up**: go to Roslit Bay and buy the Steady, Fortune or Rapid Rod.
+5. **Over 100,000 C$**: aim for late rods like the King's Rod and the Destiny Rod.
+
+## Tips to earn money
+- Sell fish to the Merchant. Heavier and rarer fish sell for more.
+- Changing your bait helps you catch rarer fish with the same rod.
+- Before buying an expensive rod, fish every spot your current rod can reach. Money comes in faster.
+
+> Fisch adds new rods and islands often. The table only lists the long-standing basic rods.

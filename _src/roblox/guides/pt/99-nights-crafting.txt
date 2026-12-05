@@ -1,0 +1,33 @@
+Receitas de crafting do 99 Nights in the Forest: todas as receitas da bancada 1 a 5
+Todas as receitas do Roblox 99 Nights in the Forest por nível da bancada, com materiais, além das receitas da oficina de ferramentas e a melhor ordem para melhorar a bancada.
+
+No 99 Nights in the Forest você cria itens na bancada (Crafting Bench) do acampamento usando Madeira e Sucata. Cada melhoria da bancada libera mais receitas. A madeira vem de cortar árvores com o machado, e a sucata de colocar no Scrapper o lixo que você acha na floresta.
+
+## Receitas por nível da bancada
+%% bench 1
+%% bench 2
+%% bench 3
+%% bench 4
+%% bench 5
+%% checked 2026-12-05
+
+- Farm Plot e Log Wall custavam 10 e 12 de madeira e agora aparecem com 20. Já mudaram entre atualizações, então confira o número no jogo.
+- Todas as camas (Old, Regular, Good, Giant) somam 1 ao contador de dias.
+
+## Ordem para melhorar a bancada
+1. **Nível 1**: faça primeiro o Map e junte comida com a Bunny Trap. Melhore logo com 5 de madeira e 1 de sucata.
+2. **Nível 2**: o Compass e o Sun Dial são úteis. A Bear Trap prende inimigos, mas também pega jogadores.
+3. **Nível 3**: as Torch aumentam a zona segura e a Crock Pot transforma comida em ensopado. O Radar usa sucata para achar lugares importantes.
+4. **Nível 4**: precisa de 2 gemas de cultista. Os Teleporter só funcionam com dois ou mais colocados. A Ammo Crate vende munição por sucata.
+5. **Nível 5**: precisa de uma gema da floresta. A Respawn Capsule revive o último jogador que morreu e a Weather Machine impede chuva e tempestades por três dias.
+
+## Receitas da oficina de ferramentas (bigorna)
+A oficina de ferramentas é uma estação separada para armas e armaduras.
+
+%% anvil
+
+- O Bandage cura e pode reviver colegas caídos. Cace coelhos e lobos para os materiais.
+- O Mammoth Helmet aquece no frio e o Infernal Helmet protege contra fogo e lava.
+- A Chainsaw e o Riot Shield também são feitos aqui. Os custos são altos e mudam com frequência, por isso não estão na tabela.
+
+> As gemas de cultista caem dos cultistas que atacam à noite. A partir do nível 4 você sempre vai precisar delas, então vá juntando.

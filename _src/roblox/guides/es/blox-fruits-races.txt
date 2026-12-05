@@ -1,0 +1,47 @@
+Guía de razas de Blox Fruits: cómo conseguir las 7 razas y despertar V2, V3 y V4
+Las 7 razas de Blox Fruits (Humano, Tiburón, Conejo, Ángel, Ghoul, Cyborg, Draco): qué hace cada una, cómo conseguirla, cuánto cuesta cambiarla y qué necesitas para V2, V3 y V4.
+
+Al empezar Blox Fruits, tu raza se elige al azar. Cada raza tiene habilidades base distintas, así que cambia un poco tu forma de pelear. Algunas razas se renombraron en una actualización, por eso muchos jugadores siguen usando los nombres antiguos Mink (Conejo), Fishman (Tiburón) y Skypiea (Ángel).
+
+## Las 7 razas de un vistazo
+| Raza | Puntos fuertes | Cómo conseguirla |
+|---|---|---|
+| Humano (Human) | Mucho daño y movilidad, poca defensa | Al azar |
+| Conejo (Rabbit) | Velocidad y movilidad muy altas | Al azar |
+| Tiburón (Shark) | Recibe menos daño y el agua no le hace daño | Al azar |
+| Ángel (Angel) | Saltos en el aire y curación | Al azar |
+| Ghoul | Más rápido de noche, se cura al atacar | Misión (Segundo Mar) |
+| Cyborg | Daño y defensa extra | Misión de puzle (Segundo Mar) |
+| Draco | Ataques de área, fuerte al final | Misión (Tercer Mar) |
+
+## Cómo cambiar de raza
+- Desde el Segundo Mar, paga al NPC Tort **3.000 Fragmentos** para obtener al azar una raza distinta de la actual.
+- También puedes comprar un cambio de raza con Robux en la tienda del juego.
+- Al azar solo salen Humano, Conejo, Tiburón o Ángel. Ghoul, Cyborg y Draco se consiguen aparte.
+- Los códigos de cambio de raza permiten cambiar gratis cuando salen.
+
+## Cómo conseguir Ghoul
+1. Llega al nivel 1000.
+2. Junta 100 Ectoplasmas de los enemigos del Cursed Ship en el Segundo Mar.
+3. Consigue una Hellfire Torch, un drop muy raro del Cursed Captain.
+4. Habla con Experimic en el Cursed Ship para volverte Ghoul.
+
+## Cómo conseguir Cyborg
+1. En el Segundo Mar, consigue un Fist of Darkness y un Microchip y haz una raid de Order.
+2. Al superar raids puede caer un Core Brain, que es raro.
+3. Empieza otra raid con el Core Brain para abrir una escalera oculta al laboratorio.
+4. Paga 2.500 Fragmentos en el laboratorio para ser Cyborg. Volver desde otra raza también cuesta 2.500.
+
+## Cómo conseguir Draco
+Solo en el Tercer Mar. Lleva un Volcanic Orb del evento de la isla volcánica al NPC del Dragon Dojo para volverte Draco.
+
+## Cómo conseguir V2 y V3
+1. **V2**: con nivel 850 o más, tras la misión de Bartilo, el Alquimista (Alchemist) de Green Zone te da la misión de las flores. Junta una flor azul (de noche), una roja (de día) y una amarilla (drop de enemigos) y paga 500.000 Beli por la V2.
+2. **V3**: siendo V2, con nivel 1000 y tras derrotar a Don Swan, pide una misión a Arowe en una sala oculta de Kingdom of Rose. La tarea depende de tu raza. Termínala y paga 2.000.000 de Beli por la V3.
+
+> Si sales del juego o mueres durante la misión de V2 o V3, a menudo hay que empezar de nuevo. Hazlas cuando tengas tiempo para terminarlas de una vez.
+
+## Despertar V4
+La V4 es contenido final del Tercer Mar. Necesitas una raza V3, vencer a la True Form de rip_indra, un Mirror Fractal del Dough King y el Blue Gear de Mirage Island, y luego una prueba de raza con luna llena. Es más fácil con amigos de razas distintas.
+
+Para saber dónde subir de nivel, mira {{blox-fruits-levels}}.

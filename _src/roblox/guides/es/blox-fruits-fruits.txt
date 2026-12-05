@@ -1,0 +1,31 @@
+Precios de frutas de Blox Fruits: las 42 frutas con rareza, precio en Beli y Robux
+Todas las frutas de Blox Fruits en una tabla: tipo, rareza, precio en Beli y en Robux de las 42 frutas, cómo conseguirlas y cuál elegir primero.
+
+En Blox Fruits las frutas deciden tus poderes, así que son el objeto más importante del juego. La tabla usa los precios del vendedor de frutas (Blox Fruit Dealer), de la más cara a la más barata.
+
+## Lista completa de precios
+%% fruits
+
+## Los tres tipos de fruta
+- **Natural**: frutas con habilidades especiales, como Control, Gravity, Venom y Quake.
+- **Elemental**: tu cuerpo se convierte en un elemento como fuego, hielo o rayo. Muchos ataques normales te atraviesan.
+- **Bestia (Beast)**: te transformas en un animal o monstruo. Dragon, Kitsune, Yeti y Tiger son de este tipo.
+
+## Rareza y precio
+- Hay cinco rarezas: Común, Poco común, Rara, Legendaria y Mítica. A mayor rareza, mayor precio y menos apariciones en el stock del vendedor.
+- La fruta más cara es Dragon: 15.000.000 de Beli o 5.000 Robux.
+- La más barata es Rocket, por 5.000 Beli. Sirve para practicar al empezar.
+
+## Cómo conseguir frutas
+1. **Comprarlas al vendedor**: el stock cambia con el tiempo. Si no está la que quieres, espera al siguiente stock.
+2. **Encontrarlas en el mapa**: aparecen al azar, por ejemplo bajo los árboles. Puedes comerlas o guardarlas.
+3. **Intercambiar**: puedes cambiar frutas con otros jugadores. El intercambio se abre desde el Segundo Mar.
+
+## Qué fruta elegir primero
+- Para subir de nivel, las frutas elementales con ataques amplios son cómodas. Light, Magma e Ice son populares por su precio.
+- Con poco Beli, usa primero una fruta Rara o más barata y cámbiala por una Legendaria o Mítica al subir de nivel.
+- Comer una fruta nueva elimina la que tenías. Guarda antes las que quieras conservar.
+
+> Los precios pueden cambiar con las actualizaciones. Tras una actualización grande, revisa los precios del vendedor en el juego.
+
+Para saber dónde subir de nivel, mira {{blox-fruits-levels}}.

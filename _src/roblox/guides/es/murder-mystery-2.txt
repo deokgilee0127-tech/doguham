@@ -1,0 +1,34 @@
+Cómo jugar a Murder Mystery 2: reglas de cada rol y trucos para ganar
+Guía para principiantes de Roblox Murder Mystery 2 (MM2): los tres roles (Inocente, Sheriff, Asesino), cómo gana cada bando, para qué sirven las monedas y trucos para cada rol.
+
+En Murder Mystery 2, cada ronda consiste en descubrir al único Asesino oculto. Los roles se reparten al azar al empezar la ronda y no se pueden elegir.
+
+## Los tres roles
+| Rol | Jugadores | Qué haces | Cómo ganas |
+|---|---|---|---|
+| Inocente (Innocent) | Todos los demás | Esconderte, sobrevivir, encontrar al Asesino | Al menos un Inocente sobrevive hasta el final del tiempo, o el Asesino cae |
+| Sheriff | 1 | Disparar al Asesino con tu pistola | Igual que los Inocentes |
+| Asesino (Murderer) | 1 | Eliminar a todos con el cuchillo | Todos eliminados antes de que acabe el tiempo |
+
+## Reglas que debes saber
+- Si el Sheriff dispara a un Inocente, el Sheriff también queda fuera. Dispara solo cuando estés seguro.
+- Cuando el Sheriff cae, la pistola queda en el suelo. Cualquier Inocente puede recogerla, y a ese jugador se le llama Héroe (Hero).
+- El cuchillo del Asesino sirve de cerca y también se puede lanzar.
+- Durante la ronda puedes recoger monedas. Entre rondas se gastan en la tienda en skins de cuchillo y pistola, entre otras cosas.
+
+## Trucos para Inocentes
+- Esconderte solo en una esquina te convierte en un blanco fácil. Quédate cerca de otros o en lugares con dos salidas.
+- Mira a tu alrededor mientras recoges monedas. Aléjate de quien se te acerque de golpe.
+- Si ves la pistola en el suelo, mira quién hay cerca antes de correr hacia ella. El Asesino suele esperar al lado.
+
+## Trucos para el Sheriff
+- No dispares enseguida. Espera a ver a alguien sacar el cuchillo o eliminar a un jugador.
+- El Asesino va primero a por el Sheriff. Mantén la espalda contra una pared y una vista amplia.
+- Conocer el mapa te permite cubrir los escondites y rutas del Asesino.
+
+## Trucos para el Asesino
+- Al principio actúa como un Inocente y averigua quién es el Sheriff.
+- Elimina primero a quien esté solo y no saques el cuchillo delante de un grupo.
+- Un cuchillo lanzado acierta a distancia, ideal para atrapar a un Sheriff que huye.
+
+> Cada mapa tiene escondites y atajos distintos. Toma tus primeras rondas como práctica del mapa y mejorarás rápido.

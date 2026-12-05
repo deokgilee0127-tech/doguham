@@ -1,0 +1,29 @@
+Guía para principiantes de 99 Nights in the Forest: qué hacer el primer día y cómo sobrevivir a la noche
+Guía de supervivencia para nuevos jugadores de Roblox 99 Nights in the Forest: qué hacer el primer día, combustible para la fogata y cómo lidiar con el Ciervo, el Búho y los cultistas.
+
+En 99 Nights in the Forest sobrevives 99 días en el bosque mientras buscas a cuatro niños desaparecidos. De día es bastante seguro talar y recolectar, pero de noche salen los monstruos y tienes que quedarte cerca de la luz del campamento.
+
+## Qué hacer el primer día
+1. Nada más aparecer, **alimenta la fogata**. La noche llega rápido.
+2. Tala uno o dos árboles y registra los edificios cercanos en busca de combustible y cofres.
+3. Haz el **Map** con 3 de madera. También ayuda a encontrar a los niños.
+4. Mejora la mesa a nivel 2 y fabrica un Compass y un Sun Dial.
+5. Caza conejos para conseguir patas. El Pelt Trader llega por primera vez el segundo día.
+
+## Mantener la fogata
+- Las sillas de madera, el carbón y la gasolina son buen combustible.
+- No quemes toda la madera. La mesa y las construcciones necesitan mucha.
+- Replanta árboles donde tales para que la zona del campamento no quede pelada.
+
+## Enemigos nocturnos
+- **El Ciervo (The Deer)**: el monstruo nocturno más temible. Hace ruidos fuertes al acercarse, así que vuelve a la luz cuando lo oigas. Morir unas cuantas veces al principio es normal.
+- **El Búho (The Owl)**: aparece después de la quinta noche y se lanza sobre ti mientras talas. No se puede matar, así que no gastes munición. Una linterna lo aturde. Sin linterna, quédate en el campamento de noche.
+- **Cultistas**: asaltan el campamento cada noche y se vuelven más fuertes. Un anillo apretado de árboles replantados alrededor de la fogata ayuda a frenarlos.
+
+## Trucos para durar más
+- Usa las vendas para revivir compañeros y guarda los botiquines para curas grandes.
+- Doma algunos lobos con la Taming Flute para que te ayuden en los asaltos.
+- Al principio no gastes diamantes en clases caras. Aprende lo básico con una barata como Scavenger. Mira {{99-nights-classes}}.
+- El nivel 3 de la mesa desbloquea la Crock Pot y el Lightning Rod. Las recetas están en {{99-nights-crafting}}.
+
+> El mapa cambia un poco cada día. El tablón del inicio muestra la dirección aproximada de los niños, así que míralo junto con tu Map.

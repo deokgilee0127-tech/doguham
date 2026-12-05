@@ -1,0 +1,26 @@
+Todas as classes do 99 Nights in the Forest: preços, itens iniciais e qual escolher primeiro
+Preço em diamantes e itens iniciais de 35 classes do Roblox 99 Nights in the Forest, e quais classes vale comprar primeiro com seus diamantes.
+
+No 99 Nights in the Forest você escolhe uma classe antes de cada partida. Cada classe tem itens iniciais e vantagens próprias. As classes são compradas com diamantes, que você ganha com insígnias ou compra com Robux.
+
+## Preços das classes
+%% classes
+%% checked 2026-12-05
+
+- Esta lista foi montada em fevereiro de 2026. Atualizações depois disso podem ter adicionado mais classes.
+- Classes só de eventos, como as de Halloween e Natal, ficaram de fora.
+- Algumas classes também aparecem no rodízio da General Store.
+
+## Qual classe escolher primeiro
+- **Camper (10)**: a mais barata. Começa com lanterna e a fome cai 10% mais devagar.
+- **Scavenger (25)**: 2 espaços a mais no saco para carregar mais coisas.
+- **Medic (40)**: começa com 2 bandagens e revive colegas muito mais rápido. Ótima com amigos.
+- **Cook (40)**: comida temperada recupera mais fome.
+- **Ranger (70)**: começa com revólver, 18 balas e lanterna, então caçar no começo é fácil.
+- **Lumberjack (70)**: começa com um Good Axe e tem 20% de chance de uma tora extra por árvore. Combina com {{99-nights-crafting}}, que gasta muita madeira.
+
+## Classes de fim de jogo
+- O Assassin (500) começa com katana e 120 facas de arremesso. Corre 10% mais rápido, mas tem 15% menos vida.
+- As classes de 600 diamantes (Cyborg, Pyromaniac, Vampire, Gunslinger e outras) são fortes, mas caras. Junte diamantes com insígnias e vá atrás de uma por vez.
+
+> As vantagens da classe ficam mais fortes conforme ela sobe de nível. Ficar com uma classe rende mais do que usar várias um pouco.

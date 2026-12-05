@@ -1,0 +1,31 @@
+Tous les styles de combat Blox Fruits : où les apprendre, prix et conditions de Godhuman
+Les 12 styles de combat de Blox Fruits avec le PNJ qui enseigne chacun, leurs prix en Beli et en Fragments, et les conditions de Superhuman, Death Step, Godhuman, Sanguine Art et des autres styles avancés.
+
+Les styles de combat sont vos techniques à mains nues. Ils fonctionnent indépendamment de votre fruit, donc ils valent la peine d'être entraînés quel que soit votre fruit. Tout le monde commence avec le style de base, Combat.
+
+## Prix des styles de combat
+%% styles
+%% checked 2026-12-05
+
+- Apprendre tous les styles coûte au total 25 400 000 Beli et 31 500 Fragments.
+- Réapprendre un style déjà possédé est gratuit, et la maîtrise est conservée quand vous changez.
+- Le style de base Combat disparaît dès que vous en apprenez un autre et ne peut pas être réappris.
+
+## Conditions des styles avancés
+- **Superhuman** : maîtrise 300+ dans les quatre : Dark Step, Electric, Water Kung Fu et Dragon Breath.
+- **Death Step** : maîtrise 400+ en Dark Step et la Library Key lâchée par l'Awakened Ice Admiral.
+- **Sharkman Karate** : maîtrise 400+ en Water Kung Fu et une Water Key donnée à Daigrock.
+- **Electric Claw** : maîtrise 400+ en Electric et la quête du Previous Hero (atteindre le manoir en moins de 30 secondes).
+- **Dragon Talon** : maîtrise 400+ en Dragon Breath et une Fire Essence donnée à Uzoth.
+- **Godhuman** : dans la Troisième Mer, maîtrise 400+ dans tous les styles sauf Sanguine Art et Combat, plus 10 Dragon Scales, 20 Fish Tails, 10 Mystic Droplets et 20 Magma Ore.
+- **Sanguine Art** : donner à Shafi un Leviathan Heart, plus 20 Demonic Wisps, 20 Vampire Fangs et 2 Dark Fragments.
+
+## Ordre d'entraînement
+1. Dans la Première Mer, apprenez Dark Step, Electric et Water Kung Fu et montez la maîtrise de chacun.
+2. Dans la Deuxième Mer, apprenez Dragon Breath, montez les quatre à 300 et apprenez Superhuman.
+3. Avec une maîtrise de 400, passez à Death Step, Sharkman Karate, Electric Claw et Dragon Talon.
+4. Dans la Troisième Mer, montez tout à 400, réunissez les matériaux et apprenez Godhuman.
+
+> La maîtrise augmente quand vous battez des ennemis avec ce style. Équipez le style à entraîner pendant les quêtes de niveau pour progresser sur les deux à la fois.
+
+Pour les races voyez {{blox-fruits-races}}, et pour les îles de niveau {{blox-fruits-levels}}.

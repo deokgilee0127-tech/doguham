@@ -1,0 +1,31 @@
+Blox Fruits fruit price list: all 42 fruits with rarity, Beli and Robux prices
+Every Blox Fruits fruit in one table: type, rarity, Beli price and Robux price for all 42 fruits, plus how to get fruits and which one to pick first.
+
+Fruits decide your powers in Blox Fruits, so they are the most important item in the game. The table below uses the prices at the Blox Fruit Dealer, sorted from most to least expensive.
+
+## Full fruit price list
+%% fruits
+
+## The three fruit types
+- **Natural**: fruits with special abilities, such as Control, Gravity, Venom and Quake.
+- **Elemental**: your body turns into an element like fire, ice or lightning. Many normal attacks pass straight through you.
+- **Beast**: you transform into an animal or monster. Dragon, Kitsune, Yeti and Tiger are Beast fruits.
+
+## Rarity and price
+- There are five rarities: Common, Uncommon, Rare, Legendary and Mythical. Higher rarity means a higher price and fewer appearances in the dealer's stock.
+- The most expensive fruit is Dragon at 15,000,000 Beli or 5,000 Robux.
+- The cheapest is Rocket at 5,000 Beli, a fine fruit to practice with when you start.
+
+## How to get fruits
+1. **Buy from the Blox Fruit Dealer**: the stock changes over time. If the fruit you want is not there, wait for the next stock.
+2. **Find them on the map**: fruits spawn at random spots, such as under trees. You can eat them or store them.
+3. **Trade**: you can swap fruits with other players. Trading opens from the Second Sea.
+
+## Which fruit to pick first
+- For leveling, Elemental fruits with wide attacks are comfortable. Light, Magma and Ice are popular for their price.
+- When Beli is tight, use a Rare or cheaper fruit first and switch to a Legendary or Mythical one as you level up.
+- Eating a new fruit removes the one you had. Put fruits you want to keep into storage before eating another.
+
+> Prices can change with game updates. After a big update, check the prices at the in-game dealer once.
+
+For where to level up, see {{blox-fruits-levels}}.

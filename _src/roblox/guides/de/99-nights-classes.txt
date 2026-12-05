@@ -1,0 +1,26 @@
+Alle Klassen in 99 Nights in the Forest: Preise, Startgegenstände und welche zuerst
+Diamantpreise und Startgegenstände von 35 Klassen in Roblox 99 Nights in the Forest, dazu welche Klassen du mit deinen Diamanten zuerst kaufen solltest.
+
+In 99 Nights in the Forest wählst du vor jeder Runde eine Klasse. Jede Klasse hat eigene Startgegenstände und besondere Vorteile. Klassen kaufst du mit Diamanten, die du über Abzeichen bekommst oder mit Robux kaufst.
+
+## Preisliste der Klassen
+%% classes
+%% checked 2026-12-05
+
+- Diese Liste wurde im Februar 2026 erstellt. Spätere Updates können weitere Klassen hinzugefügt haben.
+- Event-Klassen, etwa zu Halloween und Weihnachten, sind nicht enthalten.
+- Manche Klassen erscheinen auch im wechselnden Angebot des General Store.
+
+## Welche Klasse zuerst
+- **Camper (10)**: die billigste. Startet mit Taschenlampe, Hunger sinkt 10% langsamer.
+- **Scavenger (25)**: 2 zusätzliche Sackplätze, du kannst mehr tragen.
+- **Medic (40)**: startet mit 2 Verbänden und belebt Mitspieler viel schneller wieder. Ideal mit Freunden.
+- **Cook (40)**: gewürztes Essen stillt mehr Hunger.
+- **Ranger (70)**: startet mit Revolver, 18 Schuss und Taschenlampe, das erleichtert die frühe Jagd.
+- **Lumberjack (70)**: startet mit einer Good Axe und hat pro Baum 20% Chance auf einen Extrastamm. Passt gut zu {{99-nights-crafting}}, wo viel Holz gebraucht wird.
+
+## Endgame-Klassen
+- Der Assassin (500) startet mit Katana und 120 Wurfmessern. Sprinten ist 10% schneller, dafür 15% weniger Leben.
+- Die Klassen für 600 Diamanten (Cyborg, Pyromaniac, Vampire, Gunslinger und mehr) sind stark, aber teuer. Sammle Diamanten über Abzeichen und hol dir eine nach der anderen.
+
+> Klassenvorteile werden mit steigendem Klassenlevel stärker. Bei einer Klasse zu bleiben bringt mehr, als viele nur kurz zu spielen.

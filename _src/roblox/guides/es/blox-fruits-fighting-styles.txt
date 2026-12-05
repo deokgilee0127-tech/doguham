@@ -1,0 +1,31 @@
+Todos los estilos de lucha de Blox Fruits: dónde aprenderlos, precios y requisitos de Godhuman
+Los 12 estilos de lucha de Blox Fruits con el NPC que enseña cada uno, sus precios en Beli y Fragmentos, y los requisitos de Superhuman, Death Step, Godhuman, Sanguine Art y los demás estilos mejorados.
+
+Los estilos de lucha son tus técnicas a mano limpia. Funcionan aparte de tu fruta, así que vale la pena entrenarlos uses la fruta que uses. Todos empiezan con el estilo básico, Combat.
+
+## Precios de los estilos de lucha
+%% styles
+%% checked 2026-12-05
+
+- Aprender todos los estilos cuesta en total 25.400.000 Beli y 31.500 Fragmentos.
+- Volver a aprender un estilo que ya tuviste es gratis, y la maestría se conserva al cambiar.
+- El estilo básico Combat desaparece al aprender otro y no se puede recuperar.
+
+## Requisitos de los estilos mejorados
+- **Superhuman**: maestría 300+ en los cuatro: Dark Step, Electric, Water Kung Fu y Dragon Breath.
+- **Death Step**: maestría 400+ en Dark Step y la Library Key que suelta el Awakened Ice Admiral.
+- **Sharkman Karate**: maestría 400+ en Water Kung Fu y entregar una Water Key a Daigrock.
+- **Electric Claw**: maestría 400+ en Electric y la misión del Previous Hero (llegar a la mansión en menos de 30 segundos).
+- **Dragon Talon**: maestría 400+ en Dragon Breath y entregar una Fire Essence a Uzoth.
+- **Godhuman**: en el Tercer Mar, maestría 400+ en todos los estilos salvo Sanguine Art y Combat, más 10 Dragon Scales, 20 Fish Tails, 10 Mystic Droplets y 20 Magma Ore.
+- **Sanguine Art**: entregar a Shafi un Leviathan Heart, más 20 Demonic Wisps, 20 Vampire Fangs y 2 Dark Fragments.
+
+## Orden de entrenamiento
+1. En el Primer Mar, aprende Dark Step, Electric y Water Kung Fu y sube la maestría de cada uno.
+2. En el Segundo Mar, aprende Dragon Breath, lleva los cuatro a 300 y aprende Superhuman.
+3. Con maestría 400 puedes pasar a Death Step, Sharkman Karate, Electric Claw y Dragon Talon.
+4. En el Tercer Mar, sube todo a 400, junta los materiales y aprende Godhuman.
+
+> La maestría sube al derrotar enemigos con ese estilo. Equipa el estilo que quieras entrenar mientras haces misiones de nivel y avanzarás en ambas cosas a la vez.
+
+Para las razas mira {{blox-fruits-races}}, y para las islas de nivel {{blox-fruits-levels}}.

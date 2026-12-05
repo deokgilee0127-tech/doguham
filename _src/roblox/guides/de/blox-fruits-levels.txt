@@ -1,0 +1,38 @@
+Blox Fruits Level-Reihenfolge: Inseln nach Level und Weg ins Zweite und Dritte Meer
+Alle Inseln von Blox Fruits vom Ersten bis zum Dritten Meer in Level-Reihenfolge, dazu die Quests Schritt für Schritt für das Zweite Meer (Level 700) und das Dritte Meer (Level 1500).
+
+In Blox Fruits levelst du, indem du auf der Insel zu deinem Level Quests annimmst und Gegner besiegst. Das Maximallevel ist 2800. Liegt dein Level im Bereich einer Insel, kannst du ihre Quests annehmen.
+
+## Inseln nach Level
+%% islands 1
+%% islands 2
+%% islands 3
+%% checked 2026-12-05
+
+- Middle Town im Ersten Meer ist ein Treffpunkt mit Läden und Booten, keine Quest-Insel.
+- Castle on the Sea im Dritten Meer ist ebenfalls ein Treffpunkt und keine Level-Insel.
+
+## Tipps zum Leveln
+- Nimm immer die höchste Quest, die dein Level erlaubt. Der Unterschied bei der Erfahrung ist groß.
+- Hol dir die Quest beim Questgeber der Insel, besiege die genannten Gegner und sprich ihn für die Belohnung erneut an.
+- Codes für doppelte Erfahrung beschleunigen das Leveln stark. Codes findest du in den offiziellen Kanälen des Spiels.
+
+## So kommst du ins Zweite Meer (Level 700)
+1. Erreiche Level 700 im Ersten Meer.
+2. Sprich mit dem Military Detective vor dem Hauptgebäude auf der Insel Prison und hol dir einen Schlüssel.
+3. Öffne mit dem Schlüssel die verschlossene Tür in der Höhle von Frozen Village und besiege den Ice Admiral (Level 700).
+4. Sprich mit dem Experienced Captain am Hafen von Middle Town, um ins Zweite Meer zu reisen.
+
+## So kommst du ins Dritte Meer (Level 1500)
+1. Schließe im Zweiten Meer die Bartilo-Quest ab, verfügbar ab Level 850. Sie beginnt im Café.
+2. Gib mit Level 1500 Trevor eine Frucht im Wert von 1.000.000 Beli oder mehr, um Don Swans Villa zu betreten.
+3. Besiege den Boss Don Swan.
+4. Sprich mit King Red Head im Kolosseum von Kingdom of Rose und beende den folgenden Kampf gegen rip_indra.
+5. Sprich mit Mr. Captain am Hafen von Green Zone, um ins Dritte Meer zu segeln.
+
+> Früchte ab 1.000.000 Beli sind die, die in der Preisliste über Quake stehen. Heb dir eine auf, die du gern hergibst.
+
+## Nach dem Dritten Meer
+Das Meer hinter Tiki Outpost hat Gefahrenstufen 1 bis 6, und besondere Inseln wie Mirage Island und Kitsune Island tauchen zufällig auf. Mirage Island brauchst du für Rasse V4.
+
+Früchte zum Leveln vergleichst du in {{blox-fruits-fruits}}.

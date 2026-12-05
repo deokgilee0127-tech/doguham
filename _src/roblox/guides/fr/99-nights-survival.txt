@@ -1,0 +1,29 @@
+Guide débutant de 99 Nights in the Forest : que faire le premier jour et comment survivre à la nuit
+Guide de survie pour les nouveaux joueurs de Roblox 99 Nights in the Forest : que faire le premier jour, le combustible du feu de camp et comment gérer le Cerf, le Hibou et les cultistes.
+
+Dans 99 Nights in the Forest, vous survivez 99 jours en forêt tout en cherchant quatre enfants disparus. Le jour est assez sûr pour couper des arbres et récolter, mais la nuit les monstres sortent et il faut rester près de la lumière du camp.
+
+## Que faire le premier jour
+1. Dès votre arrivée, **alimentez le feu de camp**. La nuit arrive vite.
+2. Coupez un ou deux arbres et fouillez les bâtiments proches pour trouver du combustible et des coffres.
+3. Fabriquez la **Map** avec 3 bois. Elle aide aussi à trouver les enfants.
+4. Améliorez l'établi au niveau 2 et fabriquez un Compass et un Sun Dial.
+5. Chassez des lapins pour leurs pattes. Le Pelt Trader passe pour la première fois le deuxième jour.
+
+## Entretenir le feu de camp
+- Les chaises en bois, le charbon et l'essence sont de bons combustibles.
+- Ne brûlez pas tout votre bois. L'établi et les constructions en demandent beaucoup.
+- Replantez des arbres là où vous coupez pour que les alentours du camp ne deviennent pas déserts.
+
+## Ennemis de la nuit
+- **Le Cerf (The Deer)** : le monstre nocturne le plus redoutable. Il fait beaucoup de bruit en approchant, alors retournez à la lumière quand vous l'entendez. Mourir quelques fois au début est normal.
+- **Le Hibou (The Owl)** : il apparaît après la cinquième nuit et fond sur vous pendant que vous coupez des arbres. Il est invincible, ne gaspillez pas de munitions. Une lampe torche l'étourdit. Sans lampe, restez au camp la nuit.
+- **Les cultistes** : ils attaquent le camp chaque nuit et deviennent plus forts avec le temps. Un cercle serré d'arbres replantés autour du feu aide à les bloquer.
+
+## Astuces pour tenir plus longtemps
+- Utilisez les bandages pour relever les coéquipiers et gardez les trousses de soin pour les gros soins.
+- Apprivoisez quelques loups avec la Taming Flute pour vous aider pendant les attaques.
+- Au début, ne dépensez pas vos diamants dans des classes chères. Apprenez les bases avec une classe bon marché comme Scavenger. Voyez {{99-nights-classes}}.
+- Le niveau 3 de l'établi débloque le Crock Pot et le Lightning Rod. Les recettes sont dans {{99-nights-crafting}}.
+
+> La carte change un peu chaque jour. Le panneau du départ indique la direction approximative des enfants, à consulter avec votre Map.

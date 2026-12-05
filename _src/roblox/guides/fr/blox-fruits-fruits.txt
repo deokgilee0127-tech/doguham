@@ -1,0 +1,31 @@
+Prix des fruits Blox Fruits : les 42 fruits avec rareté, prix en Beli et en Robux
+Tous les fruits de Blox Fruits dans un tableau : type, rareté, prix en Beli et en Robux des 42 fruits, comment obtenir des fruits et lequel choisir en premier.
+
+Dans Blox Fruits, les fruits déterminent vos pouvoirs : c'est l'objet le plus important du jeu. Le tableau reprend les prix du marchand de fruits (Blox Fruit Dealer), du plus cher au moins cher.
+
+## Liste complète des prix
+%% fruits
+
+## Les trois types de fruits
+- **Naturel (Natural)** : fruits à capacités spéciales, comme Control, Gravity, Venom et Quake.
+- **Élémentaire (Elemental)** : votre corps devient un élément comme le feu, la glace ou la foudre. Beaucoup d'attaques normales vous traversent.
+- **Bête (Beast)** : vous vous transformez en animal ou en monstre. Dragon, Kitsune, Yeti et Tiger en font partie.
+
+## Rareté et prix
+- Il y a cinq raretés : Commun, Peu commun, Rare, Légendaire et Mythique. Plus un fruit est rare, plus il est cher et moins il apparaît dans le stock.
+- Le fruit le plus cher est Dragon : 15 000 000 Beli ou 5 000 Robux.
+- Le moins cher est Rocket, à 5 000 Beli, idéal pour s'entraîner au début.
+
+## Comment obtenir des fruits
+1. **Les acheter au marchand** : le stock change avec le temps. Si le fruit voulu n'y est pas, attendez le stock suivant.
+2. **Les trouver sur la carte** : des fruits apparaissent au hasard, par exemple sous les arbres. Vous pouvez les manger ou les stocker.
+3. **Les échanger** : vous pouvez échanger des fruits avec d'autres joueurs. Les échanges s'ouvrent à partir de la Deuxième Mer.
+
+## Quel fruit choisir en premier
+- Pour monter de niveau, les fruits élémentaires aux attaques larges sont confortables. Light, Magma et Ice sont populaires pour leur prix.
+- Avec peu de Beli, utilisez d'abord un fruit Rare ou moins cher, puis passez à un Légendaire ou Mythique en progressant.
+- Manger un nouveau fruit supprime l'ancien. Stockez avant les fruits que vous voulez garder.
+
+> Les prix peuvent changer avec les mises à jour. Après une grosse mise à jour, vérifiez les prix chez le marchand en jeu.
+
+Pour savoir où monter de niveau, voyez {{blox-fruits-levels}}.

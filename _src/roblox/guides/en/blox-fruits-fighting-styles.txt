@@ -1,0 +1,31 @@
+All Blox Fruits fighting styles: where to learn them, prices and Godhuman requirements
+All 12 Blox Fruits fighting styles with the NPC who teaches each one, Beli and Fragment prices, and the requirements for Superhuman, Death Step, Godhuman, Sanguine Art and the other upgraded styles.
+
+Fighting styles are your bare-hand skills. They work separately from your fruit, so they are worth training whatever fruit you use. Everyone starts with the basic style, Combat.
+
+## Fighting style price list
+%% styles
+%% checked 2026-12-05
+
+- Learning every style costs 25,400,000 Beli and 31,500 Fragments in total.
+- Relearning a style you had before is free, and your mastery stays when you switch.
+- The basic Combat style disappears once you learn another style and cannot be relearned.
+
+## Upgraded style requirements
+- **Superhuman**: 300+ mastery in all four of Dark Step, Electric, Water Kung Fu and Dragon Breath.
+- **Death Step**: 400+ Dark Step mastery and the Library Key dropped by the Awakened Ice Admiral.
+- **Sharkman Karate**: 400+ Water Kung Fu mastery and a Water Key given to Daigrock.
+- **Electric Claw**: 400+ Electric mastery and the Previous Hero's quest (reach the mansion in under 30 seconds).
+- **Dragon Talon**: 400+ Dragon Breath mastery and a Fire Essence given to Uzoth.
+- **Godhuman**: in the Third Sea, 400+ mastery in every style except Sanguine Art and Combat, plus 10 Dragon Scales, 20 Fish Tails, 10 Mystic Droplets and 20 Magma Ore.
+- **Sanguine Art**: give Shafi a Leviathan Heart, plus 20 Demonic Wisps, 20 Vampire Fangs and 2 Dark Fragments.
+
+## Training order
+1. In the First Sea, learn Dark Step, Electric and Water Kung Fu and raise each one's mastery.
+2. In the Second Sea, learn Dragon Breath, get all four to 300 and learn Superhuman.
+3. With 400 mastery you can move on to Death Step, Sharkman Karate, Electric Claw and Dragon Talon.
+4. In the Third Sea, get everything to 400, gather the materials and learn Godhuman.
+
+> Mastery rises when you defeat enemies with that style. Equip the style you want to train while doing leveling quests and you progress on both at once.
+
+For races see {{blox-fruits-races}}, and for leveling islands see {{blox-fruits-levels}}.

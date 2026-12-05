@@ -1,0 +1,47 @@
+Guia de raças do Blox Fruits: como conseguir as 7 raças e despertar V2, V3 e V4
+As 7 raças do Blox Fruits (Humano, Tubarão, Coelho, Anjo, Ghoul, Ciborgue, Draco): o que cada uma faz, como conseguir, quanto custa trocar e o que você precisa para V2, V3 e V4.
+
+Quando você começa no Blox Fruits, a raça é sorteada. Cada raça tem habilidades base diferentes, então muda um pouco o seu jeito de lutar. Algumas raças mudaram de nome em uma atualização, por isso muita gente ainda usa os nomes antigos Mink (Coelho), Fishman (Tubarão) e Skypiea (Anjo).
+
+## As 7 raças em resumo
+| Raça | Pontos fortes | Como conseguir |
+|---|---|---|
+| Humano (Human) | Muito dano e mobilidade, pouca defesa | Aleatória |
+| Coelho (Rabbit) | Velocidade e mobilidade muito altas | Aleatória |
+| Tubarão (Shark) | Recebe menos dano e não toma dano na água | Aleatória |
+| Anjo (Angel) | Pulos no ar e cura | Aleatória |
+| Ghoul | Mais rápido à noite, cura ao atacar | Missão (Segundo Mar) |
+| Ciborgue (Cyborg) | Bônus de dano e defesa | Missão de quebra-cabeça (Segundo Mar) |
+| Draco | Ataques em área, forte no fim do jogo | Missão (Terceiro Mar) |
+
+## Como trocar de raça
+- A partir do Segundo Mar, pague ao NPC Tort **3.000 Fragmentos** para sortear uma raça diferente da atual.
+- Também dá para comprar troca de raça com Robux na loja do jogo.
+- O sorteio só dá Humano, Coelho, Tubarão ou Anjo. Ghoul, Ciborgue e Draco têm desbloqueio próprio.
+- Códigos de troca de raça deixam trocar de graça quando saem.
+
+## Como conseguir Ghoul
+1. Chegue ao nível 1000.
+2. Junte 100 Ectoplasmas dos inimigos do Cursed Ship, no Segundo Mar.
+3. Consiga uma Hellfire Torch, drop muito raro do Cursed Captain.
+4. Fale com o Experimic no Cursed Ship para virar Ghoul.
+
+## Como conseguir Ciborgue
+1. No Segundo Mar, consiga um Fist of Darkness e um Microchip e faça uma raid da Order.
+2. Ao vencer raids pode cair um Core Brain, que é raro.
+3. Comece outra raid com o Core Brain para abrir uma escada escondida até o laboratório.
+4. Pague 2.500 Fragmentos no laboratório para virar Ciborgue. Voltar de outra raça também custa 2.500.
+
+## Como conseguir Draco
+Só no Terceiro Mar. Leve um Volcanic Orb do evento da ilha vulcânica ao NPC do Dragon Dojo para virar Draco.
+
+## Como pegar V2 e V3
+1. **V2**: com nível 850 ou mais, depois da missão do Bartilo, o Alquimista (Alchemist) da Green Zone dá a missão das flores. Junte uma flor azul (à noite), uma vermelha (de dia) e uma amarela (drop de inimigos) e pague 500.000 Beli pela V2.
+2. **V3**: já com V2, nível 1000 e depois de derrotar o Don Swan, pegue uma missão com o Arowe em uma sala escondida do Kingdom of Rose. A tarefa depende da raça. Termine e pague 2.000.000 de Beli pela V3.
+
+> Se você sair do jogo ou morrer durante a missão de V2 ou V3, muitas vezes precisa recomeçar. Faça quando tiver tempo para terminar de uma vez.
+
+## Despertar V4
+A V4 é conteúdo de fim de jogo do Terceiro Mar. Você precisa de uma raça V3, vencer a True Form do rip_indra, um Mirror Fractal do Dough King e a Blue Gear da Mirage Island, e depois fazer uma prova de raça na lua cheia. É mais fácil com amigos de raças diferentes.
+
+Para saber onde upar, veja {{blox-fruits-levels}}.

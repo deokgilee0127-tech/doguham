@@ -1,0 +1,31 @@
+ブロックスフルーツ 格闘スタイル一覧: 習える場所、値段、ゴッドヒューマンの条件
+ブロックスフルーツ(Blox Fruits)の格闘スタイル12種の教えてくれるNPC、ベリーとフラグメントの値段、スーパーヒューマン、デスステップ、ゴッドヒューマン、サンギンアートなど上位スタイルの条件を表にしました。
+
+格闘スタイルは素手で戦う技です。実とは別に使えるので、どの実を使っていても育てておくと役立ちます。最初は基本スタイルのCombatから始まります。
+
+## 格闘スタイルの価格表
+%% styles
+%% checked 2026-12-05
+
+- 全スタイルを習うには、合計で2,540万ベリーとフラグメント31,500個かかります。
+- 一度習ったスタイルは、あとで習い直すと無料です。切り替えても熟練度は残ります。
+- 基本のCombatは、ほかのスタイルを習うと消えて、二度と習えません。
+
+## 上位スタイルの条件
+- **Superhuman**: Dark Step、Electric、Water Kung Fu、Dragon Breathの4つをすべて熟練度300以上に。
+- **Death Step**: Dark Stepの熟練度400以上と、覚醒したIce Admiralが落とすLibrary Key。
+- **Sharkman Karate**: Water Kung Fuの熟練度400以上と、DaigrockにWater Keyを渡すこと。
+- **Electric Claw**: Electricの熟練度400以上と、Previous Heroのクエスト(30秒以内に屋敷へ行く)。
+- **Dragon Talon**: Dragon Breathの熟練度400以上と、UzothにFire Essenceを渡すこと。
+- **Godhuman**: 3番目の海で、Sanguine ArtとCombat以外の全スタイルを熟練度400以上に。素材はDragon Scale 10個、Fish Tail 20個、Mystic Droplet 10個、Magma Ore 20個。
+- **Sanguine Art**: ShafiにLeviathan Heartを渡し、Demonic Wisp 20個、Vampire Fang 20個、Dark Fragment 2個。
+
+## 育てる順番
+1. 1番目の海でDark Step、Electric、Water Kung Fuを習い、それぞれ熟練度を上げます。
+2. 2番目の海でDragon Breathを習い、4つを300まで上げてSuperhumanを習います。
+3. 熟練度を400まで上げると、Death Step、Sharkman Karate、Electric Claw、Dragon Talonに進めます。
+4. 3番目の海で全部を400にして素材を集め、Godhumanを習います。
+
+> 熟練度はそのスタイルで敵を倒すと上がります。レベル上げのクエスト中に育てたいスタイルを装備すれば、両方を一度に進められます。
+
+種族は{{blox-fruits-races}}、レベル上げの島は{{blox-fruits-levels}}にまとめました。

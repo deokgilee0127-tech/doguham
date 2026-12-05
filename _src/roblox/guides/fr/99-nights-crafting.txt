@@ -1,0 +1,33 @@
+Recettes de craft de 99 Nights in the Forest : toutes les recettes de l'établi 1 à 5
+Toutes les recettes de Roblox 99 Nights in the Forest par niveau d'établi, avec les matériaux, plus les recettes de l'atelier d'outils et le meilleur ordre d'amélioration.
+
+Dans 99 Nights in the Forest, on fabrique des objets à l'établi (Crafting Bench) du camp avec du Bois et de la Ferraille. Chaque amélioration débloque de nouvelles recettes. Le bois s'obtient en coupant des arbres à la hache, la ferraille en mettant dans le Scrapper les débris trouvés en forêt.
+
+## Recettes par niveau d'établi
+%% bench 1
+%% bench 2
+%% bench 3
+%% bench 4
+%% bench 5
+%% checked 2026-12-05
+
+- Farm Plot et Log Wall coûtaient 10 et 12 bois et sont maintenant indiqués à 20. Ces coûts ont changé selon les mises à jour, vérifiez le chiffre en jeu.
+- Chaque lit (Old, Regular, Good, Giant) ajoute 1 au compteur de jours.
+
+## Ordre d'amélioration de l'établi
+1. **Niveau 1** : fabriquez d'abord la Map et récoltez de la nourriture avec le Bunny Trap. Améliorez tout de suite avec 5 bois et 1 ferraille.
+2. **Niveau 2** : le Compass et le Sun Dial sont utiles. Le Bear Trap bloque les ennemis mais peut aussi piéger les joueurs.
+3. **Niveau 3** : les Torch agrandissent la zone sûre et le Crock Pot transforme la nourriture en ragoût. Le Radar utilise de la ferraille pour trouver les lieux clés.
+4. **Niveau 4** : il faut 2 gemmes de cultiste. Les Teleporter ne marchent qu'à partir de deux. L'Ammo Crate vend des munitions contre de la ferraille.
+5. **Niveau 5** : il faut une gemme de la forêt. La Respawn Capsule ramène le dernier joueur mort, et la Weather Machine arrête pluie et orages pendant trois jours.
+
+## Recettes de l'atelier d'outils (enclume)
+L'atelier d'outils est une station à part pour les armes et armures.
+
+%% anvil
+
+- Le Bandage soigne et peut relever des coéquipiers à terre. Chassez lapins et loups pour les matériaux.
+- Le Mammoth Helmet tient chaud dans le froid, l'Infernal Helmet protège du feu et de la lave.
+- La Chainsaw et le Riot Shield se fabriquent aussi ici. Leurs coûts sont élevés et changent souvent, ils ne sont donc pas dans le tableau.
+
+> Les gemmes de cultiste tombent des cultistes qui attaquent la nuit. À partir du niveau 4, il en faut sans cesse, alors récoltez-les régulièrement.
