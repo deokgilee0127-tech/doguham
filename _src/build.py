@@ -93,6 +93,10 @@ def head(title, desc, r, extra_css='', cur=''):
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{SITE}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{ADSENSE}" crossorigin="anonymous"></script>
 {"".join(v + chr(10) for v in VERIFY) if not cur else ""}
