@@ -1,0 +1,75 @@
+<!--META{
+"title":"룰렛 돌리기 | 온라인 돌림판, 메뉴 정하기와 당첨자 뽑기",
+"desc":"항목을 적고 돌리기를 누르면 룰렛이 돌아가 하나를 골라 줘요. 점심 메뉴, 벌칙, 당첨자 뽑기에 쓰는 무료 온라인 돌림판. 최대 20칸, 뽑힌 항목 빼고 다시 돌리기.",
+"css":".wheel{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:1}.wheel canvas{width:100%;height:100%;display:block}.wheel .pin{position:absolute;left:50%;top:-4px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--ink,#222);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}.spin{display:block;width:100%;min-height:52px;margin-top:12px;border-radius:10px;border:0;background:var(--acc);color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.spin:disabled{opacity:.5}.items{width:100%;min-height:150px;font:inherit;font-size:15px;line-height:1.6;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;box-sizing:border-box;resize:vertical}.pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pre button{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:13.5px;color:inherit;cursor:pointer}.ck{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:10px;cursor:pointer}.ck input{width:18px;height:18px;accent-color:var(--acc)}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}",
+"faq":[
+["룰렛 결과는 무작위인가요?","네. 돌릴 때마다 브라우저의 난수로 멈출 자리를 정해요. 모든 칸은 크기가 같아서 뽑힐 확률도 같아요."],
+["항목은 몇 개까지 넣을 수 있나요?","2개부터 20개까지 돼요. 한 줄에 하나씩 적으면 돼요. 같은 항목을 두 줄 적으면 그 항목이 뽑힐 확률이 두 배가 돼요."],
+["뽑힌 항목을 빼고 다시 돌릴 수 있나요?","'뽑힌 항목은 빼고 다시 돌리기'를 켜면 뽑힌 항목이 목록에서 빠져요. 순서 정하기나 여러 명 뽑기에 좋아요."],
+["입력한 항목은 저장되나요?","다음에 쓰기 편하도록 지금 브라우저에만 저장돼요. 서버로 보내지 않아요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>룰렛 돌리기</h1>
+    <p class="lead">한 줄에 하나씩 항목을 적고 돌리기를 누르세요. 바늘이 멈춘 칸이 뽑혀요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="wheel"><canvas id="cv" width="840" height="840"></canvas><div class="pin"></div></div>
+    <button type="button" class="spin" id="spin">돌리기</button>
+    <div class="field" style="margin-top:14px"><label for="items">항목 (한 줄에 하나, 최대 20개)</label><textarea class="items" id="items"></textarea>
+      <div class="pre" id="pre"><button type="button" data-p="menu">점심 메뉴</button><button type="button" data-p="yn">예 / 아니오</button><button type="button" data-p="num">1 ~ 10</button><button type="button" data-p="pen">벌칙</button></div>
+      <label class="ck"><input type="checkbox" id="rm"> 뽑힌 항목은 빼고 다시 돌리기</label></div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">뽑힌 항목</span><span class="v" id="rV" style="font-size:28px;white-space:normal;line-height:1.3">-</span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint">최근 뽑은 순서대로 보여요.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>룰렛 이렇게 써요</h2>
+    <p><b>점심 메뉴</b>: 오늘 먹을 후보를 적고 한 번에 정하세요. 마음에 안 들면 그 메뉴를 지우고 다시 돌리면 돼요.</p>
+    <p><b>순서 정하기</b>: 사람 이름을 적고 '뽑힌 항목은 빼고 다시 돌리기'를 켜면 발표 순서나 당번 순서를 차례로 뽑을 수 있어요.</p>
+    <p><b>모임 벌칙과 경품</b>: 벌칙이나 경품을 적어 두고 한 명씩 돌려 보세요. 확률을 높이고 싶은 항목은 두 번 적으면 돼요.</p>
+    <p>여러 명이 결과를 하나씩 나눠 가져야 한다면 <a href="{L:ladder}">사다리타기</a>가 더 편해요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const cv=$('cv'),ctx=cv.getContext('2d'),W=840,R=400,C=420;
+  const PRE={menu:'김치찌개\n돈가스\n짜장면\n초밥\n햄버거\n쌀국수\n제육볶음\n샐러드',yn:'예\n아니오',num:'1\n2\n3\n4\n5\n6\n7\n8\n9\n10',pen:'노래 한 곡\n커피 사기\n엉덩이로 이름 쓰기\n칭찬 3개 하기\n통과\n설거지 하기'};
+  const COL=['#c4401a','#e8a23d','#2e8b57','#2f62c4','#8a4fc4','#0f766e','#c42a6b','#7a5a14','#1d7fb8','#4b8a2e'];
+  let items=[],rot=0,spinning=false,hist=[];
+  $('items').value=S.store.get('rl_items',PRE.menu);
+  function parse(){items=$('items').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,20)}
+  function draw(){ctx.clearRect(0,0,W,W);const n=items.length;
+    if(n<1){ctx.fillStyle='#ddd';ctx.beginPath();ctx.arc(C,C,R,0,Math.PI*2);ctx.fill();return}
+    const a=Math.PI*2/n;
+    for(let i=0;i<n;i++){const s=rot+i*a-Math.PI/2;ctx.beginPath();ctx.moveTo(C,C);ctx.arc(C,C,R,s,s+a);ctx.closePath();ctx.fillStyle=COL[i%COL.length]+(n%COL.length===1&&i===n-1?'':'');ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();
+      ctx.save();ctx.translate(C,C);ctx.rotate(s+a/2);ctx.fillStyle='#fff';ctx.textAlign='right';ctx.textBaseline='middle';
+      const fs=Math.max(22,Math.min(44,320/Math.max(4,items[i].length)*1.1,a*R*0.55));ctx.font=`700 ${fs}px "IBM Plex Sans KR",sans-serif`;
+      let t=items[i];while(ctx.measureText(t).width>R*0.72&&t.length>1)t=t.slice(0,-1);if(t!==items[i])t+='…';ctx.fillText(t,R-26,0);ctx.restore()}
+    ctx.beginPath();ctx.arc(C,C,46,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=6;ctx.strokeStyle='#222';ctx.stroke()}
+  function pick(){const n=items.length,a=Math.PI*2/n;let t=((-rot)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);return Math.floor(t/a)%n}
+  function spin(){parse();if(spinning)return;if(items.length<2){$('rV').textContent='항목을 2개 이상 적어 주세요';return}
+    spinning=true;$('spin').disabled=true;const n=items.length,a=Math.PI*2/n;
+    const target=Math.floor(Math.random()*n),off=(0.15+Math.random()*0.7)*a;
+    const cur=((rot%(Math.PI*2))+Math.PI*2)%(Math.PI*2),want=(Math.PI*2-(target*a+off))%(Math.PI*2);
+    const delta=(want-cur+Math.PI*2)%(Math.PI*2)+Math.PI*2*(5+Math.floor(Math.random()*3));const r0=rot,D=4200+Math.random()*800,t0=performance.now();
+    const ease=t=>1-Math.pow(1-t,4);
+    const step=now=>{const t=Math.min(1,(now-t0)/D);rot=r0+delta*ease(t);draw();if(t<1)requestAnimationFrame(step);else done()};requestAnimationFrame(step)}
+  function done(){spinning=false;$('spin').disabled=false;const i=pick(),w=items[i];const v=$('rV');v.textContent=w;S.bump(v);if(navigator.vibrate)navigator.vibrate(30);
+    hist.unshift(w);hist=hist.slice(0,10);$('rLines').innerHTML=hist.map((x,k)=>`<li><span>${k===0?'방금':(k+1)+'번째 전'}</span><span>${x.replace(/</g,'&lt;')}</span></li>`).join('');
+    if($('rm').checked){const L=$('items').value.split('\n');const k=L.findIndex(s=>s.trim()===w);if(k>=0){L.splice(k,1);$('items').value=L.join('\n');S.store.set('rl_items',$('items').value);setTimeout(()=>{parse();draw()},900)}}}
+  $('spin').onclick=spin;
+  $('items').addEventListener('input',()=>{S.store.set('rl_items',$('items').value);parse();draw()});
+  $('pre').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||spinning)return;$('items').value=PRE[b.dataset.p];S.store.set('rl_items',$('items').value);parse();draw()};
+  parse();draw();
+});
+</script>
