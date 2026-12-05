@@ -18,6 +18,8 @@ sys.path.insert(0, os.path.join(SRC, 'intl'))
 import build_intl  # 다국어판 (intl/), 한국어 페이지 hreflang 연결도 여기서
 sys.path.insert(0, os.path.join(SRC, 'minecraft'))
 import build_mc  # 마인크래프트 도감 (minecraft/)
+sys.path.insert(0, os.path.join(SRC, 'roblox'))
+import build_rb  # 로블록스 공략 (roblox/)
 
 TOOLS = [
     ('nukki',     '누끼 따기',          '캡처를 붙여넣으면 배경을 지워 투명 PNG로',      '누끼',     'seller'),
@@ -180,6 +182,7 @@ if CLEAN:
     urls = [SITE + '/'] + [f'{SITE}/{t[0]}/' for t in TOOLS if os.path.exists(os.path.join(SRC, t[0] + '.html'))] + [f'{SITE}/{d[0]}/' for d in DOCS]
     urls += build_intl.run(OUT, SITE, ADSENSE, CLEAN)
     urls += build_mc.run(OUT, SITE, ADSENSE)
+    urls += build_rb.run(OUT, SITE, ADSENSE)
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)

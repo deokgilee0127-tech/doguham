@@ -1,0 +1,38 @@
+Ordre de progression Blox Fruits : îles par niveau et accès à la Deuxième et Troisième Mer
+Toutes les îles de Blox Fruits de la Première à la Troisième Mer dans l'ordre des niveaux, et les quêtes pas à pas pour débloquer la Deuxième Mer (niveau 700) et la Troisième Mer (niveau 1500).
+
+Dans Blox Fruits, on monte de niveau en prenant des quêtes sur l'île adaptée à son niveau et en battant des ennemis. Le niveau maximum est 2800. Si votre niveau est dans la plage d'une île, vous pouvez prendre ses quêtes.
+
+## Îles par niveau
+%% islands 1
+%% islands 2
+%% islands 3
+%% checked 2026-12-05
+
+- Middle Town, dans la Première Mer, est un point central avec boutiques et bateaux, pas une île de quêtes.
+- Castle on the Sea, dans la Troisième Mer, est aussi un point central et non une île de progression.
+
+## Conseils pour monter de niveau
+- Prenez toujours la quête la plus haute que votre niveau permet. L'écart d'expérience est important.
+- Prenez la quête auprès du PNJ de l'île, battez les ennemis demandés puis reparlez-lui pour la récompense.
+- Les codes d'expérience double accélèrent beaucoup. Cherchez-les sur les canaux officiels du jeu.
+
+## Accéder à la Deuxième Mer (niveau 700)
+1. Atteignez le niveau 700 dans la Première Mer.
+2. Parlez au Military Detective, devant le bâtiment principal de l'île Prison, pour obtenir une clé.
+3. Ouvrez avec la clé la porte verrouillée de la grotte de Frozen Village et battez l'Ice Admiral (niveau 700).
+4. Parlez à l'Experienced Captain au port de Middle Town pour partir vers la Deuxième Mer.
+
+## Accéder à la Troisième Mer (niveau 1500)
+1. Dans la Deuxième Mer, terminez la quête de Bartilo, disponible dès le niveau 850. Elle commence au Café.
+2. Au niveau 1500, donnez à Trevor un fruit valant 1 000 000 Beli ou plus pour entrer dans le manoir de Don Swan.
+3. Battez le boss Don Swan.
+4. Parlez au King Red Head dans le colisée de Kingdom of Rose et terminez le combat contre rip_indra qui suit.
+5. Parlez à Mr. Captain au port de Green Zone pour naviguer vers la Troisième Mer.
+
+> Les fruits valant 1 000 000 Beli ou plus sont ceux au-dessus de Quake dans le tableau des prix. Gardez-en un que vous acceptez de donner.
+
+## Après la Troisième Mer
+La mer derrière Tiki Outpost a des niveaux de danger de 1 à 6, et des îles spéciales comme Mirage Island et Kitsune Island y apparaissent au hasard. Mirage Island est nécessaire pour la Race V4.
+
+Pour comparer les fruits pour progresser, voyez {{blox-fruits-fruits}}.

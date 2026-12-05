@@ -1,0 +1,38 @@
+Ordem para upar no Blox Fruits: ilhas por nível e como chegar ao Segundo e Terceiro Mar
+Todas as ilhas do Blox Fruits do Primeiro ao Terceiro Mar em ordem de nível, e as missões passo a passo para liberar o Segundo Mar (nível 700) e o Terceiro Mar (nível 1500).
+
+No Blox Fruits você sobe de nível pegando missões na ilha do seu nível e derrotando inimigos. O nível máximo é 2800. Se o seu nível estiver dentro da faixa de uma ilha, você pode pegar as missões dela.
+
+## Ilhas por nível
+%% islands 1
+%% islands 2
+%% islands 3
+%% checked 2026-12-05
+
+- Middle Town, no Primeiro Mar, é um ponto central com lojas e barcos, não uma ilha de missões.
+- Castle on the Sea, no Terceiro Mar, também é um ponto central e não uma ilha para upar.
+
+## Dicas para upar
+- Pegue sempre a missão mais alta que o seu nível permite. A diferença de experiência é grande.
+- Fale com o NPC de missões da ilha, derrote os inimigos pedidos e fale com ele de novo para receber a recompensa.
+- Códigos de experiência em dobro aceleram muito. Procure nos canais oficiais do jogo.
+
+## Como chegar ao Segundo Mar (nível 700)
+1. Chegue ao nível 700 no Primeiro Mar.
+2. Fale com o Military Detective, do lado de fora do prédio principal da ilha Prison, para pegar uma chave.
+3. Abra com a chave a porta trancada da caverna de Frozen Village e derrote o Ice Admiral (nível 700).
+4. Fale com o Experienced Captain no cais de Middle Town para ir ao Segundo Mar.
+
+## Como chegar ao Terceiro Mar (nível 1500)
+1. No Segundo Mar, termine a missão do Bartilo, disponível a partir do nível 850. Ela começa no Café.
+2. No nível 1500, entregue ao Trevor uma fruta de 1.000.000 de Beli ou mais para entrar na mansão do Don Swan.
+3. Derrote o chefe Don Swan.
+4. Fale com o King Red Head no coliseu de Kingdom of Rose e termine a luta contra o rip_indra que vem em seguida.
+5. Fale com o Mr. Captain no cais de Green Zone para navegar ao Terceiro Mar.
+
+> Frutas de 1.000.000 de Beli ou mais são as que ficam acima da Quake na tabela de preços. Guarde uma que você não se importe de entregar.
+
+## Depois do Terceiro Mar
+O mar atrás de Tiki Outpost tem níveis de perigo de 1 a 6, e ilhas especiais como Mirage Island e Kitsune Island aparecem ao acaso. A Mirage Island é necessária para a Raça V4.
+
+Para comparar frutas para upar, veja {{blox-fruits-fruits}}.

@@ -1,0 +1,33 @@
+99 Nights in the Forest Crafting-Rezepte: alle Rezepte der Werkbank Stufe 1 bis 5
+Alle Crafting-Rezepte in Roblox 99 Nights in the Forest nach Werkbank-Stufe mit Material, dazu die Rezepte der Werkzeugwerkstatt und die beste Reihenfolge zum Aufrüsten.
+
+In 99 Nights in the Forest stellst du an der Werkbank (Crafting Bench) im Lager Dinge aus Holz und Schrott her. Jede Stufe schaltet mehr Rezepte frei. Holz bekommst du, indem du mit der Axt Bäume fällst, Schrott, indem du Krempel aus dem Wald in den Scrapper wirfst.
+
+## Rezepte nach Werkbank-Stufe
+%% bench 1
+%% bench 2
+%% bench 3
+%% bench 4
+%% bench 5
+%% checked 2026-12-05
+
+- Farm Plot und Log Wall kosteten früher 10 und 12 Holz und werden jetzt mit 20 angegeben. Das hat sich mit Updates geändert, prüfe die Zahl im Spiel.
+- Jedes Bett (Old, Regular, Good, Giant) erhöht den Tageszähler um 1.
+
+## Reihenfolge beim Aufrüsten
+1. **Stufe 1**: Zuerst die Map bauen und mit der Bunny Trap Essen sammeln. Mit 5 Holz und 1 Schrott sofort aufrüsten.
+2. **Stufe 2**: Compass und Sun Dial sind nützlich. Die Bear Trap hält Gegner fest, kann aber auch Spieler fangen.
+3. **Stufe 3**: Torches vergrößern die sichere Zone, der Crock Pot macht aus Essen Eintopf. Das Radar findet mit Schrott wichtige Orte.
+4. **Stufe 4**: Braucht 2 Kultisten-Edelsteine. Teleporter funktionieren erst ab zwei Stück. Die Ammo Crate verkauft Munition gegen Schrott.
+5. **Stufe 5**: Braucht einen Edelstein des Waldes. Die Respawn Capsule holt den zuletzt gestorbenen Spieler zurück, die Weather Machine stoppt Regen und Sturm für drei Tage.
+
+## Rezepte der Werkzeugwerkstatt (Amboss)
+Die Werkzeugwerkstatt ist eine eigene Station für Waffen und Rüstung.
+
+%% anvil
+
+- Das Bandage heilt und kann umgefallene Mitspieler wiederbeleben. Jage Hasen und Wölfe für das Material.
+- Der Mammoth Helmet hält in der Kälte warm, der Infernal Helmet schützt vor Feuer und Lava.
+- Chainsaw und Riot Shield entstehen ebenfalls hier. Ihre Kosten sind hoch und ändern sich oft, darum fehlen sie in der Tabelle.
+
+> Kultisten-Edelsteine droppen von den Kultisten, die nachts angreifen. Ab Stufe 4 brauchst du sie ständig, also sammle fleißig.

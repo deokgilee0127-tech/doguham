@@ -1,0 +1,33 @@
+Recetas de crafteo de 99 Nights in the Forest: todas las recetas de la mesa 1 a 5
+Todas las recetas de Roblox 99 Nights in the Forest por nivel de mesa de crafteo, con materiales, más las recetas del taller de herramientas y el mejor orden para mejorar la mesa.
+
+En 99 Nights in the Forest fabricas objetos en la mesa de crafteo (Crafting Bench) del campamento con Madera y Chatarra. Cada mejora de la mesa desbloquea más recetas. La madera sale de talar árboles con el hacha, y la chatarra de meter en el Scrapper la basura que encuentras en el bosque.
+
+## Recetas por nivel de mesa
+%% bench 1
+%% bench 2
+%% bench 3
+%% bench 4
+%% bench 5
+%% checked 2026-12-05
+
+- Farm Plot y Log Wall costaban antes 10 y 12 de madera y ahora aparecen con 20. Han cambiado entre actualizaciones, así que revisa el número en el juego.
+- Todas las camas (Old, Regular, Good, Giant) suman 1 al contador de días.
+
+## Orden para mejorar la mesa
+1. **Nivel 1**: haz primero el Map y consigue comida con la Bunny Trap. Mejora enseguida con 5 de madera y 1 de chatarra.
+2. **Nivel 2**: el Compass y el Sun Dial son útiles. La Bear Trap atrapa enemigos, pero también a jugadores.
+3. **Nivel 3**: las Torch amplían la zona segura y la Crock Pot convierte la comida en estofado. El Radar usa chatarra para encontrar lugares clave.
+4. **Nivel 4**: necesita 2 gemas de culto. Los Teleporter solo funcionan si colocas dos o más. La Ammo Crate vende munición por chatarra.
+5. **Nivel 5**: necesita una gema del bosque. La Respawn Capsule revive al último jugador muerto y la Weather Machine detiene la lluvia y las tormentas durante tres días.
+
+## Recetas del taller de herramientas (yunque)
+El taller de herramientas es una estación aparte para armas y armaduras.
+
+%% anvil
+
+- El Bandage cura y puede revivir a compañeros caídos. Caza conejos y lobos para los materiales.
+- El Mammoth Helmet te abriga en el frío y el Infernal Helmet te protege del fuego y la lava.
+- La Chainsaw y el Riot Shield también se hacen aquí. Sus costes son altos y cambian a menudo, así que no están en la tabla.
+
+> Las gemas de culto caen de los cultistas que atacan de noche. Desde el nivel 4 las necesitas siempre, así que júntalas poco a poco.

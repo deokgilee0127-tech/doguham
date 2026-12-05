@@ -1,0 +1,31 @@
+Preços das frutas do Blox Fruits: as 42 frutas com raridade, preço em Beli e Robux
+Todas as frutas do Blox Fruits em uma tabela: tipo, raridade, preço em Beli e em Robux das 42 frutas, como conseguir frutas e qual escolher primeiro.
+
+No Blox Fruits as frutas definem seus poderes, então são o item mais importante do jogo. A tabela usa os preços do vendedor de frutas (Blox Fruit Dealer), da mais cara para a mais barata.
+
+## Tabela completa de preços
+%% fruits
+
+## Os três tipos de fruta
+- **Natural**: frutas com habilidades especiais, como Control, Gravity, Venom e Quake.
+- **Elemental**: seu corpo vira um elemento como fogo, gelo ou raio. Muitos ataques normais atravessam você.
+- **Fera (Beast)**: você se transforma em um animal ou monstro. Dragon, Kitsune, Yeti e Tiger são desse tipo.
+
+## Raridade e preço
+- São cinco raridades: Comum, Incomum, Rara, Lendária e Mítica. Quanto mais rara, mais cara e mais difícil de aparecer no estoque.
+- A fruta mais cara é a Dragon: 15.000.000 de Beli ou 5.000 Robux.
+- A mais barata é a Rocket, por 5.000 Beli. Boa para treinar no começo.
+
+## Como conseguir frutas
+1. **Comprar no vendedor**: o estoque muda com o tempo. Se a fruta que você quer não estiver lá, espere o próximo estoque.
+2. **Achar no mapa**: frutas aparecem em lugares aleatórios, como embaixo de árvores. Dá para comer ou guardar.
+3. **Trocar**: você pode trocar frutas com outros jogadores. As trocas abrem a partir do Segundo Mar.
+
+## Qual fruta escolher primeiro
+- Para upar, frutas elementais com ataques amplos são confortáveis. Light, Magma e Ice são populares pelo preço.
+- Com pouco Beli, use primeiro uma fruta Rara ou mais barata e troque por uma Lendária ou Mítica conforme sobe de nível.
+- Comer uma fruta nova apaga a anterior. Guarde antes as frutas que quiser manter.
+
+> Os preços podem mudar com atualizações. Depois de uma grande atualização, confira os preços no vendedor do jogo.
+
+Para saber onde upar, veja {{blox-fruits-levels}}.
