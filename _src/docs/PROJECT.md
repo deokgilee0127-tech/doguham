@@ -19,7 +19,7 @@
   index.html, <slug>/index.html, sitemap.xml, robots.txt, 404.html
   _headers            Cloudflare 캐시 규칙, /_src/* noindex
   assets/             공통 원본이자 결과물 (직접 수정)
-    site.css, site.js, icons.svg (Phosphor 아이콘 스프라이트), jszip.min.js
+    site.css, site.js, icons.svg (Phosphor 아이콘 스프라이트), jszip.min.js, qrcode.js (qrcode-generator 1.4.4, MIT, UTF-8 포함)
   nukki/m/            누끼 AI 모델(onnx 조각을 .wasm 이름으로), resources.json
   nukki/bg.js         @imgly/background-removal 1.4.5 번들(패치됨)
   _src/               페이지 원본 (검색 제외)
@@ -51,7 +51,7 @@ python3 -m http.server 8768      # 저장소 최상위에서
 ```
 Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인해 왔다.
 
-## 도구 목록 (49개 페이지)
+## 도구 목록 (50개 페이지)
 
 | 묶음 | slug | 이름 |
 |---|---|---|
@@ -59,6 +59,7 @@ Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인
 | 셀러 | thumb | 썸네일 크기 수정 (판매처 규격 + 가로세로 자유 크기) |
 | 셀러 | detail | 상세페이지 크기 조절 (판매처 가로폭, 긴 이미지 나누기) |
 | 셀러 | sign | 사인 누끼 따기 (서명 사진 배경 제거, 직접 그리기, 투명 PNG) |
+| 셀러 | qr | QR코드 만들기 (링크, 와이파이, 연락처, PNG/SVG) |
 | 셀러 | compress | 이미지 용량 줄이기 (300KB, 500KB, 1MB, 2MB, 직접 입력) |
 | 셀러 | vat | 부가세 계산기 |
 | 생활 | acqtax, brokerage, yearend, cartax, parental, bonus, salary, insurance, age, percent, loan, avgprice, wage, severance, interest, shorts, count, discharge, duedate, gpa, reaction, holidays, sudoku, mines, tti, cheongyak, typing, calendar, ladder, roulette, dday, unemployment, leave, pyeong, bmi | 주택 취득세, 부동산 중개수수료, 연말정산 환급금, 자동차세, 육아휴직 급여, 성과급 세금, 연봉 실수령액, 4대보험, 만나이, 퍼센트, 대출 이자, 물타기, 시급·주휴수당, 퇴직금, 예적금 이자, 유튜브 쇼츠 차단, 글자수, 전역일, 출산예정일, 학점, 반응속도 테스트, 2027 공휴일 달력, 스도쿠, 지뢰찾기, 띠 계산기, 청약 가점, 타자 연습, 2027 달력 인쇄, 사다리타기, 룰렛 돌리기, D-day, 실업급여, 연차, 평수, BMI |

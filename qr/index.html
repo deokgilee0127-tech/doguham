@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/(^|\.)pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR코드 만들기 무료 | 링크, 와이파이, 연락처 QR 생성기</title>
+<meta name="description" content="링크나 글자를 넣으면 바로 QR코드를 만들어 PNG, SVG로 저장할 수 있어요. 와이파이 QR, 연락처 QR, 색깔과 크기 바꾸기까지. 가입 없이 무료, 만료 없는 QR코드.">
+<meta property="og:title" content="QR코드 만들기 무료 | 링크, 와이파이, 연락처 QR 생성기">
+<meta property="og:description" content="링크나 글자를 넣으면 바로 QR코드를 만들어 PNG, SVG로 저장할 수 있어요. 와이파이 QR, 연락처 QR, 색깔과 크기 바꾸기까지. 가입 없이 무료, 만료 없는 QR코드.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/qr/">
+<meta property="og:site_name" content="떡도구">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://tteokdogu.com/qr/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c4401a">
+<link rel="apple-touch-icon" href="/assets/pwa/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.qbox{background:#fff;border-radius:14px;padding:18px;display:grid;place-items:center;min-height:240px}.qbox canvas{max-width:100%;height:auto;image-rendering:pixelated}.qin{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;box-sizing:border-box}textarea.qin{min-height:96px;resize:vertical}.qg{display:grid;gap:10px}.q2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cl{display:flex;gap:8px;align-items:center}.cl input[type=color]{width:46px;height:40px;border:1px solid var(--line);border-radius:8px;background:none;padding:2px}.dl2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.dl2 button{min-height:46px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;font:inherit;font-weight:700;cursor:pointer}.dl2 button.s{background:var(--surface);color:var(--acc)}.sl{width:100%;accent-color:var(--acc)}select.qin{appearance:auto}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>떡도구</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller" aria-current=page>셀러 도구</a><a href="../#life">생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>QR코드 만들기</h1>
+    <p class="lead">링크나 글자를 넣으면 바로 QR코드가 만들어져요. 가입 없이 무료이고, 만료되지 않아요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><div class="seg" id="tSeg"><button type="button" data-t="url" aria-pressed="true">링크·글자</button><button type="button" data-t="wifi" aria-pressed="false">와이파이</button><button type="button" data-t="card" aria-pressed="false">연락처</button></div></div>
+    <div class="qg" id="f_url"><textarea class="qin" id="txt" placeholder="https://tteokdogu.com 처럼 링크나 글자를 넣으세요">https://tteokdogu.com</textarea></div>
+    <div class="qg" id="f_wifi" style="display:none">
+      <input class="qin" id="ssid" placeholder="와이파이 이름 (SSID)" autocomplete="off">
+      <input class="qin" id="wpw" placeholder="비밀번호" autocomplete="off">
+      <div class="q2"><select class="qin" id="sec"><option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">비밀번호 없음</option></select><label class="cl" style="font-size:14px"><input type="checkbox" id="hid"> 숨긴 네트워크</label></div>
+    </div>
+    <div class="qg" id="f_card" style="display:none">
+      <input class="qin" id="cn" placeholder="이름" autocomplete="off">
+      <div class="q2"><input class="qin" id="ct" placeholder="전화번호" inputmode="tel" autocomplete="off"><input class="qin" id="ce" placeholder="이메일" inputmode="email" autocomplete="off"></div>
+      <div class="q2"><input class="qin" id="co" placeholder="회사" autocomplete="off"><input class="qin" id="cj" placeholder="직함" autocomplete="off"></div>
+      <input class="qin" id="cw" placeholder="웹사이트" autocomplete="off">
+    </div>
+    <div class="q2" style="margin-top:14px">
+      <div class="field"><label>무늬 색</label><div class="cl"><input type="color" id="fg" value="#111111"><span class="hint" style="margin:0">어두운 색 추천</span></div></div>
+      <div class="field"><label>배경 색</label><div class="cl"><input type="color" id="bg" value="#ffffff"></div></div>
+    </div>
+    <div class="q2">
+      <div class="field"><label for="ec">오류 복원</label><select class="qin" id="ec"><option value="L">낮음 (L)</option><option value="M" selected>보통 (M)</option><option value="Q">높음 (Q)</option><option value="H">아주 높음 (H)</option></select></div>
+      <div class="field"><label for="sz">PNG 크기 <b id="szv">1000</b>px</label><input type="range" class="sl" id="sz" min="200" max="2000" step="100" value="1000"></div>
+    </div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="qbox"><canvas id="cv" width="300" height="300"></canvas></div>
+    <div class="dl2"><button type="button" id="png">PNG 저장</button><button type="button" class="s" id="svg">SVG 저장</button></div>
+    <p class="hint" id="info">휴대폰 카메라로 화면을 찍어 바로 확인해 보세요.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>어디에 쓰면 좋을까요</h2>
+    <p><b>가게</b>: 메뉴판, 네이버 지도 리뷰 링크, 와이파이 안내, 스마트스토어 링크를 QR로 만들어 계산대에 붙여 두세요. <b>명함</b>: 연락처 QR을 넣으면 받는 사람이 한 번에 저장해요. <b>모임</b>: 단체방 초대 링크나 설문 링크를 QR로 띄우면 편해요.</p>
+    <h2>잘 찍히게 만드는 요령</h2>
+    <p>인쇄할 땐 가로세로 2cm보다 크게 하고, QR 둘레에 여백을 남기세요. 링크가 길수록 무늬가 촘촘해지니, 긴 주소는 짧은 주소로 바꾸면 더 잘 읽혀요. 상품 사진 배경을 지울 땐 <a href="../nukki/">누끼 따기</a>, 사인을 투명하게 만들 땐 <a href="../sign/">사인 누끼 따기</a>를 쓰세요.</p>
+    <p>QR코드는 이 브라우저 안에서 만들어지고, 넣은 내용은 어디에도 전송되거나 저장되지 않아요. QR Code는 DENSO WAVE의 등록 상표예요.</p>
+    <div class="more"><a href="../nukki/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>누끼 따기</a><a href="../thumb/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>썸네일 크기 수정</a><a href="../detail/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>상세페이지 크기 조절</a><a href="../sign/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>사인 누끼 따기</a><a href="../compress/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>이미지 용량 줄이기</a><a href="../vat/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>부가세 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>만든 QR코드에 만료 기간이 있나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>없어요. 이 QR코드는 내용(링크, 글자)을 그림 안에 그대로 담는 방식이라 서버를 거치지 않아요. 한 번 저장하면 평생 쓸 수 있고, 스캔 횟수 제한도 없어요.</p></details><details><summary>와이파이 QR코드는 어떻게 쓰나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>와이파이 이름(SSID)과 비밀번호, 보안 방식을 넣고 QR을 저장해서 붙여 두세요. 손님이 휴대폰 카메라로 찍으면 비밀번호를 치지 않고 바로 연결돼요. 비밀번호는 이 기기 안에서만 처리되고 어디에도 보내지 않아요.</p></details><details><summary>PNG와 SVG는 무엇이 다른가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>PNG는 일반 그림 파일이라 문서, 카톡, SNS에 바로 쓰기 좋아요. SVG는 아무리 크게 키워도 깨지지 않아서 현수막, 메뉴판, 명함 인쇄에 좋아요.</p></details><details><summary>색깔을 바꿔도 잘 찍히나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>어두운 색 무늬에 밝은 배경이면 대부분 잘 찍혀요. 무늬와 배경 색이 비슷하거나 반대로(밝은 무늬, 어두운 배경) 하면 일부 휴대폰에서 안 읽힐 수 있어요. 저장 전에 휴대폰으로 한 번 찍어 보세요.</p></details><details><summary>오류 복원 수준은 뭔가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>QR코드 일부가 가려지거나 더러워져도 읽히게 하는 정도예요. 높을수록 튼튼하지만 무늬가 촘촘해져요. 보통은 '보통(M)', 스티커나 야외에 붙일 땐 '높음(Q)'을 고르세요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "만든 QR코드에 만료 기간이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "없어요. 이 QR코드는 내용(링크, 글자)을 그림 안에 그대로 담는 방식이라 서버를 거치지 않아요. 한 번 저장하면 평생 쓸 수 있고, 스캔 횟수 제한도 없어요."}}, {"@type": "Question", "name": "와이파이 QR코드는 어떻게 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "와이파이 이름(SSID)과 비밀번호, 보안 방식을 넣고 QR을 저장해서 붙여 두세요. 손님이 휴대폰 카메라로 찍으면 비밀번호를 치지 않고 바로 연결돼요. 비밀번호는 이 기기 안에서만 처리되고 어디에도 보내지 않아요."}}, {"@type": "Question", "name": "PNG와 SVG는 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "PNG는 일반 그림 파일이라 문서, 카톡, SNS에 바로 쓰기 좋아요. SVG는 아무리 크게 키워도 깨지지 않아서 현수막, 메뉴판, 명함 인쇄에 좋아요."}}, {"@type": "Question", "name": "색깔을 바꿔도 잘 찍히나요?", "acceptedAnswer": {"@type": "Answer", "text": "어두운 색 무늬에 밝은 배경이면 대부분 잘 찍혀요. 무늬와 배경 색이 비슷하거나 반대로(밝은 무늬, 어두운 배경) 하면 일부 휴대폰에서 안 읽힐 수 있어요. 저장 전에 휴대폰으로 한 번 찍어 보세요."}}, {"@type": "Question", "name": "오류 복원 수준은 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "QR코드 일부가 가려지거나 더러워져도 읽히게 하는 정도예요. 높을수록 튼튼하지만 무늬가 촘촘해져요. 보통은 '보통(M)', 스티커나 야외에 붙일 땐 '높음(Q)'을 고르세요."}}]}</script>
+<script src="../assets/qrcode.js"></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;let T='url',qr=null;const cv=$('cv');
+  const esc=s=>String(s||'').replace(/([\;,:"])/g,'\\$1');
+  function data(){if(T==='url')return $('txt').value.trim();
+    if(T==='wifi'){const s=$('ssid').value;if(!s)return '';const sec=$('sec').value;return `WIFI:T:${sec};S:${esc(s)};${sec!=='nopass'?'P:'+esc($('wpw').value)+';':''}${$('hid').checked?'H:true;':''};`}
+    const n=$('cn').value.trim();if(!n&&!$('ct').value)return '';const L=['BEGIN:VCARD','VERSION:3.0','N:'+n,'FN:'+n];
+    if($('ct').value)L.push('TEL;TYPE=CELL:'+$('ct').value.trim());if($('ce').value)L.push('EMAIL:'+$('ce').value.trim());if($('co').value)L.push('ORG:'+$('co').value.trim());if($('cj').value)L.push('TITLE:'+$('cj').value.trim());if($('cw').value)L.push('URL:'+$('cw').value.trim());L.push('END:VCARD');return L.join('\n')}
+  function make(){const d=data();$('szv').textContent=$('sz').value;
+    if(!d){qr=null;const x=cv.getContext('2d');cv.width=cv.height=300;x.fillStyle='#f3f3f3';x.fillRect(0,0,300,300);$('info').textContent='내용을 넣으면 QR이 나와요.';return}
+    try{qr=qrcode(0,$('ec').value);qr.addData(d);qr.make()}catch(e){qr=null;$('info').textContent='내용이 너무 길어요. 줄이거나 오류 복원을 낮춰 보세요.';return}
+    draw(cv,Math.min(600,Math.max(300,qr.getModuleCount()*8)));$('info').textContent=`${qr.getModuleCount()}×${qr.getModuleCount()} 칸, ${new TextEncoder().encode(d).length}바이트. 휴대폰 카메라로 화면을 찍어 확인해 보세요.`}
+  function draw(c,px){const n=qr.getModuleCount(),m=4,cell=px/(n+m*2);c.width=c.height=px;const x=c.getContext('2d');x.fillStyle=$('bg').value;x.fillRect(0,0,px,px);x.fillStyle=$('fg').value;
+    for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qr.isDark(r,k))x.fillRect(Math.floor((k+m)*cell),Math.floor((r+m)*cell),Math.ceil(cell),Math.ceil(cell))}
+  function fname(){return (T==='wifi'?'wifi-qr':T==='card'?'contact-qr':'qr')}
+  $('png').onclick=()=>{if(!qr)return;const c=document.createElement('canvas');draw(c,+$('sz').value);c.toBlob(b=>S.save(b,fname()+'.png'),'image/png')};
+  $('svg').onclick=()=>{if(!qr)return;const n=qr.getModuleCount(),m=4,W=n+m*2;let p='';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qr.isDark(r,k))p+=`M${k+m} ${r+m}h1v1h-1z`;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" shape-rendering="crispEdges"><rect width="${W}" height="${W}" fill="${$('bg').value}"/><path d="${p}" fill="${$('fg').value}"/></svg>`;S.save(new Blob([svg],{type:'image/svg+xml'}),fname()+'.svg')};
+  $('tSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;T=b.dataset.t;S.seg('tSeg','t',T);for(const k of['url','wifi','card'])$('f_'+k).style.display=k===T?'':'none';make()};
+  document.querySelector('.inputs').addEventListener('input',make);document.querySelector('.inputs').addEventListener('change',make);
+  make();
+});
+</script>
+<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../about/">사이트 소개</a> <a href="../privacy/">개인정보처리방침</a> <a href="../contact/">문의하기</a></nav><span>떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
