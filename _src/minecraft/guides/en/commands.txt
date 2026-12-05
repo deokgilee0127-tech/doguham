@@ -42,4 +42,11 @@ Keep Inventory, so you don't lose items when you die, is the most popular. Bedro
 - Java: `/seed`
 - Bedrock: the seed is shown in the world settings. Share it with friends and they can create a world with the same terrain.
 
+
+## 7. When cheats don't work
+- "Insufficient permissions": the player typing is not an operator. In a world with friends, the host opens the pause menu, finds that player in the player list and sets their permission to **Operator**.
+- Commands do nothing at all: check that cheats are on in the host's world settings. Only the host's setting counts.
+- To give items to someone else, don't put @ in front of their name. Example: `/give FriendName diamond 6`. Put names with spaces in quotes: `/give "lee june" diamond 6`
+- Syntax error: pick the command again from the suggestion list. Item IDs are lowercase English.
+
 > Cheats work best as a little help when you are stuck. Getting everything at once takes away the fun of collecting, so many players only turn on Keep Inventory and coordinates.

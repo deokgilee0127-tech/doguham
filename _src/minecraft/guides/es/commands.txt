@@ -42,4 +42,11 @@ La más popular es conservar el inventario al morir. Bedrock y la Java más reci
 - Java: `/seed`
 - Bedrock: la semilla aparece en los ajustes del mundo. Pásasela a tus amigos y podrán crear un mundo con el mismo terreno.
 
+
+## 7. Si los trucos no funcionan
+- "Permisos insuficientes" (insufficient permissions): quien escribe no es operador. En un mundo con amigos, el anfitrión abre el menú de pausa, busca a ese jugador en la lista y le pone el permiso de **Operador**.
+- Los comandos no hacen nada: comprueba que los trucos están activados en los ajustes del mundo del anfitrión. Solo cuenta su ajuste.
+- Para dar objetos a otra persona, no pongas @ delante del nombre. Ejemplo: `/give NombreAmigo diamond 6`. Si el nombre tiene espacios, ponlo entre comillas: `/give "lee june" diamond 6`
+- Error de sintaxis: vuelve a elegir el comando de la lista de sugerencias. Los ID de objeto van en inglés y en minúsculas.
+
 > Los trucos funcionan mejor como una ayudita cuando te atascas. Conseguirlo todo de golpe quita la gracia de recolectar, así que mucha gente solo activa conservar el inventario y las coordenadas.

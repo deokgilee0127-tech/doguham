@@ -42,4 +42,11 @@ A mais popular é manter o inventário ao morrer. Bedrock e a Java mais recente 
 - Java: `/seed`
 - Bedrock: a seed aparece nas configurações do mundo. Passe para os amigos e eles criam um mundo com o mesmo terreno.
 
+
+## 7. Quando os cheats não funcionam
+- "Permissões insuficientes" (insufficient permissions): quem digitou não é operador. Num mundo com amigos, o anfitrião abre o menu de pausa, acha o jogador na lista e muda a permissão para **Operador**.
+- Comandos não fazem nada: confira se as trapaças estão ativadas nas configurações do mundo do anfitrião. Só vale a configuração dele.
+- Para dar itens a outra pessoa, não coloque @ antes do nome. Exemplo: `/give NomeDoAmigo diamond 6`. Nomes com espaço vão entre aspas: `/give "lee june" diamond 6`
+- Erro de sintaxe: escolha o comando de novo na lista de sugestões. IDs de item são em inglês e minúsculas.
+
 > Cheats funcionam melhor como uma ajudinha quando você trava. Pegar tudo de uma vez tira a graça de coletar, então muita gente só ativa manter inventário e coordenadas.

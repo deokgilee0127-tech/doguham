@@ -42,4 +42,11 @@ Am beliebtesten ist, das Inventar beim Tod zu behalten. Bedrock und die neueste 
 - Java: `/seed`
 - Bedrock: Der Seed steht in den Welteinstellungen. Gib ihn Freunden, dann können sie eine Welt mit derselben Landschaft erstellen.
 
+
+## 7. Wenn Cheats nicht funktionieren
+- „Unzureichende Berechtigungen" (insufficient permissions): Wer tippt, ist kein Operator. In einer Welt mit Freunden öffnet der Host das Pausenmenü, sucht den Spieler in der Spielerliste und setzt die Berechtigung auf **Operator**.
+- Befehle tun gar nichts: Prüf, ob in den Welteinstellungen des Hosts Cheats an sind. Nur die Einstellung des Hosts zählt.
+- Um jemand anderem Items zu geben, kein @ vor den Namen setzen. Beispiel: `/give Freundesname diamond 6`. Namen mit Leerzeichen in Anführungszeichen: `/give "lee june" diamond 6`
+- Syntaxfehler: Wähl den Befehl erneut aus der Vorschlagsliste. Item-IDs sind englisch und kleingeschrieben.
+
 > Cheats sind am besten eine kleine Hilfe, wenn du festhängst. Wer gleich alles holt, verliert den Spaß am Sammeln, deshalb schalten viele nur Inventar behalten und Koordinaten ein.

@@ -42,4 +42,11 @@ La plus populaire est de garder son inventaire à la mort. Bedrock et la derniè
 - Java : `/seed`
 - Bedrock : la graine est indiquée dans les paramètres du monde. Donnez-la à vos amis pour créer un monde au même terrain.
 
+
+## 7. Si les triches ne marchent pas
+- « Autorisations insuffisantes » (insufficient permissions) : le joueur qui tape n'est pas opérateur. Dans un monde avec des amis, l'hôte ouvre le menu pause, trouve ce joueur dans la liste et règle son autorisation sur **Opérateur**.
+- Les commandes ne font rien : vérifiez que les triches sont activées dans les paramètres du monde de l'hôte. Seul son réglage compte.
+- Pour donner des objets à quelqu'un, ne mettez pas @ devant son nom. Exemple : `/give NomAmi diamond 6`. Mettez les noms avec espaces entre guillemets : `/give "lee june" diamond 6`
+- Erreur de syntaxe : choisissez à nouveau la commande dans la liste de suggestions. Les ID d'objets sont en anglais et en minuscules.
+
 > Les triches sont idéales comme petit coup de pouce quand on bloque. Tout obtenir d'un coup enlève le plaisir de collectionner, alors beaucoup n'activent que l'inventaire conservé et les coordonnées.
