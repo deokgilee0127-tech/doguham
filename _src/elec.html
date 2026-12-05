@@ -1,0 +1,93 @@
+<!--META{
+"title":"전기요금 계산기 2026 | 누진제 구간, 겨울·여름 전기세 예상 금액",
+"desc":"한 달 사용량(kWh)만 넣으면 주택용 전기요금을 누진 구간별로 계산해요. 저압·고압, 여름(7~8월)과 겨울 슈퍼유저 요금, 기후환경요금, 연료비조정요금, 부가세와 전력기금까지 청구 금액을 보여 줘요.",
+"css":".band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.etbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.etbl th,.etbl td{padding:9px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.etbl th:first-child,.etbl td:first-child{text-align:left}.etbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.etbl td{font-family:'IBM Plex Mono',monospace}.etbl tr.me td{background:var(--acc-soft)}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.tier{font-size:14px;color:var(--mute);margin-top:6px}",
+"faq":[
+["전기요금 누진제 구간은 어떻게 되나요?","주택용은 3단계예요. 7~8월이 아닌 달은 200kWh 이하, 201~400kWh, 400kWh 초과이고, 7~8월에는 300kWh 이하, 301~450kWh, 450kWh 초과로 넓어져요. 구간이 올라갈수록 1kWh당 요금과 기본요금이 비싸져요."],
+["기본요금은 구간마다 더하나요?","아니요. 기본요금은 그달 사용량이 속한 마지막 구간 하나만 내요. 저압 기준 1구간 910원, 2구간 1,600원, 3구간 7,300원이에요. 전력량요금은 구간별로 나눠서 계산해요."],
+["슈퍼유저 요금이 뭔가요?","여름(7~8월)과 겨울(12~2월)에 한 달 1,000kWh를 넘게 쓰면 넘은 만큼은 1kWh당 저압 736.2원, 고압 601.3원을 내요. 1,000kWh까지는 원래 누진 요금이에요."],
+["저압과 고압은 어떻게 구분하나요?","단독주택이나 빌라처럼 전봇대에서 전기를 바로 받는 집은 보통 저압이에요. 아파트처럼 단지 변압기를 거쳐 받는 집은 고압인 경우가 많아요. 전기요금 고지서나 한전ON에서 계약종별을 확인할 수 있어요."],
+["실제 고지서와 금액이 다를 수 있나요?","네. 검침일에 따라 두 달 요금이 나뉘어 계산되기도 하고, 아파트는 공용 전기료가 따로 붙어요. 복지 할인이나 대가족 할인도 빠져 있어요. 정확한 금액은 한전ON의 요금 계산기로 확인하세요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>전기요금 계산기</h1>
+    <p class="lead">한 달 사용량만 넣으면 누진 구간별 주택용 전기요금과 청구 금액을 계산해요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="k">한 달 사용량</label><div class="inp"><input id="k" inputmode="numeric" value="350" style="font-size:22px;min-height:58px"><span class="u">kWh</span></div>
+      <div class="chips" id="q"><button type="button" data-k="200">200</button><button type="button" data-k="300">300</button><button type="button" data-k="400">400</button><button type="button" data-k="500">500</button><button type="button" data-k="700">700</button></div></div>
+    <div class="field">
+      <label>계절</label>
+      <div class="seg" id="sSeg"><button type="button" data-s="o" aria-pressed="true">봄·가을</button><button type="button" data-s="w" aria-pressed="false">겨울 (12~2월)</button><button type="button" data-s="s" aria-pressed="false">여름 (7~8월)</button></div>
+    </div>
+    <div class="field">
+      <label>계약 종류</label>
+      <div class="seg" id="vSeg"><button type="button" data-v="lo" aria-pressed="true">저압 (주택·빌라)</button><button type="button" data-v="hi" aria-pressed="false">고압 (아파트)</button></div>
+    </div>
+    <p class="tier" id="tier"></p>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">예상 청구 금액</span><span class="v" id="rV">0<small>원</small></span></div>
+    <ul class="lines" id="rLines"></ul>
+    <p class="hint">참고용이에요. 2026년 10~12월 한전 요금(연료비조정 +5.0원) 기준이고 복지·대가족 할인과 아파트 공용 전기료는 빠져 있어요.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>주택용 전기요금표</h2>
+    <div class="tblwrap"><table class="etbl"><thead><tr><th>구간 (봄·가을·겨울 / 여름)</th><th>저압 기본</th><th>저압 kWh당</th><th>고압 기본</th><th>고압 kWh당</th></tr></thead><tbody>
+      <tr><td>200 이하 / 300 이하</td><td>910원</td><td>120.0원</td><td>730원</td><td>105.0원</td></tr>
+      <tr><td>201~400 / 301~450</td><td>1,600원</td><td>214.6원</td><td>1,260원</td><td>174.0원</td></tr>
+      <tr><td>400 초과 / 450 초과</td><td>7,300원</td><td>307.3원</td><td>6,060원</td><td>242.3원</td></tr>
+      <tr><td>1,000 초과 (여름·겨울)</td><td>-</td><td>736.2원</td><td>-</td><td>601.3원</td></tr>
+    </tbody></table></div>
+
+    <h2>청구 금액 계산 순서</h2>
+    <div class="formula">전기요금계 = 기본요금 + 전력량요금 + 기후환경요금(9.0원/kWh) + 연료비조정요금(5.0원/kWh)
+청구 금액 = 전기요금계 + 부가세 10% + 전력산업기반기금 2.7% (10원 미만 버림)</div>
+    <p>저압 350kWh(봄·가을)라면 기본요금 1,600원, 전력량요금 200 × 120.0 + 150 × 214.6 = 56,190원, 기후환경요금 3,150원, 연료비조정요금 1,750원을 더해 전기요금계 62,690원이에요. 여기에 부가세 6,269원과 기금 1,690원을 더하면 70,640원이 나와요.</p>
+
+    <h2>사용량별 예상 요금 (저압, 봄·가을)</h2>
+    <div class="tblwrap"><table class="etbl" id="tbl"><thead><tr><th>사용량</th><th>청구 금액</th><th>여름 (7~8월)</th></tr></thead><tbody></tbody></table></div>
+
+    <h2>겨울 전기요금 줄이는 법</h2>
+    <p>겨울에는 전기장판, 온풍기, 전기 히터 때문에 400kWh를 넘기 쉬워요. 400kWh를 1kWh만 넘어도 기본요금이 1,600원에서 7,300원으로 뛰니, 구간 경계 근처라면 사용 시간을 조금 줄이는 것만으로 요금이 크게 줄어요. 온풍기(2kW)를 하루 4시간 쓰면 한 달 240kWh, 전기장판(200W)은 하루 8시간에 약 48kWh예요.</p>
+    <p>요금 기준은 한국전력 전기공급약관과 2026년 4분기 연료비조정단가 발표를 따랐어요. 요금이 바뀌면 이 페이지도 고쳐요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  const T={lo:{b:[910,1600,7300],r:[120,214.6,307.3],su:736.2},hi:{b:[730,1260,6060],r:[105,174,242.3],su:601.3}};
+  let SE=S.store.get('el_s','o'),V=S.store.get('el_v','lo');
+  function bill(kwh,se,v){const t=T[v],lim=se==='s'?[300,450]:[200,400];let e=0,rest=kwh,prev=0,tier=0;
+    const bounds=[lim[0],lim[1],Infinity];
+    const capSU=(se==='s'||se==='w')&&kwh>1000;const base=capSU?1000:kwh;
+    for(let i=0;i<3;i++){const top=Math.min(base,bounds[i]);if(top>prev){e+=(top-prev)*t.r[i];tier=i}prev=bounds[i];if(base<=bounds[i])break}
+    const su=capSU?(kwh-1000)*t.su:0;e+=su;
+    const basic=kwh>0?t.b[tier]:0;e=Math.floor(e);const clim=Math.floor(kwh*9),fuel=Math.floor(kwh*5);
+    let sum=basic+e+clim+fuel;if(v==='lo'&&sum<1000)sum=1000;
+    const vat=Math.round(sum*.1),fund=Math.floor(sum*.027/10)*10;const total=Math.floor((sum+vat+fund)/10)*10;
+    return {basic,e,su,clim,fuel,sum,vat,fund,total,tier}}
+  function calc(){S.seg('sSeg','s',SE);S.seg('vSeg','v',V);S.store.set('el_s',SE);S.store.set('el_v',V);
+    const k=Math.max(0,S.num($('k')));S.store.set('el_k',k);const r=bill(k,SE,V),w=S.won;
+    $('rV').innerHTML=w(r.total)+'<small>원</small>';
+    $('rLines').innerHTML=[['기본요금 ('+(r.tier+1)+'구간)',r.basic],['전력량요금',r.e],r.su?['그중 1,000kWh 초과분',r.su]:null,['기후환경요금',r.clim],['연료비조정요금',r.fuel],['전기요금계',r.sum],['부가세 10%',r.vat],['전력산업기반기금 2.7%',r.fund]].filter(Boolean).map(x=>`<li><span>${x[0]}</span><span>${w(x[1])}원</span></li>`).join('');
+    const lim=SE==='s'?[300,450]:[200,400];
+    $('tier').textContent=r.tier<2?`다음 구간까지 ${w(lim[r.tier]-k)}kWh 남았어요. 넘으면 기본요금이 ${w(T[V].b[r.tier+1])}원으로 올라가요.`:`가장 비싼 3구간이에요. ${w(lim[1])}kWh 이하로 줄이면 기본요금이 ${w(T[V].b[1])}원으로 내려가요.`;
+    [...$('tbl').querySelectorAll('tbody tr')].forEach(tr=>tr.classList.toggle('me',+tr.dataset.k===Math.round(k/50)*50));
+  }
+  $('tbl').querySelector('tbody').innerHTML=[100,150,200,250,300,350,400,450,500,600,700,800,1000,1200].map(k=>`<tr data-k="${k}"><td>${k}kWh</td><td>${S.won(bill(k,'o','lo').total)}원</td><td>${S.won(bill(k,'s','lo').total)}원</td></tr>`).join('');
+  const sk=S.store.get('el_k',null);if(sk)$('k').value=sk;
+  $('k').addEventListener('input',calc);
+  $('q').onclick=e=>{const b=e.target.closest('button');if(b){$('k').value=b.dataset.k;calc()}};
+  $('sSeg').onclick=e=>{const b=e.target.closest('button');if(b){SE=b.dataset.s;calc()}};
+  $('vSeg').onclick=e=>{const b=e.target.closest('button');if(b){V=b.dataset.v;calc()}};
+  calc();
+});
+</script>
