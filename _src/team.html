@@ -1,0 +1,91 @@
+<!--META{
+"title":"팀 나누기, 조 짜기 | 이름 넣고 무작위로 팀 편성, 제비뽑기",
+"desc":"이름을 넣으면 무작위로 팀을 나눠요. 팀 수 또는 팀당 인원으로 나누기, 같은 팀이 되면 안 되는 사람 떼어 놓기, 팀장 뽑기, 결과 복사까지. 회식, 체육대회, 수업 조 편성에 쓰세요.",
+"css":".tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:4px}.tcard{background:var(--surface);border-radius:10px;padding:12px 14px}.tcard h3{margin:0 0 6px;font-size:15px;color:var(--acc)}.tcard ol{margin:0;padding-left:18px;line-height:1.7}.tcard li.cap{font-weight:700}textarea{width:100%;min-height:150px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:10px 12px;resize:vertical;box-sizing:border-box}.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btns{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:6px}.btns button{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}.btns button.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}.ck{display:flex;gap:8px;align-items:center;font-size:15px;margin-top:4px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}",
+"faq":[
+["어떻게 무작위로 나누나요?","이름 목록을 컴퓨터가 고르게 섞은 뒤(피셔-예이츠 방식) 팀마다 한 명씩 돌아가며 넣어요. 그래서 팀 인원 차이는 최대 한 명이에요."],
+["같은 팀이 되면 안 되는 사람을 떼어 놓을 수 있나요?","떼어 놓기 칸에 두 사람 이름을 쉼표로 적으면 돼요. 한 줄에 한 쌍씩 적고, 조건을 지키는 결과가 나올 때까지 여러 번 다시 섞어요. 조건이 너무 많으면 못 지킬 수도 있어요."],
+["남녀를 고르게 섞을 수 있나요?","이름 앞에 같은 표시를 붙이고 '첫 글자 무리 고르게'를 켜세요. 예를 들어 여자는 '여 지민', 남자는 '남 민수'처럼 적으면 무리마다 팀에 고르게 나눠져요."],
+["이름은 저장되나요?","입력한 이름은 이 기기 브라우저에만 저장되고 서버로 보내지 않아요."]
+]}-->
+<main class="wrap calc">
+  <div class="head rise">
+    <h1>팀 나누기</h1>
+    <p class="lead">이름을 한 줄에 하나씩 넣고 나누기를 누르면 무작위로 팀이 정해져요.</p>
+  </div>
+
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="names">이름 (한 줄에 하나, 쉼표도 돼요)</label><textarea id="names">지민
+민수
+서연
+도윤
+하은
+준호
+유나
+현우
+수아
+지호</textarea></div>
+    <div class="field">
+      <label>나누는 기준</label>
+      <div class="seg" id="mSeg"><button type="button" data-m="n" aria-pressed="true">팀 수로</button><button type="button" data-m="s" aria-pressed="false">팀당 인원으로</button></div>
+    </div>
+    <div class="field"><label for="cnt" id="cntL">팀 수</label><div class="inp"><input id="cnt" inputmode="numeric" value="2"><span class="u" id="cntU">팀</span></div></div>
+    <div class="field"><label for="apart">떼어 놓기 (같은 팀 안 되게, 한 줄에 한 쌍)</label><textarea id="apart" style="min-height:60px" placeholder="예: 지민, 민수"></textarea></div>
+    <label class="ck"><input type="checkbox" id="cap"> 팀마다 팀장 한 명 뽑기</label>
+    <label class="ck"><input type="checkbox" id="grp"> 첫 글자 무리 고르게 (예: 남 민수, 여 지민)</label>
+    <div class="btns"><button type="button" class="pri" id="go">팀 나누기</button><button type="button" id="cp">결과 복사</button></div>
+  </div>
+
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">결과</span><span class="v" id="rV" style="font-size:24px">-</span></div>
+    <div class="tgrid" id="out"></div>
+    <p class="hint" id="note">나누기를 누를 때마다 새로 섞여요.</p>
+  </aside>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>이럴 때 써요</h2>
+    <p><b>회식, 연말 모임</b>: 자리 배치나 게임 팀을 정할 때 친한 사람끼리만 모이지 않게 섞어 보세요. 떼어 놓기 칸에 늘 붙어 다니는 두 사람을 적으면 돼요.</p>
+    <p><b>체육대회, 풋살</b>: 팀당 인원으로 나누기를 고르면 5명씩, 6명씩 정확히 맞춰 줘요. 남는 사람은 앞 팀부터 한 명씩 더 들어가요.</p>
+    <p><b>수업 조 편성</b>: 학생 명단을 붙여 넣고 결과 복사를 누르면 단톡방에 바로 올릴 수 있어요.</p>
+    <p>순서를 정하거나 벌칙을 뽑을 때는 <a href="{L:ladder}">사다리타기</a>와 <a href="{L:roulette}">룰렛 돌리기</a>도 써 보세요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
+  let M=S.store.get('tm_m','n'),last=null;
+  const sv=S.store.get('tm_v',null);if(sv){$('names').value=sv.names;$('cnt').value=sv.cnt;$('apart').value=sv.apart||'';$('cap').checked=!!sv.cap;$('grp').checked=!!sv.grp}
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  function ui(){S.seg('mSeg','m',M);$('cntL').textContent=M==='n'?'팀 수':'팀당 인원';$('cntU').textContent=M==='n'?'팀':'명'}
+  function save(){S.store.set('tm_m',M);S.store.set('tm_v',{names:$('names').value,cnt:$('cnt').value,apart:$('apart').value,cap:$('cap').checked,grp:$('grp').checked})}
+  function go(){save();
+    const names=$('names').value.split(/[\n,]/).map(s=>s.trim()).filter(Boolean);
+    const c=Math.max(1,Math.floor(S.num($('cnt'))));
+    if(names.length<2){$('rV').textContent='이름을 2개 이상 넣어 주세요';$('out').innerHTML='';return}
+    let n=M==='n'?Math.min(c,names.length):Math.max(1,Math.ceil(names.length/c));
+    if(M==='s')n=Math.max(1,Math.floor(names.length/c))||1;
+    const pairs=$('apart').value.split('\n').map(l=>l.split(',').map(s=>s.trim()).filter(Boolean)).filter(p=>p.length===2);
+    const grp=$('grp').checked;let best=null,ok=false;
+    for(let tries=0;tries<500&&!ok;tries++){
+      let order;
+      if(grp){const g={};for(const nm of names){const k=nm.split(/\s+/)[0];(g[k]=g[k]||[]).push(nm)}order=Object.values(g).map(shuffle).flat()}else order=shuffle(names.slice());
+      const off=Math.floor(Math.random()*n);const teams=Array.from({length:n},()=>[]);order.forEach((nm,i)=>teams[(i+off)%n].push(nm));
+      if(grp){/* 무리 순서대로 돌아가며 넣었으니 고르게 나뉨 */}
+      const bad=pairs.filter(([a,b])=>teams.some(t=>t.includes(a)&&t.includes(b))).length;
+      if(!best||bad<best.bad)best={teams,bad};if(bad===0)ok=true}
+    const teams=best.teams.map(t=>shuffle(t));last=teams;
+    const cap=$('cap').checked;
+    $('rV').textContent=`${names.length}명, ${n}팀`;
+    $('out').innerHTML=teams.map((t,i)=>`<div class="tcard"><h3>${i+1}팀 (${t.length}명)</h3><ol>${t.map((nm,j)=>`<li${cap&&j===0?' class="cap"':''}>${esc(nm)}${cap&&j===0?' (팀장)':''}</li>`).join('')}</ol></div>`).join('');
+    $('note').textContent=pairs.length?(best.bad?`떼어 놓기 조건 ${best.bad}개를 못 지켰어요. 팀 수를 늘려 보세요.`:'떼어 놓기 조건을 모두 지켰어요.'):'나누기를 누를 때마다 새로 섞여요.';
+    S.bump&&S.bump($('rV'))}
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.m;$('cnt').value=M==='n'?2:5;ui();save()}};
+  $('go').onclick=go;
+  $('cp').onclick=()=>{if(!last)return S.toast('먼저 팀을 나눠 주세요');const cap=$('cap').checked;S.copy(last.map((t,i)=>`${i+1}팀: ${t.map((nm,j)=>cap&&j===0?nm+'(팀장)':nm).join(', ')}`).join('\n'))};
+  ui();
+});
+</script>
