@@ -1,0 +1,50 @@
+{
+ "Tteok Stack": {
+  "desc": "Tteok Stack is a one-tap timing game about building the tallest tower of Korean rice cakes. A rice cake slides back and forth above your tower. Tap to drop it. Whatever hangs over the edge is sliced off, so every miss makes the next drop harder. Land three perfect drops in a row and the cake grows wider again. The sky changes colour as your tower climbs from morning to a starry night.",
+  "how": "Tap, click, or press Space to drop the rice cake."
+ },
+ "Mochi Hop": {
+  "desc": "Mochi Hop is a one-button jumping game starring a soft, squishy mochi. Press and hold to squash the mochi and build up power, then let go to hop to the next plate. Too little and you fall short. Too much and you fly past. Land right in the middle for a Perfect and chain Perfects together for bigger points. Plates get smaller, farther apart, and some start to slide as you go.",
+  "how": "Hold mouse button, finger, or Space to charge. Release to jump."
+ },
+ "Lantern Drift": {
+  "desc": "Lantern Drift is a calm but tense endless game set in a starry night sky. Your paper lantern rises on its own. Drag left and right to steer it through gaps in tree branches, past drifting clouds and swinging kites. Catch fireflies for bonus points. The higher you float, the faster the sky moves and the trickier the obstacles become.",
+  "how": "Drag or move the mouse to steer. Arrow keys or A / D also work."
+ },
+ "Bead Link": {
+  "desc": "Bead Link is a quick 60-second puzzle. Drag through matching beads that touch, in any direction, including diagonals. Link three or more to clear them and new beads drop in. Longer links score much more: six or more add bonus seconds, and seven or more leave a star bead that clears its whole row and column when you link it later. Every colour also has its own symbol, so the game is friendly for colour-blind players.",
+  "how": "Press on a bead and drag through matching beads. Let go to clear."
+ },
+ "Paper Boat": {
+  "desc": "Paper Boat is an endless river ride with simple left and right controls. Your little paper boat floats down a three-lane river. Tap the left or right side of the screen to switch lanes and slip past rocks, floating logs and whirlpools. Pink lotus flowers give points, and the rare golden lotus multiplies everything you collect for a while. The river speeds up the farther you go.",
+  "how": "Tap the left or right half of the screen. Arrow keys or A / D on desktop."
+ },
+ "Seed Sling": {
+  "desc": "Seed Sling is a relaxing aiming game set in a sunny garden. Drag back on the twig slingshot to aim. A dotted line shows where your seed will fly. Let go to fling it into the flower pot. Bounce off the rim for 1 point, or drop it clean through the middle for a Swish worth 3. Every five hits in a row earns an extra seed. Later pots sit on tall stands, get smaller, start to move, and the wind begins to blow.",
+  "how": "Drag back and release. On desktop: arrow keys to aim and set power, Space to throw."
+ },
+ "Notes for portal forms": {
+  "desc": "",
+  "how": ""
+ },
+ "Hanok Haunt": {
+  "desc": "Rain falls on a sleeping hanok village, and five shrines glow red with a curse. Explore the stone-walled alleys in first person, banish pale spirits and darting will-o-wisps with paper charms, and stand by each shrine until it is purified. Cleanse all five and the Gate Spirit rises for the final battle. Beat your best time.",
+  "how": "WASD move, mouse aim, click throw charm, Shift run, Esc pause. drag left side to move, drag right side to aim, tap CHARM (with aim assist)."
+ },
+ "Lost Floor": {
+  "desc": "Yellow wallpaper, damp carpet and the endless hum of old lights. Every floor is a new maze. Collect all the fuses to power the green EXIT door, but something tall is walking these halls too. Lights flicker when it is close. Running makes noise. Listen for the next fuse, break its line of sight, and escape deeper. How many floors can you survive?",
+  "how": "WASD move, mouse look, Shift run, Q listen, Esc pause. drag left side to move, drag right side to look, RUN and LISTEN buttons."
+ },
+ "Snow Siege": {
+  "desc": "Six players, one snowy arena and two minutes on the clock. Hide behind snow forts, pop up and throw. Three hits and you are down for a moment. Out of snowballs? Hold scoop to pack three more. Grab the Mega Ball, Triple Shot and Speed Boots power-ups and climb the scoreboard. The most knockouts when the timer hits zero wins.",
+  "how": "WASD move, mouse aim, click throw, Space jump, R scoop snow, Esc pause. drag left side to move, drag right side to aim, THROW (aim assist), SCOOP, JUMP."
+ },
+ "Lot Rush": {
+  "desc": "Every lot is a dark pile under a tarp. You get a few seconds to sweep your flashlight over it before the bidding starts. Spot a guitar? A painting? Something glowing gold? Then outbid Mags, Duke and Tilly before the gavel falls. Open your lot item by item, sell it all and reinvest. Upgrade your flashlight, inspection time, appraiser eye and haggling, and move from garage sales to warehouses, old estates, port containers and finally the Billionaire Vault. Progress saves automatically.",
+  "how": "mouse or finger over the pile to inspect, BID button (or Space) to bid."
+ },
+ "Lava Flop": {
+  "desc": "You are wobbly, the floor is lava and it is coming up fast. Press, pull back and let go to fling your ragdoll body upward. You can only fling while some part of you is touching a ledge or a wall, so every landing is a scramble. Moving ledges slide, cracked ledges crumble and pink pads bounce you sky high. Collect coins to unlock new colors and beat your best height.",
+  "how": "press, pull back and release to fling (mouse or touch). Esc pause."
+ }
+}
