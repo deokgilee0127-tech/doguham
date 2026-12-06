@@ -414,7 +414,7 @@ function setup(){
   balls.forEach(function(b){ scene.remove(b.m); }); balls = []; pickups.forEach(function(p){ scene.remove(p.m); }); pickups = [];
   P = null; P = newFighter(T.you, COLORS[0], false);
   var names = NAMES.slice().sort(function(){ return rnd() - .5; });
-  for (var i = 1; i < 6; i++){ var b = newFighter(names[i], COLORS[i], true); b.skill = rr(.55, .9); bots.push(b); }
+  for (var i = 1; i < 6; i++){ var b = newFighter(names[i], COLORS[i], true); b.skill = rr(.3, .65); bots.push(b); }
   P.yaw = Math.atan2(-P.x, -P.z); G.camYaw = P.yaw; G.camPitch = -.12;
   G.t = 120; G.pickT = 6; G.lastTick = 0;
   all.forEach(function(c){ c.inv = 2.5; });
@@ -474,7 +474,7 @@ function botThink(c, dt){
   var alive = all.filter(function(o){ return o !== c && o.down <= 0; });
   if (c.think <= 0){
     c.think = rr(.6, 1.4);
-    var best = null, bd = 1e9; alive.forEach(function(o){ var d = Math.hypot(o.x - c.x, o.z - c.z) * (o === P ? .8 : 1); if (d < bd){ bd = d; best = o; } }); c.target = best;
+    var best = null, bd = 1e9; alive.forEach(function(o){ var d = Math.hypot(o.x - c.x, o.z - c.z) * (o === P ? 1.25 : 1); if (d < bd){ bd = d; best = o; } }); c.target = best;
     var nearPick = null; pickups.forEach(function(p){ var d = Math.hypot(p.x - c.x, p.z - c.z); if (d < 10 && (!nearPick || d < nearPick.d)) nearPick = { p: p, d: d }; });
     if (c.ammo <= 0){ c.mode = 'scoop'; }
     else if (nearPick && !c.pw){ c.mode = 'go'; c.gx = nearPick.p.x; c.gz = nearPick.p.z; }
@@ -488,10 +488,10 @@ function botThink(c, dt){
     var tdx = tg.x - c.x, tdz = tg.z - c.z, td = Math.hypot(tdx, tdz);
     c.yaw = Math.atan2(tdx, tdz);
     if (td < 22 && c.mode !== 'scoop'){
-      var flight = td / 26, lx = tg.x + (tg.vx || 0) * flight * c.skill, lz = tg.z + (tg.vz || 0) * flight * c.skill, err = (1 - c.skill) * 2.5;
+      var flight = td / 26, lx = tg.x + (tg.vx || 0) * flight * c.skill, lz = tg.z + (tg.vz || 0) * flight * c.skill, err = (1 - c.skill) * 3.5 + .6;
       lx += rr(-err, err); lz += rr(-err, err);
       var dir = new THREE.Vector3(lx - c.x, (tg.y + .9) - (c.y + 1.3) - 2.2 * flight + 9.8 * flight * flight * .5 * 0, lz - c.z); dir.y += td * .02; dir.normalize();
-      if (rnd() < dt * 2.5) tryThrow(c, dir);
+      if (rnd() < dt * (tg === P ? 1.2 : 2)) tryThrow(c, dir);
     }
   } else if (mx || mz) c.yaw = Math.atan2(mx, mz);
   return [mx, mz];
