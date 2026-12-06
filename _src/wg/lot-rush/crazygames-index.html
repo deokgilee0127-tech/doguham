@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Lot Rush</title>
+<script>window.PORTAL_TARGET="crazygames";</script>
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#1d1a2b;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#f4ecdc}
+.hide{display:none!important}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;background:radial-gradient(120% 80% at 50% 0%,#3a2f4f 0%,#1d1a2b 70%)}
+#top{width:100%;max-width:760px;display:flex;align-items:center;gap:8px;padding:10px 12px 6px}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px 10px;font-weight:800;white-space:nowrap}
+#cash{font:900 22px ui-monospace,Menlo,monospace;color:#ffd166}
+#loc{font-size:13px;color:#cdbfe6;overflow:hidden;text-overflow:ellipsis;flex:1}
+.ib{width:38px;height:38px;border-radius:11px;border:0;background:rgba(255,255,255,.1);color:#fff;font-weight:900;cursor:pointer}
+#stage{position:relative;flex:1;width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:0 10px}
+#rivals{display:flex;gap:8px;justify-content:center;margin:2px 0 6px;width:100%}
+.rv{flex:1;max-width:150px;background:rgba(255,255,255,.06);border:2px solid transparent;border-radius:12px;padding:5px 6px;display:flex;align-items:center;gap:6px;transition:transform .12s}
+.rv canvas{width:34px;height:34px;flex:none}
+.rv b{display:block;font-size:13px}.rv span{font-size:11px;color:#cdbfe6}
+.rv.lead{border-color:#ff6b6b;transform:translateY(-3px)}
+.rv.me.lead{border-color:#06d6a0}
+#cv{display:block;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);touch-action:none;max-width:100%}
+#banner{position:absolute;left:0;right:0;top:44%;text-align:center;font-weight:900;font-size:clamp(28px,7vw,54px);color:#fff;text-shadow:0 4px 0 #6a3fb5,0 0 20px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .2s}
+#panel{width:100%;max-width:760px;padding:8px 12px 14px;display:flex;flex-direction:column;gap:8px}
+#bidrow{display:flex;gap:8px;align-items:stretch}
+#price{flex:1;background:rgba(0,0,0,.3);border-radius:14px;padding:6px 12px;display:flex;flex-direction:column;justify-content:center}
+#price small{font-size:12px;color:#cdbfe6}
+#cur{font:900 26px ui-monospace,Menlo,monospace;color:#fff}
+#gauge{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:4px}
+#gauge i{display:block;height:100%;width:0;background:#ffd166}
+.btn{padding:14px 18px;border-radius:14px;border:0;background:#ef476f;color:#fff;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #a32a4b}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a32a4b}
+.btn.g{background:#06d6a0;color:#10233a;box-shadow:0 4px 0 #04936d}
+.btn.s{background:rgba(255,255,255,.12);box-shadow:none;font-size:15px}
+.btn.y{background:#ffd166;color:#3a2a00;box-shadow:0 4px 0 #b88f2a}
+.btn[disabled]{opacity:.4;pointer-events:none}
+#bid{min-width:130px;font-size:22px}
+#info{font-size:13px;color:#cdbfe6;min-height:18px;text-align:center}
+#menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,12,25,.72);backdrop-filter:blur(3px);z-index:5;padding:12px}
+#card{width:min(560px,100%);max-height:100%;overflow:auto;background:#2a2340;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#card h1{margin:0;font-size:clamp(34px,9vw,58px);font-weight:900;letter-spacing:1px;color:#ffd166;text-shadow:0 4px 0 #b8541f}
+#card h2{margin:6px 0 10px;font-size:16px;color:#cdbfe6}
+#card p{margin:8px 0;line-height:1.45;font-size:15px}
+#res{margin:6px 0}
+#btns{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06);margin:6px 0;text-align:left}
+.row b{font-size:15px}.row span{font-size:12px;color:#cdbfe6;display:block}
+.row .btn{padding:9px 12px;font-size:14px;white-space:nowrap}
+.locs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+.lc{border-radius:12px;padding:10px;background:rgba(255,255,255,.06);border:2px solid transparent;cursor:pointer;text-align:left}
+.lc.on{border-color:#ffd166}.lc.lock{opacity:.45;cursor:default}
+.lc b{display:block}.lc span{font-size:12px;color:#cdbfe6}
+.big{font:900 34px ui-monospace,Menlo,monospace}
+.pos{color:#06d6a0}.neg{color:#ff6b6b}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#1d1a2b;font-weight:900;letter-spacing:3px;color:#ffd166;z-index:9}
+h3{margin:14px 0 4px;font-size:14px;color:#cdbfe6;text-align:left;text-transform:uppercase;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top"><div class="chip" id="cash">$0</div><div class="chip" id="loc"></div><button class="ib" id="bMute">S</button></div>
+  <div id="stage">
+    <div id="rivals"></div>
+    <canvas id="cv"></canvas>
+    <div id="banner"></div>
+  </div>
+  <div id="panel">
+    <div id="info"></div>
+    <div id="bidrow">
+      <div id="price"><small id="pl">Current bid</small><div id="cur">$0</div><div id="gauge"><i id="gi"></i></div></div>
+      <button class="btn" id="bid">BID</button>
+    </div>
+  </div>
+</div>
+<div id="menu"><div id="card"><h1 id="mT">LOT RUSH</h1><h2 id="mS"></h2><div id="res"></div><p id="mP"></p><div id="btns"></div></div></div>
+<div id="load">LOADING</div>
+<script>/* Portal adapter: one API for CrazyGames (v3), Poki, GameDistribution, Playgama Bridge and plain web (itch.io).
+   The build script sets window.PORTAL_TARGET and adds the matching SDK <script> in <head>.
+   Every call is safe: if an SDK is missing or fails, the game keeps running with no ads. */
+(function () {
+  var T = window.PORTAL_TARGET || 'web';
+  var listeners = { pause: [], resume: [] };
+  var playing = false, adBusy = false, lastAd = 0, active = 'none';
+  var gdPending = null, gdRewarded = false;
+
+  function emit(n) { listeners[n].forEach(function (f) { try { f(); } catch (e) {} }); }
+  function cg() { return window.CrazyGames && window.CrazyGames.SDK; }
+  function timeout(p, ms) { return Promise.race([p, new Promise(function (r) { setTimeout(r, ms); })]); }
+
+  var Portal = {
+    target: T,
+    hasRewarded: false,
+    adsPaused: false,
+    on: function (n, f) { listeners[n].push(f); },
+
+    init: function () {
+      var p = Promise.resolve();
+      try {
+        if (T === 'crazygames' && cg()) {
+          p = cg().init().then(function () {
+            var env = cg().environment;
+            if (env === 'crazygames' || env === 'local') { active = 'crazygames'; Portal.hasRewarded = true; try { cg().game.sdkGameLoadingStart(); } catch (e) {} }
+          });
+        } else if (T === 'poki' && window.PokiSDK) {
+          p = PokiSDK.init().then(function () { active = 'poki'; Portal.hasRewarded = true; });
+        } else if (T === 'gamedistribution') {
+          active = 'gamedistribution'; Portal.hasRewarded = true;
+        } else if (T === 'playgama' && window.bridge) {
+          p = bridge.initialize().then(function () {
+            active = 'playgama';
+            Portal.hasRewarded = true;
+            try {
+              bridge.game && bridge.game.on && bridge.game.on(bridge.EVENT_NAME.VISIBILITY_STATE_CHANGED, function (s) { s === 'hidden' ? emit('pause') : emit('resume'); });
+            } catch (e) {}
+          });
+        }
+      } catch (e) { p = Promise.resolve(); }
+      return timeout(p.catch(function () { active = 'none'; Portal.hasRewarded = false; }), 5000);
+    },
+
+    loadingDone: function () {
+      try {
+        if (active === 'crazygames') cg().game.sdkGameLoadingStop();
+        else if (active === 'poki') PokiSDK.gameLoadingFinished();
+        else if (active === 'playgama') bridge.platform.sendMessage('game_ready');
+      } catch (e) {}
+    },
+
+    gameplayStart: function () {
+      if (playing) return; playing = true;
+      try {
+        if (active === 'crazygames') cg().game.gameplayStart();
+        else if (active === 'poki') PokiSDK.gameplayStart();
+        else if (active === 'playgama') bridge.platform.sendMessage('gameplay_started');
+      } catch (e) {}
+    },
+
+    gameplayStop: function () {
+      if (!playing) return; playing = false;
+      try {
+        if (active === 'crazygames') cg().game.gameplayStop();
+        else if (active === 'poki') PokiSDK.gameplayStop();
+        else if (active === 'playgama') bridge.platform.sendMessage('gameplay_stopped');
+      } catch (e) {}
+    },
+
+    happy: function () { try { if (active === 'crazygames') cg().game.happytime(); } catch (e) {} },
+
+    /* Ad break at a natural pause (game over -> retry). Resolves when the game may continue. */
+    interstitial: function () {
+      if (active === 'none' || adBusy) return Promise.resolve();
+      if ((active === 'gamedistribution' || active === 'playgama') && Date.now() - lastAd < 45000) return Promise.resolve();
+      Portal.gameplayStop();
+      adBusy = true;
+      var done;
+      var p = new Promise(function (res) { done = function () { if (!adBusy) return; adBusy = false; lastAd = Date.now(); Portal.adsPaused = false; emit('resume'); res(); }; });
+      var start = function () { Portal.adsPaused = true; emit('pause'); };
+      try {
+        if (active === 'crazygames') cg().ad.requestAd('midgame', { adStarted: start, adFinished: done, adError: done });
+        else if (active === 'poki') PokiSDK.commercialBreak(start).then(done, done);
+        else if (active === 'gamedistribution') {
+          if (window.gdsdk && typeof gdsdk.showAd !== 'undefined') { gdPending = done; gdsdk.showAd().then(done, done); } else done();
+        } else if (active === 'playgama') {
+          var h = function (s) { if (s === 'opened') start(); if (s === 'closed' || s === 'failed') { done(); } };
+          bridge.advertisement.on(bridge.EVENT_NAME.INTERSTITIAL_STATE_CHANGED, h);
+          p.then(function () { try { bridge.advertisement.off(bridge.EVENT_NAME.INTERSTITIAL_STATE_CHANGED, h); } catch (e) {} });
+          bridge.advertisement.showInterstitial();
+        } else done();
+      } catch (e) { done(); }
+      return timeout(p, 60000).then(function () { if (adBusy) done(); });
+    },
+
+    /* GameDistribution asks for a pre-roll on the first Play button. Other portals handle this themselves. */
+    preroll: function () {
+      if (active !== 'gamedistribution' || Portal._prerolled) return Promise.resolve();
+      Portal._prerolled = true; lastAd = 0;
+      return Portal.interstitial();
+    },
+
+    /* Optional rewarded video. Resolves true only if the reward was earned. */
+    rewarded: function () {
+      if (active === 'none' || adBusy) return Promise.resolve(false);
+      Portal.gameplayStop();
+      adBusy = true;
+      var finish, got = false;
+      var p = new Promise(function (res) { finish = function (ok) { if (!adBusy) return; adBusy = false; lastAd = Date.now(); Portal.adsPaused = false; emit('resume'); res(!!ok); }; });
+      var start = function () { Portal.adsPaused = true; emit('pause'); };
+      try {
+        if (active === 'crazygames') cg().ad.requestAd('rewarded', { adStarted: start, adFinished: function () { finish(true); }, adError: function () { finish(false); } });
+        else if (active === 'poki') PokiSDK.rewardedBreak(start).then(function (s) { finish(s); }, function () { finish(false); });
+        else if (active === 'gamedistribution') {
+          if (window.gdsdk && typeof gdsdk.showAd !== 'undefined') {
+            gdRewarded = false;
+            gdsdk.preloadAd('rewarded').then(function () { return gdsdk.showAd('rewarded'); })
+              .then(function () { finish(gdRewarded); }, function () { finish(false); });
+          } else finish(false);
+        } else if (active === 'playgama') {
+          var h = function (s) { if (s === 'opened') start(); if (s === 'rewarded') got = true; if (s === 'closed' || s === 'failed') finish(got); };
+          bridge.advertisement.on(bridge.EVENT_NAME.REWARDED_STATE_CHANGED, h);
+          p.then(function () { try { bridge.advertisement.off(bridge.EVENT_NAME.REWARDED_STATE_CHANGED, h); } catch (e) {} });
+          bridge.advertisement.showRewarded();
+        } else finish(false);
+      } catch (e) { finish(false); }
+      return timeout(p, 90000).then(function (v) { if (adBusy) finish(false); return !!v; });
+    },
+
+    /* Storage that never throws (incognito safe). */
+    load: function (k, d) { try { var v = localStorage.getItem('jc_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    save: function (k, v) { try { localStorage.setItem('jc_' + k, JSON.stringify(v)); } catch (e) {} },
+
+    /* GameDistribution event hook, called from GD_OPTIONS.onEvent in the head snippet. */
+    _gd: function (name) {
+      if (name === 'SDK_GAME_PAUSE') { Portal.adsPaused = true; emit('pause'); }
+      else if (name === 'SDK_GAME_START') { if (gdPending) { var f = gdPending; gdPending = null; f(); } else { Portal.adsPaused = false; emit('resume'); } }
+      else if (name === 'SDK_REWARDED_WATCH_COMPLETE') gdRewarded = true;
+    }
+  };
+
+  /* Tiny sound helper shared by the games. Respects mute and ad state. */
+  var ac = null;
+  Portal.muted = Portal.load('muted', false);
+  Portal.sfx = function (f, d, type, vol) {
+    if (Portal.muted || Portal.adsPaused) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + (d || 0.08));
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + (d || 0.08));
+    } catch (e) {}
+  };
+  Portal.setMuted = function (m) { Portal.muted = m; Portal.save('muted', m); };
+  Portal.on('pause', function () { try { ac && ac.suspend(); } catch (e) {} });
+  Portal.on('resume', function () { try { ac && ac.resume(); } catch (e) {} });
+
+  window.Portal = Portal;
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var Q = new URLSearchParams(location.search);
+var BOT = Q.has('bot'), COVER = Q.has('cover');
+var KO = /^ko/i.test(navigator.language || '');
+var T = KO ? {
+  sub:'창고를 낙찰받아 열어 보고, 돈을 불려 백만장자가 되세요', play:'시작하기', cont:'이어 하기', reset:'처음부터',
+  intro:'경매 전에 손전등으로 짐더미를 살펴보세요. 보이는 물건으로 값을 짐작하고, 라이벌보다 높게 부르면 내 것! 연 다음 팔면 차익이 생겨요.',
+  inspect:'손전등으로 살펴보세요', bidding:'경매 중', cur:'현재가', yours:'내가 최고가', rival:function(n){ return n + ' 최고가'; },
+  once:'하나...', twice:'둘...', sold:'낙찰!', won:'낙찰 성공!', lost:'놓쳤어요', soldTo:function(n, p){ return n + '에게 ' + p + '에 낙찰'; },
+  worth:'실제 가치', paid:'낸 돈', profit:'차익', sellAll:'전부 팔기', expert:'광고 보고 감정사 부르기 (최고 물건 +50%)',
+  next:'다음 경매', shop:'가게', upg:'업그레이드', where:'경매 장소', need:function(p){ return p + ' 모으면 열림'; }, start:function(p){ return '시작가 ' + p; },
+  lamp:'손전등 크기', lampD:'더 넓게 비춤', time:'살펴볼 시간', timeD:'+1초', appr:'감정 눈썰미', apprD:['물건 등급 색이 보임','본 물건의 값 범위가 보임','범위가 좁아짐'], sell:'흥정 실력', sellD:'팔 때 +6%',
+  max:'최고', broke:'돈이 모자라요', job:'아르바이트 (+$120)', jobAd:'광고 보고 +$', goal:'목표: $1,000,000', mil:'백만장자 달성!', net:'모은 돈', lots:'낙찰', best:'최고 한 방',
+  seen:'본 물건 값', skip:'이번 건 패스'
+} : {
+  sub:'Win mystery lots, open them, flip the loot. Become a millionaire.', play:'PLAY', cont:'CONTINUE', reset:'NEW GAME',
+  intro:'Before each auction, sweep the flashlight over the pile. Judge the loot, outbid the rivals, open the lot and sell for profit.',
+  inspect:'Sweep the flashlight to inspect', bidding:'Bidding', cur:'Current bid', yours:'You lead', rival:function(n){ return n + ' leads'; },
+  once:'Going once...', twice:'Going twice...', sold:'SOLD!', won:'You won the lot!', lost:'Outbid', soldTo:function(n, p){ return 'Sold to ' + n + ' for ' + p; },
+  worth:'True value', paid:'You paid', profit:'Profit', sellAll:'SELL EVERYTHING', expert:'CALL AN EXPERT (AD): TOP ITEM +50%',
+  next:'NEXT AUCTION', shop:'Shop', upg:'Upgrades', where:'Auction house', need:function(p){ return 'Unlocks at ' + p; }, start:function(p){ return 'Starts at ' + p; },
+  lamp:'Flashlight size', lampD:'Wider beam', time:'Inspection time', timeD:'+1 second', appr:'Appraiser eye', apprD:['See item rarity colors','See value range of seen items','Tighter range'], sell:'Haggling', sellD:'+6% when selling',
+  max:'MAX', broke:'Not enough cash', job:'ODD JOB (+$120)', jobAd:'WATCH AD: +$', goal:'Goal: $1,000,000', mil:'MILLIONAIRE!', net:'Cash', lots:'Lots won', best:'Best flip',
+  seen:'Seen value', skip:'PASS ON THIS ONE'
+};
+var $ = function(id){ return document.getElementById(id); };
+var seed = (Q.get('seed') | 0) || (Date.now() % 100000); function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; } function rr(a, b){ return a + (b - a) * rnd(); } function ri(a, b){ return Math.floor(rr(a, b + 1)); }
+function money(v){ v = Math.round(v); var a = Math.abs(v), s; if (a >= 1e9) s = (a / 1e9).toFixed(2) + 'B'; else if (a >= 1e6) s = (a / 1e6).toFixed(2) + 'M'; else s = a.toLocaleString('en-US'); return (v < 0 ? '-$' : '$') + s; }
+function nice(v){ var p = Math.pow(10, Math.floor(Math.log10(Math.max(1, v)))); var n = v / p; return (n < 1.5 ? 1 : n < 3.5 ? 2.5 : n < 7.5 ? 5 : 10) * p; }
+
+/* ---------- data ---------- */
+var LOCS = [
+  { n: KO ? '동네 차고' : 'Garage Sale', m: .15, need: 0, c: '#8d6e63' },
+  { n: KO ? '보관 창고' : 'Storage Unit', m: .7, need: 1500, c: '#607d8b' },
+  { n: KO ? '물류 창고' : 'Warehouse', m: 3.5, need: 8000, c: '#5c6bc0' },
+  { n: KO ? '대저택 유품' : 'Old Estate', m: 18, need: 40000, c: '#8e24aa' },
+  { n: KO ? '항구 컨테이너' : 'Port Container', m: 90, need: 200000, c: '#00897b' },
+  { n: KO ? '억만장자 금고' : 'Billionaire Vault', m: 450, need: 1000000, c: '#c49000' }
+];
+// type, base value, weight
+var ITEMS = [['box',6,22],['chair',14,14],['record',22,12],['lamp',26,12],['tv',40,10],['trophy',55,8],['bike',70,7],['camera',95,6],['guitar',120,5],['vase',150,4],['clock',170,4],['painting',220,3],['comic',260,3],['chest',320,2],['statue',450,1.4],['safe',650,1],['gold',900,.7],['gem',1400,.45],['car',3200,.18]];
+var RAR = [['#9e9e9e',1,62],['#43a047',1.8,24],['#1e88e5',4,9.5],['#8e24aa',10,3.6],['#ffb300',30,.9]];
+var WSUM = ITEMS.reduce(function(a, x){ return a + x[2]; }, 0), RSUM = RAR.reduce(function(a, x){ return a + x[2]; }, 0);
+var EV_ITEM = (function(){ var e = 0; ITEMS.forEach(function(x){ e += x[1] * x[2] / WSUM; }); var r = 0; RAR.forEach(function(x){ r += x[1] * x[2] / RSUM; }); return e * r; })();
+var RIVALS = [{ n: 'Mags', c: '#ff8fab', hat: '#c9184a' }, { n: 'Duke', c: '#80ed99', hat: '#2d6a4f' }, { n: 'Tilly', c: '#90e0ef', hat: '#0077b6' }];
+var UP = { lamp: { max: 6, cost: 150 }, time: { max: 6, cost: 200 }, appr: { max: 3, cost: 400 }, sell: { max: 6, cost: 300 } };
+
+var S = Portal.load('lotrush', null);
+function fresh(){ return { cash: 400, up: { lamp: 0, time: 0, appr: 0, sell: 0 }, loc: 0, lots: 0, best: 0, mil: false, plays: 0 }; }
+if (!S || typeof S !== 'object' || !S.up) S = null;
+function save(){ Portal.save('lotrush', S); }
+
+/* ---------- audio ---------- */
+var AC = null, master = null;
+function audio(){ if (AC) return; try { AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = Portal.muted ? 0 : .8; master.connect(AC.destination); } catch (e) { AC = null; } }
+function setVol(){ if (master) master.gain.value = (Portal.muted || Portal.adsPaused) ? 0 : .8; }
+function tone(f, dur, type, vol, slide, delay){ if (!AC || Portal.muted) return; var t = AC.currentTime + (delay || 0), o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol || .1, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .05); }
+var SFX = {
+  bid: function(){ tone(520, .08, 'square', .06); tone(780, .1, 'square', .05, 0, .06); },
+  rbid: function(){ tone(300, .1, 'triangle', .09); },
+  tick: function(){ tone(900, .04, 'sine', .05); },
+  gavel: function(){ tone(160, .18, 'square', .18, 60); tone(120, .25, 'triangle', .14, 50, .05); },
+  coin: function(i){ tone(1200 + (i % 5) * 140, .09, 'triangle', .06); },
+  jack: function(){ [523, 659, 784, 1047, 1319].forEach(function(f, i){ tone(f, .3, 'triangle', .09, 0, i * .09); }); },
+  lose: function(){ tone(330, .25, 'sawtooth', .05, 180); },
+  buy: function(){ tone(660, .1, 'triangle', .08); tone(990, .14, 'triangle', .08, 0, .08); }
+};
+function muteLabel(){ $('bMute').textContent = Portal.muted ? 'M' : 'S'; $('bMute').style.opacity = Portal.muted ? .5 : 1; }
+$('bMute').onclick = function(){ audio(); Portal.setMuted(!Portal.muted); setVol(); muteLabel(); }; muteLabel();
+Portal.on('pause', function(){ setVol(); }); Portal.on('resume', function(){ setVol(); });
+
+/* ---------- item drawing ---------- */
+function rrect(x, y, w, h, r){ X.beginPath(); X.moveTo(x + r, y); X.arcTo(x + w, y, x + w, y + h, r); X.arcTo(x + w, y + h, x, y + h, r); X.arcTo(x, y + h, x, y, r); X.arcTo(x, y, x + w, y, r); X.closePath(); }
+function circ(x, y, r){ X.beginPath(); X.arc(x, y, r, 0, Math.PI * 2); }
+function fillC(c){ X.fillStyle = c; X.fill(); }
+function strokeC(c, w){ X.strokeStyle = c; X.lineWidth = w; X.stroke(); }
+function drawItem(type, s){
+  // drawn in a box from -s/2..s/2
+  var h = s / 2; X.lineJoin = 'round'; X.lineCap = 'round';
+  switch (type){
+    case 'box': rrect(-h * .8, -h * .55, h * 1.6, h * 1.2, 4); fillC('#c49a6c'); X.fillStyle = '#a77b4f'; X.fillRect(-h * .8, -h * .55, h * 1.6, h * .3); X.fillStyle = '#e8d3a8'; X.fillRect(-h * .12, -h * .55, h * .24, h * 1.2); break;
+    case 'chair': X.fillStyle = '#8d5a3b'; X.fillRect(-h * .5, -h * .85, h * .16, h * 1.7); X.fillRect(h * .34, -h * .1, h * .16, h * .95); X.fillRect(-h * .5, -h * .1, h, h * .18); X.fillRect(-h * .5, -h * .85, h * .7, h * .14); X.fillRect(-h * .5, -h * .55, h * .7, h * .12); break;
+    case 'record': circ(0, 0, h * .8); fillC('#222'); circ(0, 0, h * .55); strokeC('#444', 2); circ(0, 0, h * .22); fillC('#e63946'); circ(0, 0, h * .05); fillC('#111'); break;
+    case 'lamp': X.beginPath(); X.moveTo(-h * .5, -h * .2); X.lineTo(h * .5, -h * .2); X.lineTo(h * .3, -h * .8); X.lineTo(-h * .3, -h * .8); X.closePath(); fillC('#f4d58d'); X.fillStyle = '#6d597a'; X.fillRect(-h * .06, -h * .2, h * .12, h * .8); rrect(-h * .4, h * .55, h * .8, h * .2, 4); fillC('#6d597a'); break;
+    case 'tv': rrect(-h * .85, -h * .6, h * 1.7, h * 1.15, 8); fillC('#4a4e69'); rrect(-h * .7, -h * .48, h * 1.25, h * .9, 6); fillC('#9ad1d4'); circ(h * .7, -h * .2, h * .07); fillC('#ddd'); X.strokeStyle = '#4a4e69'; X.lineWidth = 3; X.beginPath(); X.moveTo(-h * .3, -h * .6); X.lineTo(-h * .6, -h * .95); X.moveTo(h * .1, -h * .6); X.lineTo(h * .35, -h * .95); X.stroke(); break;
+    case 'trophy': X.beginPath(); X.moveTo(-h * .5, -h * .75); X.lineTo(h * .5, -h * .75); X.quadraticCurveTo(h * .45, h * .05, 0, h * .15); X.quadraticCurveTo(-h * .45, h * .05, -h * .5, -h * .75); fillC('#e9c46a'); X.fillStyle = '#e9c46a'; X.fillRect(-h * .08, h * .1, h * .16, h * .4); rrect(-h * .4, h * .5, h * .8, h * .25, 3); fillC('#8a5a44'); circ(-h * .55, -h * .45, h * .18); strokeC('#e9c46a', 4); circ(h * .55, -h * .45, h * .18); strokeC('#e9c46a', 4); break;
+    case 'bike': circ(-h * .5, h * .25, h * .4); strokeC('#333', 4); circ(h * .5, h * .25, h * .4); strokeC('#333', 4); X.beginPath(); X.moveTo(-h * .5, h * .25); X.lineTo(-h * .1, -h * .3); X.lineTo(h * .35, -h * .3); X.lineTo(h * .5, h * .25); X.moveTo(-h * .1, -h * .3); X.lineTo(0, h * .25); X.lineTo(h * .35, -h * .3); strokeC('#e76f51', 4); X.beginPath(); X.moveTo(h * .3, -h * .55); X.lineTo(h * .45, -h * .55); strokeC('#333', 4); break;
+    case 'camera': rrect(-h * .8, -h * .45, h * 1.6, h * 1.05, 8); fillC('#2b2d42'); rrect(-h * .35, -h * .65, h * .5, h * .25, 3); fillC('#2b2d42'); circ(0, h * .08, h * .38); fillC('#8d99ae'); circ(0, h * .08, h * .24); fillC('#1b1b2f'); circ(h * .55, -h * .25, h * .08); fillC('#ef233c'); break;
+    case 'guitar': X.save(); X.rotate(-.5); circ(0, h * .4, h * .42); fillC('#bc6c25'); circ(0, -h * .05, h * .32); fillC('#bc6c25'); circ(0, h * .3, h * .12); fillC('#3d2410'); X.fillStyle = '#6b3e1f'; X.fillRect(-h * .07, -h * .95, h * .14, h * .85); X.fillRect(-h * .12, -h * 1.05, h * .24, h * .18); X.restore(); break;
+    case 'vase': X.beginPath(); X.moveTo(-h * .2, -h * .85); X.lineTo(h * .2, -h * .85); X.bezierCurveTo(h * .15, -h * .5, h * .7, -h * .2, h * .4, h * .8); X.lineTo(-h * .4, h * .8); X.bezierCurveTo(-h * .7, -h * .2, -h * .15, -h * .5, -h * .2, -h * .85); fillC('#277da1'); X.strokeStyle = '#f9f7f3'; X.lineWidth = 3; X.beginPath(); X.moveTo(-h * .45, h * .05); X.quadraticCurveTo(0, h * .3, h * .45, h * .05); X.stroke(); break;
+    case 'clock': rrect(-h * .4, -h * .9, h * .8, h * 1.8, 10); fillC('#7f4f24'); circ(0, -h * .45, h * .3); fillC('#fefae0'); X.strokeStyle = '#222'; X.lineWidth = 2; X.beginPath(); X.moveTo(0, -h * .45); X.lineTo(0, -h * .65); X.moveTo(0, -h * .45); X.lineTo(h * .15, -h * .4); X.stroke(); X.beginPath(); X.moveTo(0, -h * .1); X.lineTo(0, h * .45); strokeC('#d4a373', 2); circ(0, h * .5, h * .1); fillC('#d4a373'); break;
+    case 'painting': X.fillStyle = '#b08968'; X.fillRect(-h * .85, -h * .65, h * 1.7, h * 1.3); X.fillStyle = '#a8dadc'; X.fillRect(-h * .7, -h * .5, h * 1.4, h); X.fillStyle = '#457b9d'; X.beginPath(); X.moveTo(-h * .7, h * .5); X.lineTo(-h * .2, -h * .15); X.lineTo(h * .15, h * .2); X.lineTo(h * .4, -h * .05); X.lineTo(h * .7, h * .5); fillC('#457b9d'); circ(h * .35, -h * .28, h * .1); fillC('#ffd166'); break;
+    case 'comic': X.fillStyle = '#ffd60a'; X.fillRect(-h * .6, -h * .8, h * 1.2, h * 1.6); X.fillStyle = '#e63946'; X.fillRect(-h * .6, -h * .8, h * 1.2, h * .35); X.fillStyle = '#fff'; X.font = '900 ' + Math.round(h * .28) + 'px system-ui'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText('POW', 0, -h * .62); X.beginPath(); X.moveTo(0, -h * .3); for (var k = 0; k < 10; k++){ var a = k / 10 * Math.PI * 2, r = k % 2 ? h * .2 : h * .42; X.lineTo(Math.sin(a) * r, h * .2 - Math.cos(a) * r); } fillC('#fb8500'); break;
+    case 'chest': rrect(-h * .8, -h * .2, h * 1.6, h * .9, 6); fillC('#8c5a2b'); X.beginPath(); X.moveTo(-h * .8, -h * .2); X.quadraticCurveTo(0, -h * .95, h * .8, -h * .2); fillC('#a0692f'); X.fillStyle = '#ffd166'; X.fillRect(-h * .8, -h * .25, h * 1.6, h * .1); X.fillRect(-h * .1, -h * .35, h * .2, h * .35); X.fillRect(-h * .55, -h * .6, h * .1, h * 1.3); X.fillRect(h * .45, -h * .6, h * .1, h * 1.3); break;
+    case 'statue': X.fillStyle = '#d6ccc2'; X.fillRect(-h * .45, h * .55, h * .9, h * .3); circ(0, -h * .6, h * .22); fillC('#e3d5ca'); X.beginPath(); X.moveTo(-h * .3, -h * .35); X.lineTo(h * .3, -h * .35); X.lineTo(h * .2, h * .55); X.lineTo(-h * .2, h * .55); fillC('#e3d5ca'); X.beginPath(); X.moveTo(h * .28, -h * .3); X.lineTo(h * .55, -h * .75); strokeC('#e3d5ca', 6); break;
+    case 'safe': rrect(-h * .75, -h * .75, h * 1.5, h * 1.5, 8); fillC('#495057'); rrect(-h * .6, -h * .6, h * 1.2, h * 1.2, 6); fillC('#6c757d'); circ(0, 0, h * .3); fillC('#adb5bd'); circ(0, 0, h * .2); fillC('#343a40'); X.fillStyle = '#ced4da'; X.fillRect(-h * .03, -h * .3, h * .06, h * .12); break;
+    case 'gold': for (var gi = 0; gi < 3; gi++){ var gx = [-h * .45, h * .45, 0][gi], gy = [h * .3, h * .3, -h * .2][gi]; X.beginPath(); X.moveTo(gx - h * .45, gy + h * .25); X.lineTo(gx + h * .45, gy + h * .25); X.lineTo(gx + h * .32, gy - h * .2); X.lineTo(gx - h * .32, gy - h * .2); fillC('#ffc300'); X.beginPath(); X.moveTo(gx - h * .32, gy - h * .2); X.lineTo(gx + h * .32, gy - h * .2); X.lineTo(gx + h * .22, gy - h * .1); X.lineTo(gx - h * .22, gy - h * .1); fillC('#ffe066'); } break;
+    case 'gem': X.beginPath(); X.moveTo(-h * .7, -h * .25); X.lineTo(-h * .4, -h * .65); X.lineTo(h * .4, -h * .65); X.lineTo(h * .7, -h * .25); X.lineTo(0, h * .8); X.closePath(); fillC('#4cc9f0'); X.beginPath(); X.moveTo(-h * .7, -h * .25); X.lineTo(h * .7, -h * .25); X.moveTo(-h * .25, -h * .65); X.lineTo(-h * .3, -h * .25); X.lineTo(0, h * .8); X.lineTo(h * .3, -h * .25); X.lineTo(h * .25, -h * .65); strokeC('#caf0f8', 2); break;
+    case 'car': rrect(-h * .95, -h * .1, h * 1.9, h * .55, 10); fillC('#d00000'); X.beginPath(); X.moveTo(-h * .5, -h * .1); X.lineTo(-h * .3, -h * .5); X.lineTo(h * .35, -h * .5); X.lineTo(h * .6, -h * .1); fillC('#d00000'); X.beginPath(); X.moveTo(-h * .38, -h * .12); X.lineTo(-h * .24, -h * .4); X.lineTo(h * .3, -h * .4); X.lineTo(h * .48, -h * .12); fillC('#bde0fe'); circ(-h * .55, h * .45, h * .22); fillC('#222'); circ(h * .55, h * .45, h * .22); fillC('#222'); circ(-h * .55, h * .45, h * .09); fillC('#ccc'); circ(h * .55, h * .45, h * .09); fillC('#ccc'); break;
+  }
+}
+function drawFace(cx, r, col, hat, mood){
+  var g = cx; g.clearRect(0, 0, 68, 68); g.save(); g.translate(34, 38);
+  g.beginPath(); g.arc(0, 0, 22, 0, Math.PI * 2); g.fillStyle = col; g.fill();
+  g.fillStyle = hat; g.fillRect(-20, -26, 40, 9); g.fillRect(-13, -36, 26, 12);
+  g.fillStyle = '#1d1a2b'; g.beginPath(); g.arc(-8, -3, 3, 0, 7); g.arc(8, -3, 3, 0, 7); g.fill();
+  g.strokeStyle = '#1d1a2b'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath();
+  if (mood > 0) g.arc(0, 6, 8, .2, Math.PI - .2); else if (mood < 0) g.arc(0, 16, 8, Math.PI + .3, -.3); else { g.moveTo(-6, 9); g.lineTo(6, 9); }
+  g.stroke(); g.restore();
+}
+
+/* ---------- lot generation ---------- */
+function pickW(arr, sum){ var r = rnd() * sum; for (var i = 0; i < arr.length; i++){ r -= arr[i][2]; if (r <= 0) return i; } return 0; }
+function makeLot(li){
+  var L = LOCS[li], n = ri(8, 12), items = [], tries = 0;
+  while (items.length < n && tries++ < 400){
+    var t = ITEMS[pickW(ITEMS, WSUM)], r = pickW(RAR, RSUM);
+    if (t[0] === 'car' && r < 2) r = 2;
+    var s = 82 + (t[1] > 300 ? 14 : 0), x = rr(70, W - 70), y = rr(125, H - 85), ok = true;
+    for (var j = 0; j < items.length; j++) if (Math.hypot(items[j].x - x, items[j].y - y) < (s + items[j].s) * .5) { ok = false; break; }
+    if (!ok) continue;
+    items.push({ t: t[0], r: r, s: s, x: x, y: y, rot: rr(-.35, .35), v: Math.round(t[1] * RAR[r][1] * L.m * rr(.75, 1.3)), seen: false, open: 0 });
+  }
+  var V = items.reduce(function(a, x){ return a + x.v; }, 0), ev = EV_ITEM * 10 * L.m;
+  return { li: li, items: items, V: V, start: Math.max(10, nice(ev * .12)), step: Math.max(5, nice(ev * .04)) };
+}
+
+/* ---------- canvas & scene ---------- */
+var cv = $('cv'), X = cv.getContext('2d'), fog = document.createElement('canvas'), F = fog.getContext('2d'), W = 800, H = 560;
+function sizeCanvas(){ var port = innerWidth < innerHeight * .8; W = port ? 600 : 800; H = port ? 720 : 560; cv.width = fog.width = W; cv.height = fog.height = H; }
+sizeCanvas();
+var G = { state: 'menu', lot: null, t: 0, insT: 0, beam: null, price: 0, leader: -1, going: 0, goT: 0, rivals: [], reveal: 0, revI: 0, msgT: 0, lastBid: 0, lotsSince: 0 };
+function fit(){
+  var top = $('top').offsetHeight + $('rivals').offsetHeight + $('panel').offsetHeight + 24;
+  var w = Math.min(innerWidth - 20, 740, (innerHeight - top) * W / H); w = Math.max(200, w);
+  cv.style.width = w + 'px'; cv.style.height = (w * H / W) + 'px';
+}
+addEventListener('resize', fit);
+function resetFog(){ F.globalCompositeOperation = 'source-over'; F.clearRect(0, 0, W, H); var g = F.createLinearGradient(0, 60, 0, H); g.addColorStop(0, '#2b2238'); g.addColorStop(1, '#16121f'); F.fillStyle = g; F.fillRect(0, 60, W, H - 60);
+  // tarp folds
+  F.strokeStyle = 'rgba(255,255,255,.05)'; F.lineWidth = 3; for (var i = 0; i < 9; i++){ F.beginPath(); F.moveTo(rr(0, W), 60); F.quadraticCurveTo(rr(0, W), H / 2, rr(0, W), H); F.stroke(); } }
+function radius(){ return 46 + S.up.lamp * 13; }
+function inspTime(){ return 4 + S.up.time; }
+function sweep(x, y){
+  var r = radius(); F.globalCompositeOperation = 'destination-out'; var g = F.createRadialGradient(x, y, r * .35, x, y, r); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); F.fillStyle = g; F.beginPath(); F.arc(x, y, r, 0, 7); F.fill(); F.globalCompositeOperation = 'source-over';
+  G.lot.items.forEach(function(it){ if (!it.seen && Math.hypot(it.x - x, it.y - y) < r * .7 + it.s * .25) it.seen = true; });
+}
+function toCanvas(e){ var b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; }
+cv.addEventListener('pointermove', function(e){ if (G.state !== 'inspect') return; var p = toCanvas(e); G.beam = p; sweep(p[0], p[1]); });
+cv.addEventListener('pointerdown', function(e){ audio(); if (G.state !== 'inspect') return; var p = toCanvas(e); G.beam = p; sweep(p[0], p[1]); });
+
+function drawScene(dt, now){
+  X.clearRect(0, 0, W, H);
+  var L = G.lot ? LOCS[G.lot.li] : LOCS[S ? S.loc : 0];
+  // back wall and floor
+  var g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#6b4f3a'); g.addColorStop(1, '#4a3526'); X.fillStyle = g; X.fillRect(0, 0, W, H);
+  X.strokeStyle = 'rgba(0,0,0,.22)'; X.lineWidth = 2; for (var pl = 60; pl < H; pl += 46){ X.beginPath(); X.moveTo(0, pl); X.lineTo(W, pl); X.stroke(); for (var px = ((pl / 46) % 2) * 90; px < W; px += 180){ X.beginPath(); X.moveTo(px, pl); X.lineTo(px, pl + 46); X.stroke(); } }
+  X.fillStyle = L.c; X.fillRect(0, 0, W, 60); X.fillStyle = 'rgba(0,0,0,.25)'; for (var i = 0; i < W; i += 26) X.fillRect(i, 0, 3, 60);
+  X.fillStyle = 'rgba(255,255,255,.9)'; X.font = '900 26px system-ui'; X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillText(L.n.toUpperCase(), 20, 31);
+  if (G.lot){ X.textAlign = 'right'; X.font = '800 18px ui-monospace,monospace'; X.fillText('LOT #' + (S.lots + S.plays + 101), W - 20, 31); }
+  if (!G.lot) return;
+  var showRar = S.up.appr >= 1 || G.state === 'reveal' || G.state === 'lost';
+  G.lot.items.forEach(function(it, idx){
+    X.save(); X.translate(it.x, it.y); X.rotate(it.rot);
+    var pop = G.state === 'reveal' || G.state === 'lost' ? Math.min(1, it.open) : 1;
+    if (pop < 1) X.scale(.6 + pop * .4, .6 + pop * .4);
+    if (showRar && (it.seen || G.state === 'reveal' || G.state === 'lost')){ var rc = RAR[it.r][0]; X.shadowColor = rc; X.shadowBlur = it.r >= 3 ? 26 + Math.sin(now * .006 + idx) * 8 : it.r ? 14 : 0; circ(0, 0, it.s * .52); X.fillStyle = rc + '33'; X.fill(); X.shadowBlur = 0; }
+    drawItem(it.t, it.s * .9);
+    X.restore();
+    if ((G.state === 'reveal' || G.state === 'lost') && it.open > .6){
+      var tx = money(it.v); X.font = '900 17px ui-monospace,monospace'; var w = X.measureText(tx).width + 14;
+      rrect(it.x - w / 2, it.y + it.s * .38, w, 24, 8); fillC(it.r >= 3 ? RAR[it.r][0] : 'rgba(0,0,0,.7)'); X.fillStyle = '#fff'; X.textAlign = 'center'; X.fillText(tx, it.x, it.y + it.s * .38 + 13);
+    }
+  });
+  if (G.state !== 'reveal' && G.state !== 'lost'){
+    X.drawImage(fog, 0, 0);
+    if (G.state === 'inspect' && G.beam){ var b = G.beam, r = radius(); var lg = X.createRadialGradient(b[0], b[1], 0, b[0], b[1], r); lg.addColorStop(0, 'rgba(255,240,190,.28)'); lg.addColorStop(1, 'rgba(255,240,190,0)'); X.fillStyle = lg; X.beginPath(); X.arc(b[0], b[1], r, 0, 7); X.fill(); }
+    if (S.up.appr >= 1) G.lot.items.forEach(function(it){ if (it.seen){ circ(it.x, it.y - it.s * .55, 6); fillC(RAR[it.r][0]); } });
+  }
+  if (G.state === 'inspect' && !G.beam){ X.fillStyle = 'rgba(255,240,190,' + (.55 + Math.sin(now * .006) * .3) + ')'; X.font = '800 26px system-ui'; X.textAlign = 'center'; X.fillText(KO ? '짐더미 위를 문질러 살펴보세요' : 'Rub over the pile to look', W / 2, H / 2); }
+  if (G.state === 'inspect'){ var f = Math.max(0, G.insT / inspTime()); rrect(W / 2 - 150, H - 40, 300, 14, 7); fillC('rgba(0,0,0,.5)'); rrect(W / 2 - 150, H - 40, 300 * f, 14, 7); fillC('#ffd166'); }
+}
+
+/* ---------- auction ---------- */
+function seenRange(){
+  var sv = 0, n = 0; G.lot.items.forEach(function(it){ if (it.seen){ sv += it.v; n++; } });
+  var spread = [0, 0, .45, .2][S.up.appr];
+  return { v: sv, n: n, lo: sv * (1 - spread), hi: sv * (1 + spread) };
+}
+function rivalSetup(){
+  var V = G.lot.V;
+  G.rivals = RIVALS.map(function(r, i){
+    var est = V * rr(.4, 1.05), greed = rr(.55, .86);
+    if (rnd() < .2) est *= rr(1.1, 1.35); // overexcited bidder sometimes
+    return { n: r.n, cap: Math.max(G.lot.start, est * greed), wait: rr(.6, 2), mood: 0 };
+  });
+}
+function renderRivals(){
+  var h = '<div class="rv me' + (G.leader === 99 ? ' lead' : '') + '"><canvas width="68" height="68" id="fme"></canvas><div><b>' + (KO ? '나' : 'You') + '</b><span>' + money(S.cash) + '</span></div></div>';
+  RIVALS.forEach(function(r, i){ h += '<div class="rv' + (G.leader === i ? ' lead' : '') + '"><canvas width="68" height="68" id="fr' + i + '"></canvas><div><b>' + r.n + '</b><span id="rs' + i + '"></span></div></div>'; });
+  $('rivals').innerHTML = h;
+  drawFace($('fme').getContext('2d'), 22, '#ffd6a5', '#ffd166', G.state === 'reveal' ? 1 : 0);
+  RIVALS.forEach(function(r, i){ drawFace($('fr' + i).getContext('2d'), 22, r.c, r.hat, G.rivals[i] ? G.rivals[i].mood : 0); });
+}
+function setInfo(t){ $('info').textContent = t; }
+function banner(t, dur){ var b = $('banner'); b.textContent = t; b.style.opacity = 1; G.msgT = dur || 1.2; }
+function canBid(){ var nb = G.leader < 0 ? G.lot.start : G.price + G.lot.step; return G.state === 'bid' && G.leader !== 99 && S.cash >= nb; }
+function playerBid(){
+  if (!canBid()) return; audio();
+  G.price = G.leader < 0 ? G.lot.start : G.price + G.lot.step; G.leader = 99; G.going = 0; G.goT = 0; G.lastBid = 0; SFX.bid(); renderRivals(); updPanel();
+}
+$('bid').onclick = playerBid;
+addEventListener('keydown', function(e){ if (e.code === 'Space' || e.code === 'Enter'){ if (G.state === 'bid'){ playerBid(); e.preventDefault(); } } });
+function rivalBid(i){
+  G.price = G.leader < 0 ? G.lot.start : G.price + G.lot.step; G.leader = i; G.going = 0; G.goT = 0; G.lastBid = 0; SFX.rbid();
+  G.rivals[i].mood = 1; renderRivals(); updPanel();
+}
+function updPanel(){
+  $('cash').textContent = money(S.cash); $('loc').textContent = LOCS[G.lot ? G.lot.li : S.loc].n + ' · ' + T.goal;
+  $('cur').textContent = money(G.leader < 0 ? (G.lot ? G.lot.start : 0) : G.price);
+  $('pl').textContent = G.leader < 0 ? T.start('') .trim() : G.leader === 99 ? T.yours : T.rival(RIVALS[G.leader].n);
+  var nb = G.lot ? (G.leader < 0 ? G.lot.start : G.price + G.lot.step) : 0;
+  $('bid').textContent = G.state === 'bid' ? (KO ? '입찰 ' : 'BID ') + money(nb) : G.state === 'inspect' ? (KO ? '경매 시작' : 'START') : (KO ? '입찰' : 'BID');
+  $('bid').disabled = !(G.state === 'inspect' || canBid());
+  if (G.state === 'bid' || G.state === 'inspect'){ var sr = seenRange(); setInfo(G.state === 'inspect' ? T.inspect + ' · ' + T.seen + ': ' + (S.up.appr >= 2 ? money(sr.lo) + ' ~ ' + money(sr.hi) : sr.n + (KO ? '개 봄' : ' items seen')) : T.seen + ': ' + (S.up.appr >= 2 ? money(sr.lo) + ' ~ ' + money(sr.hi) : sr.n + '/' + G.lot.items.length)); }
+}
+function newAuction(){
+  sizeCanvas(); G.lot = makeLot(S.loc); resetFog(); G.state = 'inspect'; G.insT = inspTime(); G.beam = null; G.leader = -1; G.price = 0; G.going = 0; G.goT = 0; G.lastBid = 0;
+  rivalSetup(); renderRivals(); hideMenu(); fit(); updPanel(); Portal.gameplayStart();
+  $('bid').onclick = function(){ if (G.state === 'inspect') beginBidding(); else playerBid(); };
+}
+function beginBidding(){ if (G.state !== 'inspect') return; G.state = 'bid'; G.beam = null; G.lastBid = 0; banner(T.bidding, 1); updPanel(); }
+function sold(){
+  SFX.gavel(); banner(T.sold, 1.4);
+  if (G.leader === 99){ S.cash -= G.price; S.lots++; G.state = 'reveal'; G.revI = 0; G.reveal = 0; G.paid = G.price; G.lot.items.forEach(function(it){ it.open = 0; }); G.lot.items.sort(function(a, b){ return a.v - b.v; }); }
+  else { if (G.leader >= 0) G.rivals[G.leader].mood = 1; G.state = 'lost'; G.revI = 0; G.reveal = 0; S.plays++; G.lot.items.forEach(function(it){ it.open = 0; }); SFX.lose(); }
+  renderRivals(); updPanel(); save();
+}
+function botInspect(dt){ // sweep pattern
+  G.botA = (G.botA || 0) + dt; var a = G.botA * 1.6, x = W / 2 + Math.cos(a) * (W * .16 + W * .28 * Math.abs(Math.sin(a * .37))), y = H * .55 + Math.sin(a * 1.3) * H * .33; G.beam = [x, y]; sweep(x, y);
+}
+function botWant(){ var sr = seenRange(), unseen = G.lot.items.length - sr.n; return (sr.v + unseen * EV_ITEM * LOCS[G.lot.li].m * .8) * .78; }
+
+function tick(dt, now){
+  if (G.msgT > 0){ G.msgT -= dt; if (G.msgT <= 0) $('banner').style.opacity = 0; }
+  if (G.state === 'inspect'){
+    if (BOT) botInspect(dt);
+    G.insT -= dt; if (G.insT <= 0) beginBidding(); else if (Math.floor(G.insT * 4) !== Math.floor((G.insT + dt) * 4)) updPanel();
+  } else if (G.state === 'bid'){
+    G.lastBid += dt;
+    if (BOT && G.leader !== 99 && G.lastBid > .5){ var nb = G.leader < 0 ? G.lot.start : G.price + G.lot.step; if (nb <= botWant() && S.cash >= nb) playerBid(); }
+    // rivals
+    var nbr = G.leader < 0 ? G.lot.start : G.price + G.lot.step;
+    for (var i = 0; i < G.rivals.length; i++){
+      var r = G.rivals[i]; if (G.leader === i) continue;
+      if (nbr <= r.cap){ r.wait -= dt; if (r.wait <= 0 && G.lastBid > .35){ r.wait = rr(.5, 1.8) + (G.going ? -.3 : 0); rivalBid(i); return; } }
+      else if (r.mood !== -1 && G.leader !== i){ r.mood = -1; renderRivals(); }
+    }
+    // going once / twice / sold
+    var idle = G.lastBid;
+    var stage = idle > 4.2 ? 3 : idle > 3 ? 2 : idle > 1.8 ? 1 : 0;
+    if (G.leader < 0 && idle > 6){ stage = 3; }
+    if (stage !== G.going){ G.going = stage; if (stage === 1) { banner(T.once, 1); SFX.tick(); } if (stage === 2) { banner(T.twice, 1); SFX.tick(); } if (stage === 3){ if (G.leader < 0){ G.state = 'lost'; G.revI = 0; S.plays++; G.lot.items.forEach(function(it){ it.open = 0; }); banner(KO ? '유찰' : 'NO SALE', 1.2); updPanel(); } else sold(); } }
+    $('gi').style.width = Math.min(100, idle / 4.2 * 100) + '%';
+  } else if (G.state === 'reveal' || G.state === 'lost'){
+    G.reveal += dt; var its = G.lot.items, per = G.state === 'reveal' ? .22 : .07;
+    while (G.revI < its.length && G.reveal > .6 + G.revI * per){ its[G.revI].open = .01; if (G.state === 'reveal') SFX.coin(G.revI); if (its[G.revI].r >= 3 && G.state === 'reveal') SFX.jack(); G.revI++; }
+    its.forEach(function(it){ if (it.open > 0 && it.open < 1) it.open = Math.min(1, it.open + dt * 5); });
+    if (G.revI >= its.length && G.reveal > .9 + its.length * per && !G.shown){ G.shown = true; setTimeout(G.state === 'reveal' ? showWin : showLost, 500); }
+    $('gi').style.width = '0%';
+  }
+}
+
+/* ---------- menus ---------- */
+function menu(title, sub, res, p, buttons){
+  $('mT').textContent = title; $('mS').textContent = sub; $('res').innerHTML = res; $('mP').textContent = p;
+  var b = $('btns'); b.innerHTML = ''; buttons.forEach(function(x){ var e = document.createElement('button'); e.className = 'btn' + (x.c ? ' ' + x.c : ''); e.textContent = x.t; if (x.dis) e.disabled = true; e.onclick = function(){ audio(); x.f(); }; b.appendChild(e); });
+  $('menu').classList.remove('hide');
+}
+function hideMenu(){ $('menu').classList.add('hide'); }
+function sellMult(){ return 1 + S.up.sell * .06; }
+function showWin(){
+  Portal.gameplayStop();
+  var worth = Math.round(G.lot.V * sellMult()), top = G.lot.items.reduce(function(a, b){ return b.v > a.v ? b : a; }), profit = worth - G.paid;
+  var res = '<div class="row"><div><b>' + T.worth + '</b></div><div class="big">' + money(worth) + '</div></div><div class="row"><div><b>' + T.paid + '</b></div><div class="big">' + money(G.paid) + '</div></div><div class="row"><div><b>' + T.profit + '</b></div><div class="big ' + (profit >= 0 ? 'pos' : 'neg') + '">' + (profit >= 0 ? '+' : '') + money(profit) + '</div></div>';
+  var collect = function(extra){ S.cash += worth + (extra || 0); var pf = profit + (extra || 0); if (pf > S.best) S.best = pf; if (pf > 0) Portal.happy(); SFX.buy(); save(); G.shown = false; shop(); };
+  var btns = [{ t: T.sellAll + '  ' + money(worth), c: 'g', f: function(){ collect(0); } }];
+  if (Portal.hasRewarded && top.r >= 2) btns.push({ t: T.expert + ' (+' + money(top.v * .5 * sellMult()) + ')', c: 'y', f: function(){ Portal.rewarded().then(function(ok){ collect(ok ? Math.round(top.v * .5 * sellMult()) : 0); }); } });
+  menu(T.won, '', res, '', btns);
+  if (BOT) setTimeout(function(){ collect(0); }, 900);
+}
+function showLost(){
+  Portal.gameplayStop();
+  var w = G.leader >= 0 && G.leader !== 99 ? RIVALS[G.leader].n : null;
+  var res = (w ? '<p>' + T.soldTo(w, money(G.price)) + '</p>' : '') + '<div class="row"><div><b>' + T.worth + '</b></div><div class="big">' + money(G.lot.V) + '</div></div>';
+  G.shown = false;
+  menu(T.lost, '', res, '', [{ t: T.next, c: 'g', f: next }, { t: T.shop, c: 's', f: shop }]);
+  if (BOT) setTimeout(next, 900);
+}
+function upCost(k){ return Math.round(UP[k].cost * Math.pow(2.6, S.up[k]) * Math.pow(3.2, Math.max(0, highestLoc()))); }
+function highestLoc(){ var h = 0; LOCS.forEach(function(l, i){ if (S.cash >= l.need || i <= (S.maxLoc || 0)) h = i; }); return Math.min(h, 3); }
+function shop(){
+  G.state = 'shop'; Portal.gameplayStop(); G.lot = null;
+  LOCS.forEach(function(l, i){ if (S.cash >= l.need && i > (S.maxLoc || 0)) S.maxLoc = i; });
+  if (S.cash >= 1e6 && !S.mil){ S.mil = true; Portal.happy(); SFX.jack(); }
+  save();
+  var h = '<div class="row"><div><b>' + T.net + '</b><span>' + T.lots + ' ' + S.lots + ' · ' + T.best + ' ' + money(S.best) + '</span></div><div class="big" style="color:#ffd166">' + money(S.cash) + '</div></div>';
+  h += '<h3>' + T.where + '</h3><div class="locs">';
+  LOCS.forEach(function(l, i){ var open = i <= (S.maxLoc || 0), st = Math.max(10, nice(EV_ITEM * 10 * l.m * .12)); h += '<div class="lc' + (S.loc === i ? ' on' : '') + (open ? '' : ' lock') + '" data-l="' + i + '"><b>' + l.n + '</b><span>' + (open ? T.start(money(st)) : T.need(money(l.need))) + '</span></div>'; });
+  h += '</div><h3>' + T.upg + '</h3>';
+  ['lamp', 'time', 'appr', 'sell'].forEach(function(k){ var lv = S.up[k], mx = lv >= UP[k].max, c = upCost(k), d = k === 'appr' ? T.apprD[Math.min(lv, 2)] : T[k + 'D'];
+    h += '<div class="row"><div><b>' + T[k] + ' ' + lv + '/' + UP[k].max + '</b><span>' + d + '</span></div><button class="btn ' + (mx ? 's' : 'y') + '" data-u="' + k + '"' + (mx || S.cash < c ? ' disabled' : '') + '>' + (mx ? T.max : money(c)) + '</button></div>'; });
+  var st0 = Math.max(10, nice(EV_ITEM * 10 * LOCS[S.loc].m * .12)), broke = S.cash < st0;
+  var btns = [{ t: T.next, c: 'g', f: next, dis: broke }];
+  if (broke){ if (S.loc > 0){ S.loc = 0; return shop(); } btns.push({ t: T.job, c: 's', f: function(){ S.cash += 120; save(); shop(); } }); if (Portal.hasRewarded) btns.push({ t: T.jobAd + 600, c: 'y', f: function(){ Portal.rewarded().then(function(ok){ if (ok) S.cash += 600; save(); shop(); }); } }); }
+  menu(S.mil ? T.mil : 'LOT RUSH', T.goal, h, broke ? T.broke : '', btns);
+  [].forEach.call(document.querySelectorAll('.lc'), function(e){ e.onclick = function(){ var i = +e.dataset.l; if (i <= (S.maxLoc || 0)){ S.loc = i; save(); shop(); } }; });
+  [].forEach.call(document.querySelectorAll('[data-u]'), function(e){ e.onclick = function(){ var k = e.dataset.u, c = upCost(k); if (S.cash >= c && S.up[k] < UP[k].max){ S.cash -= c; S.up[k]++; SFX.buy(); save(); shop(); } }; });
+  $('cash').textContent = money(S.cash); $('loc').textContent = LOCS[S.loc].n + ' · ' + T.goal; renderRivals(); setInfo(''); $('bid').disabled = true;
+  if (BOT) setTimeout(function(){ if (G.state !== 'shop') return; ['appr', 'lamp', 'time', 'sell'].forEach(function(k){ var c = upCost(k); if (S.cash > c * 3 && S.up[k] < UP[k].max){ S.cash -= c; S.up[k]++; } }); if (S.maxLoc > S.loc && S.cash > LOCS[S.maxLoc].need * 1.2) S.loc = S.maxLoc; if (broke) S.cash += 120; next(); }, 700);
+}
+function next(){ G.lotsSince++; if (G.lotsSince >= 3){ G.lotsSince = 0; Portal.interstitial().then(newAuction); } else newAuction(); }
+function title(){
+  G.state = 'menu';
+  var btns = [];
+  if (S){ btns.push({ t: T.cont + '  ' + money(S.cash), c: 'g', f: function(){ Portal.preroll().then(shop); } }); btns.push({ t: T.reset, c: 's', f: function(){ S = fresh(); save(); Portal.preroll().then(newAuction); } }); }
+  else btns.push({ t: T.play, f: function(){ S = fresh(); save(); Portal.preroll().then(newAuction); } });
+  menu('LOT RUSH', T.sub, '', T.intro, btns);
+}
+
+/* ---------- loop ---------- */
+var last = performance.now();
+function frame(now){
+  var dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (!Portal.adsPaused && G.lot) tick(dt, now);
+  drawScene(dt, now);
+  requestAnimationFrame(frame);
+}
+
+window.__g = { G: G, S: function(){ return S; }, newAuction: newAuction, shop: shop, setS: function(o){ S = o; } };
+Portal.init().then(function(){
+  $('load').classList.add('hide'); Portal.loadingDone();
+  if (!S) S = BOT || COVER ? fresh() : null;
+  var s0 = S || fresh();
+  if (!S) S = s0, S._tmp = true;
+  renderRivals(); fit();
+  if (COVER){
+    S = fresh(); S.up.appr = 1; S.loc = 3; seed = 4242; $('top').style.display = 'none'; $('panel').style.display = 'none'; $('menu').classList.add('hide'); sizeCanvas();
+    G.lot = makeLot(3); G.state = 'reveal';
+    G.lot.items[0].t = 'car'; G.lot.items[0].r = 4; G.lot.items[0].v = 192000; G.lot.items[1].t = 'gold'; G.lot.items[1].r = 3; G.lot.items[1].v = 54000; G.lot.items[2].t = 'gem'; G.lot.items[2].r = 3; G.lot.items[2].v = 61000;
+    G.lot.items.forEach(function(it){ it.open = 1; it.seen = true; });
+    G.leader = 99; G.rivals = RIVALS.map(function(){ return { mood: -1 }; }); renderRivals(); fit();
+    G.cover = true; tick = function(){};
+    if (Q.has('title')){ var tt = document.createElement('div'); tt.textContent = 'LOT RUSH'; tt.style.cssText = 'position:fixed;left:0;right:0;bottom:6%;text-align:center;font-weight:900;color:#ffd166;font-size:' + Math.round(Math.min(innerWidth * .13, innerHeight * .17)) + 'px;text-shadow:0 6px 0 #b8541f,0 0 24px rgba(0,0,0,.6);z-index:6'; document.body.appendChild(tt); }
+    return;
+  }
+  if (S._tmp){ S = null; }
+  if (BOT){ S = fresh(); newAuction(); return; }
+  title();
+});
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
