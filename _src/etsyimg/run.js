@@ -6,11 +6,11 @@ for(let i=0;i<20&&!document.querySelector('#listing-title-input');i++){const b=[
 let dt=new DataTransfer();for(const n of x.img){const b=await (await fetch(RAW+'claude/project-thread-cy6sgw/_src/etsyimg/'+x.key+'/'+n)).blob();dt.items.add(new File([b],x.key+'-'+n,{type:'image/jpeg'}));}
 let inp=document.querySelector('#field-listingImages input[type=file]');inp.files=dt.files;inp.dispatchEvent(new Event('change',{bubbles:true}));await W(4000);
 const cat=document.querySelector('[role=combobox][placeholder="Type to search"], input[aria-label="Category"]')||[...document.querySelectorAll('input')].find(e=>e.labels?.[0]?.innerText.trim()==='Category');
-cat.focus();set(cat,CATQ);await W(2000);
-let opt=[...document.querySelectorAll('[role=listbox] [role=option]')].find(o=>o.innerText.startsWith(CATN));if(!opt){return 'no cat: '+[...document.querySelectorAll('[role=listbox] [role=option]')].map(o=>o.innerText).join('|');}
+let opt;for(let t=0;t<4&&!opt;t++){cat.focus();set(cat,'');await W(300);set(cat,CATQ);await W(2000);opt=[...document.querySelectorAll('[role=listbox] [role=option]')].find(o=>o.textContent.trim().startsWith(CATN));}
+if(!opt){return 'no cat: '+[...document.querySelectorAll('[role=listbox] [role=option]')].map(o=>o.textContent).join('|');}
 opt.click();await W(2000);
 const tb=document.querySelector('#category-mixed-listing-type');
-if(tb){tb.click();await W(600);const lb=document.getElementById(tb.getAttribute('aria-controls'));const dg=[...(lb||document).querySelectorAll('[role=option]')].find(o=>o.innerText.trim()==='Digital');dg&&dg.click();await W(1500);}
+if(tb){tb.click();await W(600);const lb=document.getElementById(tb.getAttribute('aria-controls'));const dg=[...(lb||document).querySelectorAll('[role=option]')].find(o=>o.textContent.trim()==='Digital');dg&&dg.click();await W(1500);}
 // files
 const kb=new Uint8Array(K.match(/../g).map(h=>parseInt(h,16)));const key=await crypto.subtle.importKey('raw',kb,'AES-GCM',false,['decrypt']);
 dt=new DataTransfer();for(const [h,n] of x.enc){const buf=new Uint8Array(await (await fetch(RAW+'claude/project-thread-cy6sgw/_src/etsyenc/'+h+'.bin')).arrayBuffer());const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));dt.items.add(new File([pt],n,{type:n.endsWith('.pdf')?'application/pdf':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));}
