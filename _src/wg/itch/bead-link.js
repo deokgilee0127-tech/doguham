@@ -5,10 +5,10 @@ await sleep(1000);setv(N('game[title]'),D.title);await sleep(300);setv(N('game[s
 await up('Upload files',[D.slug+'-web.zip'],'application/zip');for(let i=0;i<30;i++){await sleep(1000);if([...document.querySelectorAll('label')].some(l=>l.innerText.trim()==='This file will be played in the browser'))break}
 const lab=[...document.querySelectorAll('label')].find(l=>l.innerText.trim()==='This file will be played in the browser');const cb=lab.querySelector('input')||document.getElementById(lab.htmlFor);if(!cb.checked)cb.click();await sleep(1500);
 setv(N('embed[width]'),'960');setv(N('embed[height]'),'600');for(const n of ['embed[mobile_friendly]','embed[fullscreen]']){if(!N(n).checked)N(n).click()}
-const T=N('game[tags]').selectize;T.addOption(D.tags.map(v=>({value:v,text:v})));T.setValue(D.tags);
+
 document.querySelector('input[name="ai_disclosure[ai_generated]"][value="yes"]').click();await sleep(600);const cc=N('ai_disclosure[ai_code]');if(!cc.checked)cc.click();const st=[...document.querySelectorAll('textarea')].find(t=>/ai_disclosure/.test(t.name));if(st)setv(st,'Code written with Claude (AI) from my design. All graphics and sounds are generated at runtime by that code. No AI image, audio or voice models were used.');
 const eds=[...document.querySelectorAll('.redactor-in')];eds[0].innerHTML=D.desc;eds[1].innerHTML=D.how;eds.forEach(e=>{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new KeyboardEvent('keyup',{bubbles:true}))});N('game[description]').value=D.desc;N('game[instructions]').value=D.how;
 N('game[genre]').value=D.genre;
 await up('Upload Cover Image',['cover_630x500.png'],'image/png');await sleep(5000);await up('Add screenshots',['cover_1920x1080.png','cover_800x800.png'],'image/png');await sleep(6000);
-document.querySelector('input[name="game[published]"][value="published"]').click();
+const T=N('game[tags]').selectize;for(const t of D.tags)T.createItem(t,false);await sleep(500);document.querySelector('input[name="game[published]"][value="published"]').click();setTimeout(()=>[...document.querySelectorAll('button')].find(b=>/^Save/.test(b.innerText.trim())).click(),800);
 return JSON.stringify({p:location.pathname,g:N('game[genre]').value,t:N('game[tags]').value,shots:document.querySelectorAll('[class*=screenshot] img').length,cover:!!document.querySelector('[class*=cover] img'),d:N('game[description]').value.length})
