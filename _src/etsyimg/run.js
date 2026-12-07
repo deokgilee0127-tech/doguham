@@ -1,4 +1,4 @@
-const S='f16908ea17c0ab2cd8a2c2c576a60bd84d8d6e99',RAW='https://raw.githubusercontent.com/deokgilee0127-tech/doguham/';
+const S='09d712badc05e07b4fbda481fbd27125d492b8b5',RAW='https://raw.githubusercontent.com/deokgilee0127-tech/doguham/';
 const W=ms=>new Promise(r=>setTimeout(r,ms));
 const set=(el,v)=>{const p=el.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(p,'value').set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));el.dispatchEvent(new Event('blur',{bubbles:true}));};
 const D=await (await fetch(RAW+S+'/_src/etsyimg/data.json')).json();const x=D.find(d=>d.key===KEY);
