@@ -16,13 +16,13 @@ const kb=new Uint8Array(K.match(/../g).map(h=>parseInt(h,16)));const key=await c
 dt=new DataTransfer();for(const [h,n] of x.enc){const buf=new Uint8Array(await (await fetch(RAW+'claude/project-thread-cy6sgw/_src/etsyenc/'+h+'.bin')).arrayBuffer());const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));dt.items.add(new File([pt],n,{type:n.endsWith('.pdf')?'application/pdf':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));}
 inp=document.querySelector('#field-digitalFiles input[type=file]');inp.files=dt.files;inp.dispatchEvent(new Event('change',{bubbles:true}));await W(3000);
 set(document.querySelector('#listing-title-input'),x.t);set(document.querySelector('#listing-description-textarea'),x.d);
-const tg=document.querySelector('#listing-tags-input');for(const t of x.tags){set(tg,t);await W(150);[...document.querySelectorAll('button')].find(b=>b.innerText.trim()==='Add').click();await W(250);}
+const tg=document.querySelector('#listing-tags-input');for(const t of x.tags){set(tg,t);await W(150);[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Add').click();await W(250);}
 set(document.querySelector('#listing-price-input'),String(x.p));set(document.querySelector('#listing-quantity-input'),'999');
 const r=(n,txt)=>[...document.querySelectorAll(`input[name=${n}]`)].find(e=>(e.labels?.[0]?.innerText||'').startsWith(txt)||e.value===txt);
 r('whoMade','I did').click();await W(400);r('isSupply','A finished product').click();await W(400);const ai=r('whatContent','ai_gen');ai&&ai.click();await W(1000);
 const m=document.querySelector('main').innerText;
 const chk={title:document.querySelector('#listing-title-input').value.length,tags:(m.match(/All 13 used/)||['?'])[0],files:x.enc.every(([h,n])=>m.includes(n)),imgs:document.querySelectorAll('#field-listingImages img').length,type:m.includes('What type of item is it? \nDigital')||m.includes('Digital files')};
 if(!PUBLISH) return chk;
-[...document.querySelectorAll('button')].filter(b=>b.innerText.trim()==='Publish').pop().click();await W(1500);
-const c=[...document.querySelectorAll('[role=alertdialog] button')].find(b=>b.innerText.trim()==='Publish'&&b.offsetParent);if(c)c.click();await W(6000);
+[...document.querySelectorAll('button')].filter(b=>b.textContent.trim()==='Publish').pop().click();await W(1500);
+const c=[...document.querySelectorAll('[role=alertdialog] button')].find(b=>b.textContent.trim()==='Publish'&&b.offsetParent);if(c)c.click();await W(6000);
 return JSON.stringify(chk)+' -> '+location.pathname+' '+[...document.querySelectorAll('[role=alert],[role=alertdialog]')].filter(d=>d.offsetParent).map(d=>d.innerText.slice(0,200)).join('#');
