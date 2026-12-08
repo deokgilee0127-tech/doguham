@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>파일 전달</title>
+<style>body{font:15px/1.6 system-ui,sans-serif;margin:40px;color:#333}</style></head>
+<body><p id="s">파일을 준비하고 있어요. 잠시 뒤 이 창은 저절로 닫혀요.</p>
+<script>
+// 떡도구 운영용 파일 전달 창: 우리 저장소(github raw)의 파일을 연 창(opener)에 넘겨 준다.
+// 다른 곳의 파일은 받지 않고, 정해진 사이트에만 보낸다.
+(async () => {
+  const s = document.getElementById('s');
+  const q = new URLSearchParams(location.search);
+  const srcs = q.getAll('src');
+  const OK_SRC = 'https://raw.githubusercontent.com/deokgilee0127-tech/';
+  const TO = ['https://kr.pinterest.com','https://www.pinterest.com','https://www.tiktok.com','https://www.threads.com',
+              'https://www.threads.net','https://studio.youtube.com','https://www.etsy.com','https://itch.io','https://bsky.app','https://x.com'];
+  if (!window.opener || !srcs.length || srcs.some(u => !u.startsWith(OK_SRC))) { s.textContent = '전달할 파일이 없어요.'; return; }
+  try {
+    const files = [];
+    for (const u of srcs) {
+      const r = await fetch(u); if (!r.ok) throw new Error(r.status + ' ' + u);
+      const b = await r.blob();
+      files.push({ name: decodeURIComponent(u.split('/').pop()), type: b.type || 'application/octet-stream', buf: await b.arrayBuffer() });
+    }
+    for (const o of TO) { try { window.opener.postMessage({ __sns: 1, files }, o); } catch (e) {} }
+    s.textContent = '전달했어요.';
+    setTimeout(() => window.close(), 800);
+  } catch (e) { s.textContent = '실패: ' + e.message; }
+})();
+</script></body></html>
