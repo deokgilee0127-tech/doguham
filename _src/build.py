@@ -104,6 +104,7 @@ def head(title, desc, r, extra_css='', cur=''):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
+<link rel="alternate" type="application/rss+xml" title="{BRAND}" href="{SITE}/rss.xml">
 {build_intl.ko_alternates(SITE, cur)}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{ADSENSE}" crossorigin="anonymous"></script>
 {"".join(v + chr(10) for v in VERIFY) if not cur else ""}
@@ -235,3 +236,29 @@ if CLEAN:
     open(os.path.join(OUT, 'ads.txt'), 'w', encoding='utf-8').write(f'google.com, {ADSENSE}, DIRECT, f08c47fec0942fa0\n')
     open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\nDisallow: /_src/\nDisallow: /CLAUDE.md\n\nSitemap: {SITE}/sitemap.xml\n')
     print('built sitemap.xml', len(urls))
+    # RSS (네이버 서치어드바이저 제출용): 한국어 도구 페이지만, 날짜는 원본 파일의 마지막 커밋일
+    import subprocess, email.utils, html as _h
+    def _date(fn):
+        try:
+            iso = subprocess.run(['git', 'log', '-1', '--format=%cI', '--', fn], cwd=SRC, capture_output=True, text=True).stdout.strip()
+            d = datetime.datetime.fromisoformat(iso) if iso else datetime.datetime.now(datetime.timezone.utc)
+        except Exception:
+            d = datetime.datetime.now(datetime.timezone.utc)
+        return d
+    items = []
+    for s_, n_, d_, sh_, g_ in TOOLS:
+        fn = s_ + '.html'
+        if not os.path.exists(os.path.join(SRC, fn)): continue
+        m = json.loads(re.search(r'<!--META(.*?)-->', open(os.path.join(SRC, fn), encoding='utf-8').read(), re.S).group(1))
+        t = m['title'].replace('{YEAR}', str(datetime.date.today().year))
+        ds = m['desc'].replace('{YEAR}', str(datetime.date.today().year))
+        items.append((_date(fn), t, f'{SITE}/{s_}/', ds))
+    items.sort(key=lambda x: x[0], reverse=True)
+    rss = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n'
+    rss += f'<title>{BRAND}</title>\n<link>{SITE}/</link>\n<description>찰떡같이 필요한 무료 도구 모음. 셀러 이미지 도구와 생활 계산기</description>\n<language>ko</language>\n'
+    rss += f'<lastBuildDate>{email.utils.format_datetime(items[0][0])}</lastBuildDate>\n'
+    for d, t, u, ds in items:
+        rss += f'<item><title>{_h.escape(t)}</title><link>{u}</link><guid>{u}</guid><description>{_h.escape(ds)}</description><pubDate>{email.utils.format_datetime(d)}</pubDate></item>\n'
+    rss += '</channel>\n</rss>\n'
+    open(os.path.join(OUT, 'rss.xml'), 'w', encoding='utf-8').write(rss)
+    print('built rss.xml', len(items))
