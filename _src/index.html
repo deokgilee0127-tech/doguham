@@ -33,7 +33,7 @@ g.attachShader(pr,sh(g.VERTEX_SHADER,V));g.attachShader(pr,sh(g.FRAGMENT_SHADER,
 if(g.getProgramParameter(pr,g.LINK_STATUS)){g.useProgram(pr);
 const U=n=>g.getUniformLocation(pr,n);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const gau=()=>{let s=0;for(let i=0;i<4;i++)s+=rnd();return (s-2)/1.2};
-let N=0;function build(){const w=cv.clientWidth,h=cv.clientHeight,n=Math.round(Math.min(4200,w*h/(w<640?720:560)));if(Math.abs(n-N)<50)return;
+let N=0;function build(){const w=cv.clientWidth,h=cv.clientHeight,n=Math.round(Math.min(2100,w*h/(w<640?1440:1120)));if(Math.abs(n-N)<50)return;
  const nb=Math.round(n*.55),nu=n-nb,P=new Float32Array(n*4),Q=new Float32Array(n*3);seed=7;
  const c=Math.round(Math.sqrt(nu*w/h)),rows=Math.ceil(nu/c);let i=0;
  for(let y=0;y<rows&&i<nu;y++)for(let x=0;x<c&&i<nu;x++,i++){P.set([(x+rnd())/c,(y+rnd())/rows,rnd(),rnd()],i*4);Q.set([rnd(),rnd(),0],i*3)}
