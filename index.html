@@ -56,9 +56,9 @@ const V=`attribute vec4 p;attribute vec2 r;uniform vec2 R;uniform vec2 L;uniform
 void main(){float k=R.x/R.y,d=mix(.6,1.3,p.z);vec2 q=vec2(fract(p.x+T*.006*d),fract(p.y+T*.0025*d+.04*sin(T*.2+r.x*6.28)));
 vec2 v=(q-.5)*2.06*vec2(k,1.);float a=T*(.4+r.y)*1.6+r.x*6.28,t=1.9*p.w*p.w;vec3 n=normalize(vec3(t*cos(a),t*sin(a),1.));
 vec3 l=vec3(L,1.6)-vec3(v,0.);vec3 h=normalize(normalize(l)+vec3(0,0,1));b=pow(max(dot(n,h),0.),14.)/(1.+dot(l,l)*.4);
-gl_PointSize=S*(.6+.8*fract(r.x*7.1))*d*(1.+1.5*b);gl_Position=vec4(v/vec2(k,1.),0.,1.);}`;
+gl_PointSize=S*(.6+.8*fract(r.x*7.1))*d*(1.+1.0*b);gl_Position=vec4(v/vec2(k,1.),0.,1.);}`;
 const F=`precision mediump float;varying float b;uniform vec3 C,H,B;uniform float G;void main(){float m=1.-smoothstep(.5,1.,length(gl_PointCoord-.5)*2.);
-vec3 c=B*.5+mix(C,H,clamp(b,0.,1.))*b*2.6;float a=m*clamp(.05+b*G,0.,1.);gl_FragColor=vec4(min(c*a,vec3(1.)),a);}`;
+vec3 c=B*.5+mix(C,H,clamp(b,0.,1.))*b*1.9;float a=m*clamp(.035+b*G,0.,.8);gl_FragColor=vec4(min(c*a,vec3(1.)),a);}`;
 const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o},pr=g.createProgram();
 g.attachShader(pr,sh(g.VERTEX_SHADER,V));g.attachShader(pr,sh(g.FRAGMENT_SHADER,F));g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return;g.useProgram(pr);
 const U=n=>g.getUniformLocation(pr,n);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -72,8 +72,8 @@ function frame(now){raf=0;if(!run)return;const dt=Math.min(.05,(now-last)/1000);
  const e=1-Math.exp(-5*dt);on+=(want-on)*e;px+=(tx-px)*e;py+=(ty-py)*e;const k=cv.width/cv.height;
  const lx=.6*k*Math.cos(clock*.3)*(1-on)+(px-.5)*2.06*k*on,ly=.38*Math.sin(clock*.23)*(1-on)+(.5-py)*2.06*on,dk=dark();
  g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
- g.uniform2f(U('R'),cv.width,cv.height);g.uniform2f(U('L'),lx,ly);g.uniform1f(U('T'),clock*1.8);g.uniform1f(U('S'),Math.max(2,Math.min(cv.width,cv.height)/1080*5.5));
- if(dk){g.uniform3f(U('C'),1,.42,.24);g.uniform3f(U('H'),1,.93,.78);g.uniform3f(U('B'),.17,.17,.2);g.uniform1f(U('G'),2.2)}else{g.uniform3f(U('C'),.77,.25,.1);g.uniform3f(U('H'),.95,.55,.3);g.uniform3f(U('B'),.8,.8,.84);g.uniform1f(U('G'),1.3)}
+ g.uniform2f(U('R'),cv.width,cv.height);g.uniform2f(U('L'),lx,ly);g.uniform1f(U('T'),clock*1.8);g.uniform1f(U('S'),Math.max(2,Math.min(cv.width,cv.height)/1080*3.6));
+ if(dk){g.uniform3f(U('C'),1,.82,.25);g.uniform3f(U('H'),1,.97,.8);g.uniform3f(U('B'),.17,.17,.2);g.uniform1f(U('G'),1.5)}else{g.uniform3f(U('C'),.8,.55,0);g.uniform3f(U('H'),.92,.68,.05);g.uniform3f(U('B'),.82,.82,.85);g.uniform1f(U('G'),1.25)}
  g.drawArrays(g.POINTS,0,N);if(!RM.matches||Math.abs(want-on)>.01)raf=requestAnimationFrame(frame)}
 const go=()=>{if(!raf&&run)raf=requestAnimationFrame(t=>{last=t;frame(t)})};
 size();go();addEventListener('resize',()=>{size();go()});
