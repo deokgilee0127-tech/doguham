@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日数計算 | 2つの日付の間の日数、何日後・何日前を計算</title>
+<meta name="description" content="無料の日数計算ツール。2つの日付の間の日数、週数、月数、平日の数を計算。○日後や○日前の日付と曜日もわかります。">
+<meta property="og:title" content="日数計算 | 2つの日付の間の日数、何日後・何日前を計算">
+<meta property="og:description" content="無料の日数計算ツール。2つの日付の間の日数、週数、月数、平日の数を計算。○日後や○日前の日付と曜日もわかります。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/ja/days/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://tteokdogu.com/ja/days/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/dday/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/days/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/days/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/days/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/days/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/days/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/days/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/days/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/days/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body,.big .v small{font-family:"IBM Plex Sans JP","IBM Plex Sans KR",system-ui,sans-serif}body{word-break:normal;line-break:strict}.inp input{padding-right:66px}.inp .u{font-size:13px}input[type=date]{width:100%;min-height:50px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);font:500 17px 'IBM Plex Mono',monospace}input[type=date]:focus{border-color:var(--acc);outline:none}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.big .v small{font-size:.4em}
+.lines li span:last-child{white-space:normal;text-align:right}</style>
+<script>window.SITE_T={"copied": "コピーしました", "copyFail": "コピーできませんでした。選択して手動でコピーしてください。", "zipFail": "ZIPを作成できませんでした。1枚ずつ保存してください。"}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="ツールの分類"><a href="../#calc" aria-current=page>計算ツール</a><a href="../#image">画像ツール</a><a href="../#korea">韓国ツール</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>日数計算</h1><p class="lead">ある日まであと何日か、何日たったか、何日後は何日かをすぐに計算します。</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="seg" id="mSeg"><button type="button" data-m="b" aria-pressed="true">2つの日付の間</button><button type="button" data-m="a" aria-pressed="false">○日後・○日前</button></div>
+    <div class="field"><label for="d1">開始日</label><input type="date" id="d1"></div>
+    <div id="bBox" class="stack">
+      <div class="field"><label for="d2">終了日</label><input type="date" id="d2"></div>
+      <label class="chk"><input type="checkbox" id="inc">終了日も含める(+1日)</label>
+      <div class="chips" id="ch"></div>
+    </div>
+    <div id="aBox" hidden>
+      <div class="field"><label for="n">足す日数(引くときはマイナス)</label><div class="inp"><input id="n" inputmode="numeric" value="100"><span class="u">日</span></div></div>
+      <p class="hint">例: 記念日から100日後、または -30 で30日前。</p>
+    </div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK"></span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>日数の数え方</h2><p>初期設定では終了日を含めません。今日から明日までを1日と数える一般的な方法です。予約や契約期間など両端を数えるときはチェックを入れてください(初日算入)。</p>
+  <h2>平日の数</h2><p>平日は月曜から金曜で数えます。祝日は国によって違うため、差し引いていません。</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>BMI計算</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>パーセント計算</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>年齢計算</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>ローン計算</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>複利計算</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>面積換算</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>文字数カウント</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>すべてのツール</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>よくある質問</h2><div><details><summary>クリスマスまであと何日?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>上の「クリスマス」ボタンを押すと、今日から12月25日までの日数がわかります。</p></details><details><summary>開始日は含まれますか?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>開始日は0日目として数えます。両方含めたいときは「終了日も含める」をオンにします。</p></details><details><summary>過去の日付も計算できますか?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>はい。○日前はマイナスの数を入れるか、終了日を開始日より前にしてください。</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "クリスマスまであと何日?", "acceptedAnswer": {"@type": "Answer", "text": "上の「クリスマス」ボタンを押すと、今日から12月25日までの日数がわかります。"}}, {"@type": "Question", "name": "開始日は含まれますか?", "acceptedAnswer": {"@type": "Answer", "text": "開始日は0日目として数えます。両方含めたいときは「終了日も含める」をオンにします。"}}, {"@type": "Question", "name": "過去の日付も計算できますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい。○日前はマイナスの数を入れるか、終了日を開始日より前にしてください。"}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"c1": "クリスマス", "c2": "お正月", "c3": "今日から100日後", "until": "あと", "since": "経過日数", "dunit": "日", "weeks": "週", "wunit": "週", "months": "満月数", "workdays": "平日(月~金)", "hours": "時間", "endday": "終了日", "result": "計算結果", "weekday": "曜日", "full": "日付"};
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+  const ut=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),lang=document.documentElement.lang;
+  const now=new Date(),y=now.getFullYear();let M='b';
+  $('d1').value=iso(now);$('d2').value=iso(new Date(y,11,31));
+  const C=[[T.c1,new Date(y,11,25)],[T.c2,new Date(y+1,0,1)],[T.c3,new Date(y,now.getMonth(),now.getDate()+100)]];
+  $('ch').innerHTML=C.map((c,i)=>`<button type="button" data-i="${i}">${c[0]}</button>`).join('');
+  $('ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;let d=C[+b.dataset.i][1];if(d<now&&+b.dataset.i===0)d=new Date(y+1,11,25);$('d1').value=iso(now);$('d2').value=iso(d);calc()};
+  const long=d=>new Intl.DateTimeFormat(lang,{dateStyle:'full'}).format(d);
+  function calc(){S.seg('mSeg','m',M);$('bBox').hidden=M!=='b';$('aBox').hidden=M!=='a';const a=pd($('d1').value);if(!a)return;const v=$('rV');let L=[];
+    if(M==='b'){const b=pd($('d2').value);if(!b)return;let n=Math.round((ut(b)-ut(a))/864e5);const inc=$('inc').checked;if(inc)n+=n>=0?1:-1;
+      $('rK').textContent=n>=0?T.until:T.since;const an=Math.abs(n);v.innerHTML=`${S.fmt(an,0)}<small>${T.dunit}</small>`;
+      let mo=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())mo--;
+      let wk=0,cur=new Date(Math.min(a,b)),end=new Date(Math.max(a,b));if(an<20000){for(;cur<=end;cur.setDate(cur.getDate()+1)){const w=cur.getDay();if(w&&w<6)wk++}if(!inc&&an){const w=end.getDay();if(w&&w<6)wk--}}
+      L=[[T.weeks,`${S.fmt(Math.floor(an/7),0)} ${T.wunit} ${an%7} ${T.dunit}`],[T.months,S.fmt(Math.abs(mo),0)],[T.workdays,an<20000?S.fmt(wk,0):'-'],[T.hours,S.fmt(an*24,0)],[T.endday,long(b)]];
+    }else{const n=Math.round(S.pnum($('n').value)||0),d=new Date(a);d.setDate(d.getDate()+n);$('rK').textContent=T.result;v.textContent=iso(d);
+      L=[[T.weekday,new Intl.DateTimeFormat(lang,{weekday:'long'}).format(d)],[T.full,long(d)]]}
+    S.bump(v);$('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+  }
+  for(const id of['d1','d2','n','inc'])$(id).addEventListener('input',calc);
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.m;calc()}};calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/days/" hreflang="en">English</a><a href="../../ja/days/" hreflang="ja" aria-current="true">日本語</a><a href="../../zh-tw/days/" hreflang="zh-tw">繁體中文</a><a href="../../es/days/" hreflang="es">Español</a><a href="../../pt/days/" hreflang="pt">Português</a><a href="../../de/days/" hreflang="de">Deutsch</a><a href="../../fr/days/" hreflang="fr">Français</a><a href="../../dday/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="ツールの分類"><a href="../about/">サイト紹介</a> <a href="../privacy/">プライバシーポリシー</a> <a href="../contact/">お問い合わせ</a></nav><span>Tteokdogu. すぐに使える無料ツール集。計算も画像処理もすべてブラウザの中で完結します。</span><span>結果は参考用の目安です。大切な数字は専門家にご確認ください。</span><span>運営 Jueun Company。 contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

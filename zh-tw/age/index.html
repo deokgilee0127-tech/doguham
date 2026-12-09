@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年齡計算機 | 用生日算出實際年齡（年月日）</title>
+<meta name="description" content="免費年齡計算機。輸入出生日期，算出幾歲幾個月幾天、出生至今天數、出生星期幾和距離下次生日的天數。">
+<meta property="og:title" content="年齡計算機 | 用生日算出實際年齡（年月日）">
+<meta property="og:description" content="免費年齡計算機。輸入出生日期，算出幾歲幾個月幾天、出生至今天數、出生星期幾和距離下次生日的天數。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/zh-tw/age/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="zh_TW">
+<link rel="canonical" href="https://tteokdogu.com/zh-tw/age/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/age/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/age/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/age/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/age/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/age/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/age/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/age/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/age/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/age/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body,.big .v small{font-family:"Noto Sans TC","IBM Plex Sans KR",system-ui,sans-serif}body{word-break:normal;line-break:strict}.inp input{padding-right:66px}.inp .u{font-size:13px}input[type=date]{width:100%;min-height:50px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);font:500 17px 'IBM Plex Mono',monospace}input[type=date]:focus{border-color:var(--acc);outline:none}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.big .v small{font-size:.4em}
+.lines li span:last-child{white-space:normal;text-align:right}</style>
+<script>window.SITE_T={"copied": "已複製", "copyFail": "無法複製，請手動選取後複製。", "zipFail": "無法建立 ZIP，請逐張儲存。"}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="工具分類"><a href="../#calc" aria-current=page>計算機</a><a href="../#image">圖片工具</a><a href="../#korea">韓國工具</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>年齡計算機</h1><p class="lead">輸入出生日期，算出精確的年齡（年、月、日），還有總天數和下次生日。</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="bd">出生日期</label><input type="date" id="bd" value="1990-05-15" min="1900-01-01"></div>
+    <div class="field"><label for="ad">計算到這一天</label><input type="date" id="ad"></div>
+    <p class="hint">改變第二個日期，就能算出某人在過去或未來某天的年齡。</p>
+    <p class="warn" id="err" hidden></p>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">年齡</span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>年齡怎麼算</h2><p>每過一次生日加一歲。月和日從最近一次的「每月生日」開始算。2 月 29 日出生的人，平年通常在 2 月 28 日或 3 月 1 日過生日。</p>
+  <h2>韓國年齡不一樣</h2><p>韓國傳統上出生就算 1 歲，每年 1 月 1 日大家一起加一歲，跟台灣的虛歲類似。2023 年 6 月起官方改用實歲，但日常還是常聽到。請看<a href='../korean-age/'>韓國年齡計算機</a>。</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>BMI 計算機</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>百分比計算機</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>日期天數計算</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>貸款計算機</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>複利計算機</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>坪數換算</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>字數統計</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>所有工具</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>常見問題</h2><div><details><summary>怎麼算實歲？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>今年減出生年，如果今年生日還沒到再減 1。這個工具還會算出剩下的月和日。</p></details><details><summary>我出生多少天了？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>結果會顯示出生至今的總天數、週數和月數。</p></details><details><summary>我是星期幾出生的？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>會顯示在結果中（依公曆計算）。</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎麼算實歲？", "acceptedAnswer": {"@type": "Answer", "text": "今年減出生年，如果今年生日還沒到再減 1。這個工具還會算出剩下的月和日。"}}, {"@type": "Question", "name": "我出生多少天了？", "acceptedAnswer": {"@type": "Answer", "text": "結果會顯示出生至今的總天數、週數和月數。"}}, {"@type": "Question", "name": "我是星期幾出生的？", "acceptedAnswer": {"@type": "Answer", "text": "會顯示在結果中（依公曆計算）。"}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"err": "請確認日期。計算日期必須晚於出生日期。", "yrs": "歲", "mos": "個月", "dys": "天", "months": "總月數", "weeks": "總週數", "days": "總天數", "next": "下次生日", "today": "就是今天，生日快樂！", "inDays": "還有 # 天", "born": "出生那天是", "korean": "韓國年齡", "more": "詳細"};
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+  $('ad').value=iso(new Date());const sv=S.store.get('iage_b',null);if(sv)$('bd').value=sv;
+  const DAY=864e5,dim=(y,m)=>new Date(y,m+1,0).getDate();
+  function calc(){const b=pd($('bd').value),a=pd($('ad').value),err=$('err');
+    if(!b||!a||a<b){err.hidden=false;err.textContent=T.err;return}err.hidden=true;S.store.set('iage_b',$('bd').value);
+    let y=a.getFullYear()-b.getFullYear(),m=a.getMonth()-b.getMonth(),d=a.getDate()-b.getDate();
+    if(d<0){m--;d+=dim(a.getFullYear(),a.getMonth()-1<0?11:a.getMonth()-1)}if(m<0){y--;m+=12}
+    const days=Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/DAY);
+    let nb=new Date(a.getFullYear(),b.getMonth(),b.getDate());if(nb<a)nb=new Date(a.getFullYear()+1,b.getMonth(),b.getDate());
+    const left=Math.round((Date.UTC(nb.getFullYear(),nb.getMonth(),nb.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
+    const v=$('rV');v.innerHTML=`${y}<small>${T.yrs}</small> ${m}<small>${T.mos}</small> ${d}<small>${T.dys}</small>`;S.bump(v);
+    const lang=document.documentElement.lang,wd=new Intl.DateTimeFormat(lang,{weekday:'long'}).format(b);
+    const L=[[T.months,S.fmt(y*12+m,0)],[T.weeks,S.fmt(Math.floor(days/7),0)],[T.days,S.fmt(days,0)],[T.next,left===0?T.today:T.inDays.replace('#',S.fmt(left,0))],[T.born,wd],[T.korean,`${a.getFullYear()-b.getFullYear()+1} <a href="../korean-age/" style="color:var(--acc);font-family:inherit">${T.more}</a>`]];
+    $('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+  }
+  $('bd').addEventListener('input',calc);$('ad').addEventListener('input',calc);calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/age/" hreflang="en">English</a><a href="../../ja/age/" hreflang="ja">日本語</a><a href="../../zh-tw/age/" hreflang="zh-tw" aria-current="true">繁體中文</a><a href="../../es/age/" hreflang="es">Español</a><a href="../../pt/age/" hreflang="pt">Português</a><a href="../../de/age/" hreflang="de">Deutsch</a><a href="../../fr/age/" hreflang="fr">Français</a><a href="../../age/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="工具分類"><a href="../about/">關於我們</a> <a href="../privacy/">隱私權政策</a> <a href="../contact/">聯絡我們</a></nav><span>Tteokdogu. 打開就能用的免費工具。所有計算和圖片處理都在你的瀏覽器裡完成。</span><span>結果僅供參考。重要的數字請向專業人士確認。</span><span>由 Jueun Company 營運。 contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

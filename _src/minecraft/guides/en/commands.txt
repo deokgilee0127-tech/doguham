@@ -1,0 +1,52 @@
+Minecraft cheats and commands: Nintendo Switch, mobile and PC
+The most useful commands for getting items, changing time and weather, teleporting, finding villages and keeping your inventory when you die, with the differences between Bedrock (Switch, mobile) and Java (PC).
+
+Cheats in Minecraft are commands you type in chat. Without switching to Creative, you can get any item, turn night into day or teleport home when you get lost.
+
+## 1. Turning cheats on
+- Nintendo Switch and mobile (Bedrock): turn on **Activate Cheats** in the world settings.
+- PC (Java): turn on **Allow Cheats** when creating the world. For an existing world, choose Open to LAN and allow cheats there, which works until you leave.
+- Warning: once cheats are on in Bedrock, that world can **never earn achievements again.** Make a copy of a world you care about first.
+
+## 2. How to type a command
+- Open chat and start with `/`. On Switch, press right on the D-pad. On PC, press T.
+- `@s` means yourself, `@a` all players and `@e` all mobs and entities.
+- Suggestions appear as you type. Pick from the list if you are unsure of the spelling.
+
+## 3. Most used commands
+- Change mode: `/gamemode creative`, `/gamemode survival`
+- Make it day: `/time set day`, night: `/time set night`
+- Stop the rain: `/weather clear`
+- Get items: `/give @s diamond 64`, with the item ID and amount. Every item page in this guide shows the ID under Details. Examples: [[diamond]], [[golden_apple]], [[elytra]]
+- Teleport up: `/tp @s ~ ~10 ~` (10 blocks above you). With coordinates: `/tp @s 100 70 -200`
+- Find a village: Bedrock `/locate structure village`, Java `/locate structure #minecraft:village`. Then teleport to the coordinates it shows.
+- 30 levels of XP: Bedrock `/xp 30L @s`, Java `/xp add @s 30 levels`
+- Enchant the item in your hand: `/enchant @s sharpness 5`
+- Remove nearby zombies: `/kill @e[type=zombie]`
+
+## 4. Giving yourself effects
+- Night Vision: Bedrock `/effect @s night_vision 99999 0 true`, Java `/effect give @s night_vision infinite 0 true`
+- Clear all effects: Bedrock `/effect @s clear`, Java `/effect clear @s`
+- Swap the name for other effects: speed, regeneration, water_breathing and so on.
+
+## 5. Game rules
+Keep Inventory, so you don't lose items when you die, is the most popular. Bedrock and the latest Java (1.21.11) use different rule names.
+- Keep items on death: Bedrock `/gamerule keepinventory true`, Java `/gamerule keep_inventory true`
+- Stop time (always day): Bedrock `/gamerule dodaylightcycle false`, Java `/gamerule advance_time false`
+- Lock the weather: Bedrock `/gamerule doweathercycle false`, Java `/gamerule advance_weather false`
+- Stop creepers breaking blocks: Bedrock `/gamerule mobgriefing false`, Java `/gamerule mob_griefing false`
+- Show coordinates on screen (Bedrock): `/gamerule showcoordinates true`
+- To undo, type the same rule with true and false swapped.
+
+## 6. Seeing the seed
+- Java: `/seed`
+- Bedrock: the seed is shown in the world settings. Share it with friends and they can create a world with the same terrain.
+
+
+## 7. When cheats don't work
+- "Insufficient permissions": the player typing is not an operator. In a world with friends, the host opens the pause menu, finds that player in the player list and sets their permission to **Operator**.
+- Commands do nothing at all: check that cheats are on in the host's world settings. Only the host's setting counts.
+- To give items to someone else, don't put @ in front of their name. Example: `/give FriendName diamond 6`. Put names with spaces in quotes: `/give "lee june" diamond 6`
+- Syntax error: pick the command again from the suggestion list. Item IDs are lowercase English.
+
+> Cheats work best as a little help when you are stuck. Getting everything at once takes away the fun of collecting, so many players only turn on Keep Inventory and coordinates.

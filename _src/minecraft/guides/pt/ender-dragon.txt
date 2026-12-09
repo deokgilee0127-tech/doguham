@@ -1,0 +1,43 @@
+Como derrotar o Ender Dragon no Minecraft: de achar a fortaleza às recompensas
+Ache uma fortaleza com olhos do ender, abra o portal do End, prepare o equipamento, destrua os cristais do End, enfrente o dragão e veja o que fazer depois de vencer.
+
+O Ender Dragon é o chefe final do Minecraft. Vença e os créditos aparecem, liberando conteúdo novo como as cidades do End e a élitro.
+
+## 1. Faça olhos do ender
+- [[ender_eye]] = 1 [[ender_pearl]] + 1 [[blaze_powder]]
+- Uma [[blaze_rod]] faz 2 pós de blaze.
+- O portal precisa de até 12 olhos, e alguns quebram durante a busca. Leve de 15 a 20 por segurança.
+
+## 2. Ache a fortaleza
+- Jogue um olho do ender e ele voa na direção da fortaleza. Siga e jogue de novo.
+- Quando um olho cai reto para baixo, a fortaleza está logo abaixo. Cave para baixo.
+- Olhos jogados às vezes quebram, então fique de olho em quantos restam.
+
+## 3. Abra o portal do End
+- Dentro da fortaleza, procure a sala com uma moldura sobre uma poça de lava. Ela tem um gerador de traças.
+- Coloque um olho do ender em cada espaço vazio da moldura para abrir o portal.
+- Coloque uma cama perto e durma antes de entrar. Se morrer, você renasce ao lado da fortaleza.
+
+## 4. O que levar
+- Armadura de diamante ou netherita com Proteção e uma espada com Afiação
+- Um [[bow]] e pelo menos 2 packs de flechas. Com Infinidade é ainda melhor.
+- Dois packs de blocos, um [[water_bucket]], comida e [[golden_apple]]
+- Há muitos endermen. Olhar para eles faz com que ataquem. Use uma [[carved_pumpkin]] na cabeça e você pode olhar sem perigo.
+
+## 5. Destrua primeiro os cristais do End
+- Há um [[end_crystal]] no topo de cada pilar alto de obsidiana. Enquanto sobrarem cristais, o dragão continua se curando.
+- Acerte com flechas. Cristais dentro de grades de ferro exigem subir no pilar e quebrar de perto.
+- Cristais explodem ao serem destruídos, então não fique do lado.
+
+## 6. A luta contra o dragão
+- Sem cristais, sobra só o dragão. Atire enquanto ele voa e acerte a cabeça com a espada quando ele pousar no portal de saída no centro.
+- Quando ele soltar o sopro roxo, saia da nuvem.
+- Deixe um balde de água à mão caso o dragão jogue você para o alto.
+
+## 7. Depois de vencer
+- Cai muita experiência e um [[dragon_egg]] aparece em cima do portal de saída.
+- Um portal de passagem do End se abre. Jogue uma [[ender_pearl]] nele para chegar às ilhas externas do End.
+- Nas cidades do End você encontra [[elytra]] e [[shulker_shell]]. Duas cascas de shulker fazem uma [[shulker_box]], um baú que você leva com você.
+- Guarde o sopro do dragão numa [[glass_bottle]] para fazer poções persistentes.
+
+> Na primeira tentativa, destruir todos os cristais do End já é meia vitória. Não tenha pressa. Elimine um de cada vez.

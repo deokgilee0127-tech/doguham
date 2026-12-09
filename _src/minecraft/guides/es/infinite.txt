@@ -1,0 +1,46 @@
+Recursos infinitos en Minecraft: agua, lava, piedra, hierro y flores sin fin
+Agua infinita, lava infinita, generador de piedra, granjas de hierro, duplicar flores y nieve sin fin: cosas que construyes una vez y usas siempre. También funciona en Nintendo Switch y móvil.
+
+Minecraft tiene muchas formas de conseguir materiales sin fin una vez montadas. No son bugs sino reglas normales del juego, así que las actualizaciones no las rompen.
+
+## 1. Agua infinita
+- Cava un hoyo de 2×2 y echa un [[water_bucket]] en dos esquinas opuestas.
+- Las cuatro casillas se vuelven fuentes de agua y se rellenan cada vez que sacas.
+- Una zanja de 1×3 con agua en los dos extremos también vale. Saca del centro sin parar.
+
+## 2. Lava infinita
+- Pon un bloque en el aire con una fuente de lava encima.
+- Cuelga [[pointed_dripstone]] debajo de ese bloque y pon un [[cauldron]] debajo.
+- Con el tiempo gotea lava y llena el caldero. Sácala con un cubo; un cubo funde 100 objetos en un horno.
+
+## 3. Piedra labrada infinita (generador)
+- Cuando la lava que fluye toca agua que fluye, se forma [[cobblestone]].
+- Cava una zanja corta, echa lava en un extremo y agua en el otro para que se junten en el centro.
+- Pica la piedra y vuelve a aparecer al momento. Solo necesitas un pico.
+- Extra: lava que fluye sobre [[soul_soil]] junto a [[blue_ice]] forma [[basalt]].
+
+## 4. Hierro infinito
+- Una granja de hierro genera gólems solos y acumula hierro.
+- En Java y Bedrock se construyen distinto. Consulta la guía de la granja de hierro.
+- Con mucho hierro puedes hacer [[hopper]], [[rail]] y [[anvil]] sin preocuparte.
+
+## 5. Duplicar flores y tintes
+- Usa [[bone_meal]] en una flor alta ([[sunflower]], lila, rosal, peonía) y cae otra flor igual.
+- Sigue echando polvo de hueso y seguirán cayendo. Ideal cuando necesitas mucho tinte.
+- El polvo de hueso sobre la hierba hace crecer flores pequeñas y hierba alrededor.
+
+## 6. Nieve infinita
+- Apila 2 [[snow_block]] y pon una [[carved_pumpkin]] encima para crear un gólem de nieve.
+- Va dejando un rastro de nieve. Recógela con una pala para tener [[snowball]] sin fin.
+- Se derrite en desiertos calurosos y en el Nether, así que tenlo en un sitio frío o bajo techo.
+
+## 7. Comida y experiencia sin fin
+- La caña de azúcar y el bambú no paran de crecer en granjas automáticas. Mira la guía de redstone básico.
+- Los aldeanos granjeros plantan y cosechan solos. Un cofre y una tolva cerca recogen los cultivos.
+- Si encuentras un generador de monstruos, ciérralo para hacer una granja de experiencia. Tendrás niveles para encantar enseguida.
+
+## 8. ¿Y los bugs?
+- Hay máquinas que usan bugs para duplicar TNT o arena, pero las actualizaciones suelen romperlas sin aviso.
+- Muchas solo funcionan en Java o solo en Bedrock, así que esta guía se queda con métodos que funcionan en todas partes.
+
+> Construye primero: agua infinita (un minuto), luego un generador de piedra y luego una granja de hierro. Con esas tres, sobrevivir es mucho más fácil.

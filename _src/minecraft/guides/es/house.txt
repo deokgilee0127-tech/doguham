@@ -1,0 +1,49 @@
+Cómo construir una casa en Minecraft: del primer refugio a una casa bonita
+Consejos para dejar atrás la casa cuadrada: elegir el tamaño, combinar materiales, tejados, ventanas, iluminación y el interior. Fácil de seguir para principiantes.
+
+La mayoría de las primeras casas son cajas simples. Con unas pocas reglas, los mismos materiales pueden verse mucho mejor.
+
+## 1. Elige el sitio y el tamaño
+- Un terreno llano, la orilla de un río o la ladera de una colina funcionan bien. Tener agua cerca facilita las granjas.
+- Empieza con unos 7 por 9 bloques. Una casa más grande necesita muchos materiales y cuesta llenarla.
+- Usa un ancho impar para que la cumbrera del tejado quede justo en el centro.
+
+## 2. Combina tres materiales
+Una casa de un solo material se ve plana. Dale a cada parte su función.
+- Cimientos (el borde de abajo): [[cobblestone]] o [[stone_bricks]]
+- Pilares (las esquinas): troncos como [[oak_log]] o [[spruce_log]]
+- Paredes: tablones claros como [[oak_planks]] o [[birch_planks]]
+- Tejado: escaleras oscuras como [[dark_oak_stairs]] o [[spruce_stairs]]
+Alternar colores oscuros y claros hace que la forma resalte.
+
+## 3. Da profundidad a las paredes
+- Saca los pilares de las esquinas un bloque hacia fuera para dar volumen.
+- Pon una [[oak_trapdoor]] o escaleras bajo cada ventana como alféizar.
+- Rompe las paredes largas con una [[oak_fence]] o troncos verticales.
+
+## 4. Haz el tejado inclinado
+- En lugar de un techo plano, usa bloques de escalera que suban de uno en uno.
+- Deja que el tejado sobresalga un bloque de las paredes. Ese alero la hace parecer una casa de verdad.
+- Remata la fila superior con medios bloques como [[oak_slab]].
+
+## 5. Ventanas y puertas
+- Un [[glass_pane]] es más fino que un bloque de cristal, así que parece más una ventana.
+- Haz ventanas de 2 bloques de alto y sepáralas por igual.
+- Una [[oak_door]] es la opción clásica. Una escalera delante de ella parece un escalón de entrada.
+
+## 6. La luz aleja a los monstruos y crea ambiente
+- Dentro de una casa oscura pueden aparecer monstruos. Asegúrate de iluminar todo el suelo.
+- Un [[lantern]] queda mejor que una antorcha. Cuélgalo del techo o ponlo sobre un poste.
+- Entierra [[glowstone]] en el suelo y tápala con una alfombra para esconder la fuente de luz.
+
+## 7. El interior
+- Imprescindibles: una [[white_bed]], varios [[chest]], una [[crafting_table]] y un [[furnace]]
+- Dos cofres juntos forman un cofre grande. Ordena por tipo y cuelga una muestra en un [[item_frame]] para encontrar todo fácilmente.
+- Deja libre una habitación para una [[enchanting_table]] y estanterías más adelante.
+
+## 8. El exterior
+- Una valla alrededor de la casa mantiene fuera a la mayoría de los monstruos.
+- Usa una pala sobre la hierba para hacer un [[dirt_path]] hasta la puerta.
+- Flores, árboles y un pequeño estanque dan vida al jardín.
+
+> En una línea: cimientos de piedra, pilares de tronco, paredes de tablones claros y tejado de escaleras oscuras. Y saca el tejado y los pilares un bloque más allá de las paredes.

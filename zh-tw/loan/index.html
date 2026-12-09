@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>貸款計算機 | 房貸每月還款金額與攤還表</title>
+<meta name="description" content="免費貸款與房貸計算機。本息平均攤還或本金平均攤還，算出每期還款、總利息和每年攤還表。">
+<meta property="og:title" content="貸款計算機 | 房貸每月還款金額與攤還表">
+<meta property="og:description" content="免費貸款與房貸計算機。本息平均攤還或本金平均攤還，算出每期還款、總利息和每年攤還表。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/zh-tw/loan/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="zh_TW">
+<link rel="canonical" href="https://tteokdogu.com/zh-tw/loan/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/loan/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/loan/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/loan/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/loan/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/loan/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/loan/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/loan/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/loan/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/loan/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body,.big .v small{font-family:"Noto Sans TC","IBM Plex Sans KR",system-ui,sans-serif}body{word-break:normal;line-break:strict}.inp input{padding-right:66px}.inp .u{font-size:13px}.tbl{width:100%;border-collapse:collapse;font-size:14.5px}.tbl th,.tbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tbl td:first-child,.tbl th:first-child{text-align:left}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:4px 10px;margin-top:16px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.band .prose{max-width:820px}</style>
+<script>window.SITE_T={"copied": "已複製", "copyFail": "無法複製，請手動選取後複製。", "zipFail": "無法建立 ZIP，請逐張儲存。"}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="工具分類"><a href="../#calc" aria-current=page>計算機</a><a href="../#image">圖片工具</a><a href="../#korea">韓國工具</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>貸款計算機</h1><p class="lead">輸入貸款金額、利率和年限，算出每期還款、總利息，以及每年剩下多少本金。</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="p">貸款金額</label><div class="inp"><input id="p" inputmode="decimal" value="200,000"></div></div>
+    <div class="two">
+      <div class="field"><label for="r">年利率</label><div class="inp"><input id="r" inputmode="decimal" value="6.5"><span class="u">%</span></div></div>
+      <div class="field"><label for="n">貸款年限</label><div class="inp"><input id="n" inputmode="numeric" value="30"><span class="u">年</span></div></div>
+    </div>
+    <div class="grp"><b>還款方式</b><div class="seg" id="mSeg"><button type="button" data-m="a" aria-pressed="true">本息平均攤還</button><button type="button" data-m="p" aria-pressed="false">本金平均攤還</button></div><p class="hint" id="mH"></p></div>
+    <div class="field"><label for="f">還款頻率</label><div class="inp sel"><select id="f"><option value="12">每月</option><option value="26">每兩週</option><option value="52">每週</option></select></div></div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">每期還款</span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>每年攤還表</h2>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>年</th><th>已還</th><th>本金</th><th>利息</th><th>剩餘本金</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <h2>還款公式</h2><p>房貸和車貸大多用本息平均攤還。每期金額相同，但利息佔的比例會越來越少。</p>
+  <div class="formula">每期還款 = P × r ÷ (1 - (1 + r)^-n)
+P = 貸款金額, r = 每期利率, n = 期數</div>
+  <h2>本息攤還還是本金攤還？</h2><p>本金平均攤還每期還一樣的本金，前期壓力較大但總利息較少。本息平均攤還每期金額固定，比較好規劃。手續費和保險費不包含在內。</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>BMI 計算機</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>百分比計算機</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>年齡計算機</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>日期天數計算</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>複利計算機</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>坪數換算</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>字數統計</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>所有工具</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>常見問題</h2><div><details><summary>每月還款怎麼算？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>把年利率除以 12 得到月利率，再用本息平均攤還公式把本金和利息平均分攤到每一期。</p></details><details><summary>有包含寬限期嗎？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>沒有。寬限期內只繳利息，結束後月付金會變高，請向銀行確認。</p></details><details><summary>提前還款可以省利息嗎？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>可以。越早還掉本金，計息的餘額就越少，總利息也會降低。</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "每月還款怎麼算？", "acceptedAnswer": {"@type": "Answer", "text": "把年利率除以 12 得到月利率，再用本息平均攤還公式把本金和利息平均分攤到每一期。"}}, {"@type": "Question", "name": "有包含寬限期嗎？", "acceptedAnswer": {"@type": "Answer", "text": "沒有。寬限期內只繳利息，結束後月付金會變高，請向銀行確認。"}}, {"@type": "Question", "name": "提前還款可以省利息嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。越早還掉本金，計息的餘額就越少，總利息也會降低。"}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"maH": "每期金額相同，房貸和車貸最常見。", "mpH": "每期本金相同，前期較高，總利息較少。", "payment": "每期還款", "firstPay": "第一期還款", "totalInt": "總利息", "totalPaid": "總還款金額", "nPay": "還款期數", "lastPay": "最後一期"};let M='a';
+  const m2=x=>S.fmt(x,2,2);
+  function calc(){S.seg('mSeg','m',M);$('mH').textContent=M==='a'?T.maH:T.mpH;
+    const P=S.pnum($('p').value),R=S.pnum($('r').value)/100,Y=S.pnum($('n').value),F=+$('f').value,N=Math.round(Y*F),i=R/F;
+    if(!(P>0&&N>0&&N<=1200&&R>=0)){$('rV').textContent='-';$('rL').innerHTML='';$('tb').innerHTML='';return}
+    let bal=P,tot=0,ti=0,first=0,last=0,rows=[],yr={p:0,i:0,t:0};const pay=i?P*i/(1-Math.pow(1+i,-N)):P/N,pr=P/N;
+    for(let k=1;k<=N;k++){const it=bal*i,pp=M==='a'?Math.min(bal,pay-it):pr,amt=pp+it;bal=Math.max(0,bal-pp);tot+=amt;ti+=it;if(k===1)first=amt;last=amt;yr.p+=pp;yr.i+=it;yr.t+=amt;
+      if(k%F===0||k===N){rows.push([Math.ceil(k/F),yr.t,yr.p,yr.i,bal]);yr={p:0,i:0,t:0}}}
+    const v=$('rV');v.textContent=m2(M==='a'?pay:first);S.bump(v);$('rK').textContent=M==='a'?T.payment:T.firstPay;
+    const L=[[T.totalInt,m2(ti)],[T.totalPaid,m2(tot)],[T.nPay,S.fmt(N,0)]];if(M==='p')L.unshift([T.lastPay,m2(last)]);
+    $('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    $('tb').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${m2(r[1])}</td><td>${m2(r[2])}</td><td>${m2(r[3])}</td><td>${m2(r[4])}</td></tr>`).join('');
+  }
+  for(const id of['p','r','n','f'])$(id).addEventListener('input',calc);
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.m;calc()}};calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/loan/" hreflang="en">English</a><a href="../../ja/loan/" hreflang="ja">日本語</a><a href="../../zh-tw/loan/" hreflang="zh-tw" aria-current="true">繁體中文</a><a href="../../es/loan/" hreflang="es">Español</a><a href="../../pt/loan/" hreflang="pt">Português</a><a href="../../de/loan/" hreflang="de">Deutsch</a><a href="../../fr/loan/" hreflang="fr">Français</a><a href="../../loan/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="工具分類"><a href="../about/">關於我們</a> <a href="../privacy/">隱私權政策</a> <a href="../contact/">聯絡我們</a></nav><span>Tteokdogu. 打開就能用的免費工具。所有計算和圖片處理都在你的瀏覽器裡完成。</span><span>結果僅供參考。重要的數字請向專業人士確認。</span><span>由 Jueun Company 營運。 contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

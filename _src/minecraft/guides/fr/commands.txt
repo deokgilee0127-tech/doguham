@@ -1,0 +1,52 @@
+Commandes et triches Minecraft : Nintendo Switch, mobile et PC
+Les commandes les plus utiles pour obtenir des objets, changer l'heure et la météo, se téléporter, trouver un village et garder son inventaire à la mort, avec les différences entre Bedrock (Switch, mobile) et Java (PC).
+
+Les triches de Minecraft sont des commandes tapées dans le chat. Sans passer en créatif, vous obtenez n'importe quel objet, faites venir le jour ou rentrez chez vous en un instant si vous êtes perdu.
+
+## 1. Activer les triches
+- Nintendo Switch et mobile (Bedrock) : activez **Activer les triches** dans les paramètres du monde.
+- PC (Java) : activez **Autoriser les commandes** en créant le monde. Pour un monde existant, choisissez Ouvrir au réseau local et autorisez les commandes, jusqu'à ce que vous quittiez.
+- Attention : en Bedrock, une fois les triches activées, ce monde **ne pourra plus jamais obtenir de succès.** Faites d'abord une copie des mondes qui comptent pour vous.
+
+## 2. Taper une commande
+- Ouvrez le chat et commencez par `/`. Sur Switch, appuyez à droite sur la croix. Sur PC, appuyez sur T.
+- `@s` c'est vous, `@a` tous les joueurs et `@e` toutes les créatures et entités.
+- Des suggestions apparaissent pendant la frappe. Choisissez dans la liste en cas de doute sur l'orthographe.
+
+## 3. Commandes les plus utiles
+- Changer de mode : `/gamemode creative`, `/gamemode survival`
+- Faire le jour : `/time set day`, la nuit : `/time set night`
+- Arrêter la pluie : `/weather clear`
+- Obtenir des objets : `/give @s diamond 64`, avec l'ID de l'objet et la quantité. Chaque page d'objet de ce guide indique l'ID dans Infos. Exemples : [[diamond]], [[golden_apple]], [[elytra]]
+- Monter d'un coup : `/tp @s ~ ~10 ~` (10 blocs au-dessus de vous). Avec des coordonnées : `/tp @s 100 70 -200`
+- Trouver un village : Bedrock `/locate structure village`, Java `/locate structure #minecraft:village`. Puis téléportez-vous aux coordonnées affichées.
+- 30 niveaux d'expérience : Bedrock `/xp 30L @s`, Java `/xp add @s 30 levels`
+- Enchanter l'objet en main : `/enchant @s sharpness 5`
+- Supprimer les zombies proches : `/kill @e[type=zombie]`
+
+## 4. Se donner des effets
+- Vision nocturne : Bedrock `/effect @s night_vision 99999 0 true`, Java `/effect give @s night_vision infinite 0 true`
+- Retirer tous les effets : Bedrock `/effect @s clear`, Java `/effect clear @s`
+- Pour d'autres effets, changez le nom : speed, regeneration, water_breathing, etc.
+
+## 5. Règles du jeu
+La plus populaire est de garder son inventaire à la mort. Bedrock et la dernière Java (1.21.11) utilisent des noms différents.
+- Garder ses objets à la mort : Bedrock `/gamerule keepinventory true`, Java `/gamerule keep_inventory true`
+- Arrêter le temps (toujours le jour) : Bedrock `/gamerule dodaylightcycle false`, Java `/gamerule advance_time false`
+- Bloquer la météo : Bedrock `/gamerule doweathercycle false`, Java `/gamerule advance_weather false`
+- Empêcher les creepers de casser des blocs : Bedrock `/gamerule mobgriefing false`, Java `/gamerule mob_griefing false`
+- Afficher les coordonnées (Bedrock) : `/gamerule showcoordinates true`
+- Pour annuler, retapez la même règle en inversant true et false.
+
+## 6. Voir la graine
+- Java : `/seed`
+- Bedrock : la graine est indiquée dans les paramètres du monde. Donnez-la à vos amis pour créer un monde au même terrain.
+
+
+## 7. Si les triches ne marchent pas
+- « Autorisations insuffisantes » (insufficient permissions) : le joueur qui tape n'est pas opérateur. Dans un monde avec des amis, l'hôte ouvre le menu pause, trouve ce joueur dans la liste et règle son autorisation sur **Opérateur**.
+- Les commandes ne font rien : vérifiez que les triches sont activées dans les paramètres du monde de l'hôte. Seul son réglage compte.
+- Pour donner des objets à quelqu'un, ne mettez pas @ devant son nom. Exemple : `/give NomAmi diamond 6`. Mettez les noms avec espaces entre guillemets : `/give "lee june" diamond 6`
+- Erreur de syntaxe : choisissez à nouveau la commande dans la liste de suggestions. Les ID d'objets sont en anglais et en minuscules.
+
+> Les triches sont idéales comme petit coup de pouce quand on bloque. Tout obtenir d'un coup enlève le plaisir de collectionner, alors beaucoup n'activent que l'inventaire conservé et les coordonnées.

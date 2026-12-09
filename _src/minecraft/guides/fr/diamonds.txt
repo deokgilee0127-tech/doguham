@@ -1,0 +1,39 @@
+Trouver des diamants dans Minecraft : meilleur niveau Y et méthode de minage
+La hauteur où les diamants sont les plus nombreux et comment en miner beaucoup en sécurité : lire les coordonnées, minage en branches, gérer la lave et pioches Fortune.
+
+Les diamants n'apparaissent pas n'importe où. Ils se trouvent en profondeur, surtout à une certaine hauteur. Avec la bonne hauteur, ils sont plus faciles à trouver qu'on ne le pense.
+
+## 1. Ce qu'il faut emporter
+- Il vous faut une [[iron_pickaxe]] ou mieux. Miner du minerai de diamant avec une pioche en pierre ne donne rien.
+- Plusieurs pioches, une pile de [[torch]], de la nourriture et une pile de blocs comme de la pierre taillée
+- Un [[water_bucket]] pour transformer la lave en pierre et vous éteindre si vous prenez feu
+
+## 2. À quel niveau Y miner
+- Les diamants apparaissent sous Y 16 et sont plus fréquents à mesure qu'on descend. La meilleure hauteur se situe vers Y -58.
+- La bedrock commence à Y -64, donc on creuse généralement à l'horizontale à Y -58.
+- En Java Edition, appuyez sur F3 pour voir vos coordonnées XYZ à gauche. Le nombre du milieu est votre hauteur (Y).
+- En Bedrock Edition, activez Afficher les coordonnées dans les paramètres du monde.
+
+## 3. Le minage en branches
+- Creusez un escalier jusqu'à Y -58. Ne creusez jamais tout droit vers le bas : vous pourriez tomber dans une grotte ou dans la lave.
+- Creusez un long tunnel de 2 blocs de haut, puis de longues branches sur les côtés tous les 3 blocs.
+- Avec 3 blocs entre les branches, vous voyez presque tous les minerais entre elles.
+- Les diamants se génèrent rarement au contact de l'air, donc creuser des tunnels rapporte plus que longer les parois des grottes.
+
+## 4. Attention à la lave
+- La lave est fréquente à cette profondeur. Les espaces de grotte sous Y -55 environ sont souvent remplis de lave.
+- Si vous entendez la lave grésiller en perçant, rebouchez aussitôt.
+- Ne minez jamais le bloc sur lequel vous êtes. Il peut y avoir de la lave dessous.
+
+## 5. Comment en obtenir plus
+- Une pioche avec Fortune donne plusieurs diamants par minerai. Fortune III en donne plus de 2 en moyenne.
+- Toucher de soie donne le bloc de [[diamond_ore]] lui-même. Minez-le plus tard avec une pioche Fortune.
+- Le [[deepslate_diamond_ore]] est du minerai de diamant dans de l'ardoise des abîmes. Il se mine de la même façon.
+- Les épaves, temples du désert, temples de la jungle et coffres de forgeron des villages peuvent aussi contenir des diamants.
+
+## 6. Quoi fabriquer en premier
+1. Une [[diamond_pickaxe]] : elle mine l'obsidienne, ce qui ouvre la route du Nether.
+2. Une [[enchanting_table]] : elle demande 2 diamants.
+3. Une [[diamond_sword]] et une armure
+
+> Ordre conseillé : pioche (3), table d'enchantement (2), épée (2), armure (24). L'armure pourra passer en netherite plus tard, alors complétez-la tranquillement avec les enchantements.

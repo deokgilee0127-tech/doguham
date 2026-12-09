@@ -1,0 +1,41 @@
+Faire des potions dans Minecraft : alambic et tableau des ingrédients
+Fabriquer l'alambic, la potion étrange de base, les ingrédients par effet, rendre un effet plus long ou plus fort, et les potions jetables, tout au même endroit.
+
+Les potions vous gardent en vie dans les endroits dangereux. Résistance au feu pour le Nether, vision nocturne pour les grottes, force et régénération pour les combats sont les plus utiles.
+
+## 1. Préparation
+- [[brewing_stand]] = 1 [[blaze_rod]] + 3 [[cobblestone]]. Les bâtons de blaze viennent des forteresses du Nether.
+- Combustible : [[blaze_powder]]. Une poudre suffit pour 20 préparations.
+- Remplissez des [[glass_bottle]] d'eau. 3 [[glass]] donnent 3 fioles.
+- [[nether_wart]] : la base de presque toutes les potions. Plantée sur du sable des âmes, elle repousse sans fin.
+
+## 2. Étapes de base
+1. Mettez des fioles d'eau dans les 3 cases du bas.
+2. Ajoutez des [[nether_wart]] en haut pour obtenir une Potion étrange.
+3. Ajoutez un ingrédient d'effet à la Potion étrange pour obtenir la potion voulue.
+
+## 3. Ingrédients par effet (sur une Potion étrange)
+- Résistance au feu : [[magma_cream]]
+- Vision nocturne : [[golden_carrot]]
+- Rapidité : [[sugar]]
+- Soin : [[glistering_melon_slice]]
+- Régénération : [[ghast_tear]]
+- Force : [[blaze_powder]]
+- Saut : [[rabbit_foot]]
+- Respiration aquatique : [[pufferfish]]
+- Chute lente : [[phantom_membrane]]
+- Poison : [[spider_eye]]
+
+## 4. Modifier une potion
+- Ajoutez de la [[redstone]] pour allonger l'effet.
+- Ajoutez de la [[glowstone_dust]] pour le renforcer, mais il dure moins. Incompatible avec la redstone.
+- Ajoutez un [[fermented_spider_eye]] pour inverser l'effet. Vision nocturne devient invisibilité, soin devient dégâts, rapidité devient lenteur.
+- Ajoutez de la [[gunpowder]] pour une potion jetable. Ajoutez ensuite du [[dragon_breath]] pour une potion persistante qui laisse un nuage.
+
+## 5. Potions à emporter
+- Expéditions dans le Nether : Résistance au feu (8 minutes avec de la redstone)
+- Monuments océaniques : Respiration aquatique et Vision nocturne
+- Ender Dragon : Chute lente, Soin, Force
+- Urgences : une potion de soin jetable agit plus vite qu'une potion bue.
+
+> Commencez par la résistance au feu. La crème de magma tombe des cubes de magma du Nether, et se fabrique aussi avec une boule de slime et de la poudre de blaze.

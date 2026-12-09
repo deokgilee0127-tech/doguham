@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年齢計算 | 生年月日から満年齢を年・月・日で計算</title>
+<meta name="description" content="生年月日を入れると満年齢を年・月・日まで計算。生まれてからの日数、生まれた曜日、次の誕生日までの日数もわかる無料ツールです。">
+<meta property="og:title" content="年齢計算 | 生年月日から満年齢を年・月・日で計算">
+<meta property="og:description" content="生年月日を入れると満年齢を年・月・日まで計算。生まれてからの日数、生まれた曜日、次の誕生日までの日数もわかる無料ツールです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/ja/age/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://tteokdogu.com/ja/age/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/age/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/age/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/age/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/age/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/age/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/age/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/age/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/age/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/age/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body,.big .v small{font-family:"IBM Plex Sans JP","IBM Plex Sans KR",system-ui,sans-serif}body{word-break:normal;line-break:strict}.inp input{padding-right:66px}.inp .u{font-size:13px}input[type=date]{width:100%;min-height:50px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);font:500 17px 'IBM Plex Mono',monospace}input[type=date]:focus{border-color:var(--acc);outline:none}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.big .v small{font-size:.4em}
+.lines li span:last-child{white-space:normal;text-align:right}</style>
+<script>window.SITE_T={"copied": "コピーしました", "copyFail": "コピーできませんでした。選択して手動でコピーしてください。", "zipFail": "ZIPを作成できませんでした。1枚ずつ保存してください。"}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="ツールの分類"><a href="../#calc" aria-current=page>計算ツール</a><a href="../#image">画像ツール</a><a href="../#korea">韓国ツール</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>年齢計算</h1><p class="lead">生年月日を入れると、今日時点の満年齢を年・月・日で表示します。生まれてからの日数や次の誕生日もわかります。</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="bd">生年月日</label><input type="date" id="bd" value="1990-05-15" min="1900-01-01"></div>
+    <div class="field"><label for="ad">基準日</label><input type="date" id="ad"></div>
+    <p class="hint">基準日を変えると、過去や未来のある日の年齢もわかります。</p>
+    <p class="warn" id="err" hidden></p>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">満年齢</span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>満年齢の数え方</h2><p>誕生日を迎えるごとに1歳増えます。月と日は、最後に迎えた月ごとの記念日から数えます。法律上は誕生日の前日の終わりに1つ年を取るとされています。</p>
+  <h2>韓国の年齢は数え方が違う</h2><p>韓国では生まれた時点で1歳、毎年1月1日に全員が1歳ずつ年を取る数え方がありました。2023年6月から公式には満年齢に統一されましたが、日常ではまだ使われます。詳しくは<a href='../korean-age/'>韓国の年齢計算</a>へ。</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>BMI計算</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>パーセント計算</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>日数計算</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>ローン計算</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>複利計算</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>面積換算</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>文字数カウント</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>すべてのツール</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>よくある質問</h2><div><details><summary>満年齢はどう計算しますか?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>今年から生まれた年を引き、今年の誕生日がまだなら1を引きます。このツールは残りの月と日も計算します。</p></details><details><summary>生まれてから何日ですか?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>結果に生まれてからの合計日数、週数、月数を表示します。</p></details><details><summary>生まれた曜日はわかりますか?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>はい、結果に表示されます(グレゴリオ暦)。</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "満年齢はどう計算しますか?", "acceptedAnswer": {"@type": "Answer", "text": "今年から生まれた年を引き、今年の誕生日がまだなら1を引きます。このツールは残りの月と日も計算します。"}}, {"@type": "Question", "name": "生まれてから何日ですか?", "acceptedAnswer": {"@type": "Answer", "text": "結果に生まれてからの合計日数、週数、月数を表示します。"}}, {"@type": "Question", "name": "生まれた曜日はわかりますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい、結果に表示されます(グレゴリオ暦)。"}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"err": "日付を確認してください。基準日は生年月日より後にしてください。", "yrs": "歳", "mos": "か月", "dys": "日", "months": "合計月数", "weeks": "合計週数", "days": "合計日数", "next": "次の誕生日", "today": "今日です。おめでとう!", "inDays": "あと#日", "born": "生まれた曜日", "korean": "韓国の数え年", "more": "詳しく"};
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+  $('ad').value=iso(new Date());const sv=S.store.get('iage_b',null);if(sv)$('bd').value=sv;
+  const DAY=864e5,dim=(y,m)=>new Date(y,m+1,0).getDate();
+  function calc(){const b=pd($('bd').value),a=pd($('ad').value),err=$('err');
+    if(!b||!a||a<b){err.hidden=false;err.textContent=T.err;return}err.hidden=true;S.store.set('iage_b',$('bd').value);
+    let y=a.getFullYear()-b.getFullYear(),m=a.getMonth()-b.getMonth(),d=a.getDate()-b.getDate();
+    if(d<0){m--;d+=dim(a.getFullYear(),a.getMonth()-1<0?11:a.getMonth()-1)}if(m<0){y--;m+=12}
+    const days=Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/DAY);
+    let nb=new Date(a.getFullYear(),b.getMonth(),b.getDate());if(nb<a)nb=new Date(a.getFullYear()+1,b.getMonth(),b.getDate());
+    const left=Math.round((Date.UTC(nb.getFullYear(),nb.getMonth(),nb.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
+    const v=$('rV');v.innerHTML=`${y}<small>${T.yrs}</small> ${m}<small>${T.mos}</small> ${d}<small>${T.dys}</small>`;S.bump(v);
+    const lang=document.documentElement.lang,wd=new Intl.DateTimeFormat(lang,{weekday:'long'}).format(b);
+    const L=[[T.months,S.fmt(y*12+m,0)],[T.weeks,S.fmt(Math.floor(days/7),0)],[T.days,S.fmt(days,0)],[T.next,left===0?T.today:T.inDays.replace('#',S.fmt(left,0))],[T.born,wd],[T.korean,`${a.getFullYear()-b.getFullYear()+1} <a href="../korean-age/" style="color:var(--acc);font-family:inherit">${T.more}</a>`]];
+    $('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+  }
+  $('bd').addEventListener('input',calc);$('ad').addEventListener('input',calc);calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/age/" hreflang="en">English</a><a href="../../ja/age/" hreflang="ja" aria-current="true">日本語</a><a href="../../zh-tw/age/" hreflang="zh-tw">繁體中文</a><a href="../../es/age/" hreflang="es">Español</a><a href="../../pt/age/" hreflang="pt">Português</a><a href="../../de/age/" hreflang="de">Deutsch</a><a href="../../fr/age/" hreflang="fr">Français</a><a href="../../age/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="ツールの分類"><a href="../about/">サイト紹介</a> <a href="../privacy/">プライバシーポリシー</a> <a href="../contact/">お問い合わせ</a></nav><span>Tteokdogu. すぐに使える無料ツール集。計算も画像処理もすべてブラウザの中で完結します。</span><span>結果は参考用の目安です。大切な数字は専門家にご確認ください。</span><span>運営 Jueun Company。 contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

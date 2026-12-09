@@ -1,0 +1,44 @@
+<!--CSS
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}.tbl th,.tbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tbl td:first-child,.tbl th:first-child{text-align:left}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:4px 10px;margin-top:16px}.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--sunk)}.bar i{display:block;height:100%}.bar .a{background:var(--ink)}.bar .b{background:var(--acc)}.leg{display:flex;gap:16px;font-size:13px;color:var(--mute)}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--ink);vertical-align:-1px}.leg span+span::before{background:var(--acc)}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.band .prose{max-width:820px}
+-->
+<main class="wrap calc">
+  <div class="head rise"><h1>{t:h1}</h1><p class="lead">{t:lead}</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="p">{t:initial}</label><div class="inp"><input id="p" inputmode="decimal" value="10,000"></div></div>
+    <div class="field"><label for="c">{t:monthly}</label><div class="inp"><input id="c" inputmode="decimal" value="200"></div></div>
+    <div class="two">
+      <div class="field"><label for="r">{t:rate}</label><div class="inp"><input id="r" inputmode="decimal" value="5"><span class="u">%</span></div></div>
+      <div class="field"><label for="n">{t:years}</label><div class="inp"><input id="n" inputmode="numeric" value="10"><span class="u">{t:yrs}</span></div></div>
+    </div>
+    <div class="field"><label for="f">{t:comp}</label><div class="inp sel"><select id="f"><option value="1">{t:annually}</option><option value="4">{t:quarterly}</option><option value="12" selected>{t:cmonthly}</option><option value="365">{t:daily}</option></select></div></div>
+    <div class="field"><label for="tx">{t:tax}</label><div class="inp"><input id="tx" inputmode="decimal" value="0"><span class="u">%</span></div></div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">{t:final}</span><span class="v" id="rV">0</span></div>
+    <div><div class="bar"><i class="a" id="ba"></i><i class="b" id="bb"></i></div><div class="leg" style="margin-top:8px"><span>{t:contrib}</span><span>{t:earned}</span></div></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>{t:sched}</h2>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>{t:year}</th><th>{t:contrib}</th><th>{t:earned}</th><th>{t:bal}</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <h2>{t:s1}</h2><p>{t:s1p}</p>
+  <div class="formula">{t:formula}</div>
+  <h2>{t:s2}</h2><p>{t:s2p}</p>
+  {MORE}
+</div></section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={T};const m2=x=>S.fmt(x,2,2);
+  function calc(){const P=S.pnum($('p').value)||0,C=S.pnum($('c').value)||0,R=(S.pnum($('r').value)||0)/100,Y=Math.round(S.pnum($('n').value)||0),F=+$('f').value,tax=Math.min(100,Math.max(0,S.pnum($('tx').value)||0))/100;
+    if(Y<=0||Y>100){$('rV').textContent='-';return}
+    let bal=P,dep=P,rows=[];const rate=Math.pow(1+R/F,F/12)-1;
+    for(let y=1;y<=Y;y++){for(let s=0;s<12;s++){bal+=bal*rate*(1-tax)+C;dep+=C}rows.push([y,dep,bal-dep,bal])}
+    const v=$('rV');v.textContent=m2(bal);S.bump(v);const e=bal-dep;
+    $('ba').style.width=(bal?dep/bal*100:0)+'%';$('bb').style.width=(bal?Math.max(0,e)/bal*100:0)+'%';
+    $('rL').innerHTML=[[T.contrib,m2(dep)],[T.earned,m2(e)],[T.growth,dep?'+'+S.fmt(e/dep*100,1)+'%':'-']].map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    $('tb').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${m2(r[1])}</td><td>${m2(r[2])}</td><td>${m2(r[3])}</td></tr>`).join('');
+  }
+  for(const id of['p','c','r','n','f','tx'])$(id).addEventListener('input',calc);calc();
+});
+</script>

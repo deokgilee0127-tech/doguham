@@ -1,0 +1,41 @@
+Como fazer poções no Minecraft: suporte de poções e tabela de ingredientes
+Como fazer o suporte de poções, a poção estranha básica, ingredientes por efeito, como deixar efeitos mais longos ou mais fortes e poções arremessáveis, tudo junto.
+
+Poções mantêm você vivo em lugares perigosos. Resistência ao fogo para o Nether, visão noturna para cavernas, e força e regeneração para lutas são as mais úteis.
+
+## 1. Preparação
+- [[brewing_stand]] = 1 [[blaze_rod]] + 3 [[cobblestone]]. Varas de blaze vêm das fortalezas do Nether.
+- Combustível: [[blaze_powder]]. Um serve para 20 preparos.
+- Encha [[glass_bottle]] com água. 3 [[glass]] dão 3 frascos.
+- [[nether_wart]]: a base de quase todas as poções. Plante em areia das almas para ter sempre.
+
+## 2. Passos básicos
+1. Coloque frascos de água nos 3 espaços de baixo.
+2. Ponha [[nether_wart]] em cima para fazer uma Poção estranha.
+3. Adicione um ingrediente de efeito à Poção estranha para ter a poção que quer.
+
+## 3. Ingredientes por efeito (na Poção estranha)
+- Resistência ao fogo: [[magma_cream]]
+- Visão noturna: [[golden_carrot]]
+- Velocidade: [[sugar]]
+- Cura: [[glistering_melon_slice]]
+- Regeneração: [[ghast_tear]]
+- Força: [[blaze_powder]]
+- Salto: [[rabbit_foot]]
+- Respiração aquática: [[pufferfish]]
+- Queda lenta: [[phantom_membrane]]
+- Veneno: [[spider_eye]]
+
+## 4. Mudando poções
+- Adicione [[redstone]] para o efeito durar mais.
+- Adicione [[glowstone_dust]] para ficar mais forte e mais curto. Não combina com redstone.
+- Adicione [[fermented_spider_eye]] para inverter o efeito. Visão noturna vira invisibilidade, cura vira dano, velocidade vira lentidão.
+- Adicione [[gunpowder]] para virar arremessável. Depois, com [[dragon_breath]], vira persistente e deixa uma nuvem.
+
+## 5. Poções para levar
+- Nether: Resistência ao fogo (8 minutos com redstone)
+- Monumentos oceânicos: Respiração aquática e Visão noturna
+- Ender Dragon: Queda lenta, Cura, Força
+- Emergência: poção de cura arremessável age mais rápido do que bebida.
+
+> Comece pela resistência ao fogo. O creme de magma cai dos cubos de magma do Nether e também é feito com slimeball e pó de blaze.

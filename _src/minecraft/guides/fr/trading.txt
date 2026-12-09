@@ -1,0 +1,33 @@
+Astuces pour commercer avec les villageois dans Minecraft : gagner des émeraudes et choisir les bonnes offres
+Utilisez le commerce avec les villageois pour amasser des émeraudes et obtenir des livres Raccommodage et de l'équipement en diamant à bas prix. Échanges faciles, changer les offres et obtenir des réductions.
+
+Bien commercer vous donne un équipement puissant sans expéditions risquées dans les grottes. La monnaie est l'[[emerald]].
+
+## 1. Échanges faciles pour gagner des émeraudes
+- Archer : 32 [[stick]] contre 1 émeraude. Il suffit de bois, c'est le plus simple.
+- Fermier : achète des cultures comme le [[wheat]], les [[carrot]], les [[potato]], les [[pumpkin]] et les [[melon]]. Avec une ferme, les émeraudes ne s'arrêtent jamais.
+- Bibliothécaire : achète du [[paper]]. Va très bien avec une ferme de canne à sucre.
+- Pêcheur : achète de la [[string]] et du poisson.
+- Maçon : achète des [[clay_ball]] et de la pierre.
+
+## 2. Les offres qui valent le coup
+- Livres enchantés du bibliothécaire : Raccommodage est le meilleur. Un équipement avec Raccommodage se répare quand vous ramassez de l'expérience, il dure donc pour toujours. Raccommodage ne sort jamais de la table d'enchantement.
+- Armurier, outilleur et fabricant d'armes : à haut niveau, ils vendent de l'équipement en diamant enchanté.
+- Prêtre : vend des [[ender_pearl]]. Pratique pour préparer l'Ender Dragon.
+
+## 3. Changer les offres jusqu'à trouver la bonne
+- Si vous n'avez jamais commercé avec un villageois, cassez son bloc de métier et replacez-le pour obtenir une nouvelle liste.
+- Pour un bibliothécaire, cassez et replacez le [[lectern]] jusqu'à ce qu'un livre Raccommodage apparaisse.
+- Quand l'offre voulue apparaît, faites un échange tout de suite pour la fixer.
+
+## 4. Obtenir des réductions
+- Soigner un zombie villageois rend ses offres beaucoup moins chères. Le soigner à nouveau les rend encore moins chères.
+- Gagner un raid donne Héros du village, une réduction temporaire chez tous les villageois.
+- Frapper des villageois ou attaquer des golems de fer fait monter les prix, alors faites attention.
+
+## 5. Faire monter les villageois en niveau
+- Chaque échange donne de l'expérience au villageois : Novice, Apprenti, Compagnon, Expert puis Maître.
+- Chaque nouveau niveau débloque de nouvelles offres. Le meilleur équipement arrive souvent aux niveaux élevés.
+- Les offres épuisées se renouvellent quand le villageois travaille à son bloc de métier pendant la journée.
+
+> Chemin conseillé : vendez des bâtons à un archer contre des émeraudes, puis dépensez-les pour un livre Raccommodage chez un bibliothécaire. C'est la voie la plus rapide.

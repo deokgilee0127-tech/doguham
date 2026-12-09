@@ -1,0 +1,52 @@
+Minecraft-Cheats und Befehle: Nintendo Switch, Handy und PC
+Die nützlichsten Befehle, um Items zu bekommen, Zeit und Wetter zu ändern, dich zu teleportieren, Dörfer zu finden und beim Tod dein Inventar zu behalten, mit den Unterschieden zwischen Bedrock (Switch, Handy) und Java (PC).
+
+Cheats sind in Minecraft Befehle, die du in den Chat tippst. Ohne in den Kreativmodus zu wechseln, bekommst du jedes Item, machst die Nacht zum Tag oder teleportierst dich nach Hause, wenn du dich verlaufen hast.
+
+## 1. Cheats einschalten
+- Nintendo Switch und Handy (Bedrock): Schalte in den Welteinstellungen **Cheats aktivieren** ein.
+- PC (Java): Schalte beim Erstellen der Welt **Cheats erlauben** ein. Bei einer bestehenden Welt wählst du Im LAN öffnen und erlaubst dort Cheats, das gilt bis zum Verlassen.
+- Achtung: Sobald in Bedrock Cheats an sind, kann diese Welt **nie wieder Erfolge freischalten.** Mach vorher eine Kopie von Welten, die dir wichtig sind.
+
+## 2. So tippst du einen Befehl
+- Öffne den Chat und beginne mit `/`. Auf der Switch drückst du das Steuerkreuz nach rechts, am PC die Taste T.
+- `@s` bist du, `@a` alle Spieler und `@e` alle Kreaturen und Objekte.
+- Beim Tippen erscheinen Vorschläge. Wähle aus der Liste, wenn du dir bei der Schreibweise unsicher bist.
+
+## 3. Die meistgenutzten Befehle
+- Modus wechseln: `/gamemode creative`, `/gamemode survival`
+- Tag machen: `/time set day`, Nacht: `/time set night`
+- Regen stoppen: `/weather clear`
+- Items bekommen: `/give @s diamond 64`, mit Item-ID und Anzahl. Jede Itemseite dieses Guides zeigt die ID unter Infos. Beispiele: [[diamond]], [[golden_apple]], [[elytra]]
+- Nach oben teleportieren: `/tp @s ~ ~10 ~` (10 Blöcke über dir). Mit Koordinaten: `/tp @s 100 70 -200`
+- Ein Dorf finden: Bedrock `/locate structure village`, Java `/locate structure #minecraft:village`. Dann zu den angezeigten Koordinaten teleportieren.
+- 30 Erfahrungslevel: Bedrock `/xp 30L @s`, Java `/xp add @s 30 levels`
+- Item in der Hand verzaubern: `/enchant @s sharpness 5`
+- Zombies in der Nähe entfernen: `/kill @e[type=zombie]`
+
+## 4. Effekte geben
+- Nachtsicht: Bedrock `/effect @s night_vision 99999 0 true`, Java `/effect give @s night_vision infinite 0 true`
+- Alle Effekte entfernen: Bedrock `/effect @s clear`, Java `/effect clear @s`
+- Für andere Effekte tauschst du den Namen: speed, regeneration, water_breathing usw.
+
+## 5. Spielregeln
+Am beliebtesten ist, das Inventar beim Tod zu behalten. Bedrock und die neueste Java (1.21.11) nutzen unterschiedliche Namen.
+- Items beim Tod behalten: Bedrock `/gamerule keepinventory true`, Java `/gamerule keep_inventory true`
+- Zeit anhalten (immer Tag): Bedrock `/gamerule dodaylightcycle false`, Java `/gamerule advance_time false`
+- Wetter festsetzen: Bedrock `/gamerule doweathercycle false`, Java `/gamerule advance_weather false`
+- Creeper zerstören keine Blöcke: Bedrock `/gamerule mobgriefing false`, Java `/gamerule mob_griefing false`
+- Koordinaten anzeigen (Bedrock): `/gamerule showcoordinates true`
+- Rückgängig machen: dieselbe Regel mit vertauschtem true und false eingeben.
+
+## 6. Den Seed sehen
+- Java: `/seed`
+- Bedrock: Der Seed steht in den Welteinstellungen. Gib ihn Freunden, dann können sie eine Welt mit derselben Landschaft erstellen.
+
+
+## 7. Wenn Cheats nicht funktionieren
+- „Unzureichende Berechtigungen" (insufficient permissions): Wer tippt, ist kein Operator. In einer Welt mit Freunden öffnet der Host das Pausenmenü, sucht den Spieler in der Spielerliste und setzt die Berechtigung auf **Operator**.
+- Befehle tun gar nichts: Prüf, ob in den Welteinstellungen des Hosts Cheats an sind. Nur die Einstellung des Hosts zählt.
+- Um jemand anderem Items zu geben, kein @ vor den Namen setzen. Beispiel: `/give Freundesname diamond 6`. Namen mit Leerzeichen in Anführungszeichen: `/give "lee june" diamond 6`
+- Syntaxfehler: Wähl den Befehl erneut aus der Vorschlagsliste. Item-IDs sind englisch und kleingeschrieben.
+
+> Cheats sind am besten eine kleine Hilfe, wenn du festhängst. Wer gleich alles holt, verliert den Spaß am Sammeln, deshalb schalten viele nur Inventar behalten und Koordinaten ein.

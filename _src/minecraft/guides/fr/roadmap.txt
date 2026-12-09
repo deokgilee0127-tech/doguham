@@ -1,0 +1,39 @@
+Progresser dans Minecraft : de débutant à intermédiaire puis expert
+Vous ne savez pas quoi faire ensuite ? Voici l'ordre de progression habituel dans Minecraft, en trois étapes : débutant, intermédiaire et avancé, avec des objectifs et une liste pour chacune.
+
+Minecraft n'a pas d'histoire imposée, alors on ne sait pas toujours quoi faire. Voici le chemin que suivent la plupart des joueurs, en trois étapes. Quand la liste d'une étape est terminée, passez à la suivante.
+
+## Débutant : survivre
+L'objectif est de ne plus craindre la nuit.
+- Améliorez vos outils du bois à la pierre puis au fer. Une fois que vous avez une [[iron_pickaxe]], cette étape est presque finie.
+- Fabriquez un [[white_bed]], dormez-y et placez votre point de réapparition chez vous.
+- Construisez une maison, un champ de blé et un enclos à vaches.
+- Le minerai de fer est courant dans les grottes vers Y 16 et dans les hautes montagnes. Faites-le fondre au four pour obtenir des [[iron_ingot]].
+- Avec le fer, fabriquez un [[shield]], un [[bucket]], une [[iron_sword]] et une armure en fer.
+- Gardez un [[bucket]] d'eau sur vous. Il vous sauve des longues chutes et de la lave.
+
+Terminé quand vous avez : outils et armure en fer, nourriture régulière et une maison pleine de coffres.
+
+## Intermédiaire : devenir fort
+Les objectifs sont l'équipement en diamant, les enchantements et le Nether.
+- Minez des diamants vers Y -58 et fabriquez une [[diamond_pickaxe]] et une [[diamond_sword]].
+- Construisez une [[enchanting_table]] avec 15 [[bookshelf]] pour des enchantements de niveau 30.
+- Trouvez un village, faites du commerce avec les villageois et obtenez un livre Raccommodage auprès d'un bibliothécaire.
+- Construisez un portail du Nether en [[obsidian]] et visitez le Nether.
+- Récoltez des [[blaze_rod]] dans une forteresse du Nether. Il en faut pour un [[brewing_stand]] et les potions.
+- Récoltez des [[ender_pearl]]. Les endermen en lâchent, et les prêtres ainsi que le troc avec les piglins en donnent aussi.
+
+Terminé quand vous avez : un équipement en diamant enchanté, un livre Raccommodage, plus de 10 bâtons de blaze et plus de 12 perles de l'Ender.
+
+## Avancé : finir le jeu
+Les objectifs sont l'Ender Dragon et le contenu de l'End qui suit.
+- Utilisez des [[ender_eye]] pour trouver un fort et battez l'Ender Dragon.
+- Récupérez des [[elytra]] et des [[shulker_shell]] dans les cités de l'End. Les élytres changent complètement votre façon de voyager.
+- Minez des débris antiques, fabriquez des [[netherite_ingot]] et améliorez votre équipement en diamant en netherite.
+- Battez le Wither pour obtenir une [[nether_star]] et construisez une [[beacon]].
+- Construisez des fermes automatiques de fer, de canne à sucre et d'expérience pour ne jamais manquer de ressources.
+
+## Si vous êtes bloqué
+- Cherchez n'importe quel objet dans ce guide pour voir comment le fabriquer et où le trouver.
+- Quand vous mourez, vos objets restent au sol 5 minutes. Retenez les coordonnées. Appuyez sur F3 en Java, ou activez Afficher les coordonnées dans les paramètres du monde en Bedrock.
+- Commencer en difficulté Facile, c'est très bien. Passez en Normal quand vous êtes à l'aise.

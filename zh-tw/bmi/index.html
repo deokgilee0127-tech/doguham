@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMI 計算機 | 用身高體重算 BMI 與理想體重</title>
+<meta name="description" content="免費 BMI 計算機。輸入身高體重，馬上知道 BMI、體位判定和適合你身高的健康體重範圍。">
+<meta property="og:title" content="BMI 計算機 | 用身高體重算 BMI 與理想體重">
+<meta property="og:description" content="免費 BMI 計算機。輸入身高體重，馬上知道 BMI、體位判定和適合你身高的健康體重範圍。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/zh-tw/bmi/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="zh_TW">
+<link rel="canonical" href="https://tteokdogu.com/zh-tw/bmi/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/bmi/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/bmi/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/bmi/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/bmi/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/bmi/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/bmi/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/bmi/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/bmi/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/bmi/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body,.big .v small{font-family:"Noto Sans TC","IBM Plex Sans KR",system-ui,sans-serif}body{word-break:normal;line-break:strict}.inp input{padding-right:66px}.inp .u{font-size:13px}.gauge{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#7aa7d9 0 20%,#5aa469 20% 45%,#e0b341 45% 65%,#e08a3c 65% 80%,#d4572e 80% 90%,#a8321b 90%);margin:6px 0 2px}.gauge i{position:absolute;top:-5px;width:4px;height:22px;border-radius:2px;background:var(--ink);transform:translateX(-50%);transition:left .4s cubic-bezier(.16,1,.3,1)}.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.tbl th,.tbl td{padding:9px 10px;border-top:1px solid var(--line);text-align:left}.tbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tbl td:first-child{font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl tr.now td{background:var(--acc-soft)}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+<script>window.SITE_T={"copied": "已複製", "copyFail": "無法複製，請手動選取後複製。", "zipFail": "無法建立 ZIP，請逐張儲存。"}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="工具分類"><a href="../#calc" aria-current=page>計算機</a><a href="../#image">圖片工具</a><a href="../#korea">韓國工具</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>BMI 計算機</h1><p class="lead">輸入身高和體重，算出身體質量指數、體位判定，以及你的身高對應的健康體重範圍。</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="seg" id="uSeg"><button type="button" data-u="m" aria-pressed="true">公制 (cm, kg)</button><button type="button" data-u="i" aria-pressed="false">英制 (ft, lb)</button></div>
+    <div class="two" id="mBox">
+      <div class="field"><label for="hc">身高</label><div class="inp"><input id="hc" inputmode="decimal" value="170"><span class="u">cm</span></div></div>
+      <div class="field"><label for="wk">體重</label><div class="inp"><input id="wk" inputmode="decimal" value="65"><span class="u">kg</span></div></div>
+    </div>
+    <div id="iBox" hidden>
+      <div class="two">
+        <div class="field"><label for="hf">身高 (ft)</label><div class="inp"><input id="hf" inputmode="decimal" value="5"><span class="u">ft</span></div></div>
+        <div class="field"><label for="hi">身高 (in)</label><div class="inp"><input id="hi" inputmode="decimal" value="7"><span class="u">in</span></div></div>
+      </div>
+      <div class="field" style="margin-top:8px"><label for="wl">體重</label><div class="inp"><input id="wl" inputmode="decimal" value="145"><span class="u">lb</span></div></div>
+    </div>
+    <p class="warn" id="err" hidden></p>
+    <p class="hint">適用 18 歲以上成人。結果僅供參考，不能取代診斷。</p>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">BMI</span><span class="v" id="rV">0</span></div>
+    <div class="gauge"><i id="gi" style="left:0"></i></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>BMI 怎麼算</h2><p>BMI 用來看體重和身高的比例。因為容易測量，健康檢查常用它來初步判斷過輕或過重。</p>
+  <div class="formula">BMI = 體重 (kg) ÷ 身高 (m)²
+健康範圍 = 身高² × 18.5 ~ 身高² × 24.9</div>
+  <h2>WHO 體位分類</h2><p>這是世界衛生組織的成人標準，你的結果會被標示出來。台灣衛福部的標準較低：24 以上為過重，27 以上為肥胖。</p>
+  <div class="tblwrap"><table class="tbl" id="tbl"><thead><tr><th>BMI</th><th>分類</th></tr></thead><tbody>
+    <tr><td>&lt; 18.5</td><td>體重過輕</td></tr><tr><td>18.5 - 24.9</td><td>正常範圍</td></tr><tr><td>25 - 29.9</td><td>過重</td></tr><tr><td>30 - 34.9</td><td>一級肥胖</td></tr><tr><td>35 - 39.9</td><td>二級肥胖</td></tr><tr><td>&ge; 40</td><td>三級肥胖</td></tr>
+  </tbody></table></div>
+  <h2>BMI 的限制</h2><p>BMI 不分肌肉和脂肪，肌肉多的人可能偏高，肌肉少的泡芙人可能顯示正常。建議同時量腰圍：台灣標準男性 90 公分、女性 80 公分以上為腹部肥胖。</p>
+  <div class="more"><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>百分比計算機</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>年齡計算機</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>日期天數計算</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>貸款計算機</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>複利計算機</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>坪數換算</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>字數統計</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>所有工具</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>常見問題</h2><div><details><summary>BMI 多少算正常？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>WHO 標準是 18.5 到 24.9。台灣衛福部的正常範圍是 18.5 到未滿 24。</p></details><details><summary>男女標準一樣嗎？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>公式和成人分類一樣。不過相同 BMI 下女性體脂通常較高，所以只能當作參考。</p></details><details><summary>兒童可以用嗎？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>不行。兒童和青少年要依年齡和性別對照生長曲線。這個計算機用的是成人標準。</p></details><details><summary>BMI Prime 是什麼？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>把 BMI 除以正常上限 25。小於 1.0 表示還在過重線以下。</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "BMI 多少算正常？", "acceptedAnswer": {"@type": "Answer", "text": "WHO 標準是 18.5 到 24.9。台灣衛福部的正常範圍是 18.5 到未滿 24。"}}, {"@type": "Question", "name": "男女標準一樣嗎？", "acceptedAnswer": {"@type": "Answer", "text": "公式和成人分類一樣。不過相同 BMI 下女性體脂通常較高，所以只能當作參考。"}}, {"@type": "Question", "name": "兒童可以用嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不行。兒童和青少年要依年齡和性別對照生長曲線。這個計算機用的是成人標準。"}}, {"@type": "Question", "name": "BMI Prime 是什麼？", "acceptedAnswer": {"@type": "Answer", "text": "把 BMI 除以正常上限 25。小於 1.0 表示還在過重線以下。"}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"c0": "體重過輕", "c1": "正常範圍", "c2": "過重", "c3": "一級肥胖", "c4": "二級肥胖", "c5": "三級肥胖", "err": "請確認身高和體重。", "cat": "分類", "range": "健康體重", "toNormal": "距離健康範圍", "prime": "BMI Prime"};
+  let U=S.store.get('ibmi_u',document.documentElement.lang==='en'&&/US|LR|MM/.test(navigator.language)?'i':'m');
+  const C=[[18.5,T.c0],[25,T.c1],[30,T.c2],[35,T.c3],[40,T.c4],[1e9,T.c5]];
+  const pos=b=>{const P=[[15,0],[18.5,20],[25,45],[30,65],[35,80],[40,90],[45,100]];b=Math.max(15,Math.min(45,b));for(let i=1;i<P.length;i++)if(b<=P[i][0]){const[a0,p0]=P[i-1],[a1,p1]=P[i];return p0+(b-a0)/(a1-a0)*(p1-p0)}return 100};
+  function calc(){S.seg('uSeg','u',U);S.store.set('ibmi_u',U);$('mBox').hidden=U!=='m';$('iBox').hidden=U!=='i';
+    let H,W;if(U==='m'){H=S.pnum($('hc').value)/100;W=S.pnum($('wk').value)}else{H=((S.pnum($('hf').value)||0)*12+(S.pnum($('hi').value)||0))*0.0254;W=S.pnum($('wl').value)*0.45359237}
+    const err=$('err');if(!(H>0.5&&H<2.6&&W>10&&W<400)){err.hidden=false;err.textContent=T.err;return}err.hidden=true;
+    const b=W/H/H,i=C.findIndex(([c])=>b<c),lo=18.5*H*H,hi=24.9*H*H;
+    const wt=kg=>U==='m'?S.fmt(kg,1,1)+' kg':S.fmt(kg/0.45359237,1,1)+' lb';
+    $('rK').textContent='BMI · '+C[i][1];const v=$('rV');v.textContent=S.fmt(b,1,1);S.bump(v);$('gi').style.left=pos(b)+'%';
+    const L=[[T.cat,C[i][1]],[T.range,wt(lo)+' - '+wt(hi)]];
+    if(W>hi)L.push([T.toNormal,'-'+wt(W-hi)]);else if(W<lo)L.push([T.toNormal,'+'+wt(lo-W)]);
+    L.push([T.prime,S.fmt(b/25,2,2)]);
+    $('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    [...$('tbl').tBodies[0].rows].forEach((r,j)=>r.classList.toggle('now',j===i));
+  }
+  for(const id of['hc','wk','hf','hi','wl'])$(id).addEventListener('input',calc);
+  $('uSeg').onclick=e=>{const b=e.target.closest('button');if(b){U=b.dataset.u;calc()}};calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/bmi/" hreflang="en">English</a><a href="../../ja/bmi/" hreflang="ja">日本語</a><a href="../../zh-tw/bmi/" hreflang="zh-tw" aria-current="true">繁體中文</a><a href="../../es/bmi/" hreflang="es">Español</a><a href="../../pt/bmi/" hreflang="pt">Português</a><a href="../../de/bmi/" hreflang="de">Deutsch</a><a href="../../fr/bmi/" hreflang="fr">Français</a><a href="../../bmi/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="工具分類"><a href="../about/">關於我們</a> <a href="../privacy/">隱私權政策</a> <a href="../contact/">聯絡我們</a></nav><span>Tteokdogu. 打開就能用的免費工具。所有計算和圖片處理都在你的瀏覽器裡完成。</span><span>結果僅供參考。重要的數字請向專業人士確認。</span><span>由 Jueun Company 營運。 contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

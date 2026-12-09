@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面積換算 | 坪・畳・平方メートル・平方フィートを一発変換</title>
+<meta name="description" content="無料の面積換算ツール。平方メートル、坪、畳(帖)、平方フィート、エーカー、ヘクタールをすぐに変換。韓国の坪(ピョン)とマンション広さの早見表付き。">
+<meta property="og:title" content="面積換算 | 坪・畳・平方メートル・平方フィートを一発変換">
+<meta property="og:description" content="無料の面積換算ツール。平方メートル、坪、畳(帖)、平方フィート、エーカー、ヘクタールをすぐに変換。韓国の坪(ピョン)とマンション広さの早見表付き。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/ja/area/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://tteokdogu.com/ja/area/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/pyeong/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/area/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/area/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/area/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/area/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/area/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/area/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/area/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/area/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body,.big .v small{font-family:"IBM Plex Sans JP","IBM Plex Sans KR",system-ui,sans-serif}body{word-break:normal;line-break:strict}.inp input{padding-right:66px}.inp .u{font-size:13px}.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tbl td:first-child,.tbl th:first-child{text-align:left}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:4px 10px;margin-top:16px}.lines li{align-items:center}.lines button{border:0;background:none;color:var(--mute);cursor:pointer;padding:2px 4px;border-radius:6px}.lines button:hover{color:var(--acc)}.lines button svg{width:16px;height:16px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+<script>window.SITE_T={"copied": "コピーしました", "copyFail": "コピーできませんでした。選択して手動でコピーしてください。", "zipFail": "ZIPを作成できませんでした。1枚ずつ保存してください。"}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="ツールの分類"><a href="../#calc" aria-current=page>計算ツール</a><a href="../#image">画像ツール</a><a href="../#korea">韓国ツール</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>面積換算</h1><p class="lead">平方メートル、坪、畳、平方フィートなどを相互に変換します。物件の広さを比べるときに便利です。</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="v">面積</label><div class="inp"><input id="v" inputmode="decimal" value="100" style="font-size:22px;min-height:58px;padding-right:12px"></div></div>
+    <div class="field"><label for="u">単位</label><div class="inp sel"><select id="u"></select></div></div>
+    <div class="chips" id="ch"></div>
+    <p class="hint">1坪は約3.3㎡で、韓国のピョン(평)や台湾の坪と同じ大きさです。</p>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK"></span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>換算に使う数値</h2><p>このツールは次の値で計算しています。</p>
+  <div class="formula">1 m² = 10.7639 ft²
+1 ft² = 0.092903 m²
+1 坪 = 400/121 m² = 3.3058 m² = 35.583 ft²
+1 畳 = 1.62 m²
+1 acre = 4,046.86 m², 1 ha = 10,000 m²</div>
+  <h2>坪と㎡の早見表</h2><p>韓国の物件は今もピョン(坪)で話されることが多く、人気の3LDKはおよそ32~34坪(専有面積84㎡ほど)です。</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>坪</th><th>m²</th><th>ft²</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <h2>坪とは</h2><p>坪は畳2枚分の広さで、400/121㎡(約3.3058㎡)です。日本の不動産広告では1畳を1.62㎡以上として計算するルールがあります。韓国では2007年に公式には㎡に変わりましたが、今もピョンが使われています。</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>BMI計算</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>パーセント計算</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>年齢計算</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>日数計算</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>ローン計算</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>複利計算</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>文字数カウント</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>すべてのツール</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>よくある質問</h2><div><details><summary>1坪は何㎡ですか?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>1坪は約3.3058㎡、約2畳です。</p></details><details><summary>何畳は何㎡ですか?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>不動産広告の基準では1畳 = 1.62㎡です。6畳なら約9.72㎡になります。</p></details><details><summary>平方フィートを㎡にするには?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>0.0929を掛けます。1,000平方フィートは約92.9㎡です。</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1坪は何㎡ですか?", "acceptedAnswer": {"@type": "Answer", "text": "1坪は約3.3058㎡、約2畳です。"}}, {"@type": "Question", "name": "何畳は何㎡ですか?", "acceptedAnswer": {"@type": "Answer", "text": "不動産広告の基準では1畳 = 1.62㎡です。6畳なら約9.72㎡になります。"}}, {"@type": "Question", "name": "平方フィートを㎡にするには?", "acceptedAnswer": {"@type": "Answer", "text": "0.0929を掛けます。1,000平方フィートは約92.9㎡です。"}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"m2": "平方メートル(㎡)", "ft2": "平方フィート(ft²)", "py": "坪", "jo": "畳(1.62㎡)", "yd2": "平方ヤード", "acre": "エーカー", "ha": "ヘクタール", "km2": "平方キロメートル", "sqmi": "平方マイル", "def": "py", "quick": [["6", "jo", "6畳"], ["30", "py", "30坪"], ["70", "m2", "70㎡"], ["1000", "ft2", "1,000 ft²"]]};
+  const U=[['m2',1],['ft2',0.09290304],['py',400/121],['jo',1.62],['yd2',0.83612736],['acre',4046.8564224],['ha',10000],['km2',1e6],['sqmi',2589988.110336]];
+  $('u').innerHTML=U.map(([k])=>`<option value="${k}">${T[k]}</option>`).join('');$('u').value=S.store.get('iarea_u',T.def);
+  $('ch').innerHTML=T.quick.map(q=>`<button type="button" data-v="${q[0]}" data-u="${q[1]}">${q[2]}</button>`).join('');
+  $('ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('v').value=b.dataset.v;$('u').value=b.dataset.u;calc()};
+  const nice=x=>{const a=Math.abs(x);return S.fmt(x,a>=1000?1:a>=1?3:a>=0.001?6:10)};
+  function calc(){const v=S.pnum($('v').value),u=$('u').value;S.store.set('iarea_u',u);if(!isFinite(v)){$('rV').textContent='-';return}
+    const m2=v*U.find(x=>x[0]===u)[1],main=u==='m2'?'ft2':'m2';
+    $('rK').textContent=T[main];const r=$('rV');r.textContent=nice(m2/U.find(x=>x[0]===main)[1]);S.bump(r);
+    $('rL').innerHTML=U.filter(([k])=>k!==u&&k!==main).map(([k,f])=>`<li><span>${T[k]}</span><span>${nice(m2/f)} <button type="button" data-c="${m2/f}" aria-label="copy"><svg class="i"><use href="../../assets/icons.svg#i-copy-simple"/></svg></button></span></li>`).join('');
+  }
+  $('rL').onclick=e=>{const b=e.target.closest('[data-c]');if(b)S.copy(String(+(+b.dataset.c).toPrecision(8)))};
+  $('tb').innerHTML=[5,10,15,18,20,24,25,30,32,34,40,45,50,60].map(p=>`<tr><td>${p}</td><td>${S.fmt(p*400/121,2,2)}</td><td>${S.fmt(p*400/121/0.09290304,1,1)}</td></tr>`).join('');
+  $('v').addEventListener('input',calc);$('u').addEventListener('change',calc);calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/area/" hreflang="en">English</a><a href="../../ja/area/" hreflang="ja" aria-current="true">日本語</a><a href="../../zh-tw/area/" hreflang="zh-tw">繁體中文</a><a href="../../es/area/" hreflang="es">Español</a><a href="../../pt/area/" hreflang="pt">Português</a><a href="../../de/area/" hreflang="de">Deutsch</a><a href="../../fr/area/" hreflang="fr">Français</a><a href="../../pyeong/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="ツールの分類"><a href="../about/">サイト紹介</a> <a href="../privacy/">プライバシーポリシー</a> <a href="../contact/">お問い合わせ</a></nav><span>Tteokdogu. すぐに使える無料ツール集。計算も画像処理もすべてブラウザの中で完結します。</span><span>結果は参考用の目安です。大切な数字は専門家にご確認ください。</span><span>運営 Jueun Company。 contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

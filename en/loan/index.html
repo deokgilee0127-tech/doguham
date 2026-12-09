@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan Calculator | Monthly payment and amortization schedule</title>
+<meta name="description" content="Free loan and mortgage calculator. See your monthly payment, total interest and a yearly amortization schedule for equal payments or equal principal.">
+<meta property="og:title" content="Loan Calculator | Monthly payment and amortization schedule">
+<meta property="og:description" content="Free loan and mortgage calculator. See your monthly payment, total interest and a yearly amortization schedule for equal payments or equal principal.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/en/loan/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://tteokdogu.com/en/loan/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/loan/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/loan/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/loan/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/loan/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/loan/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/loan/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/loan/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/loan/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/loan/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body{word-break:normal}.inp input{padding-right:66px}.inp .u{font-size:13px}.tbl{width:100%;border-collapse:collapse;font-size:14.5px}.tbl th,.tbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tbl td:first-child,.tbl th:first-child{text-align:left}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:4px 10px;margin-top:16px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.band .prose{max-width:820px}</style>
+<script>window.SITE_T={"copied": "Copied", "copyFail": "Copy is blocked. Please select and copy by hand.", "zipFail": "Could not make a ZIP. Please save images one by one."}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="Tool groups"><a href="../#calc" aria-current=page>Calculators</a><a href="../#image">Image tools</a><a href="../#korea">Korea tools</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>Loan Calculator</h1><p class="lead">Enter the loan amount, interest rate and term to see your payment, total interest and how the balance falls each year.</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="p">Loan amount</label><div class="inp"><input id="p" inputmode="decimal" value="200,000"></div></div>
+    <div class="two">
+      <div class="field"><label for="r">Annual interest rate</label><div class="inp"><input id="r" inputmode="decimal" value="6.5"><span class="u">%</span></div></div>
+      <div class="field"><label for="n">Term</label><div class="inp"><input id="n" inputmode="numeric" value="30"><span class="u">years</span></div></div>
+    </div>
+    <div class="grp"><b>Repayment type</b><div class="seg" id="mSeg"><button type="button" data-m="a" aria-pressed="true">Equal payments</button><button type="button" data-m="p" aria-pressed="false">Equal principal</button></div><p class="hint" id="mH"></p></div>
+    <div class="field"><label for="f">Payment frequency</label><div class="inp sel"><select id="f"><option value="12">Monthly</option><option value="26">Every two weeks</option><option value="52">Weekly</option></select></div></div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">Payment</span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>Yearly schedule</h2>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>Year</th><th>Paid</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <h2>Payment formula</h2><p>Most mortgages and car loans use equal payments, also called an amortizing loan. Each payment is the same, but the share going to interest shrinks over time.</p>
+  <div class="formula">Payment = P × r / (1 - (1 + r)^-n)
+P = loan amount, r = rate per period, n = number of payments</div>
+  <h2>Equal payments or equal principal?</h2><p>With equal principal you repay the same amount of principal each time, so early payments are higher but total interest is lower. Equal payments keep the budget steady. Fees, insurance and taxes are not included.</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>BMI Calculator</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Percentage Calculator</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Age Calculator</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Days Between Dates</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Compound Interest Calculator</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Area Converter</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Word Counter</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>All tools</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>FAQ</h2><div><details><summary>How is the monthly payment calculated?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>The annual rate is divided by 12 to get a monthly rate, then the standard amortization formula spreads principal and interest evenly across all payments.</p></details><details><summary>Does this include property tax or insurance?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>No. It shows principal and interest only. Add taxes, insurance and fees from your lender to get the full monthly cost.</p></details><details><summary>Do extra payments save interest?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Yes. Paying extra early reduces the balance that interest is charged on, so you pay less interest overall and finish sooner.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the monthly payment calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The annual rate is divided by 12 to get a monthly rate, then the standard amortization formula spreads principal and interest evenly across all payments."}}, {"@type": "Question", "name": "Does this include property tax or insurance?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shows principal and interest only. Add taxes, insurance and fees from your lender to get the full monthly cost."}}, {"@type": "Question", "name": "Do extra payments save interest?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paying extra early reduces the balance that interest is charged on, so you pay less interest overall and finish sooner."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"maH": "Same payment every time. Common for mortgages and car loans.", "mpH": "Same principal every time. Higher at first, lower total interest.", "payment": "Payment per period", "firstPay": "First payment", "totalInt": "Total interest", "totalPaid": "Total paid", "nPay": "Number of payments", "lastPay": "Last payment"};let M='a';
+  const m2=x=>S.fmt(x,2,2);
+  function calc(){S.seg('mSeg','m',M);$('mH').textContent=M==='a'?T.maH:T.mpH;
+    const P=S.pnum($('p').value),R=S.pnum($('r').value)/100,Y=S.pnum($('n').value),F=+$('f').value,N=Math.round(Y*F),i=R/F;
+    if(!(P>0&&N>0&&N<=1200&&R>=0)){$('rV').textContent='-';$('rL').innerHTML='';$('tb').innerHTML='';return}
+    let bal=P,tot=0,ti=0,first=0,last=0,rows=[],yr={p:0,i:0,t:0};const pay=i?P*i/(1-Math.pow(1+i,-N)):P/N,pr=P/N;
+    for(let k=1;k<=N;k++){const it=bal*i,pp=M==='a'?Math.min(bal,pay-it):pr,amt=pp+it;bal=Math.max(0,bal-pp);tot+=amt;ti+=it;if(k===1)first=amt;last=amt;yr.p+=pp;yr.i+=it;yr.t+=amt;
+      if(k%F===0||k===N){rows.push([Math.ceil(k/F),yr.t,yr.p,yr.i,bal]);yr={p:0,i:0,t:0}}}
+    const v=$('rV');v.textContent=m2(M==='a'?pay:first);S.bump(v);$('rK').textContent=M==='a'?T.payment:T.firstPay;
+    const L=[[T.totalInt,m2(ti)],[T.totalPaid,m2(tot)],[T.nPay,S.fmt(N,0)]];if(M==='p')L.unshift([T.lastPay,m2(last)]);
+    $('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    $('tb').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${m2(r[1])}</td><td>${m2(r[2])}</td><td>${m2(r[3])}</td><td>${m2(r[4])}</td></tr>`).join('');
+  }
+  for(const id of['p','r','n','f'])$(id).addEventListener('input',calc);
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.m;calc()}};calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/loan/" hreflang="en" aria-current="true">English</a><a href="../../ja/loan/" hreflang="ja">日本語</a><a href="../../zh-tw/loan/" hreflang="zh-tw">繁體中文</a><a href="../../es/loan/" hreflang="es">Español</a><a href="../../pt/loan/" hreflang="pt">Português</a><a href="../../de/loan/" hreflang="de">Deutsch</a><a href="../../fr/loan/" hreflang="fr">Français</a><a href="../../loan/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="Tool groups"><a href="../about/">About</a> <a href="../privacy/">Privacy Policy</a> <a href="../contact/">Contact</a></nav><span>Tteokdogu. Free tools that just work. Every calculation and image edit stays in your browser.</span><span>Results are estimates for reference. Check important numbers with a professional.</span><span>Run by Jueun Company. contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

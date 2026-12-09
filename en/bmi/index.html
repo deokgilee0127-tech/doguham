@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMI Calculator | Check your body mass index and healthy weight</title>
+<meta name="description" content="Free BMI calculator in metric or imperial units. See your BMI, WHO weight category and the healthy weight range for your height.">
+<meta property="og:title" content="BMI Calculator | Check your body mass index and healthy weight">
+<meta property="og:description" content="Free BMI calculator in metric or imperial units. See your BMI, WHO weight category and the healthy weight range for your height.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/en/bmi/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://tteokdogu.com/en/bmi/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/bmi/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/bmi/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/bmi/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/bmi/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/bmi/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/bmi/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/bmi/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/bmi/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/bmi/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body{word-break:normal}.inp input{padding-right:66px}.inp .u{font-size:13px}.gauge{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#7aa7d9 0 20%,#5aa469 20% 45%,#e0b341 45% 65%,#e08a3c 65% 80%,#d4572e 80% 90%,#a8321b 90%);margin:6px 0 2px}.gauge i{position:absolute;top:-5px;width:4px;height:22px;border-radius:2px;background:var(--ink);transform:translateX(-50%);transition:left .4s cubic-bezier(.16,1,.3,1)}.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.tbl th,.tbl td{padding:9px 10px;border-top:1px solid var(--line);text-align:left}.tbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tbl td:first-child{font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl tr.now td{background:var(--acc-soft)}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+<script>window.SITE_T={"copied": "Copied", "copyFail": "Copy is blocked. Please select and copy by hand.", "zipFail": "Could not make a ZIP. Please save images one by one."}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="Tool groups"><a href="../#calc" aria-current=page>Calculators</a><a href="../#image">Image tools</a><a href="../#korea">Korea tools</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>BMI Calculator</h1><p class="lead">Enter your height and weight to see your body mass index, its category and a healthy weight range for your height.</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="seg" id="uSeg"><button type="button" data-u="m" aria-pressed="true">Metric (cm, kg)</button><button type="button" data-u="i" aria-pressed="false">US (ft, lb)</button></div>
+    <div class="two" id="mBox">
+      <div class="field"><label for="hc">Height</label><div class="inp"><input id="hc" inputmode="decimal" value="170"><span class="u">cm</span></div></div>
+      <div class="field"><label for="wk">Weight</label><div class="inp"><input id="wk" inputmode="decimal" value="65"><span class="u">kg</span></div></div>
+    </div>
+    <div id="iBox" hidden>
+      <div class="two">
+        <div class="field"><label for="hf">Height (ft)</label><div class="inp"><input id="hf" inputmode="decimal" value="5"><span class="u">ft</span></div></div>
+        <div class="field"><label for="hi">Height (in)</label><div class="inp"><input id="hi" inputmode="decimal" value="7"><span class="u">in</span></div></div>
+      </div>
+      <div class="field" style="margin-top:8px"><label for="wl">Weight</label><div class="inp"><input id="wl" inputmode="decimal" value="145"><span class="u">lb</span></div></div>
+    </div>
+    <p class="warn" id="err" hidden></p>
+    <p class="hint">For adults aged 18 and over. Results are for reference and are not a diagnosis.</p>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK">BMI</span><span class="v" id="rV">0</span></div>
+    <div class="gauge"><i id="gi" style="left:0"></i></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>How BMI is calculated</h2><p>BMI compares your weight with your height. It is quick to measure, so doctors use it as a first screening for underweight and overweight.</p>
+  <div class="formula">BMI = weight (kg) / height (m)²
+BMI = 703 × weight (lb) / height (in)²
+Healthy range = 18.5 × height² to 24.9 × height²</div>
+  <h2>WHO BMI categories</h2><p>These are the World Health Organization categories for adults. Your result is highlighted.</p>
+  <div class="tblwrap"><table class="tbl" id="tbl"><thead><tr><th>BMI</th><th>Category</th></tr></thead><tbody>
+    <tr><td>&lt; 18.5</td><td>Underweight</td></tr><tr><td>18.5 - 24.9</td><td>Normal weight</td></tr><tr><td>25 - 29.9</td><td>Overweight</td></tr><tr><td>30 - 34.9</td><td>Obesity class I</td></tr><tr><td>35 - 39.9</td><td>Obesity class II</td></tr><tr><td>&ge; 40</td><td>Obesity class III</td></tr>
+  </tbody></table></div>
+  <h2>Limits of BMI</h2><p>BMI does not separate muscle from fat, so athletes can score high and some people with little muscle can score normal. Many Asian countries use lower cut-offs (overweight from 23, obesity from 25) because health risks rise at a lower BMI. Waist size is a useful second check.</p>
+  <div class="more"><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Percentage Calculator</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Age Calculator</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Days Between Dates</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Loan Calculator</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Compound Interest Calculator</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Area Converter</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Word Counter</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>All tools</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>FAQ</h2><div><details><summary>What is a healthy BMI?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>For adults, a BMI from 18.5 to 24.9 is considered normal weight by the WHO. Below 18.5 is underweight, 25 to 29.9 is overweight and 30 or more is obesity.</p></details><details><summary>Is BMI different for men and women?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>The formula and adult categories are the same for both. Women usually have more body fat than men at the same BMI, which is one reason BMI is only a rough guide.</p></details><details><summary>Can I use this for children?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>No. For children and teens, BMI is compared with growth charts by age and sex (BMI percentiles). This calculator uses adult categories.</p></details><details><summary>What is BMI Prime?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>BMI Prime is your BMI divided by 25, the upper limit of normal. A value under 1.0 means you are below the overweight line.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a healthy BMI?", "acceptedAnswer": {"@type": "Answer", "text": "For adults, a BMI from 18.5 to 24.9 is considered normal weight by the WHO. Below 18.5 is underweight, 25 to 29.9 is overweight and 30 or more is obesity."}}, {"@type": "Question", "name": "Is BMI different for men and women?", "acceptedAnswer": {"@type": "Answer", "text": "The formula and adult categories are the same for both. Women usually have more body fat than men at the same BMI, which is one reason BMI is only a rough guide."}}, {"@type": "Question", "name": "Can I use this for children?", "acceptedAnswer": {"@type": "Answer", "text": "No. For children and teens, BMI is compared with growth charts by age and sex (BMI percentiles). This calculator uses adult categories."}}, {"@type": "Question", "name": "What is BMI Prime?", "acceptedAnswer": {"@type": "Answer", "text": "BMI Prime is your BMI divided by 25, the upper limit of normal. A value under 1.0 means you are below the overweight line."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"c0": "Underweight", "c1": "Normal weight", "c2": "Overweight", "c3": "Obesity class I", "c4": "Obesity class II", "c5": "Obesity class III", "err": "Please check your height and weight.", "cat": "Category", "range": "Healthy weight", "toNormal": "To healthy range", "prime": "BMI Prime"};
+  let U=S.store.get('ibmi_u',document.documentElement.lang==='en'&&/US|LR|MM/.test(navigator.language)?'i':'m');
+  const C=[[18.5,T.c0],[25,T.c1],[30,T.c2],[35,T.c3],[40,T.c4],[1e9,T.c5]];
+  const pos=b=>{const P=[[15,0],[18.5,20],[25,45],[30,65],[35,80],[40,90],[45,100]];b=Math.max(15,Math.min(45,b));for(let i=1;i<P.length;i++)if(b<=P[i][0]){const[a0,p0]=P[i-1],[a1,p1]=P[i];return p0+(b-a0)/(a1-a0)*(p1-p0)}return 100};
+  function calc(){S.seg('uSeg','u',U);S.store.set('ibmi_u',U);$('mBox').hidden=U!=='m';$('iBox').hidden=U!=='i';
+    let H,W;if(U==='m'){H=S.pnum($('hc').value)/100;W=S.pnum($('wk').value)}else{H=((S.pnum($('hf').value)||0)*12+(S.pnum($('hi').value)||0))*0.0254;W=S.pnum($('wl').value)*0.45359237}
+    const err=$('err');if(!(H>0.5&&H<2.6&&W>10&&W<400)){err.hidden=false;err.textContent=T.err;return}err.hidden=true;
+    const b=W/H/H,i=C.findIndex(([c])=>b<c),lo=18.5*H*H,hi=24.9*H*H;
+    const wt=kg=>U==='m'?S.fmt(kg,1,1)+' kg':S.fmt(kg/0.45359237,1,1)+' lb';
+    $('rK').textContent='BMI · '+C[i][1];const v=$('rV');v.textContent=S.fmt(b,1,1);S.bump(v);$('gi').style.left=pos(b)+'%';
+    const L=[[T.cat,C[i][1]],[T.range,wt(lo)+' - '+wt(hi)]];
+    if(W>hi)L.push([T.toNormal,'-'+wt(W-hi)]);else if(W<lo)L.push([T.toNormal,'+'+wt(lo-W)]);
+    L.push([T.prime,S.fmt(b/25,2,2)]);
+    $('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    [...$('tbl').tBodies[0].rows].forEach((r,j)=>r.classList.toggle('now',j===i));
+  }
+  for(const id of['hc','wk','hf','hi','wl'])$(id).addEventListener('input',calc);
+  $('uSeg').onclick=e=>{const b=e.target.closest('button');if(b){U=b.dataset.u;calc()}};calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/bmi/" hreflang="en" aria-current="true">English</a><a href="../../ja/bmi/" hreflang="ja">日本語</a><a href="../../zh-tw/bmi/" hreflang="zh-tw">繁體中文</a><a href="../../es/bmi/" hreflang="es">Español</a><a href="../../pt/bmi/" hreflang="pt">Português</a><a href="../../de/bmi/" hreflang="de">Deutsch</a><a href="../../fr/bmi/" hreflang="fr">Français</a><a href="../../bmi/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="Tool groups"><a href="../about/">About</a> <a href="../privacy/">Privacy Policy</a> <a href="../contact/">Contact</a></nav><span>Tteokdogu. Free tools that just work. Every calculation and image edit stays in your browser.</span><span>Results are estimates for reference. Check important numbers with a professional.</span><span>Run by Jueun Company. contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

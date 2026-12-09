@@ -1,0 +1,49 @@
+Ein Haus bauen in Minecraft: vom ersten Unterschlupf zum schönen Zuhause
+Tipps, um über das einfache Kastenhaus hinauszukommen: Größe, Materialmix, Dach, Fenster, Beleuchtung und Einrichtung. Auch für Anfänger sofort umsetzbar.
+
+Die meisten ersten Häuser sind einfache Kästen. Mit ein paar Regeln sehen die gleichen Materialien viel besser aus.
+
+## 1. Platz und Größe wählen
+- Flaches Land, ein Flussufer oder ein Hang eignen sich gut. Wasser in der Nähe macht das Farmen leichter.
+- Fang mit etwa 7 mal 9 Blöcken an. Größere Häuser brauchen viel Material und sind schwer zu füllen.
+- Nimm eine ungerade Breite, dann liegt der Dachfirst genau in der Mitte.
+
+## 2. Drei Materialien mischen
+Ein Haus aus nur einem Material wirkt flach. Gib jedem Teil eine eigene Rolle.
+- Fundament (der untere Rand): [[cobblestone]] oder [[stone_bricks]]
+- Pfeiler (die Ecken): Stämme wie [[oak_log]] oder [[spruce_log]]
+- Wände: helle Bretter wie [[oak_planks]] oder [[birch_planks]]
+- Dach: dunkle Treppen wie [[dark_oak_stairs]] oder [[spruce_stairs]]
+Wenn sich dunkle und helle Farben abwechseln, tritt die Form deutlich hervor.
+
+## 3. Den Wänden Tiefe geben
+- Setz die Eckpfeiler einen Block vor die Wand, das wirkt plastischer.
+- Setz eine [[oak_trapdoor]] oder Treppen unter jedes Fenster als Fensterbank.
+- Lockere lange Wände mit einem [[oak_fence]] oder senkrechten Stämmen auf.
+
+## 4. Ein schräges Dach
+- Statt eines Flachdachs nimm Treppenblöcke, die Stufe für Stufe ansteigen.
+- Lass das Dach einen Block über die Wände ragen. Dieser Dachüberstand macht es erst zu einem richtigen Haus.
+- Schließ die oberste Reihe mit Stufen wie [[oak_slab]] ab.
+
+## 5. Fenster und Türen
+- Eine [[glass_pane]] ist dünner als ein Glasblock und sieht daher mehr nach Fenster aus.
+- Mach Fenster 2 Blöcke hoch und mit gleichem Abstand.
+- Eine [[oak_door]] ist der Klassiker. Eine Treppe davor wirkt wie eine Eingangsstufe.
+
+## 6. Licht hält Monster fern und schafft Stimmung
+- In einem dunklen Haus können Monster spawnen. Sorg dafür, dass der ganze Boden hell ist.
+- Eine [[lantern]] sieht schöner aus als eine Fackel. Häng sie an die Decke oder stell sie auf einen Pfosten.
+- Vergrab [[glowstone]] im Boden und leg einen Teppich darüber, so verschwindet die Lichtquelle.
+
+## 7. Einrichtung
+- Pflicht: ein [[white_bed]], mehrere [[chest]], eine [[crafting_table]] und ein [[furnace]]
+- Zwei Truhen nebeneinander ergeben eine große Truhe. Sortiere nach Art und häng ein Beispiel in einen [[item_frame]], dann findest du alles schnell.
+- Lass einen Raum frei für einen [[enchanting_table]] und Bücherregale später.
+
+## 8. Draußen
+- Ein Zaun ums Haus hält die meisten Monster fern.
+- Benutz eine Schaufel auf Gras, um einen [[dirt_path]] bis zur Haustür anzulegen.
+- Blumen, Bäume und ein kleiner Teich beleben den Garten.
+
+> In einem Satz: Fundament aus Stein, Pfeiler aus Stämmen, Wände aus hellen Brettern, Dach aus dunklen Treppen. Und Dach und Pfeiler einen Block über die Wände hinaus.

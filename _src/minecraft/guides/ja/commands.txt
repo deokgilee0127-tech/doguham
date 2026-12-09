@@ -1,0 +1,52 @@
+マイクラのコマンド(チート)まとめ: Switch、スマホ、PC
+アイテムをもらう、時間と天気を変える、テレポート、村を探す、死んでもアイテムを失わない設定など、よく使うコマンドをまとめました。統合版(Switch、スマホ)とJava版(PC)の違いも書いています。
+
+マイクラのチートは、チャット欄に打ち込むコマンドです。クリエイティブにしなくても好きなアイテムをもらったり、夜を昼にしたり、迷子になったときに家へテレポートしたりできます。
+
+## 1. チートをオンにする
+- Nintendo Switch、スマホ(統合版): ワールドの設定で**チートの有効化**をオンにします。
+- PC(Java版): ワールドを作るときに**チートの許可**をオンにします。作成済みのワールドはLANに公開でチートを許可すると、その間だけ使えます。
+- 注意: 統合版で一度チートをオンにすると、そのワールドでは**実績が二度と解除できません。**大事なワールドはコピーを作ってから試しましょう。
+
+## 2. コマンドの打ち方
+- チャットを開いて `/` から入力します。Switchは十字ボタンの右、PCはTキーでチャットが開きます。
+- `@s` は自分、`@a` は全プレイヤー、`@e` はすべてのモブと物です。
+- 入力中に候補が出ます。つづりが不安なら候補から選びましょう。
+
+## 3. よく使うコマンド
+- モード変更: `/gamemode creative`、`/gamemode survival`
+- 昼にする: `/time set day`、夜にする: `/time set night`
+- 雨をやませる: `/weather clear`
+- アイテムをもらう: `/give @s diamond 64` のようにアイテムIDと数を書きます。IDはこの図鑑の各アイテムページの基本情報にあります。例: [[diamond]]、[[golden_apple]]、[[elytra]]
+- 上にテレポート: `/tp @s ~ ~10 ~`(今いる場所の10マス上)。座標がわかれば `/tp @s 100 70 -200`
+- 村を探す: 統合版は `/locate structure village`、Java版は `/locate structure #minecraft:village`。出た座標にテレポートします。
+- 経験値30レベル: 統合版は `/xp 30L @s`、Java版は `/xp add @s 30 levels`
+- エンチャント: 手に持ったアイテムに `/enchant @s sharpness 5`
+- 近くのゾンビを消す: `/kill @e[type=zombie]`
+
+## 4. 効果をつける
+- 暗視: 統合版は `/effect @s night_vision 99999 0 true`、Java版は `/effect give @s night_vision infinite 0 true`
+- 効果をすべて消す: 統合版は `/effect @s clear`、Java版は `/effect clear @s`
+- ほかの効果は名前を変えるだけです。移動速度上昇はspeed、再生はregeneration、水中呼吸はwater_breathingです。
+
+## 5. ゲームルールを変える
+死んでもアイテムを失わない「インベントリ保持」がいちばん人気です。統合版とJava版の最新(1.21.11)ではルール名が違います。
+- 死んでもアイテム保持: 統合版 `/gamerule keepinventory true`、Java版 `/gamerule keep_inventory true`
+- 時間を止める(ずっと昼): 統合版 `/gamerule dodaylightcycle false`、Java版 `/gamerule advance_time false`
+- 天気を固定: 統合版 `/gamerule doweathercycle false`、Java版 `/gamerule advance_weather false`
+- クリーパーが地形を壊さない: 統合版 `/gamerule mobgriefing false`、Java版 `/gamerule mob_griefing false`
+- 画面に座標を表示(統合版): `/gamerule showcoordinates true`
+- 元に戻すときは true と false を入れ替えて打ち直します。
+
+## 6. シード値を見る
+- Java版: `/seed`
+- 統合版: ワールドの設定画面にシード値が書いてあります。友だちに教えると同じ地形のワールドが作れます。
+
+
+## 7. チートが効かないとき
+- 「権限が不足」やinsufficient permissionsと出たら: コマンドを打った人がオペレーターではありません。友だちと遊ぶワールドなら、ホストの画面で一時停止 → プレイヤー一覧 → その人の権限を**オペレーター**にします。
+- コマンドがまったく効かないとき: ホストのワールド設定でチートがオンか確認します。チート設定はホストのものだけが有効です。
+- ほかの人にあげるときは名前の前に@をつけません。例: `/give 友だちの名前 diamond 6`。名前にスペースがあれば引用符で囲みます。例: `/give "lee june" diamond 6`
+- 構文エラーが出たら候補一覧から選び直しましょう。アイテムIDは英語の小文字です。
+
+> チートは詰まったときに少し助けてもらう使い方がおすすめです。最初から全部もらうと集める楽しさがなくなるので、インベントリ保持と座標表示だけオンにして遊ぶ人も多いです。

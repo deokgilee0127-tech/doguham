@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de juros compostos | Aportes mensais e rendimento</title>
+<meta name="description" content="Calculadora de juros compostos grátis. Veja quanto seu dinheiro rende com valor inicial, aportes mensais, taxa de juros e frequência de capitalização, com tabela ano a ano.">
+<meta property="og:title" content="Calculadora de juros compostos | Aportes mensais e rendimento">
+<meta property="og:description" content="Calculadora de juros compostos grátis. Veja quanto seu dinheiro rende com valor inicial, aportes mensais, taxa de juros e frequência de capitalização, com tabela ano a ano.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/pt/compound-interest/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://tteokdogu.com/pt/compound-interest/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/compound-interest/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/compound-interest/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/compound-interest/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/compound-interest/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/compound-interest/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/compound-interest/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/compound-interest/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/compound-interest/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body{word-break:normal}.inp input{padding-right:66px}.inp .u{font-size:13px}.tbl{width:100%;border-collapse:collapse;font-size:14.5px}.tbl th,.tbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tbl td:first-child,.tbl th:first-child{text-align:left}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:4px 10px;margin-top:16px}.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--sunk)}.bar i{display:block;height:100%}.bar .a{background:var(--ink)}.bar .b{background:var(--acc)}.leg{display:flex;gap:16px;font-size:13px;color:var(--mute)}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--ink);vertical-align:-1px}.leg span+span::before{background:var(--acc)}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.band .prose{max-width:820px}</style>
+<script>window.SITE_T={"copied": "Copiado", "copyFail": "Não foi possível copiar. Selecione e copie manualmente.", "zipFail": "Não foi possível criar o ZIP. Salve as imagens uma por uma."}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="Grupos de ferramentas"><a href="../#calc" aria-current=page>Calculadoras</a><a href="../#image">Imagens</a><a href="../#korea">Coreia</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>Calculadora de juros compostos</h1><p class="lead">Veja como seu dinheiro cresce quando os juros rendem juros. Informe o valor inicial, o aporte mensal e a taxa.</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="p">Valor inicial</label><div class="inp"><input id="p" inputmode="decimal" value="10,000"></div></div>
+    <div class="field"><label for="c">Aporte mensal</label><div class="inp"><input id="c" inputmode="decimal" value="200"></div></div>
+    <div class="two">
+      <div class="field"><label for="r">Taxa de juros anual</label><div class="inp"><input id="r" inputmode="decimal" value="5"><span class="u">%</span></div></div>
+      <div class="field"><label for="n">Anos</label><div class="inp"><input id="n" inputmode="numeric" value="10"><span class="u">anos</span></div></div>
+    </div>
+    <div class="field"><label for="f">Capitalização</label><div class="inp sel"><select id="f"><option value="1">Anual</option><option value="4">Trimestral</option><option value="12" selected>Mensal</option><option value="365">Diária</option></select></div></div>
+    <div class="field"><label for="tx">Imposto sobre os juros (opcional)</label><div class="inp"><input id="tx" inputmode="decimal" value="0"><span class="u">%</span></div></div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">Saldo final</span><span class="v" id="rV">0</span></div>
+    <div><div class="bar"><i class="a" id="ba"></i><i class="b" id="bb"></i></div><div class="leg" style="margin-top:8px"><span>Total investido</span><span>Juros ganhos</span></div></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>Ano a ano</h2>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>Ano</th><th>Total investido</th><th>Juros ganhos</th><th>Saldo</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <h2>Fórmula dos juros compostos</h2><p>A cada período os juros entram no saldo, e o período seguinte rende sobre esse saldo maior. Os aportes mensais entram no fim de cada mês.</p>
+  <div class="formula">A = P × (1 + r/n)^(n × t)
+P = valor inicial, r = taxa anual, n = capitalizações por ano, t = anos</div>
+  <h2>A regra do 72</h2><p>Divida 72 pela taxa anual para estimar em quantos anos o dinheiro dobra. A 6%, cerca de 12 anos. O rendimento real varia e investimentos podem perder valor.</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calculadora de IMC</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calculadora de porcentagem</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calculadora de idade</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Dias entre datas</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calculadora de empréstimo</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Conversor de área</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Contador de palavras</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Todas as ferramentas</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>Perguntas frequentes</h2><div><details><summary>Qual a diferença entre juros simples e compostos?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Os simples rendem só sobre o valor inicial. Os compostos rendem também sobre os juros já ganhos, e o crescimento acelera com o tempo.</p></details><details><summary>A frequência de capitalização importa muito?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Pouco. A diária rende um pouco mais que a mensal ou anual, mas a taxa e o tempo pesam muito mais.</p></details><details><summary>Serve para investimentos?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Serve para qualquer taxa estável, como CDB ou poupança. Ações não têm retorno estável, então use como estimativa.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual a diferença entre juros simples e compostos?", "acceptedAnswer": {"@type": "Answer", "text": "Os simples rendem só sobre o valor inicial. Os compostos rendem também sobre os juros já ganhos, e o crescimento acelera com o tempo."}}, {"@type": "Question", "name": "A frequência de capitalização importa muito?", "acceptedAnswer": {"@type": "Answer", "text": "Pouco. A diária rende um pouco mais que a mensal ou anual, mas a taxa e o tempo pesam muito mais."}}, {"@type": "Question", "name": "Serve para investimentos?", "acceptedAnswer": {"@type": "Answer", "text": "Serve para qualquer taxa estável, como CDB ou poupança. Ações não têm retorno estável, então use como estimativa."}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"contrib": "Total investido", "earned": "Juros ganhos", "growth": "Crescimento"};const m2=x=>S.fmt(x,2,2);
+  function calc(){const P=S.pnum($('p').value)||0,C=S.pnum($('c').value)||0,R=(S.pnum($('r').value)||0)/100,Y=Math.round(S.pnum($('n').value)||0),F=+$('f').value,tax=Math.min(100,Math.max(0,S.pnum($('tx').value)||0))/100;
+    if(Y<=0||Y>100){$('rV').textContent='-';return}
+    let bal=P,dep=P,rows=[];const rate=Math.pow(1+R/F,F/12)-1;
+    for(let y=1;y<=Y;y++){for(let s=0;s<12;s++){bal+=bal*rate*(1-tax)+C;dep+=C}rows.push([y,dep,bal-dep,bal])}
+    const v=$('rV');v.textContent=m2(bal);S.bump(v);const e=bal-dep;
+    $('ba').style.width=(bal?dep/bal*100:0)+'%';$('bb').style.width=(bal?Math.max(0,e)/bal*100:0)+'%';
+    $('rL').innerHTML=[[T.contrib,m2(dep)],[T.earned,m2(e)],[T.growth,dep?'+'+S.fmt(e/dep*100,1)+'%':'-']].map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+    $('tb').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${m2(r[1])}</td><td>${m2(r[2])}</td><td>${m2(r[3])}</td></tr>`).join('');
+  }
+  for(const id of['p','c','r','n','f','tx'])$(id).addEventListener('input',calc);calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/compound-interest/" hreflang="en">English</a><a href="../../ja/compound-interest/" hreflang="ja">日本語</a><a href="../../zh-tw/compound-interest/" hreflang="zh-tw">繁體中文</a><a href="../../es/compound-interest/" hreflang="es">Español</a><a href="../../pt/compound-interest/" hreflang="pt" aria-current="true">Português</a><a href="../../de/compound-interest/" hreflang="de">Deutsch</a><a href="../../fr/compound-interest/" hreflang="fr">Français</a></nav><nav class="fnav" aria-label="Grupos de ferramentas"><a href="../about/">Sobre</a> <a href="../privacy/">Política de privacidade</a> <a href="../contact/">Contato</a></nav><span>Tteokdogu. Ferramentas grátis que funcionam na hora. Todos os cálculos e edições de imagem acontecem no seu navegador.</span><span>Os resultados são estimativas de referência. Confirme números importantes com um profissional.</span><span>Mantido pela Jueun Company. contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

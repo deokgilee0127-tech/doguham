@@ -1,0 +1,40 @@
+Guide des enchantements Minecraft : placer 15 bibliothèques et les meilleurs enchantements
+Comment fabriquer une table d'enchantement, placer 15 bibliothèques pour des enchantements de niveau 30, combiner des enchantements sur une enclume et quels enchantements mettre sur chaque objet.
+
+Enchanter rend la même pioche en diamant bien plus rapide et plus solide. À partir du milieu de partie, un équipement enchanté fait une énorme différence.
+
+## 1. Fabriquer une table d'enchantement
+- [[enchanting_table]] = 1 [[book]] + 2 [[diamond]] + 4 [[obsidian]]
+- L'obsidienne se forme quand l'eau touche une source de lave. Seule une [[diamond_pickaxe]] peut la miner.
+- Un livre se fait avec 3 [[paper]] et 1 [[leather]]. 3 [[sugar_cane]] donnent 3 papiers.
+
+## 2. Atteindre le niveau 30 avec 15 bibliothèques
+- Seule, la table n'offre que des enchantements de bas niveau. Il faut des [[bookshelf]] autour pour débloquer les niveaux élevés.
+- Bibliothèque = 6 planches + 3 livres
+- Entourez la table de 15 bibliothèques en laissant exactement un bloc vide entre la table et les bibliothèques.
+- Le plus simple : la table au centre, des bibliothèques sur un anneau de 5×5 d'un bloc de haut (avec une ouverture pour entrer), puis quelques-unes empilées dessus jusqu'à 15.
+- Une torche ou un tapis entre la table et une bibliothèque bloque cette bibliothèque.
+
+## 3. Comment enchanter
+- Placez l'objet et du [[lapis_lazuli]] pour voir trois options. Celle du bas est la plus forte et demande le niveau 30 et 3 lapis.
+- Vous ne dépensez que 1 à 3 niveaux, mais vous devez avoir au moins le niveau affiché pour choisir l'option.
+- Les options ne vous plaisent pas ? Enchantez n'importe quoi une fois et la liste change.
+
+## 4. Combiner des enchantements sur une enclume
+- Placez un objet et un [[enchanted_book]] dans une [[anvil]] pour transférer l'enchantement du livre sur l'objet.
+- Deux livres identiques donnent le niveau suivant. Par exemple, deux livres Efficacité IV donnent Efficacité V.
+- Chaque utilisation de l'enclume augmente le coût. Quand c'est trop cher, on ne peut plus combiner, donc fusionnez d'abord les livres puis appliquez-les en une fois.
+- Retirez les enchantements indésirables avec une [[grindstone]] et récupérez un peu d'expérience.
+
+## 5. Meilleurs enchantements par objet
+- Pioche : Efficacité V, Fortune III (pour les minerais) ou Toucher de soie, Solidité III, Raccommodage
+- Épée : Tranchant V, Butin III, Affilage III, Solidité III, Raccommodage
+- Arc : Puissance V, Infinité, Flamme. Infinité et Raccommodage ne peuvent pas aller sur le même arc.
+- Armure : Protection IV, Solidité III, Raccommodage. Respiration et Affinité aquatique sur le casque, Chute amortie sur les bottes
+- Pelle et hache : Efficacité V, Solidité III, Raccommodage
+
+## 6. Gagner de l'expérience vite
+- Miner des minerais (charbon, redstone, lapis, diamant), retirer des objets du four, tuer des monstres, commercer avec les villageois et faire se reproduire des animaux donnent de l'expérience.
+- Les niveaux élevés demandent plus d'expérience pour monter, alors utilisez votre enchantement de niveau 30 dès que vous dépassez 30.
+
+> Raccommodage ne sort jamais de la table d'enchantement. Obtenez-le auprès des bibliothécaires, en pêchant ou dans les coffres des structures.

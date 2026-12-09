@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compteur de mots | Compter les mots, caractères et le temps de lecture</title>
+<meta name="description" content="Compteur de mots en ligne gratuit. Comptez les mots, les caractères avec et sans espaces, les phrases, les paragraphes, les octets et le temps de lecture en tapant.">
+<meta property="og:title" content="Compteur de mots | Compter les mots, caractères et le temps de lecture">
+<meta property="og:description" content="Compteur de mots en ligne gratuit. Comptez les mots, les caractères avec et sans espaces, les phrases, les paragraphes, les octets et le temps de lecture en tapant.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/fr/word-counter/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://tteokdogu.com/fr/word-counter/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/count/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/word-counter/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/word-counter/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/word-counter/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/word-counter/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/word-counter/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/word-counter/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/word-counter/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/word-counter/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body{word-break:normal}.inp input{padding-right:66px}.inp .u{font-size:13px}.cnt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding-top:clamp(16px,3vw,36px);padding-bottom:64px;align-items:start}.cnt .head{grid-column:1/-1}textarea.txt{width:100%;min-height:min(60vh,520px);resize:vertical;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--surface);font:inherit;line-height:1.75;color:var(--ink)}textarea.txt:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}.bar2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.st{background:var(--bg);border-radius:10px;padding:12px 14px;display:grid;gap:2px}.st .k{font-size:13px;color:var(--mute)}.st .v{font:600 22px/1.2 'IBM Plex Mono',monospace}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}@media(max-width:900px){.cnt{grid-template-columns:minmax(0,1fr)}.cnt .result{position:static}}</style>
+<script>window.SITE_T={"copied": "Copié", "copyFail": "Copie bloquée. Sélectionnez et copiez à la main.", "zipFail": "Impossible de créer le ZIP. Enregistrez les images une par une."}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="Groupes d'outils"><a href="../#calc" aria-current=page>Calculatrices</a><a href="../#image">Images</a><a href="../#korea">Corée</a></nav>
+</header></div>
+<main class="wrap cnt">
+  <div class="head rise"><h1>Compteur de mots</h1><p class="lead">Collez ou tapez votre texte pour compter les mots, les caractères, les phrases et le temps de lecture en direct.</p></div>
+  <div class="rise" style="--d:1">
+    <textarea class="txt" id="tx" placeholder="Tapez ou collez votre texte ici" aria-label="Compteur de mots"></textarea>
+    <div class="bar2"><button class="btn sm" id="cp" type="button"><svg class="i"><use href="../../assets/icons.svg#i-copy-simple"/></svg>Copier</button><button class="btn sm" id="cl" type="button"><svg class="i"><use href="../../assets/icons.svg#i-trash"/></svg>Effacer</button></div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="bK"></span><span class="v" id="bV">0</span></div>
+    <div class="stats" id="st"></div>
+    <p class="hint">Votre texte reste dans ce navigateur. Rien n'est envoyé.</p>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>Comment les mots sont comptés</h2><p>Les mots sont séparés selon les règles linguistiques du navigateur, donc les mots avec trait d'union ou apostrophe sont comptés comme vous l'attendez.</p>
+  <h2>Temps de lecture et de parole</h2><p>Le temps de lecture suppose environ 238 mots par minute, la moyenne d'un adulte qui lit en silence. Le temps de parole suppose 150 mots par minute, un rythme confortable pour un exposé ou une vidéo.</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calcul IMC</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calcul de pourcentage</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calcul d'âge</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Jours entre deux dates</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Simulateur de prêt</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Calcul d'intérêts composés</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Convertisseur de surface</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Tous les outils</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>Questions fréquentes</h2><div><details><summary>Les espaces sont-ils comptés ?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Les deux sont affichés : caractères avec espaces et sans espaces.</p></details><details><summary>Combien de temps pour un texte de 500 mots ?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Environ deux minutes de lecture et trois à quatre minutes à l'oral.</p></details><details><summary>Mon texte est-il enregistré ?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Uniquement dans ce navigateur, pour qu'il soit toujours là si vous rechargez. Il n'est jamais envoyé.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Les espaces sont-ils comptés ?", "acceptedAnswer": {"@type": "Answer", "text": "Les deux sont affichés : caractères avec espaces et sans espaces."}}, {"@type": "Question", "name": "Combien de temps pour un texte de 500 mots ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ deux minutes de lecture et trois à quatre minutes à l'oral."}}, {"@type": "Question", "name": "Mon texte est-il enregistré ?", "acceptedAnswer": {"@type": "Answer", "text": "Uniquement dans ce navigateur, pour qu'il soit toujours là si vous rechargez. Il n'est jamais envoyé."}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"lt1": "< 1 min", "min": "min", "chars": "Caractères", "words": "Mots", "nospace": "Caractères sans espaces", "sentences": "Phrases", "paragraphs": "Paragraphes", "bytes": "Octets (UTF-8)", "read": "Temps de lecture", "speak": "Temps de parole"},lang=document.documentElement.lang,cjk=/^(ja|zh)/.test(lang);
+  const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(lang,{granularity:'word'}):null;
+  const gs=window.Intl&&Intl.Segmenter?new Intl.Segmenter(lang,{granularity:'grapheme'}):null;
+  $('tx').value=S.store.get('iwc_t','');
+  const mm=m=>m<1?T.lt1:S.fmt(Math.ceil(m),0)+' '+T.min;
+  function calc(){const t=$('tx').value;S.store.set('iwc_t',t.length<20000?t:'');
+    const ch=gs?[...gs.segment(t)].length:[...t].length,nos=gs?[...gs.segment(t.replace(/\s/g,''))].length:[...t.replace(/\s/g,'')].length;
+    const w=seg?[...seg.segment(t)].filter(s=>s.isWordLike).length:(t.trim()?t.trim().split(/\s+/).length:0);
+    const sen=(t.match(/[^.!?。！？\n]+[.!?。！？]+/g)||[]).length+(/[^.!?。！？\s]\s*$/.test(t)?1:0),par=t.split(/\n\s*\n/).filter(p=>p.trim()).length;
+    const bytes=new TextEncoder().encode(t).length,rd=cjk?nos/500:w/238,sp=cjk?nos/300:w/150;
+    const big=cjk?[T.chars,ch]:[T.words,w];$('bK').textContent=big[0];$('bV').textContent=S.fmt(big[1],0);
+    const L=(cjk?[[T.words,w]]:[[T.chars,ch]]).concat([[T.nospace,nos],[T.sentences,t.trim()?sen:0],[T.paragraphs,par],[T.bytes,bytes]]);
+    $('st').innerHTML=L.map(([k,x])=>`<div class="st"><span class="k">${k}</span><span class="v">${S.fmt(x,0)}</span></div>`).join('')+`<div class="st"><span class="k">${T.read}</span><span class="v">${t.trim()?mm(rd):'0'}</span></div><div class="st"><span class="k">${T.speak}</span><span class="v">${t.trim()?mm(sp):'0'}</span></div>`;
+  }
+  $('tx').addEventListener('input',calc);$('cp').onclick=()=>S.copy($('tx').value);$('cl').onclick=()=>{$('tx').value='';calc();$('tx').focus()};calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/word-counter/" hreflang="en">English</a><a href="../../ja/word-counter/" hreflang="ja">日本語</a><a href="../../zh-tw/word-counter/" hreflang="zh-tw">繁體中文</a><a href="../../es/word-counter/" hreflang="es">Español</a><a href="../../pt/word-counter/" hreflang="pt">Português</a><a href="../../de/word-counter/" hreflang="de">Deutsch</a><a href="../../fr/word-counter/" hreflang="fr" aria-current="true">Français</a><a href="../../count/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="Groupes d'outils"><a href="../about/">À propos</a> <a href="../privacy/">Confidentialité</a> <a href="../contact/">Contact</a></nav><span>Tteokdogu. Des outils gratuits qui marchent tout de suite. Tous les calculs et retouches d'images restent dans votre navigateur.</span><span>Les résultats sont des estimations indicatives. Vérifiez les chiffres importants avec un professionnel.</span><span>Édité par Jueun Company. contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

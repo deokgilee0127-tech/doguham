@@ -1,0 +1,33 @@
+Cómo pescar en Minecraft: trucos para sacar tesoros y mejores encantamientos
+Cómo hacer la caña, reconocer cuándo pican, qué puedes pescar, trucos para días de lluvia y los mejores encantamientos para pescar.
+
+Pescar es una forma tranquila de conseguir comida y tesoros. Incluso puedes sacar objetos raros como libros de Reparación y etiquetas.
+
+## 1. Hacer la caña
+- [[fishing_rod]] = 3 [[stick]] + 2 [[string]]
+- La cuerda la sueltan las arañas y las telarañas al romperlas.
+
+## 2. Cómo pescar
+1. Mira al agua y haz clic derecho para lanzar el corcho.
+2. Unas burbujas se acercan al corcho y este se hunde. Eso es que han picado.
+3. Haz clic derecho enseguida para recoger. Si tardas, se escapa.
+- Con el sonido activado también oirás el chapoteo.
+
+## 3. Qué se pesca
+- Peces: [[cod]], [[salmon]], [[tropical_fish]], [[pufferfish]] (el pez globo es venenoso si te lo comes)
+- Tesoros: [[enchanted_book]], [[name_tag]], [[saddle]], [[nautilus_shell]], [[bow]] y cañas encantados
+- Basura: botas de cuero, palos, huesos, cuencos y cosas así
+- El bacalao y el salmón cocinados en un horno son buena comida.
+
+## 4. Trucos para los tesoros
+- Hace falta agua abierta de unos 5×4×5 alrededor del corcho para sacar tesoros. En charcos pequeños nunca salen.
+- Con lluvia pican más rápido.
+- Pesca donde se vea el cielo. Bajo techo pican más despacio.
+
+## 5. Mejores encantamientos de pesca
+- Atracción: pican antes.
+- Suerte marina: más tesoros.
+- Irrompibilidad y Reparación: dura mucho más.
+- Encanta en una [[enchanting_table]] o con un [[anvil]].
+
+> Con Atracción III y Suerte marina III, pescando en mar abierto un día de lluvia, el libro de Reparación sale sorprendentemente rápido.

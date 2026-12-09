@@ -120,6 +120,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 footer .fnav{width:100%;display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:6px}
 footer .fnav a{color:var(--ink);text-decoration:none;font-weight:500}
 footer .fnav a:hover{color:var(--acc)}
+footer .langs{width:100%;display:flex;flex-wrap:wrap;gap:6px 14px;padding-bottom:14px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+footer .langs a{color:var(--mute);text-decoration:none;font-size:13.5px}
+footer .langs a:hover{color:var(--ink)}footer .langs a[aria-current]{color:var(--ink);font-weight:600}
 
 /* 등장 모션 */
 @media (prefers-reduced-motion:no-preference){
@@ -138,3 +141,4 @@ footer .fnav a:hover{color:var(--acc)}
 }
 @media (max-width:640px){.top .mark span{display:none}}
 @media (max-width:480px){#fee-ss,#fee-cp,#fee-etc{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:18px;align-content:start}

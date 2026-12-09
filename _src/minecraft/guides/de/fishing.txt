@@ -1,0 +1,33 @@
+Angeln in Minecraft: Tipps für Schätze und die besten Verzauberungen
+Angel bauen, einen Biss erkennen, was du fangen kannst, Tipps für Regentage und die besten Verzauberungen zum Angeln.
+
+Angeln ist eine entspannte Art, an Essen und Schätze zu kommen. Du kannst sogar seltene Dinge wie Reparatur-Bücher und Namensschilder fangen.
+
+## 1. Angel bauen
+- [[fishing_rod]] = 3 [[stick]] + 2 [[string]]
+- Faden bekommst du von Spinnen und beim Abbauen von Spinnweben.
+
+## 2. So angelst du
+1. Schau aufs Wasser und wirf den Schwimmer per Rechtsklick aus.
+2. Blasen kommen auf den Schwimmer zu, dann taucht er ab. Das ist ein Biss.
+3. Sofort per Rechtsklick einholen. Wer zu spät ist, verliert den Fang.
+- Mit Ton hörst du auch das Platschen.
+
+## 3. Was du fangen kannst
+- Fische: [[cod]], [[salmon]], [[tropical_fish]], [[pufferfish]] (Kugelfisch ist giftig, wenn man ihn isst)
+- Schätze: [[enchanted_book]], [[name_tag]], [[saddle]], [[nautilus_shell]], verzauberte [[bow]] und Angeln
+- Müll: Lederstiefel, Stöcke, Knochen, Schüsseln und Ähnliches
+- Kabeljau und Lachs sind im Ofen gebraten gutes Essen.
+
+## 4. Tipps für Schätze
+- Rund um den Schwimmer braucht es offenes Wasser von etwa 5×4×5, sonst gibt es keine Schätze. In kleinen Tümpeln nie.
+- Bei Regen beißen die Fische schneller.
+- Angle dort, wo du den Himmel siehst. Unter einem Dach beißen sie langsamer.
+
+## 5. Die besten Verzauberungen
+- Köder: schnellere Bisse.
+- Glück des Meeres: mehr Schätze.
+- Haltbarkeit und Reparatur: hält viel länger.
+- Verzaubern am [[enchanting_table]] oder mit dem [[anvil]].
+
+> Mit Köder III und Glück des Meeres III auf offenem Meer an einem Regentag hast du erstaunlich schnell ein Reparatur-Buch.

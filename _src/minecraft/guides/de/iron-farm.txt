@@ -1,0 +1,50 @@
+Eisenfarm in Minecraft bauen: 3 Dorfbewohner und 1 Zombie
+Wie eine Eisenfarm automatisch Eisengolems erzeugt, was du brauchst, die Bauschritte und typische Fehler. Java Edition.
+
+Eine Eisenfarm sammelt [[iron_ingot]], während du nichts tust. Schienen, Trichter, Ambosse und Eimer brauchen viel Eisen, und jetzt kannst du so viele bauen, wie du willst.
+
+## 1. So funktioniert es
+- Dorfbewohner geraten in Panik, wenn sie einen Zombie sehen, und wenn 3 panische Dorfbewohner zusammen sind, rufen sie einen [[iron_golem]].
+- Jeder Dorfbewohner muss vor Kurzem in einem Bett geschlafen haben, also braucht jeder sein eigenes Bett.
+- Töte die Golems mit Lava, dann lassen sie 3 bis 5 Eisenbarren und eine [[poppy]] fallen.
+- Das gilt für die Java Edition (PC). Für Nintendo Switch, Handy und Xbox (Bedrock Edition) siehe Abschnitt 5.
+
+## 2. Was du brauchst
+- 3 Dorfbewohner und 3 Betten ([[white_bed]])
+- 1 Zombie und ein [[name_tag]]. Ein benannter Zombie verschwindet nie.
+- Viel [[glass]] und zwei oder drei Stapel beliebiger Blöcke
+- 1 [[lava_bucket]] und ein paar [[oak_sign]]
+- 1 oder 2 [[hopper]] und eine [[chest]]
+
+## 3. Bauschritte
+1. Such dir eine flache Stelle etwas abseits vom Dorf. Bring die Dorfbewohner mit einem [[oak_boat]] oder mit [[minecart]] und [[rail]] hin.
+2. Bau weiter oben eine Kammer für die 3 Dorfbewohner und stell die 3 Betten neben sie. Die Dorfbewohner müssen die Betten erreichen können.
+3. Neben der Kammer baust du eine Glaszelle für den Zombie. Die Dorfbewohner müssen ihn nur durch das Glas sehen. Der Zombie darf sie nie erreichen.
+4. Unter der Kammer legst du einen breiten Boden an, auf dem die Golems erscheinen. Sie spawnen auf festen Blöcken in der Nähe der Dorfbewohner.
+5. Schwemm die Golems mit Wasser in die Mitte. Häng Schilder an die Wände über der Sammelstelle und gieß die Lava darauf. Die Schilder halten die Lava fest.
+6. Setz einen Trichter unter die Stelle, an der die Golems stehen, und schließ darunter oder daneben eine Truhe an.
+
+## 4. Wenn es nicht klappt
+- Keine Golems: Prüf, ob es 3 Dorfbewohner sind, ob alle geschlafen haben und ob sie den Zombie gut sehen.
+- Zombie verbrennt tagsüber: Deck seine Zelle mit Blöcken ab.
+- Golems spawnen an der falschen Stelle: Leg auf andere Böden in der Nähe Stufen oder Glas.
+- Dorfbewohner werden zu Zombies: Der Zombie erreicht sie durch eine Lücke. Prüf die Wände noch einmal.
+
+
+## 5. Nintendo Switch und Handy (Bedrock Edition)
+In der Bedrock Edition brauchst du keinen Zombie. Golems erscheinen, wenn die Dorfbedingungen erfüllt sind.
+- Mindestens 20 Betten und mindestens 10 Dorfbewohner an einem Ort.
+- Jeder Dorfbewohner muss ein Bett beanspruchen und es erreichen und darin schlafen können.
+- Mindestens drei Viertel der Dorfbewohner müssen einmal am Tag an ihrem Arbeitsblock arbeiten. Stell pro Dorfbewohner einen Arbeitsblock auf, zum Beispiel einen [[fletching_table]].
+- Höchstens ein Golem pro 10 Dorfbewohner. Bei 20 Dorfbewohnern bis zu 2.
+- Golems erscheinen auf freiem Boden nahe der Dorfmitte, die das Spiel in die Nähe von Betten und Arbeitsblöcken legt.
+
+1. Such dir einen Ort weit weg von anderen Dörfern (über 100 Blöcke).
+2. Bring 20 Betten, 20 Arbeitsblöcke und 20 Dorfbewohner in einen geschlossenen Raum. Halte Betten und Arbeitsblöcke zusammen, damit die Dorfmitte in der Farm liegt.
+3. Bau darüber oder daneben einen breiten Boden, etwa 13×13, auf dem Golems erscheinen.
+4. Schwemm die Golems mit Wasser auf eine Seite und töte sie mit Lava, die von Schildern gehalten wird. Schließ darunter Trichter und Truhe an.
+5. Beleuchte den Raum mit Fackeln, damit keine Monster spawnen.
+- Die Farm läuft nur, wenn du in der Nähe bist (innerhalb der Simulationsdistanz).
+- Wenn Golems außerhalb erscheinen, entferne verstreute Betten oder Arbeitsblöcke in der Nähe und füll Höhlen darunter auf.
+
+> Eine Eisenfarm erzeugt alle paar Minuten einen Golem. Fang klein an und bau eine zweite, sobald die erste läuft, dann hast du doppelt so viel.

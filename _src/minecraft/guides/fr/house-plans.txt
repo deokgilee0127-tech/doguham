@@ -1,0 +1,36 @@
+Plans de maisons Minecraft : 2 maisons avec plans couche par couche
+Deux maisons à construire en posant les blocs exactement comme sur des plans vus de dessus, couche par couche : une maison de départ 7×7 et une cabane en rondins 9×7, avec la liste complète des matériaux.
+
+Si vous ne savez pas par où commencer, recopiez un plan. Une case vaut un bloc. Commencez par le sol et montez couche par couche.
+
+## 1. Lire les plans
+- Chaque image est une couche vue de dessus.
+- La rangée du bas est la façade, côté porte.
+- Les cases vides restent vides.
+- Portes et lits occupent deux blocs. Posez la porte une fois sur le bloc du bas, la moitié du haut apparaît toute seule.
+
+## 2. Maison de départ 7×7 (chêne)
+Une petite maison à finir avant la première nuit. Tout est en bois et en pierre, donc les matériaux sont faciles à trouver.
+
+%% starter
+
+- Posez les escaliers du toit pour qu'ils descendent vers l'extérieur. En vous accroupissant, l'orientation est plus facile à contrôler.
+- À l'intérieur : un [[red_bed]], 2 [[chest]], une [[crafting_table]], un [[furnace]] et une [[lantern]].
+- Une [[oak_log]] donne 4 planches. Environ 55 bûches suffisent pour toute la maison, piliers, planches et escaliers compris.
+
+## 3. Cabane en rondins 9×7 (sapin)
+Base en briques de pierre, piliers en bûches de sapin, murs clairs en planches de bouleau et toit en escaliers sombres. Elle suit exactement la règle du mélange de matériaux.
+
+%% cabin
+
+- Le toit est à deux pans : il monte de l'avant et de l'arrière vers le milieu. Remplissez les triangles des côtés avec des planches de bouleau.
+- Finissez la rangée du haut avec des [[dark_oak_slab]].
+- Les fenêtres sont des [[glass_pane]]. 6 [[glass]] donnent 16 vitres.
+- 4 [[stone]] donnent 4 briques de pierre. Faites cuire de la pierre taillée au four pour obtenir de la pierre.
+
+## 4. Personnalisez-la
+- Changer seulement l'essence de bois change toute l'ambiance. Essayez le cerisier, le chêne noir ou le palétuvier.
+- Un escalier devant la porte fait un perron.
+- Ajoutez un champ 3×3 à côté et la nourriture n'est plus un souci.
+
+> Construisez la première exactement comme le plan, puis changez tailles et matériaux pour la suivante. Retenez l'ordre base, piliers, murs, toit, et vous pourrez bâtir n'importe quelle maison.

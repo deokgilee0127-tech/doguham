@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Area Converter | Square meters, square feet, pyeong, tsubo, acres</title>
+<meta name="description" content="Free area converter. Convert square meters, square feet, pyeong (Korean and Taiwanese unit), tsubo, tatami, acres and hectares instantly, with an apartment size table.">
+<meta property="og:title" content="Area Converter | Square meters, square feet, pyeong, tsubo, acres">
+<meta property="og:description" content="Free area converter. Convert square meters, square feet, pyeong (Korean and Taiwanese unit), tsubo, tatami, acres and hectares instantly, with an apartment size table.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/en/area/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://tteokdogu.com/en/area/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/pyeong/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/area/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/area/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/area/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/area/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/area/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/area/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/area/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/area/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body{word-break:normal}.inp input{padding-right:66px}.inp .u{font-size:13px}.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}.tbl th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tbl td:first-child,.tbl th:first-child{text-align:left}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:4px 10px;margin-top:16px}.lines li{align-items:center}.lines button{border:0;background:none;color:var(--mute);cursor:pointer;padding:2px 4px;border-radius:6px}.lines button:hover{color:var(--acc)}.lines button svg{width:16px;height:16px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+<script>window.SITE_T={"copied": "Copied", "copyFail": "Copy is blocked. Please select and copy by hand.", "zipFail": "Could not make a ZIP. Please save images one by one."}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="Tool groups"><a href="../#calc" aria-current=page>Calculators</a><a href="../#image">Image tools</a><a href="../#korea">Korea tools</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>Area Converter</h1><p class="lead">Convert between square meters, square feet, pyeong, tsubo, acres and more. Handy for apartment listings in Korea, Japan and Taiwan.</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="v">Area</label><div class="inp"><input id="v" inputmode="decimal" value="100" style="font-size:22px;min-height:58px;padding-right:12px"></div></div>
+    <div class="field"><label for="u">Unit</label><div class="inp sel"><select id="u"></select></div></div>
+    <div class="chips" id="ch"></div>
+    <p class="hint">1 pyeong equals 1 tsubo: both are about 3.3 square meters.</p>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK"></span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>Conversion factors</h2><p>These are the exact values the converter uses.</p>
+  <div class="formula">1 m² = 10.7639 ft²
+1 ft² = 0.092903 m²
+1 pyeong = 400/121 m² = 3.3058 m² = 35.583 ft²
+1 tatami (jō) = 1.62 m²
+1 acre = 4,046.86 m², 1 ha = 10,000 m²</div>
+  <h2>Apartment sizes in pyeong</h2><p>Korean listings often give size in pyeong. A popular family apartment is around 32 to 34 pyeong of supply area, or about 84 m² of exclusive area.</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>pyeong</th><th>m²</th><th>ft²</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <h2>What is a pyeong?</h2><p>Pyeong (평) in Korea, ping (坪) in Taiwan and tsubo (坪) in Japan are the same old unit: the area of two tatami mats, 400/121 m². Korea officially switched to m² in 2007, but people still talk in pyeong.</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>BMI Calculator</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Percentage Calculator</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Age Calculator</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Days Between Dates</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Loan Calculator</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Compound Interest Calculator</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Word Counter</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>All tools</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>FAQ</h2><div><details><summary>How many square feet is one pyeong?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>One pyeong is about 35.58 square feet, or 3.3058 square meters.</p></details><details><summary>How do I convert square meters to square feet?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Multiply by 10.7639. For example, 84 m² is about 904 ft².</p></details><details><summary>How big is a tatami mat?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Sizes vary by region, but real estate listings in Japan use 1.62 m² per jō.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many square feet is one pyeong?", "acceptedAnswer": {"@type": "Answer", "text": "One pyeong is about 35.58 square feet, or 3.3058 square meters."}}, {"@type": "Question", "name": "How do I convert square meters to square feet?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply by 10.7639. For example, 84 m² is about 904 ft²."}}, {"@type": "Question", "name": "How big is a tatami mat?", "acceptedAnswer": {"@type": "Answer", "text": "Sizes vary by region, but real estate listings in Japan use 1.62 m² per jō."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"m2": "Square meters (m²)", "ft2": "Square feet (ft²)", "py": "Pyeong / tsubo (坪)", "jo": "Tatami (jō, 畳)", "yd2": "Square yards (yd²)", "acre": "Acres", "ha": "Hectares", "km2": "Square kilometers", "sqmi": "Square miles", "def": "m2", "quick": [["84", "m2", "84 m²"], ["1000", "ft2", "1,000 ft²"], ["32", "py", "32 pyeong"], ["1", "acre", "1 acre"]]};
+  const U=[['m2',1],['ft2',0.09290304],['py',400/121],['jo',1.62],['yd2',0.83612736],['acre',4046.8564224],['ha',10000],['km2',1e6],['sqmi',2589988.110336]];
+  $('u').innerHTML=U.map(([k])=>`<option value="${k}">${T[k]}</option>`).join('');$('u').value=S.store.get('iarea_u',T.def);
+  $('ch').innerHTML=T.quick.map(q=>`<button type="button" data-v="${q[0]}" data-u="${q[1]}">${q[2]}</button>`).join('');
+  $('ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('v').value=b.dataset.v;$('u').value=b.dataset.u;calc()};
+  const nice=x=>{const a=Math.abs(x);return S.fmt(x,a>=1000?1:a>=1?3:a>=0.001?6:10)};
+  function calc(){const v=S.pnum($('v').value),u=$('u').value;S.store.set('iarea_u',u);if(!isFinite(v)){$('rV').textContent='-';return}
+    const m2=v*U.find(x=>x[0]===u)[1],main=u==='m2'?'ft2':'m2';
+    $('rK').textContent=T[main];const r=$('rV');r.textContent=nice(m2/U.find(x=>x[0]===main)[1]);S.bump(r);
+    $('rL').innerHTML=U.filter(([k])=>k!==u&&k!==main).map(([k,f])=>`<li><span>${T[k]}</span><span>${nice(m2/f)} <button type="button" data-c="${m2/f}" aria-label="copy"><svg class="i"><use href="../../assets/icons.svg#i-copy-simple"/></svg></button></span></li>`).join('');
+  }
+  $('rL').onclick=e=>{const b=e.target.closest('[data-c]');if(b)S.copy(String(+(+b.dataset.c).toPrecision(8)))};
+  $('tb').innerHTML=[5,10,15,18,20,24,25,30,32,34,40,45,50,60].map(p=>`<tr><td>${p}</td><td>${S.fmt(p*400/121,2,2)}</td><td>${S.fmt(p*400/121/0.09290304,1,1)}</td></tr>`).join('');
+  $('v').addEventListener('input',calc);$('u').addEventListener('change',calc);calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/area/" hreflang="en" aria-current="true">English</a><a href="../../ja/area/" hreflang="ja">日本語</a><a href="../../zh-tw/area/" hreflang="zh-tw">繁體中文</a><a href="../../es/area/" hreflang="es">Español</a><a href="../../pt/area/" hreflang="pt">Português</a><a href="../../de/area/" hreflang="de">Deutsch</a><a href="../../fr/area/" hreflang="fr">Français</a><a href="../../pyeong/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="Tool groups"><a href="../about/">About</a> <a href="../privacy/">Privacy Policy</a> <a href="../contact/">Contact</a></nav><span>Tteokdogu. Free tools that just work. Every calculation and image edit stays in your browser.</span><span>Results are estimates for reference. Check important numbers with a professional.</span><span>Run by Jueun Company. contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

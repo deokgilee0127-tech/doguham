@@ -1,0 +1,48 @@
+Cómo hacer una aldea en Minecraft: criar aldeanos y asignar oficios
+Crea tu propia aldea criando aldeanos. Requisitos de camas y comida, los 13 bloques de oficio, gólems de hierro, curar aldeanos zombi y proteger la aldea.
+
+Las aldeas te permiten comerciar por equipo de diamante y libros encantados, así que son uno de los lugares más importantes a mitad de partida. Puedes hacer crecer una aldea existente o empezar una nueva junto a tu casa.
+
+## 1. Qué hace una aldea
+- Aldeanos más camas que puedan reclamar forman una aldea.
+- Trae tus dos primeros aldeanos de una aldea cercana. No se puede usar una rienda con aldeanos, así que muévelos en un [[oak_boat]] o en una [[minecart]].
+- También puedes conseguir aldeanos curando aldeanos zombi, como se explica abajo.
+
+## 2. Criar aldeanos
+Los aldeanos tienen bebés por su cuenta cuando se cumplen dos cosas.
+- Una cama libre: debe haber una cama de sobra para el bebé, con al menos 2 bloques vacíos encima.
+- Comida: un aldeano necesita 3 [[bread]], o 12 de [[carrot]], [[potato]] o [[beetroot]]. Basta con lanzárselo.
+- Un aldeano granjero cosecha y reparte comida a los demás, así que la cría sigue sola.
+
+## 3. Asigna oficios con bloques de oficio
+Coloca uno de estos bloques cerca de un aldeano sin oficio y adoptará esa profesión.
+- [[composter]] Granjero
+- [[lectern]] Bibliotecario (libros encantados)
+- [[blast_furnace]] Armero
+- [[smithing_table]] Herrero de herramientas
+- [[grindstone]] Herrero de armas
+- [[smoker]] Carnicero
+- [[cartography_table]] Cartógrafo
+- [[brewing_stand]] Clérigo
+- [[barrel]] Pescador
+- [[fletching_table]] Flechero
+- [[cauldron]] Peletero
+- [[stonecutter]] Albañil
+- [[loom]] Pastor
+En cuanto comercias una vez con un aldeano, su oficio queda fijo. Antes de eso, rompe y vuelve a colocar el bloque para cambiar sus ofertas hasta conseguir la que quieres.
+
+## 4. Campanas y gólems de hierro
+- Una [[bell]] es el punto de reunión de los aldeanos durante el día. Pon una en el centro de la aldea.
+- Cuando viven juntos suficientes aldeanos, aparece un [[iron_golem]] para protegerlos. Para hacer uno tú, apila 4 bloques de hierro en forma de T y pon una [[carved_pumpkin]] encima.
+
+## 5. Curar aldeanos zombi
+- Lanza una poción arrojadiza de Debilidad a un aldeano zombi y dale una [[golden_apple]]. Unos minutos después vuelve a ser aldeano.
+- Los aldeanos curados hacen grandes descuentos, por eso muchos jugadores los curan a propósito.
+- Mantenlo bajo techo mientras se cura para que no arda al sol.
+
+## 6. Proteger la aldea
+- De noche, los zombis pueden convertir aldeanos en aldeanos zombi. Ilumina toda la aldea con antorchas y rodéala con vallas.
+- Invasiones: un grupo de saqueadores ataca la aldea. Beber una botella siniestra y entrar en una aldea inicia una. Si la ganas obtienes Héroe de la aldea, que abarata el comercio.
+- Usa puertas de valla en lugar de puertas para que los zombis no puedan romperlas.
+
+> Empieza con 2 aldeanos, 3 camas y unos stacks de pan. Pon primero un granjero y un bibliotecario, y la aldea crecerá sola mientras buscas buenos libros encantados.

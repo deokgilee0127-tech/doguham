@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Days Between Dates Calculator | Countdown and date add</title>
+<meta name="description" content="Free date calculator. Count the days between two dates, including weeks, months and workdays, or add and subtract days from a date.">
+<meta property="og:title" content="Days Between Dates Calculator | Countdown and date add">
+<meta property="og:description" content="Free date calculator. Count the days between two dates, including weeks, months and workdays, or add and subtract days from a date.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/en/days/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://tteokdogu.com/en/days/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/dday/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/days/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/days/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/days/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/days/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/days/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/days/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/days/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/days/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body{word-break:normal}.inp input{padding-right:66px}.inp .u{font-size:13px}input[type=date]{width:100%;min-height:50px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);font:500 17px 'IBM Plex Mono',monospace}input[type=date]:focus{border-color:var(--acc);outline:none}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.big .v small{font-size:.4em}
+.lines li span:last-child{white-space:normal;text-align:right}</style>
+<script>window.SITE_T={"copied": "Copied", "copyFail": "Copy is blocked. Please select and copy by hand.", "zipFail": "Could not make a ZIP. Please save images one by one."}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="Tool groups"><a href="../#calc" aria-current=page>Calculators</a><a href="../#image">Image tools</a><a href="../#korea">Korea tools</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>Days Between Dates</h1><p class="lead">Count how many days are left until a date, how long ago something happened, or what date it will be after a number of days.</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="seg" id="mSeg"><button type="button" data-m="b" aria-pressed="true">Between two dates</button><button type="button" data-m="a" aria-pressed="false">Add or subtract days</button></div>
+    <div class="field"><label for="d1">Start date</label><input type="date" id="d1"></div>
+    <div id="bBox" class="stack">
+      <div class="field"><label for="d2">End date</label><input type="date" id="d2"></div>
+      <label class="chk"><input type="checkbox" id="inc">Include the end date (+1 day)</label>
+      <div class="chips" id="ch"></div>
+    </div>
+    <div id="aBox" hidden>
+      <div class="field"><label for="n">Days to add (use minus to subtract)</label><div class="inp"><input id="n" inputmode="numeric" value="100"><span class="u">days</span></div></div>
+      <p class="hint">Example: 100 days after a first date, or -30 to go back a month.</p>
+    </div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK"></span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>How days are counted</h2><p>By default, the count does not include the end date, the same way you would say there is 1 day from today to tomorrow. Tick the box if you need both dates counted, for example for a booking or a contract period.</p>
+  <h2>Workdays</h2><p>Workdays count Monday to Friday. Public holidays differ by country, so they are not removed.</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>BMI Calculator</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Percentage Calculator</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Age Calculator</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Loan Calculator</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Compound Interest Calculator</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Area Converter</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Word Counter</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>All tools</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>FAQ</h2><div><details><summary>How many days until Christmas?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Tap the Christmas chip above. It sets today as the start and 25 December as the end.</p></details><details><summary>Does it include the start date?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>The start date counts as day zero. Turn on 'include the end date' to count both ends.</p></details><details><summary>Can I count backwards?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Yes. Put a minus number in add or subtract mode, or choose an end date earlier than the start date.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many days until Christmas?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the Christmas chip above. It sets today as the start and 25 December as the end."}}, {"@type": "Question", "name": "Does it include the start date?", "acceptedAnswer": {"@type": "Answer", "text": "The start date counts as day zero. Turn on 'include the end date' to count both ends."}}, {"@type": "Question", "name": "Can I count backwards?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Put a minus number in add or subtract mode, or choose an end date earlier than the start date."}}]}</script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"c1": "Christmas", "c2": "New Year", "c3": "Today + 100 days", "until": "Days until", "since": "Days since", "dunit": "days", "weeks": "Weeks", "wunit": "wk", "months": "Full months", "workdays": "Workdays (Mon-Fri)", "hours": "Hours", "endday": "End date", "result": "Result date", "weekday": "Day of week", "full": "Full date"};
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+  const ut=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),lang=document.documentElement.lang;
+  const now=new Date(),y=now.getFullYear();let M='b';
+  $('d1').value=iso(now);$('d2').value=iso(new Date(y,11,31));
+  const C=[[T.c1,new Date(y,11,25)],[T.c2,new Date(y+1,0,1)],[T.c3,new Date(y,now.getMonth(),now.getDate()+100)]];
+  $('ch').innerHTML=C.map((c,i)=>`<button type="button" data-i="${i}">${c[0]}</button>`).join('');
+  $('ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;let d=C[+b.dataset.i][1];if(d<now&&+b.dataset.i===0)d=new Date(y+1,11,25);$('d1').value=iso(now);$('d2').value=iso(d);calc()};
+  const long=d=>new Intl.DateTimeFormat(lang,{dateStyle:'full'}).format(d);
+  function calc(){S.seg('mSeg','m',M);$('bBox').hidden=M!=='b';$('aBox').hidden=M!=='a';const a=pd($('d1').value);if(!a)return;const v=$('rV');let L=[];
+    if(M==='b'){const b=pd($('d2').value);if(!b)return;let n=Math.round((ut(b)-ut(a))/864e5);const inc=$('inc').checked;if(inc)n+=n>=0?1:-1;
+      $('rK').textContent=n>=0?T.until:T.since;const an=Math.abs(n);v.innerHTML=`${S.fmt(an,0)}<small>${T.dunit}</small>`;
+      let mo=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())mo--;
+      let wk=0,cur=new Date(Math.min(a,b)),end=new Date(Math.max(a,b));if(an<20000){for(;cur<=end;cur.setDate(cur.getDate()+1)){const w=cur.getDay();if(w&&w<6)wk++}if(!inc&&an){const w=end.getDay();if(w&&w<6)wk--}}
+      L=[[T.weeks,`${S.fmt(Math.floor(an/7),0)} ${T.wunit} ${an%7} ${T.dunit}`],[T.months,S.fmt(Math.abs(mo),0)],[T.workdays,an<20000?S.fmt(wk,0):'-'],[T.hours,S.fmt(an*24,0)],[T.endday,long(b)]];
+    }else{const n=Math.round(S.pnum($('n').value)||0),d=new Date(a);d.setDate(d.getDate()+n);$('rK').textContent=T.result;v.textContent=iso(d);
+      L=[[T.weekday,new Intl.DateTimeFormat(lang,{weekday:'long'}).format(d)],[T.full,long(d)]]}
+    S.bump(v);$('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+  }
+  for(const id of['d1','d2','n','inc'])$(id).addEventListener('input',calc);
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.m;calc()}};calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/days/" hreflang="en" aria-current="true">English</a><a href="../../ja/days/" hreflang="ja">日本語</a><a href="../../zh-tw/days/" hreflang="zh-tw">繁體中文</a><a href="../../es/days/" hreflang="es">Español</a><a href="../../pt/days/" hreflang="pt">Português</a><a href="../../de/days/" hreflang="de">Deutsch</a><a href="../../fr/days/" hreflang="fr">Français</a><a href="../../dday/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="Tool groups"><a href="../about/">About</a> <a href="../privacy/">Privacy Policy</a> <a href="../contact/">Contact</a></nav><span>Tteokdogu. Free tools that just work. Every calculation and image edit stays in your browser.</span><span>Results are estimates for reference. Check important numbers with a professional.</span><span>Run by Jueun Company. contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

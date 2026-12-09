@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文字数カウント | 空白なし・改行の文字数と原稿用紙の目安</title>
+<meta name="description" content="無料の文字数カウントツール。入力するだけで文字数、空白を除いた文字数、単語数、文の数、段落、バイト数、読むのにかかる時間がわかります。">
+<meta property="og:title" content="文字数カウント | 空白なし・改行の文字数と原稿用紙の目安">
+<meta property="og:description" content="無料の文字数カウントツール。入力するだけで文字数、空白を除いた文字数、単語数、文の数、段落、バイト数、読むのにかかる時間がわかります。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/ja/word-counter/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="ja_JP">
+<link rel="canonical" href="https://tteokdogu.com/ja/word-counter/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/count/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/word-counter/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/word-counter/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/word-counter/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/word-counter/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/word-counter/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/word-counter/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/word-counter/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/word-counter/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body,.big .v small{font-family:"IBM Plex Sans JP","IBM Plex Sans KR",system-ui,sans-serif}body{word-break:normal;line-break:strict}.inp input{padding-right:66px}.inp .u{font-size:13px}.cnt{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding-top:clamp(16px,3vw,36px);padding-bottom:64px;align-items:start}.cnt .head{grid-column:1/-1}textarea.txt{width:100%;min-height:min(60vh,520px);resize:vertical;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--surface);font:inherit;line-height:1.75;color:var(--ink)}textarea.txt:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}.bar2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.st{background:var(--bg);border-radius:10px;padding:12px 14px;display:grid;gap:2px}.st .k{font-size:13px;color:var(--mute)}.st .v{font:600 22px/1.2 'IBM Plex Mono',monospace}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}@media(max-width:900px){.cnt{grid-template-columns:minmax(0,1fr)}.cnt .result{position:static}}</style>
+<script>window.SITE_T={"copied": "コピーしました", "copyFail": "コピーできませんでした。選択して手動でコピーしてください。", "zipFail": "ZIPを作成できませんでした。1枚ずつ保存してください。"}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="ツールの分類"><a href="../#calc" aria-current=page>計算ツール</a><a href="../#image">画像ツール</a><a href="../#korea">韓国ツール</a></nav>
+</header></div>
+<main class="wrap cnt">
+  <div class="head rise"><h1>文字数カウント</h1><p class="lead">文章を貼り付けるか入力すると、文字数や単語数、読む時間をリアルタイムで数えます。</p></div>
+  <div class="rise" style="--d:1">
+    <textarea class="txt" id="tx" placeholder="ここに文章を入力または貼り付け" aria-label="文字数カウント"></textarea>
+    <div class="bar2"><button class="btn sm" id="cp" type="button"><svg class="i"><use href="../../assets/icons.svg#i-copy-simple"/></svg>コピー</button><button class="btn sm" id="cl" type="button"><svg class="i"><use href="../../assets/icons.svg#i-trash"/></svg>消去</button></div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="bK"></span><span class="v" id="bV">0</span></div>
+    <div class="stats" id="st"></div>
+    <p class="hint">文章はこのブラウザの中だけにあり、どこにも送信されません。</p>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>数え方</h2><p>文字数は絵文字や結合文字も1文字として数えます。単語はブラウザの言語ルールで区切るので、日本語の文章も単語単位で数えられます。</p>
+  <h2>読む時間と話す時間</h2><p>日本語は1分あたり約500文字で読む時間、約300文字で話す時間を計算しています。スピーチや動画の原稿の長さの目安にどうぞ。</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>BMI計算</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>パーセント計算</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>年齢計算</a><a href="../days/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>日数計算</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>ローン計算</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>複利計算</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>面積換算</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>すべてのツール</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>よくある質問</h2><div><details><summary>空白や改行は数えますか?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>空白を含む文字数と、空白・改行を除いた文字数の両方を表示します。</p></details><details><summary>原稿用紙何枚になりますか?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>400字詰めなら、空白を除いた文字数を400で割ったのがおよその枚数です。改行による空きマスは含みません。</p></details><details><summary>入力した文章は保存されますか?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>再読み込みしても消えないようにこのブラウザにだけ保存します。サーバーには送りません。</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "空白や改行は数えますか?", "acceptedAnswer": {"@type": "Answer", "text": "空白を含む文字数と、空白・改行を除いた文字数の両方を表示します。"}}, {"@type": "Question", "name": "原稿用紙何枚になりますか?", "acceptedAnswer": {"@type": "Answer", "text": "400字詰めなら、空白を除いた文字数を400で割ったのがおよその枚数です。改行による空きマスは含みません。"}}, {"@type": "Question", "name": "入力した文章は保存されますか?", "acceptedAnswer": {"@type": "Answer", "text": "再読み込みしても消えないようにこのブラウザにだけ保存します。サーバーには送りません。"}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"lt1": "1分未満", "min": "分", "chars": "文字数", "words": "単語数", "nospace": "空白なし", "sentences": "文の数", "paragraphs": "段落", "bytes": "バイト(UTF-8)", "read": "読む時間", "speak": "話す時間"},lang=document.documentElement.lang,cjk=/^(ja|zh)/.test(lang);
+  const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter(lang,{granularity:'word'}):null;
+  const gs=window.Intl&&Intl.Segmenter?new Intl.Segmenter(lang,{granularity:'grapheme'}):null;
+  $('tx').value=S.store.get('iwc_t','');
+  const mm=m=>m<1?T.lt1:S.fmt(Math.ceil(m),0)+' '+T.min;
+  function calc(){const t=$('tx').value;S.store.set('iwc_t',t.length<20000?t:'');
+    const ch=gs?[...gs.segment(t)].length:[...t].length,nos=gs?[...gs.segment(t.replace(/\s/g,''))].length:[...t.replace(/\s/g,'')].length;
+    const w=seg?[...seg.segment(t)].filter(s=>s.isWordLike).length:(t.trim()?t.trim().split(/\s+/).length:0);
+    const sen=(t.match(/[^.!?。！？\n]+[.!?。！？]+/g)||[]).length+(/[^.!?。！？\s]\s*$/.test(t)?1:0),par=t.split(/\n\s*\n/).filter(p=>p.trim()).length;
+    const bytes=new TextEncoder().encode(t).length,rd=cjk?nos/500:w/238,sp=cjk?nos/300:w/150;
+    const big=cjk?[T.chars,ch]:[T.words,w];$('bK').textContent=big[0];$('bV').textContent=S.fmt(big[1],0);
+    const L=(cjk?[[T.words,w]]:[[T.chars,ch]]).concat([[T.nospace,nos],[T.sentences,t.trim()?sen:0],[T.paragraphs,par],[T.bytes,bytes]]);
+    $('st').innerHTML=L.map(([k,x])=>`<div class="st"><span class="k">${k}</span><span class="v">${S.fmt(x,0)}</span></div>`).join('')+`<div class="st"><span class="k">${T.read}</span><span class="v">${t.trim()?mm(rd):'0'}</span></div><div class="st"><span class="k">${T.speak}</span><span class="v">${t.trim()?mm(sp):'0'}</span></div>`;
+  }
+  $('tx').addEventListener('input',calc);$('cp').onclick=()=>S.copy($('tx').value);$('cl').onclick=()=>{$('tx').value='';calc();$('tx').focus()};calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/word-counter/" hreflang="en">English</a><a href="../../ja/word-counter/" hreflang="ja" aria-current="true">日本語</a><a href="../../zh-tw/word-counter/" hreflang="zh-tw">繁體中文</a><a href="../../es/word-counter/" hreflang="es">Español</a><a href="../../pt/word-counter/" hreflang="pt">Português</a><a href="../../de/word-counter/" hreflang="de">Deutsch</a><a href="../../fr/word-counter/" hreflang="fr">Français</a><a href="../../count/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="ツールの分類"><a href="../about/">サイト紹介</a> <a href="../privacy/">プライバシーポリシー</a> <a href="../contact/">お問い合わせ</a></nav><span>Tteokdogu. すぐに使える無料ツール集。計算も画像処理もすべてブラウザの中で完結します。</span><span>結果は参考用の目安です。大切な数字は専門家にご確認ください。</span><span>運営 Jueun Company。 contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

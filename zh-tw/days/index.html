@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日期計算機 | 兩個日期相差幾天、倒數計時、幾天後</title>
+<meta name="description" content="免費日期計算機。算出兩個日期相差幾天、幾週、幾個月和工作日，或推算幾天後、幾天前是哪一天。">
+<meta property="og:title" content="日期計算機 | 兩個日期相差幾天、倒數計時、幾天後">
+<meta property="og:description" content="免費日期計算機。算出兩個日期相差幾天、幾週、幾個月和工作日，或推算幾天後、幾天前是哪一天。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/zh-tw/days/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="zh_TW">
+<link rel="canonical" href="https://tteokdogu.com/zh-tw/days/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/dday/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/days/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/days/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/days/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/days/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/days/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/days/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/days/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/days/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body,.big .v small{font-family:"Noto Sans TC","IBM Plex Sans KR",system-ui,sans-serif}body{word-break:normal;line-break:strict}.inp input{padding-right:66px}.inp .u{font-size:13px}input[type=date]{width:100%;min-height:50px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);font:500 17px 'IBM Plex Mono',monospace}input[type=date]:focus{border-color:var(--acc);outline:none}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.big .v small{font-size:.4em}
+.lines li span:last-child{white-space:normal;text-align:right}</style>
+<script>window.SITE_T={"copied": "已複製", "copyFail": "無法複製，請手動選取後複製。", "zipFail": "無法建立 ZIP，請逐張儲存。"}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="工具分類"><a href="../#calc" aria-current=page>計算機</a><a href="../#image">圖片工具</a><a href="../#korea">韓國工具</a></nav>
+</header></div>
+<main class="wrap calc">
+  <div class="head rise"><h1>日期天數計算</h1><p class="lead">算出距離某天還有幾天、某件事過了幾天，或幾天後是哪一天。</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="seg" id="mSeg"><button type="button" data-m="b" aria-pressed="true">兩個日期之間</button><button type="button" data-m="a" aria-pressed="false">加減天數</button></div>
+    <div class="field"><label for="d1">開始日期</label><input type="date" id="d1"></div>
+    <div id="bBox" class="stack">
+      <div class="field"><label for="d2">結束日期</label><input type="date" id="d2"></div>
+      <label class="chk"><input type="checkbox" id="inc">包含結束日（+1 天）</label>
+      <div class="chips" id="ch"></div>
+    </div>
+    <div id="aBox" hidden>
+      <div class="field"><label for="n">要加的天數（減就輸入負數）</label><div class="inp"><input id="n" inputmode="numeric" value="100"><span class="u">天</span></div></div>
+      <p class="hint">例如：交往 100 天，或輸入 -30 往回推一個月。</p>
+    </div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK"></span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>天數怎麼算</h2><p>預設不包含結束日，就像今天到明天算 1 天。如果訂房或合約需要頭尾都算，請勾選。</p>
+  <h2>工作日</h2><p>工作日以週一到週五計算。國定假日各國不同，所以沒有扣除。</p>
+  <div class="more"><a href="../bmi/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>BMI 計算機</a><a href="../percentage/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>百分比計算機</a><a href="../age/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>年齡計算機</a><a href="../loan/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>貸款計算機</a><a href="../compound-interest/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>複利計算機</a><a href="../area/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>坪數換算</a><a href="../word-counter/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>字數統計</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>所有工具</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>常見問題</h2><div><details><summary>距離聖誕節還有幾天？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>按上面的「聖誕節」按鈕，就會從今天算到 12 月 25 日。</p></details><details><summary>包含開始日嗎？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>開始日算第 0 天。想頭尾都算，請打開「包含結束日」。</p></details><details><summary>可以往回算嗎？<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>可以。在加減模式輸入負數，或把結束日設在開始日之前。</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "距離聖誕節還有幾天？", "acceptedAnswer": {"@type": "Answer", "text": "按上面的「聖誕節」按鈕，就會從今天算到 12 月 25 日。"}}, {"@type": "Question", "name": "包含開始日嗎？", "acceptedAnswer": {"@type": "Answer", "text": "開始日算第 0 天。想頭尾都算，請打開「包含結束日」。"}}, {"@type": "Question", "name": "可以往回算嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。在加減模式輸入負數，或把結束日設在開始日之前。"}}]}</script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={"c1": "聖誕節", "c2": "新年", "c3": "今天 + 100 天", "until": "還有", "since": "已經過了", "dunit": "天", "weeks": "週", "wunit": "週", "months": "整月數", "workdays": "工作日（一到五）", "hours": "小時", "endday": "結束日期", "result": "結果日期", "weekday": "星期", "full": "完整日期"};
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+  const ut=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),lang=document.documentElement.lang;
+  const now=new Date(),y=now.getFullYear();let M='b';
+  $('d1').value=iso(now);$('d2').value=iso(new Date(y,11,31));
+  const C=[[T.c1,new Date(y,11,25)],[T.c2,new Date(y+1,0,1)],[T.c3,new Date(y,now.getMonth(),now.getDate()+100)]];
+  $('ch').innerHTML=C.map((c,i)=>`<button type="button" data-i="${i}">${c[0]}</button>`).join('');
+  $('ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;let d=C[+b.dataset.i][1];if(d<now&&+b.dataset.i===0)d=new Date(y+1,11,25);$('d1').value=iso(now);$('d2').value=iso(d);calc()};
+  const long=d=>new Intl.DateTimeFormat(lang,{dateStyle:'full'}).format(d);
+  function calc(){S.seg('mSeg','m',M);$('bBox').hidden=M!=='b';$('aBox').hidden=M!=='a';const a=pd($('d1').value);if(!a)return;const v=$('rV');let L=[];
+    if(M==='b'){const b=pd($('d2').value);if(!b)return;let n=Math.round((ut(b)-ut(a))/864e5);const inc=$('inc').checked;if(inc)n+=n>=0?1:-1;
+      $('rK').textContent=n>=0?T.until:T.since;const an=Math.abs(n);v.innerHTML=`${S.fmt(an,0)}<small>${T.dunit}</small>`;
+      let mo=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())mo--;
+      let wk=0,cur=new Date(Math.min(a,b)),end=new Date(Math.max(a,b));if(an<20000){for(;cur<=end;cur.setDate(cur.getDate()+1)){const w=cur.getDay();if(w&&w<6)wk++}if(!inc&&an){const w=end.getDay();if(w&&w<6)wk--}}
+      L=[[T.weeks,`${S.fmt(Math.floor(an/7),0)} ${T.wunit} ${an%7} ${T.dunit}`],[T.months,S.fmt(Math.abs(mo),0)],[T.workdays,an<20000?S.fmt(wk,0):'-'],[T.hours,S.fmt(an*24,0)],[T.endday,long(b)]];
+    }else{const n=Math.round(S.pnum($('n').value)||0),d=new Date(a);d.setDate(d.getDate()+n);$('rK').textContent=T.result;v.textContent=iso(d);
+      L=[[T.weekday,new Intl.DateTimeFormat(lang,{weekday:'long'}).format(d)],[T.full,long(d)]]}
+    S.bump(v);$('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+  }
+  for(const id of['d1','d2','n','inc'])$(id).addEventListener('input',calc);
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.m;calc()}};calc();
+});
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/days/" hreflang="en">English</a><a href="../../ja/days/" hreflang="ja">日本語</a><a href="../../zh-tw/days/" hreflang="zh-tw" aria-current="true">繁體中文</a><a href="../../es/days/" hreflang="es">Español</a><a href="../../pt/days/" hreflang="pt">Português</a><a href="../../de/days/" hreflang="de">Deutsch</a><a href="../../fr/days/" hreflang="fr">Français</a><a href="../../dday/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="工具分類"><a href="../about/">關於我們</a> <a href="../privacy/">隱私權政策</a> <a href="../contact/">聯絡我們</a></nav><span>Tteokdogu. 打開就能用的免費工具。所有計算和圖片處理都在你的瀏覽器裡完成。</span><span>結果僅供參考。重要的數字請向專業人士確認。</span><span>由 Jueun Company 營運。 contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

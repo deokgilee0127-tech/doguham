@@ -1,0 +1,36 @@
+Cómo ir al Nether en Minecraft: construir el portal y sobrevivir
+Cómo construir un portal al Nether, qué llevar, cómo tratar con los piglins, encontrar fortalezas y bastiones del Nether y conseguir netherita.
+
+El Nether es una dimensión llena de lava y fuego. Es peligroso, pero materiales como las varas de blaze y la netherita solo salen de aquí, así que tarde o temprano tendrás que ir.
+
+## 1. Construye el portal
+- Haz un marco de [[obsidian]] de 4 bloques de ancho y 5 de alto. Sin las esquinas solo necesitas 10 de obsidiana.
+- Enciende el interior con un [[flint_and_steel]] y se abrirá un portal morado.
+- Pica la obsidiana con un [[diamond_pickaxe]]. ¿Aún no tienes pico de diamante? También puedes echar agua sobre fuentes de lava con la forma del marco.
+- Mechero = 1 [[iron_ingot]] + 1 [[flint]]. La grava a veces suelta pedernal.
+
+## 2. Qué llevar
+- Una pieza de armadura de oro: con solo llevar un [[golden_helmet]], los piglins no atacan primero.
+- Un stack de bloques, comida, un [[bow]] con flechas y un escudo
+- Una poción de resistencia al fuego te permite sobrevivir si caes en la lava.
+- Las camas explotan en el Nether. Nunca intentes dormir allí.
+
+## 3. Peligros del Nether
+- Ghasts: criaturas blancas flotantes que lanzan bolas de fuego. Devuelve la bola de fuego con una espada o una flecha.
+- Piglins: atacan si no llevas armadura de oro. Lánzales un [[gold_ingot]] y harán trueques, dándote cosas como [[ender_pearl]] y pociones de resistencia al fuego.
+- Océanos de lava: agáchate mientras construyes puentes para no caerte.
+- Coordenadas: 1 bloque en el Nether equivale a 8 en el mundo normal. Por eso se usan caminos por el Nether para viajar lejos rápido.
+
+## 4. Fortalezas del Nether
+- Grandes edificios de ladrillo rojo oscuro. Tienen generadores de [[blaze]].
+- Los blazes sueltan [[blaze_rod]]. Las necesitas para un [[brewing_stand]] y para [[ender_eye]], así que junta muchas.
+- La [[nether_wart]] crece en las fortalezas. Es la base de casi todas las pociones.
+- Los esqueletos wither a veces sueltan su cráneo. Junta 3 para invocar al Wither.
+
+## 5. Bastiones y netherita
+- Enormes castillos de piedra negra. Están llenos de piglins y tienen bloques de oro y una [[netherite_upgrade_smithing_template]] en los cofres.
+- Los [[ancient_debris]] son raros y aparecen sobre todo entre Y 8 y 22. Fúndelos para obtener [[netherite_scrap]].
+- 4 fragmentos de netherita + 4 lingotes de oro = [[netherite_ingot]]
+- En una [[smithing_table]], combina un objeto de diamante, un lingote de netherita y la plantilla de mejora para conseguir equipo de netherita. Los encantamientos se mantienen.
+
+> Haz tu primer viaje corto: echa un vistazo cerca del portal y vuelve. Apunta las coordenadas del portal y pon antorchas por el camino para encontrar la vuelta.

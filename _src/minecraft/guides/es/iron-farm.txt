@@ -1,0 +1,50 @@
+Cómo hacer una granja de hierro en Minecraft: 3 aldeanos y 1 zombi
+Cómo funciona una granja de hierro que genera gólems sola, qué necesitas, los pasos para construirla y los errores típicos. Java Edition.
+
+Una granja de hierro acumula [[iron_ingot]] mientras no haces nada. Raíles, tolvas, yunques y cubos gastan mucho hierro, y ahora podrás hacer todos los que quieras.
+
+## 1. Cómo funciona
+- Los aldeanos se asustan al ver un zombi, y cuando 3 aldeanos asustados se juntan invocan un [[iron_golem]].
+- Cada aldeano tiene que haber dormido en una cama hace poco, así que cada uno necesita su cama.
+- Si matas a los gólems con lava, sueltan de 3 a 5 lingotes de hierro y una [[poppy]].
+- Esto es para Java Edition (PC). Para Nintendo Switch, móvil y Xbox (Bedrock Edition), mira el apartado 5.
+
+## 2. Qué necesitas
+- 3 aldeanos y 3 camas ([[white_bed]])
+- 1 zombi y una [[name_tag]]. Un zombi con nombre nunca desaparece.
+- Mucho [[glass]] y dos o tres stacks de bloques cualquiera
+- 1 [[lava_bucket]] y algunos [[oak_sign]]
+- 1 o 2 [[hopper]] y un [[chest]]
+
+## 3. Pasos
+1. Elige un sitio llano un poco alejado de la aldea. Lleva a los aldeanos en un [[oak_boat]] o con un [[minecart]] y [[rail]].
+2. Construye en alto una cabina para los 3 aldeanos y pon las 3 camas a su lado. Los aldeanos deben poder llegar a las camas.
+3. Junto a la cabina, haz una celda de cristal para el zombi. Basta con que los aldeanos lo vean a través del cristal. El zombi nunca debe alcanzarlos.
+4. Debajo de la cabina, pon un suelo amplio donde aparezcan los gólems. Aparecen sobre bloques sólidos cerca de los aldeanos.
+5. Usa agua para llevar a los gólems al centro. Coloca carteles en las paredes encima del punto de recogida y echa la lava sobre ellos. Los carteles sujetan la lava.
+6. Pon una tolva debajo de donde quedan los gólems y conecta un cofre debajo o al lado.
+
+## 4. Si no funciona
+- No salen gólems: comprueba que hay 3 aldeanos, que todos durmieron y que ven bien al zombi.
+- El zombi se quema de día: cubre su celda con bloques.
+- Los gólems aparecen donde no deben: cubre los otros suelos cercanos con losas o cristal.
+- Los aldeanos se convierten en zombis: el zombi los alcanza por algún hueco. Revisa las paredes.
+
+
+## 5. Nintendo Switch y móvil (Bedrock Edition)
+En Bedrock Edition no hace falta zombi. Los gólems aparecen cuando se cumplen las condiciones de aldea.
+- Al menos 20 camas y al menos 10 aldeanos en un mismo sitio.
+- Cada aldeano debe reclamar una cama y poder llegar a ella y dormir.
+- Al menos tres cuartas partes de los aldeanos deben trabajar en su bloque de oficio una vez al día. Pon un bloque de oficio, como una [[fletching_table]], por aldeano.
+- Hasta un gólem por cada 10 aldeanos. Con 20 aldeanos, hasta 2.
+- Los gólems aparecen en suelo libre cerca del centro de la aldea, que el juego sitúa cerca de las camas y los bloques de oficio.
+
+1. Elige un sitio lejos de otras aldeas (más de 100 bloques).
+2. Mete 20 camas, 20 bloques de oficio y 20 aldeanos en una sala cerrada. Mantén camas y bloques juntos para que el centro de la aldea quede dentro de la granja.
+3. Construye encima o al lado un suelo amplio, de unos 13×13, donde aparezcan los gólems.
+4. Empuja los gólems con agua hacia un lado y mátalos con lava sujeta por carteles. Conecta una tolva y un cofre debajo.
+5. Ilumina la sala con antorchas para que no aparezcan monstruos.
+- La granja solo funciona si estás cerca (dentro de la distancia de simulación).
+- Si los gólems aparecen fuera, quita camas o bloques de oficio sueltos cercanos y rellena las cuevas de debajo.
+
+> Una granja de hierro da un gólem cada pocos minutos. Empieza pequeño y, cuando funcione, construye otra para duplicar la producción.

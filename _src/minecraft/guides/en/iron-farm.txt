@@ -1,0 +1,50 @@
+How to build an iron farm in Minecraft: 3 villagers and 1 zombie
+How an iron farm spawns iron golems automatically, what you need, step-by-step building and common mistakes. Java Edition.
+
+An iron farm piles up [[iron_ingot]]s while you do nothing. Rails, hoppers, anvils and buckets all take lots of iron, and now you can make as many as you like.
+
+## 1. How it works
+- Villagers panic when they see a zombie, and when 3 panicked villagers gather they summon an [[iron_golem]].
+- Each villager must have slept in a bed recently, so every villager needs its own bed.
+- Kill the golems with lava and they drop 3 to 5 iron ingots and a [[poppy]].
+- This is for Java Edition (PC). For Nintendo Switch, mobile and Xbox (Bedrock Edition), see section 5.
+
+## 2. What you need
+- 3 villagers and 3 beds ([[white_bed]])
+- 1 zombie and a [[name_tag]]. A named zombie never despawns.
+- Plenty of [[glass]] and two or three stacks of any blocks
+- 1 [[lava_bucket]] and a few [[oak_sign]]s
+- 1 or 2 [[hopper]]s and a [[chest]]
+
+## 3. Building steps
+1. Pick a flat spot a little away from the village. Move villagers in an [[oak_boat]] or with a [[minecart]] and [[rail]]s.
+2. Build a raised pod for the 3 villagers and place the 3 beds next to them. The villagers must be able to reach the beds.
+3. Next to the pod, build a glass-walled cell for the zombie. Villagers only need to see it through the glass. The zombie must never reach them.
+4. Under the pod, lay a wide floor where golems can spawn. Golems spawn on solid blocks near the villagers.
+5. Use water to push golems to the middle. Put signs on the walls above the collection spot and pour lava on top of them. The signs hold the lava in place.
+6. Put a hopper under the spot where the golems stand, and connect a chest under or beside it.
+
+## 4. Troubleshooting
+- No golems: check there are 3 villagers, that all of them slept, and that they can see the zombie.
+- Zombie burning in daylight: cover its cell with blocks.
+- Golems spawning in the wrong place: cover other floors nearby with slabs or glass.
+- Villagers turning into zombies: the zombie can reach them somewhere. Check the walls again.
+
+
+## 5. Nintendo Switch and mobile (Bedrock Edition)
+Bedrock Edition does not need a zombie. Instead, golems spawn when you meet the village conditions.
+- At least 20 beds and at least 10 villagers in one place.
+- Every villager must claim a bed and be able to walk to it and sleep.
+- At least three quarters of the villagers must work at a workstation once a day. Place one workstation, such as a [[fletching_table]], per villager.
+- Up to one golem per 10 villagers. 20 villagers allow up to 2 golems.
+- Golems spawn on open floor near the village center, which the game sets near the beds and workstations.
+
+1. Pick a spot far from other villages (100+ blocks).
+2. Put 20 beds, 20 workstations and 20 villagers in a sealed room. Keep beds and workstations together so the village center lands inside the farm.
+3. Build a wide floor, around 13×13, above or beside it for golems to spawn on.
+4. Use water to push golems to one side and kill them with lava held by signs. Connect a hopper and chest below.
+5. Light the room with torches so no mobs spawn.
+- The farm only runs while you are nearby (within simulation distance).
+- If golems spawn outside the farm, remove stray beds or workstations nearby and fill caves below.
+
+> One iron farm makes a golem every few minutes. Start small, and once it works, build a second one to double the output.

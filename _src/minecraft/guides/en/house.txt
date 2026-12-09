@@ -1,0 +1,49 @@
+How to build a house in Minecraft: from your first shelter to a nice home
+Tips to get past the plain box house: choosing a size, mixing materials, roofs, windows, lighting and interior layout. Easy enough for beginners to follow right away.
+
+Most first houses are plain boxes. With a few simple rules, the same materials can look far better.
+
+## 1. Pick a spot and a size
+- Flat ground, a riverside or the side of a hill all work well. Being near water makes farming easier.
+- Start around 7 by 9 blocks. Bigger houses need lots of materials and are hard to fill.
+- Use an odd width so the roof peak lands exactly in the middle.
+
+## 2. Mix three materials
+A house made from one material looks flat. Give each part its own job.
+- Foundation (the bottom ring): [[cobblestone]] or [[stone_bricks]]
+- Pillars (the corners): logs such as [[oak_log]] or [[spruce_log]]
+- Walls: light planks such as [[oak_planks]] or [[birch_planks]]
+- Roof: dark stairs such as [[dark_oak_stairs]] or [[spruce_stairs]]
+Alternating dark and light colors makes the shape stand out.
+
+## 3. Add depth to the walls
+- Push the corner pillars one block out from the wall for a 3D look.
+- Put a [[oak_trapdoor]] or stairs under each window as a window sill.
+- Break up long walls with an [[oak_fence]] or vertical logs.
+
+## 4. Slope the roof
+- Instead of a flat roof, use stair blocks that step up one block at a time.
+- Let the roof stick out one block past the walls. These eaves make it look like a real house.
+- Finish the top row with half blocks such as [[oak_slab]].
+
+## 5. Windows and doors
+- A [[glass_pane]] is thinner than a full glass block, so it looks more like a window.
+- Make windows 2 blocks tall and space them evenly.
+- An [[oak_door]] is the classic choice. One stair block in front of it looks like a porch step.
+
+## 6. Lighting keeps mobs away and sets the mood
+- Mobs can spawn inside a dark house. Make sure the whole floor is lit.
+- A [[lantern]] looks nicer than a torch. Hang it from the ceiling or put it on a post.
+- Bury [[glowstone]] in the floor and cover it with a carpet to hide the light source.
+
+## 7. Interior layout
+- Must haves: a [[white_bed]], several [[chest]], a [[crafting_table]] and a [[furnace]]
+- Two chests side by side make a large chest. Sort by type and hang a sample in an [[item_frame]] so things are easy to find.
+- Leave a room free for an [[enchanting_table]] and bookshelves later.
+
+## 8. Outside
+- A fence around the house keeps most mobs out.
+- Use a shovel on grass to make a [[dirt_path]] up to your front door.
+- Flowers, trees and a small pond bring the yard to life.
+
+> In one line: stone foundation, log pillars, light plank walls, dark stair roof. And push the roof and pillars one block out from the walls.

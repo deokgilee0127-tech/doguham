@@ -1,0 +1,33 @@
+Tipps zum Handel mit Dorfbewohnern in Minecraft: Smaragde verdienen und gute Angebote wählen
+Nutze den Handel mit Dorfbewohnern, um Smaragde zu sammeln und Reparatur-Bücher und Diamantausrüstung günstig zu bekommen. Einfache Smaragd-Angebote, Angebote neu würfeln und Rabatte.
+
+Guter Handel bringt dir starke Ausrüstung ohne riskante Höhlentouren. Die Währung ist der [[emerald]].
+
+## 1. Einfache Smaragd-Angebote
+- Pfeilmacher: 32 [[stick]] für 1 Smaragd. Du brauchst nur Holz, deshalb ist das am einfachsten.
+- Bauer: kauft Feldfrüchte wie [[wheat]], [[carrot]], [[potato]], [[pumpkin]] und [[melon]]. Mit einer Farm gehen dir die Smaragde nie aus.
+- Bibliothekar: kauft [[paper]]. Passt gut zu einer Zuckerrohrfarm.
+- Fischer: kauft [[string]] und Fisch.
+- Steinmetz: kauft [[clay_ball]] und Stein.
+
+## 2. Angebote, die sich lohnen
+- Verzauberte Bücher vom Bibliothekar: Reparatur ist das beste. Ausrüstung mit Reparatur repariert sich, wenn du Erfahrung aufsammelst, und hält so praktisch ewig. Reparatur gibt es nie am Zaubertisch.
+- Rüstungs-, Werkzeug- und Waffenschmied: Auf hohen Stufen verkaufen sie verzauberte Diamantausrüstung.
+- Geistlicher: verkauft [[ender_pearl]]. Praktisch für die Vorbereitung auf den Enderdrachen.
+
+## 3. Neu würfeln, bis das Angebot passt
+- Hast du noch nie mit einem Dorfbewohner gehandelt, bau seinen Arbeitsblock ab und setz ihn neu, dann bekommt er neue Angebote.
+- Beim Bibliothekar baust du das [[lectern]] immer wieder ab und setzt es neu, bis ein Reparatur-Buch erscheint.
+- Erscheint das gewünschte Angebot, handle sofort einmal, um es festzulegen.
+
+## 4. Rabatte bekommen
+- Einen Zombiedorfbewohner zu heilen macht seine Angebote viel billiger. Noch einmal heilen macht sie noch billiger.
+- Ein gewonnener Überfall bringt Held des Dorfes, einen zeitweisen Rabatt bei allen Dorfbewohnern.
+- Dorfbewohner zu schlagen oder Eisengolems anzugreifen erhöht die Preise, also pass auf.
+
+## 5. Dorfbewohner aufleveln
+- Jeder Handel gibt dem Dorfbewohner Erfahrung: Neuling, Lehrling, Geselle, Experte und Meister.
+- Jede neue Stufe schaltet neue Angebote frei. Die beste Ausrüstung kommt meist auf hohen Stufen.
+- Ausverkaufte Angebote füllen sich wieder auf, wenn der Dorfbewohner tagsüber an seinem Arbeitsblock arbeitet.
+
+> Empfohlener Weg: Verkauf Stöcke an einen Pfeilmacher für Smaragde und kauf davon ein Reparatur-Buch beim Bibliothekar. Das ist der schnellste Weg.

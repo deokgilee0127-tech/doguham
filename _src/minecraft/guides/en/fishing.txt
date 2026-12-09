@@ -1,0 +1,33 @@
+How to fish in Minecraft: catching treasure and the best enchantments
+Making a fishing rod, spotting a bite, what you can catch, rainy day tips and the best fishing enchantments.
+
+Fishing is a relaxed way to get food and treasure. You can even catch rare items like Mending books and name tags.
+
+## 1. Making a fishing rod
+- [[fishing_rod]] = 3 [[stick]]s + 2 [[string]]
+- String drops from spiders and from breaking cobwebs.
+
+## 2. How to fish
+1. Face water and right-click to cast the bobber.
+2. Bubbles move toward the bobber, then it dips under. That is a bite.
+3. Right-click right away to reel in. Too late and it gets away.
+- With sound on, you can also hear the splash.
+
+## 3. What you can catch
+- Fish: [[cod]], [[salmon]], [[tropical_fish]], [[pufferfish]] (pufferfish is poisonous to eat)
+- Treasure: [[enchanted_book]], [[name_tag]], [[saddle]], [[nautilus_shell]], enchanted [[bow]]s and fishing rods
+- Junk: leather boots, sticks, bones, bowls and similar
+- Cod and salmon become good food when cooked in a furnace.
+
+## 4. Tips for treasure
+- You need open water of about 5×4×5 around the bobber for treasure. Small ponds never give treasure.
+- Fish bite faster in the rain.
+- Fish where the sky is visible. Under a roof, bites slow down.
+
+## 5. Best fishing enchantments
+- Lure: faster bites.
+- Luck of the Sea: more treasure.
+- Unbreaking and Mending: lasts much longer.
+- Add enchantments at an [[enchanting_table]] or an [[anvil]].
+
+> With Lure III and Luck of the Sea III, fishing in open ocean on a rainy day, a Mending book shows up surprisingly fast.

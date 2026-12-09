@@ -1,0 +1,44 @@
+<!--CSS
+input[type=date]{width:100%;min-height:50px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);font:500 17px 'IBM Plex Mono',monospace}input[type=date]:focus{border-color:var(--acc);outline:none}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.big .v small{font-size:.4em}
+.lines li span:last-child{white-space:normal;text-align:right}
+-->
+<main class="wrap calc">
+  <div class="head rise"><h1>{t:h1}</h1><p class="lead">{t:lead}</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="field"><label for="bd">{t:birth}</label><input type="date" id="bd" value="1990-05-15" min="1900-01-01"></div>
+    <div class="field"><label for="ad">{t:at}</label><input type="date" id="ad"></div>
+    <p class="hint">{t:hint}</p>
+    <p class="warn" id="err" hidden></p>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k">{t:age}</span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>{t:s1}</h2><p>{t:s1p}</p>
+  <h2>{t:s2}</h2><p>{t:s2p}</p>
+  {MORE}
+</div></section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={T};
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+  $('ad').value=iso(new Date());const sv=S.store.get('iage_b',null);if(sv)$('bd').value=sv;
+  const DAY=864e5,dim=(y,m)=>new Date(y,m+1,0).getDate();
+  function calc(){const b=pd($('bd').value),a=pd($('ad').value),err=$('err');
+    if(!b||!a||a<b){err.hidden=false;err.textContent=T.err;return}err.hidden=true;S.store.set('iage_b',$('bd').value);
+    let y=a.getFullYear()-b.getFullYear(),m=a.getMonth()-b.getMonth(),d=a.getDate()-b.getDate();
+    if(d<0){m--;d+=dim(a.getFullYear(),a.getMonth()-1<0?11:a.getMonth()-1)}if(m<0){y--;m+=12}
+    const days=Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/DAY);
+    let nb=new Date(a.getFullYear(),b.getMonth(),b.getDate());if(nb<a)nb=new Date(a.getFullYear()+1,b.getMonth(),b.getDate());
+    const left=Math.round((Date.UTC(nb.getFullYear(),nb.getMonth(),nb.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/DAY);
+    const v=$('rV');v.innerHTML=`${y}<small>${T.yrs}</small> ${m}<small>${T.mos}</small> ${d}<small>${T.dys}</small>`;S.bump(v);
+    const lang=document.documentElement.lang,wd=new Intl.DateTimeFormat(lang,{weekday:'long'}).format(b);
+    const L=[[T.months,S.fmt(y*12+m,0)],[T.weeks,S.fmt(Math.floor(days/7),0)],[T.days,S.fmt(days,0)],[T.next,left===0?T.today:T.inDays.replace('#',S.fmt(left,0))],[T.born,wd],[T.korean,`${a.getFullYear()-b.getFullYear()+1} <a href="{L:korean-age}" style="color:var(--acc);font-family:inherit">${T.more}</a>`]];
+    $('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+  }
+  $('bd').addEventListener('input',calc);$('ad').addEventListener('input',calc);calc();
+});
+</script>

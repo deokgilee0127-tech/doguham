@@ -1,0 +1,33 @@
+Como domar animais no Minecraft: lobos, gatos, cavalos e papagaios
+A comida e os passos para domar lobos, gatos, cavalos e burros, papagaios e lhamas, e o que saber ao cuidar deles.
+
+Dome um animal e você ganha um amigo que luta com você, te leva por aí ou protege sua casa.
+
+## 1. De lobo a cachorro
+- Segure um [[bone]] e clique direito num lobo. Corações e uma coleira vermelha significam sucesso.
+- Às vezes são precisos vários ossos. Esqueletos os soltam.
+- Cachorros seguem o dono e lutam ao seu lado. Clique direito para mandar sentar.
+- A [[wolf_armor]] deixa eles bem mais resistentes. É feita com [[armadillo_scute]] de tatu.
+
+## 2. Gatos
+- Dê [[cod]] ou [[salmon]] a um gato perto de uma vila. Gatos são tímidos, chegue devagar.
+- Creepers e phantoms ficam longe de gatos.
+- Às vezes eles trazem um presente de manhã.
+
+## 3. Cavalos e burros
+- Monte de mão vazia várias vezes. Ele vai te derrubar; continue tentando. Corações significam que está domado.
+- Para guiar você precisa de uma [[saddle]]. Selas aparecem em baús ou na pesca.
+- Burros e mulas podem levar um [[chest]] para carregar coisas.
+- Cruzar com [[golden_carrot]] ou [[golden_apple]] pode gerar potros mais rápidos.
+- Use uma [[lead]] para levá-los ou amarrá-los numa cerca.
+
+## 4. Papagaios
+- Vivem na selva. Dê sementes como [[wheat_seeds]] para domá-los.
+- Um papagaio domado sobe no seu ombro.
+- Nunca dê [[cookie]] a um papagaio. É venenoso para eles.
+
+## 5. Lhamas
+- Dome como cavalos, montando várias vezes. Dá para montar sem sela, mas não dá para guiar.
+- Podem levar baús, ótimas para carga. Puxe uma com a guia e as outras seguem em fila.
+
+> Dê nomes aos seus bichos com uma [[name_tag]] e você se apega rapidinho. Deixe-os num cercado perto de casa para não se perderem.

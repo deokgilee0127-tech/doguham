@@ -1,0 +1,37 @@
+Como fazer uma fazenda no Minecraft: trigo, cenoura e animais
+Nunca mais se preocupe com comida. Como um bloco de água hidrata 80 blocos de terra arada, onde achar sementes, farinha de osso e como criar vacas e galinhas.
+
+Caçar dá carne, mas acaba rápido. Uma fazenda dá pão e carne enquanto você jogar.
+
+## 1. Preparando a terra
+- Use uma enxada na grama ou na terra para arar. Uma [[wooden_hoe]] já basta.
+- Um bloco de água hidrata a terra até 4 blocos de distância. Coloque um único bloco de água no meio de um quadrado de 9×9 e os 80 blocos em volta ficam molhados.
+- As plantações crescem bem mais rápido em terra molhada.
+- Plantações precisam de luz para crescer. Coloque tochas em volta para que cresçam também à noite.
+
+## 2. Sementes e plantações
+- Quebrar grama às vezes solta [[wheat_seeds]].
+- 3 [[wheat]] fazem um [[bread]].
+- [[carrot]] e [[potato]] vêm das fazendas das vilas, e zumbis às vezes soltam. Uma basta para plantar e multiplicar.
+- [[beetroot_seeds]] vêm de fazendas de vilas e baús.
+- Plantações maduras mudam de cor. Colha o trigo quando ficar marrom.
+
+## 3. Cresça mais rápido com farinha de osso
+- Um [[bone]] de esqueleto faz 3 [[bone_meal]].
+- Usar farinha de osso numa planta faz ela crescer várias fases de uma vez.
+- Uma [[composter]] também transforma sementes e plantações sobrando em farinha de osso.
+
+## 4. Cana-de-açúcar, abóboras e melancias
+- Plante [[sugar_cane]] na areia ou terra bem ao lado da água. Ela é usada para fazer papel, então plante se quiser livros e mapas.
+- [[pumpkin_seeds]] e [[melon_seeds]] precisam de um bloco de terra livre ao lado para o fruto nascer. Deixe um espaço entre as fileiras.
+
+## 5. Criação de animais
+Faça um cercado e leve os animais para dentro. Eles seguem você quando você segura a comida favorita deles.
+- Vacas e ovelhas: [[wheat]]
+- Porcos: [[carrot]], [[potato]] ou [[beetroot]]
+- Galinhas: qualquer semente
+- Alimente dois animais, aparecem corações e nasce um filhote. Os pais podem cruzar de novo depois de 5 minutos.
+- Um [[oak_fence_gate]] facilita entrar e sair.
+- Use [[shears]] nas ovelhas para continuar pegando lã sem matá-las.
+
+> Ordem sugerida: um campo de trigo 9×9 no primeiro dia, depois um cercado de vacas, depois cana-de-açúcar e por fim cenoura e batata. Com isso, a comida está resolvida.

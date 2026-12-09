@@ -1,0 +1,46 @@
+Ressources infinies dans Minecraft : eau, lave, pierre, fer et fleurs à l'infini
+Eau infinie, lave infinie, générateur de pierre, ferme à fer, duplication de fleurs et neige sans fin : à construire une fois, à utiliser pour toujours. Marche aussi sur Nintendo Switch et mobile.
+
+Minecraft offre plein de façons d'obtenir des matériaux sans fin une fois installées. Ce ne sont pas des bugs mais des règles normales du jeu, donc les mises à jour ne les cassent pas.
+
+## 1. Eau infinie
+- Creusez un trou de 2×2 et versez un [[water_bucket]] dans deux coins opposés.
+- Les quatre cases deviennent des sources et se remplissent à chaque fois que vous puisez.
+- Une tranchée de 1×3 avec de l'eau aux deux bouts marche aussi. Puisez au milieu à l'infini.
+
+## 2. Lave infinie
+- Posez un bloc en l'air avec une source de lave dessus.
+- Accrochez une [[pointed_dripstone]] sous ce bloc et placez un [[cauldron]] en dessous.
+- Avec le temps, la lave goutte et remplit le chaudron. Récupérez-la au seau ; un seau fait cuire 100 objets au four.
+
+## 3. Pierre taillée infinie (générateur)
+- Quand de la lave qui coule rencontre de l'eau qui coule, il se forme de la [[cobblestone]].
+- Creusez une courte tranchée, versez de la lave à un bout et de l'eau à l'autre pour qu'elles se rejoignent au milieu.
+- Minez la pierre, elle réapparaît aussitôt. Une pioche suffit.
+- Bonus : de la lave qui coule sur de la [[soul_soil]] à côté de [[blue_ice]] forme du [[basalt]].
+
+## 4. Fer infini
+- Une ferme à fer fait apparaître des golems tout seul et accumule le fer.
+- Les fermes Java et Bedrock se construisent différemment. Voir le guide de la ferme à fer.
+- Avec beaucoup de fer, fabriquez [[hopper]], [[rail]] et [[anvil]] sans compter.
+
+## 5. Dupliquer fleurs et teintures
+- Utilisez de la [[bone_meal]] sur une grande fleur ([[sunflower]], lilas, rosier, pivoine) et une fleur identique tombe.
+- Continuez et elles continuent de tomber. Parfait quand il faut beaucoup de teinture.
+- La poudre d'os sur l'herbe fait pousser petites fleurs et herbes autour.
+
+## 6. Neige infinie
+- Empilez 2 [[snow_block]] et posez une [[carved_pumpkin]] dessus pour créer un golem de neige.
+- Il laisse une traînée de neige. Ramassez-la à la pelle pour des [[snowball]] à l'infini.
+- Il fond dans les déserts chauds et le Nether, gardez-le au froid ou sous un toit.
+
+## 7. Nourriture et expérience sans fin
+- La canne à sucre et le bambou poussent sans arrêt dans des fermes automatiques. Voir le guide des bases de la redstone.
+- Les villageois fermiers plantent et récoltent seuls. Un coffre et un entonnoir à côté ramassent les récoltes.
+- Si vous trouvez un générateur de monstres, enfermez-le pour faire une ferme à expérience. Vous aurez vite des niveaux pour enchanter.
+
+## 8. Et les bugs ?
+- Certaines machines utilisent des bugs pour dupliquer la TNT ou le sable, mais les mises à jour les cassent souvent sans prévenir.
+- Beaucoup ne marchent qu'en Java ou qu'en Bedrock, alors ce guide garde les méthodes qui marchent partout.
+
+> À construire en premier : eau infinie (une minute), puis un générateur de pierre, puis une ferme à fer. Avec ces trois-là, la survie devient bien plus facile.
