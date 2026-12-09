@@ -4,7 +4,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 사이트 | 떡도구, https://tteokdogu.com ("찰떡같이 필요한 도구를 모았어요") |
+| 사이트 | 찰떡도구(2026-12-09 "떡도구"에서 표시 이름만 변경, 주소 그대로), https://tteokdogu.com ("찰떡같이 필요한 도구를 모았어요") |
 | 목적 | 계산기·도구 사이트에 애드센스 광고를 붙여 부업 수익. 목표 월 100만 원 |
 | 저장소 | github.com/deokgilee0127-tech/doguham (공개, `main` 하나) |
 | 호스팅 | Cloudflare Pages 프로젝트 `doguham` (Git 연동, 빌드 명령 없음, 출력 폴더 = 저장소 최상위) |
@@ -66,6 +66,10 @@ Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인
 | 생활 | acqtax, rentconv, brokerage, yearend, cartax, parental, bonus, salary, insurance, age, percent, loan, avgprice, wage, severance, interest, shorts, count, discharge, duedate, gpa, reaction, holidays, sudoku, mines, tti, cheongyak, typing, calendar, ladder, roulette, elec, unit, team, dday, unemployment, leave, pyeong, bmi | 주택 취득세, 전월세 전환, 부동산 중개수수료, 연말정산 환급금, 자동차세, 육아휴직 급여, 성과급 세금, 연봉 실수령액, 4대보험, 만나이, 퍼센트, 대출 이자, 물타기, 시급·주휴수당, 퇴직금, 예적금 이자, 유튜브 쇼츠 차단, 글자수, 전역일, 출산예정일, 학점, 반응속도 테스트, 2027 공휴일 달력, 스도쿠, 지뢰찾기, 띠 계산기, 청약 가점, 타자 연습, 2027 달력 인쇄, 사다리타기, 룰렛 돌리기, 전기요금, 단위 변환, 팀 나누기, D-day, 실업급여, 연차, 평수, BMI |
 | AI | prompt, aitone, aiphoto | 프롬프트 생성기, AI 말투 점검기, 상품 사진 프롬프트 |
 | 안내 | about, privacy, contact | 사이트 소개, 개인정보처리방침, 문의하기 (애드센스 심사용) |
+
+## 마인크래프트 도감
+
+- 원본 `_src/minecraft/`, `build.py`의 `MC_ON = False`. 애드센스 승인 후 True로 바꾸고 빌드하면 약 1만1천 쪽 생성(8개 언어)
 
 ## 숫자별 페이지 (longtail.py)
 

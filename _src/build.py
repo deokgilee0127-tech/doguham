@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""떡도구 사이트 빌드: src/*.html 조각에 공통 머리말, 상단, 하단을 붙여 tools-site에 쓴다.
+"""찰떡도구 사이트 빌드: src/*.html 조각에 공통 머리말, 상단, 하단을 붙여 tools-site에 쓴다.
 CLEAN=1 이면 링크를 /margin/ 같은 깔끔한 주소로, 아니면 margin/index.html 로 만든다(미리보기용)."""
 import os, re, json, sys
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('OUT', '/home/claude/tools-site')
 CLEAN = os.environ.get('CLEAN') == '1'
-BRAND = '떡도구'
+BRAND = '찰떡도구'
 VERIFY = [
     '<meta name="google-site-verification" content="mezHBCYQeV6wPeOJR-hCt4XQXCuCwbbW2HL6f1cnfGw">',
     '<meta name="google-site-verification" content="osFK17tQ3zuICA0hqN3KxjsqPSg7lmywNg2wiW-y2E8">',
@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(SRC, 'intl'))
 import build_intl  # 다국어판 (intl/), 한국어 페이지 hreflang 연결도 여기서
 sys.path.insert(0, os.path.join(SRC, 'minecraft'))
 import build_mc  # 마인크래프트 도감 (minecraft/)
+MC_ON = False  # 애드센스 승인 전에는 도감(약 1만1천 쪽)을 배포하지 않음. 승인 후 True로 바꾸고 빌드
 
 TOOLS = [
     ('nukki',     '누끼 따기',          '캡처를 붙여넣으면 배경을 지워 투명 PNG로',      '누끼',     'seller'),
@@ -227,7 +228,7 @@ if CLEAN:
     today = datetime.date.today().isoformat()
     urls = [SITE + '/'] + [f'{SITE}/{t[0]}/' for t in TOOLS if os.path.exists(os.path.join(SRC, t[0] + '.html'))] + [f'{SITE}/{d[0]}/' for d in DOCS] + [f'{SITE}/{u}' for u in EXTRA]
     urls += build_intl.run(OUT, SITE, ADSENSE, CLEAN)
-    urls += build_mc.run(OUT, SITE, ADSENSE)
+    if MC_ON: urls += build_mc.run(OUT, SITE, ADSENSE)
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
