@@ -67,6 +67,11 @@ Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인
 | AI | prompt, aitone, aiphoto | 프롬프트 생성기, AI 말투 점검기, 상품 사진 프롬프트 |
 | 안내 | about, privacy, contact | 사이트 소개, 개인정보처리방침, 문의하기 (애드센스 심사용) |
 
+## 숫자별 페이지 (longtail.py)
+
+- `/pyeong/<㎡>/`(SQM 목록), `/age/<나이>/`(1~80세). `build.py`가 `longtail.build_all`로 생성하고 사이트맵에 넣음. 목록 수정은 `longtail.py`의 SQM, AGES
+- 나이 페이지는 빌드 연도 기준이라 해가 바뀌면 다시 빌드
+
 ## 별도 정적 페이지 (빌드 대상 아님)
 
 - `files/gagyebu-2027.xlsx`: 무료 가계부 엑셀. 생성기 `_src/filesrc/gagyebu.py` (`python3 _src/filesrc/gagyebu.py files/gagyebu-2027.xlsx`)

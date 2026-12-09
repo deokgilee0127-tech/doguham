@@ -175,6 +175,8 @@ def faq_html(r, qa, title='자주 묻는 질문'):
     items = ''.join(f'<details><summary>{q}<svg class="i"><use href="{r}assets/icons.svg#i-caret-down"/></svg></summary><p>{a}</p></details>' for q, a in qa)
     return f'<section class="band" id="faq"><div class="wrap faq reveal"><h2>{title}</h2><div>{items}</div></div></section>'
 
+import longtail
+
 def render(name, r, cur):
     src = open(os.path.join(SRC, name), encoding='utf-8').read()
     if '{YEAR}' in src or '{AGETABLE}' in src:
@@ -192,6 +194,7 @@ def render(name, r, cur):
     body = body.replace('{DOCNAV}', docnav(r, cur)).replace('{TOOLLIST}', toollist(r))
     for s in [t[0] for t in TOOLS] + [d[0] for d in DOCS]:
         body = body.replace('{L:' + s + '}', link(r, s))
+    body = body.replace('{LT_PYEONG}', longtail.hub_links('pyeong', r)).replace('{LT_AGE}', longtail.hub_links('age', r))
     page += body + foot(r) + tail + '\n</body>\n</html>\n'
     return page
 
@@ -206,10 +209,18 @@ for name, r, cur, out in pages:
     open(p, 'w', encoding='utf-8').write(html)
     print('built', out, len(html))
 
+def _write(out, html):
+    for ch in '—–':
+        if ch in html: print('DASH in', out)
+    p = os.path.join(OUT, out); os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, 'w', encoding='utf-8').write(html)
+EXTRA = longtail.build_all(OUT, {'head': head, 'top': top, 'foot': foot, 'faq': lambda r, qa: faq_html(r, qa) + faq_ld(qa)}, _write) if CLEAN else []
+print('built longtail', len(EXTRA))
+
 if CLEAN:
     import datetime
     today = datetime.date.today().isoformat()
-    urls = [SITE + '/'] + [f'{SITE}/{t[0]}/' for t in TOOLS if os.path.exists(os.path.join(SRC, t[0] + '.html'))] + [f'{SITE}/{d[0]}/' for d in DOCS]
+    urls = [SITE + '/'] + [f'{SITE}/{t[0]}/' for t in TOOLS if os.path.exists(os.path.join(SRC, t[0] + '.html'))] + [f'{SITE}/{d[0]}/' for d in DOCS] + [f'{SITE}/{u}' for u in EXTRA]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
