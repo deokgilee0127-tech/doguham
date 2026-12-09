@@ -11,6 +11,7 @@ VERIFY = [
     '<meta name="google-site-verification" content="osFK17tQ3zuICA0hqN3KxjsqPSg7lmywNg2wiW-y2E8">',
     '<meta name="naver-site-verification" content="9ebf484d79ef32a6e08164339cfa8c704c6c8e44">',
     '<meta name="naver-site-verification" content="a3083c727a3cacc998f2bff6a067a118622bf05a">',
+    '<meta name="p:domain_verify" content="380e975a1185ad3fb8e5689deeff09c7">',
 ]
 SITE = os.environ.get('SITE', 'https://tteokdogu.com').rstrip('/')
 ADSENSE = 'pub-2538261500485459'  # 애드센스 게시자 ID (공개 정보)
