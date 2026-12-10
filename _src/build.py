@@ -38,6 +38,7 @@ TOOLS = [
     ('salary',    '연봉 실수령액 계산기', '연봉에서 4대보험과 세금 빼고 매달 받는 돈',      '연봉',     'life'),
     ('insurance', '4대보험 계산기',      '월급별 근로자, 회사 부담 보험료',              '4대보험',  'life'),
     ('age',       '만나이 계산기',       '생년월일로 만 나이, 띠, 다음 생일까지',         '만나이',   'life'),
+    ('age-table', '출생연도별 나이표',   '연도별 만 나이, 띠, 학년 한눈에',              '나이표',   'life'),
     ('percent',   '퍼센트 계산기',       '몇 %인지, 몇 % 올랐는지, 할인가까지',          '퍼센트',   'life'),
     ('loan',      '대출 이자 계산기',    '상환 방식별 월 상환액과 총 이자',              '대출이자',  'life'),
     ('wage',      '시급, 주휴수당 계산기', '시급으로 주휴수당, 월급, 최저임금 확인',        '시급',     'life'),
@@ -152,6 +153,23 @@ def age_fill(text):
         rows = ''.join(f'<tr data-y="{y}"><td>{y}년생</td><td class="z">{Z[y % 12]}띠</td><td>{max(0, Y - y)}세</td><td>{max(0, Y - y - 1) if y < Y else "-"}{"세" if y < Y else ""}</td><td>{Y - y}세</td><td>{Y - y + 1}세</td></tr>' for y in range(Y, 1939, -1))
         tbl = (f'<div class="tblwrap"><table class="agetbl" id="ageTbl" data-year="{Y}"><thead><tr><th>출생연도</th><th>띠</th><th>만 나이<br>생일 후</th><th>만 나이<br>생일 전</th><th>연 나이</th><th>세는 나이</th></tr></thead><tbody>{rows}</tbody></table></div>')
         text = text.replace('{AGETABLE}', tbl)
+    if '{GRADETABLE}' in text:
+        Y = _dt.date.today().year
+        Z = ['원숭이','닭','개','돼지','쥐','소','호랑이','토끼','용','뱀','말','양']
+        def grade(y):
+            g = Y - y - 6
+            if g < 1: return '미취학'
+            if g <= 6: return f'초등학교 {g}학년'
+            if g <= 9: return f'중학교 {g-6}학년'
+            if g <= 12: return f'고등학교 {g-9}학년'
+            if g == 13: return '대학교 1학년 나이'
+            return '-'
+        def note(y):
+            k = Y - y
+            return {7: '초등학교 입학', 13: '중학교 입학', 16: '고등학교 입학', 19: '1월 1일부터 술·담배 구매 가능', 20: '생일부터 민법상 성년(만 19세)', 65: '생일부터 기초연금·지하철 무료 나이(만 65세)'}.get(k, '')
+        rows = ''.join(f'<tr data-y="{y}"><td>{y}년생</td><td class="z">{Z[y % 12]}띠</td><td>{max(0, Y - y)}세</td><td>{(str(Y - y - 1) + "세") if y < Y else "-"}</td><td class="z">{grade(y)}</td><td class="z">{note(y)}</td></tr>' for y in range(Y, 1929, -1))
+        tbl = (f'<div class="tblwrap"><table class="agetbl" id="ageTbl" data-year="{Y}"><thead><tr><th>출생연도</th><th>띠</th><th>만 나이<br>생일 후</th><th>만 나이<br>생일 전</th><th>{Y}년 학년</th><th>올해 생기는 일</th></tr></thead><tbody>{rows}</tbody></table></div>')
+        text = text.replace('{GRADETABLE}', tbl)
     return text
 
 def docnav(r, cur):
@@ -186,7 +204,7 @@ import longtail
 
 def render(name, r, cur):
     src = open(os.path.join(SRC, name), encoding='utf-8').read()
-    if '{YEAR}' in src or '{AGETABLE}' in src:
+    if '{YEAR}' in src or '{AGETABLE}' in src or '{GRADETABLE}' in src:
         src = age_fill(src)
     meta = json.loads(re.search(r'<!--META(.*?)-->', src, re.S).group(1))
     body = re.sub(r'<!--META.*?-->', '', src, flags=re.S)
