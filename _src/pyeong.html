@@ -1,6 +1,6 @@
 <!--META{
-"title":"평수 계산기 | ㎡ 평수 변환, 제곱미터를 평으로, 평을 제곱미터로",
-"desc":"평과 제곱미터(㎡)를 양쪽으로 바로 바꿔 보세요. 아파트 전용면적 59㎡, 84㎡가 몇 평인지, 공급면적과 전용면적 차이까지 한 번에 정리했어요.",
+"title":"평수 계산기 | ㎡ 평수 변환, 가로 세로 면적 계산기",
+"desc":"평과 제곱미터(㎡)를 양쪽으로 바로 바꿔 보세요. 아파트 전용면적 59㎡, 84㎡가 몇 평인지, 공급면적과 전용면적 차이, 가로 세로 길이로 면적 계산까지 한 번에 정리했어요.",
 "css":".pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}.pair .sw{width:44px;height:44px;margin-bottom:7px;border-radius:10px;border:0;background:var(--sunk);color:var(--ink);cursor:pointer;display:grid;place-items:center}.pair .sw svg.i{width:20px;height:20px}@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}.pair .sw{display:none}}.ptbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.ptbl th,.ptbl td{padding:9px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.ptbl th:first-child,.ptbl td:first-child{text-align:left}.ptbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.ptbl td{font-family:'IBM Plex Mono',monospace}.ptbl tbody tr{cursor:pointer}.ptbl tbody tr:hover td{background:var(--acc-soft)}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}",
 "faq":[
 ["1평은 몇 제곱미터인가요?","1평은 약 3.3058㎡예요. 정확히는 400/121㎡이고, 반대로 1㎡는 약 0.3025평이에요. 그래서 제곱미터에 0.3025를 곱하면 평, 평에 3.3058을 곱하면 제곱미터가 나와요."],
@@ -37,6 +37,14 @@
 
 <section class="band">
   <div class="wrap prose reveal">
+    <h2>가로 세로로 면적 계산하기</h2>
+    <p>방이나 땅의 가로, 세로 길이를 재서 넣으면 넓이를 제곱미터와 평으로 바로 보여 드려요. 줄자로 잰 센티미터는 100으로 나눠 미터로 넣으세요.</p>
+    <div class="pair" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div class="field"><label for="aw">가로</label><div class="inp"><input id="aw" inputmode="decimal" value="3.6"><span class="u">m</span></div></div>
+      <div class="field"><label for="ah">세로</label><div class="inp"><input id="ah" inputmode="decimal" value="4.2"><span class="u">m</span></div></div>
+    </div>
+    <p id="aOut" style="font-size:18px;font-weight:600;margin-top:12px"></p>
+
     <h2>평과 제곱미터 바꾸는 법</h2>
     <p>1평은 사방 6자(약 1.818m) 정사각형 넓이에서 나온 단위예요. 계산할 때는 아래 두 숫자만 기억하면 돼요.</p>
     <div class="formula">평 = 제곱미터 × 0.3025
@@ -94,6 +102,8 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
   const pick=m=>{$('m').value=m;src='m';K='ex';calc();$('m').scrollIntoView({block:'center',behavior:'smooth'})};
   $('quick').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.m)};
   $('ptbl').onclick=e=>{const tr=e.target.closest('tr[data-m]');if(tr)pick(tr.dataset.m)};
+  const area=()=>{const w=S.pnum($('aw').value),h=S.pnum($('ah').value);if(!(w>0&&h>0)){$('aOut').textContent='가로와 세로를 넣어 주세요.';return}const m2=w*h;$('aOut').textContent=`${w} m × ${h} m = ${m2.toFixed(2)}㎡, 약 ${(m2*121/400).toFixed(2)}평`};
+  $('aw').addEventListener('input',area);$('ah').addEventListener('input',area);area();
   calc();
 });
 </script>

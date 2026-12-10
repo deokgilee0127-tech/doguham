@@ -1,23 +1,28 @@
 <!--META{
-"title":"출산예정일 계산기 | 임신 주수, 마지막 생리일로 계산",
-"desc":"마지막 생리 시작일과 생리 주기를 넣으면 출산예정일, 지금 임신 몇 주 며칠인지, 임신 단계와 주요 검사 시기를 계산해요.",
+"title":"출산예정일 계산기 | 출산일 계산, 임신 몇 주인지 바로 확인",
+"desc":"마지막 생리일, 배란일(수정일), 시험관 이식일 중 아는 날짜로 출산예정일을 계산해요. 오늘 임신 몇 주 며칠인지, 만삭 날짜, 주요 검사 일정까지 날짜로 보여 드려요.",
 "css":".mtbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.mtbl th,.mtbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:left}.mtbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.mtbl tr.on td{color:var(--acc);font-weight:600}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.bar{width:100%;height:14px;border-radius:8px;background:var(--surface);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .4s}",
 "faq":[
 ["출산예정일은 어떻게 계산하나요?","마지막 생리 시작일에 280일(40주)을 더하는 네겔레 법칙을 써요. 생리 주기가 28일보다 길거나 짧으면 그 차이만큼 날짜를 늦추거나 당겨요."],
 ["임신 주수는 언제부터 세나요?","수정된 날이 아니라 마지막 생리 시작일부터 세요. 그래서 임신 사실을 알게 되는 때가 보통 4~5주예요."],
 ["예정일에 꼭 태어나나요?","예정일 당일에 태어나는 아기는 많지 않아요. 37주부터 42주 전까지를 만삭으로 보고, 이 기간에 태어나면 정상 분만 시기예요."],
 ["초음파 예정일과 다르면 어느 쪽을 믿나요?","초기 초음파(보통 8~13주)로 잰 아기 크기가 더 정확한 경우가 많아서, 병원에서는 초음파 기준 예정일로 고치기도 해요. 병원에서 알려 준 날짜를 따르세요."],
+["시험관 아기 출산예정일은 어떻게 계산하나요?","배아 이식일 기준으로 3일 배아는 263일, 5일 배아는 261일을 더해요. 이 계산기에서 '시험관 3일 배아 이식'이나 '5일 배아 이식'을 고르고 이식일을 넣으면 돼요."],
 ["임신 출산 진료비 지원은 얼마인가요?","국민행복카드로 임신 1회당 100만 원(다태아는 태아 1명당 100만 원)을 진료비로 쓸 수 있어요. 분만 취약지는 20만 원이 더해져요. 자세한 내용은 국민건강보험공단에서 확인하세요."]
 ]}-->
 <main class="wrap calc">
   <div class="head rise">
     <h1>출산예정일 계산기</h1>
-    <p class="lead">마지막 생리 시작일과 평소 생리 주기를 넣으면 출산예정일과 지금 임신 몇 주인지 계산해요.</p>
+    <p class="lead">마지막 생리일, 배란일, 시험관 이식일 중 아는 날짜 하나만 넣으면 출산예정일과 지금 임신 몇 주인지 계산해요.</p>
   </div>
 
   <div class="inputs rise" style="--d:1">
-    <div class="field"><label for="d">마지막 생리 시작일</label><div class="inp"><input id="d" type="date" style="font-size:20px;min-height:58px"></div></div>
-    <div class="field"><label for="c">평소 생리 주기</label><div class="inp"><input id="c" inputmode="numeric" value="28"><span class="u">일</span></div></div>
+    <div class="field">
+      <label>아는 날짜</label>
+      <div class="seg" id="bSeg" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))"><button type="button" data-b="lmp" aria-pressed="true">마지막 생리일</button><button type="button" data-b="ov" aria-pressed="false">배란일(수정일)</button><button type="button" data-b="t3" aria-pressed="false">시험관 3일 배아 이식</button><button type="button" data-b="t5" aria-pressed="false">시험관 5일 배아 이식</button></div>
+    </div>
+    <div class="field"><label for="d" id="dL">마지막 생리 시작일</label><div class="inp"><input id="d" type="date" style="font-size:20px;min-height:58px"></div></div>
+    <div class="field" id="cF"><label for="c">평소 생리 주기</label><div class="inp"><input id="c" inputmode="numeric" value="28"><span class="u">일</span></div></div>
   </div>
 
   <aside class="result rise" style="--d:2" aria-live="polite">
@@ -36,8 +41,14 @@
 
     <h2>계산 방법</h2>
     <div class="formula">출산예정일 = 마지막 생리 시작일 + 280일 + (생리 주기 - 28일)
+배란일(수정일)로 계산: 배란일 + 266일
+시험관 3일 배아: 이식일 + 263일 / 5일 배아: 이식일 + 261일
 임신 주수 = (오늘 - 마지막 생리 시작일 - (생리 주기 - 28일)) ÷ 7
 초기: ~13주 6일 / 중기: 14주 ~ 27주 6일 / 후기: 28주 ~</div>
+    <h2>시험관 시술(IVF)이면 이식일로 계산하세요</h2>
+    <p>시험관 시술은 배아를 넣은 날이 정확히 정해져 있어서 생리일보다 이식일로 계산하는 편이 더 정확해요. 3일 배아는 수정 3일째, 5일 배아(포배기)는 수정 5일째 배아라서, 이식일에서 각각 17일, 19일을 빼면 마지막 생리일로 계산한 것과 같은 기준이 돼요. 그래서 임신 주수도 생리일 기준과 똑같이 세요.</p>
+    <h2>출산일 계산이 사람마다 다른 이유</h2>
+    <p>생리 주기가 28일이 아니면 배란일이 늦어지거나 빨라져서 예정일도 그만큼 바뀌어요. 주기가 35일이면 예정일이 7일 늦어지고, 25일이면 3일 빨라져요. 주기가 들쭉날쭉하다면 배란 테스트로 확인한 배란일이나 병원 초음파 날짜로 계산하는 게 더 정확해요.</p>
     <p>이 계산기는 일반적인 계산법으로 만든 참고용이에요. 실제 예정일과 검사 일정은 진료받는 산부인과에서 확인하세요.</p>
     {MORE}
   </div>
@@ -48,25 +59,28 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
   const day=864e5,W='일월화수목금토';
   const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  let B=S.store.get('dd_b','lmp');const LBL={lmp:'마지막 생리 시작일',ov:'배란일(수정일)',t3:'3일 배아 이식일',t5:'5일 배아 이식일'},OFF={ov:14,t3:17,t5:19};
   {const x=S.store.get('dd_d',null);$('d').value=x||iso(new Date(today.getTime()-70*day));const c=S.store.get('dd_c',null);if(c)$('c').value=c}
   const fmt=d=>`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${W[d.getDay()]})`;
   const sh=d=>`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
   const MS=[[4,5,'임신 확인','임신 테스트, 첫 병원 방문'],[6,8,'아기 심장 소리','초음파로 심장 박동 확인'],[11,13,'1차 기형아 검사','목덜미 투명대(NT) 초음파, 혈액 검사'],[15,20,'2차 기형아 검사','쿼드 검사(혈액)'],[20,24,'정밀 초음파','아기 기관 구조 확인'],[24,28,'임신성 당뇨 검사','당 부하 검사'],[28,36,'임신 후기','2주마다 진료, 태동 확인'],[37,41,'만삭','언제든 출산할 수 있는 시기']];
   function calc(){
+    S.seg('bSeg','b',B);S.store.set('dd_b',B);$('dL').textContent=LBL[B];$('cF').hidden=B!=='lmp';
     S.store.set('dd_d',$('d').value);S.store.set('dd_c',$('c').value);
     const v=$('d').value;if(!v)return;
     const [y,m,dd]=v.split('-').map(Number),lmp=new Date(y,m-1,dd);
-    const cyc=Math.min(45,Math.max(20,S.num($('c'))||28)),adj=cyc-28;
-    const base=new Date(lmp.getTime()+adj*day),due=new Date(base.getTime()+280*day);
+    const cyc=B==='lmp'?Math.min(45,Math.max(20,S.num($('c'))||28)):28,adj=cyc-28;
+    const base=B==='lmp'?new Date(lmp.getTime()+adj*day):new Date(lmp.getTime()-OFF[B]*day),due=new Date(base.getTime()+280*day);
     const ga=Math.round((today-base)/day),wk=Math.floor(ga/7),dy=ga%7,left=Math.round((due-today)/day);
     const r=$('rV');r.textContent=fmt(due);S.bump(r);
     $('rBar').style.width=Math.min(100,Math.max(0,ga/280*100)).toFixed(1)+'%';
     const tri=ga<0?'-':wk<14?'초기 (1삼분기)':wk<28?'중기 (2삼분기)':'후기 (3삼분기)';
-    const L=ga<0?[['상태','마지막 생리일이 미래예요']]:[['오늘 임신 주수',`${wk}주 ${dy}일`],['임신 단계',tri],['예정일까지',left>0?'D-'+left:(left===0?'오늘':'예정일 '+(-left)+'일 지남')],['진행',Math.min(100,ga/280*100).toFixed(0)+'%']];
+    const L=ga<0?[['상태','넣은 날짜가 아직 오지 않았어요']]:[['오늘 임신 주수',`${wk}주 ${dy}일`],['임신 단계',tri],['예정일까지',left>0?'D-'+left:(left===0?'오늘':'예정일 '+(-left)+'일 지남')],['진행',Math.min(100,ga/280*100).toFixed(0)+'%']];
     $('rLines').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
     $('rNote').textContent=`만삭(37주)은 ${fmt(new Date(base.getTime()+259*day))}부터예요.`+(adj?` 생리 주기 ${cyc}일을 반영해 ${Math.abs(adj)}일 ${adj>0?'늦췄어요':'당겼어요'}.`:'');
     $('mt').innerHTML=MS.map(([a,b,t,dsc])=>{const on=ga>=a*7&&ga<(b+1)*7;const s=new Date(base.getTime()+a*7*day),e=new Date(base.getTime()+(b*7+6)*day);return `<tr class="${on?'on':''}"><td>${a}~${b}주<br>${t}</td><td>${dsc}</td><td>${sh(s)} ~ ${sh(e)}</td></tr>`}).join('');
   }
+  $('bSeg').onclick=e=>{const b=e.target.closest('button');if(b){B=b.dataset.b;calc()}};
   $('d').addEventListener('input',calc);$('c').addEventListener('input',calc);
   calc();
 });
