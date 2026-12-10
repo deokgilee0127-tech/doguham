@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-<style>.bar{width:100%;height:14px;border-radius:8px;background:var(--surface);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .4s}.ttbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.ttbl th,.ttbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:left}.ttbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
+<style>.seg.pick{display:grid;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:none;padding:0}.seg.pick button{min-height:48px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;white-space:normal;line-height:1.3;padding:6px 10px}.seg.pick button:hover{border-color:var(--acc)}.seg.pick button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff;font-weight:700;box-shadow:none}@media(max-width:560px){.seg.pick{grid-template-columns:repeat(2,minmax(0,1fr))}}.bar{width:100%;height:14px;border-radius:8px;background:var(--surface);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .4s}.ttbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.ttbl th,.ttbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:left}.ttbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}</style>
 </head>
 <body><div class="wrap"><header class="top">
   <a class="mark" href="../"><i></i><span>찰떡도구</span></a>
@@ -44,7 +44,7 @@
     <div class="field"><label for="d">입대일</label><div class="inp"><input id="d" type="date" value="2026-03-02" style="font-size:20px;min-height:58px"></div></div>
     <div class="field">
       <label>복무 형태</label>
-      <div class="seg" id="tSeg" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))"><button type="button" data-t="army" aria-pressed="true">육군</button><button type="button" data-t="marine" aria-pressed="false">해병대</button><button type="button" data-t="navy" aria-pressed="false">해군</button><button type="button" data-t="air" aria-pressed="false">공군</button><button type="button" data-t="social" aria-pressed="false">사회복무요원</button><button type="button" data-t="ind" aria-pressed="false">산업기능요원</button></div>
+      <div class="seg pick" id="tSeg"><button type="button" data-t="army" aria-pressed="true">육군</button><button type="button" data-t="marine" aria-pressed="false">해병대</button><button type="button" data-t="navy" aria-pressed="false">해군</button><button type="button" data-t="air" aria-pressed="false">공군</button><button type="button" data-t="social" aria-pressed="false">사회복무요원</button><button type="button" data-t="ind" aria-pressed="false">산업기능요원</button></div>
     </div>
   </div>
 

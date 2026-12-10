@@ -1,7 +1,7 @@
 <!--META{
 "title":"출산예정일 계산기 | 출산일 계산, 임신 몇 주인지 바로 확인",
 "desc":"마지막 생리일, 배란일(수정일), 시험관 이식일 중 아는 날짜로 출산예정일을 계산해요. 오늘 임신 몇 주 며칠인지, 만삭 날짜, 주요 검사 일정까지 날짜로 보여 드려요.",
-"css":".mtbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.mtbl th,.mtbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:left}.mtbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.mtbl tr.on td{color:var(--acc);font-weight:600}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.bar{width:100%;height:14px;border-radius:8px;background:var(--surface);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .4s}",
+"css":".seg.pick{display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:none;padding:0}.seg.pick button{min-height:48px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;white-space:normal;line-height:1.3;padding:6px 10px}.seg.pick button:hover{border-color:var(--acc)}.seg.pick button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff;font-weight:700;box-shadow:none}.mtbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.mtbl th,.mtbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:left}.mtbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.mtbl tr.on td{color:var(--acc);font-weight:600}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.bar{width:100%;height:14px;border-radius:8px;background:var(--surface);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .4s}",
 "faq":[
 ["출산예정일은 어떻게 계산하나요?","마지막 생리 시작일에 280일(40주)을 더하는 네겔레 법칙을 써요. 생리 주기가 28일보다 길거나 짧으면 그 차이만큼 날짜를 늦추거나 당겨요."],
 ["임신 주수는 언제부터 세나요?","수정된 날이 아니라 마지막 생리 시작일부터 세요. 그래서 임신 사실을 알게 되는 때가 보통 4~5주예요."],
@@ -19,7 +19,7 @@
   <div class="inputs rise" style="--d:1">
     <div class="field">
       <label>아는 날짜</label>
-      <div class="seg" id="bSeg" style="grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))"><button type="button" data-b="lmp" aria-pressed="true">마지막 생리일</button><button type="button" data-b="ov" aria-pressed="false">배란일(수정일)</button><button type="button" data-b="t3" aria-pressed="false">시험관 3일 배아 이식</button><button type="button" data-b="t5" aria-pressed="false">시험관 5일 배아 이식</button></div>
+      <div class="seg pick" id="bSeg"><button type="button" data-b="lmp" aria-pressed="true">마지막 생리일</button><button type="button" data-b="ov" aria-pressed="false">배란일(수정일)</button><button type="button" data-b="t3" aria-pressed="false">시험관 3일 배아 이식</button><button type="button" data-b="t5" aria-pressed="false">시험관 5일 배아 이식</button></div>
     </div>
     <div class="field"><label for="d" id="dL">마지막 생리 시작일</label><div class="inp"><input id="d" type="date" style="font-size:20px;min-height:58px"></div></div>
     <div class="field" id="cF"><label for="c">평소 생리 주기</label><div class="inp"><input id="c" inputmode="numeric" value="28"><span class="u">일</span></div></div>
