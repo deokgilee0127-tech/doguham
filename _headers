@@ -4,6 +4,8 @@
   Cache-Control: public, max-age=604800
 /assets/*
   Cache-Control: public, max-age=86400
+/assets/pdfjs/*.mjs
+  Content-Type: text/javascript; charset=utf-8
 
 /_src/*
   X-Robots-Tag: noindex
