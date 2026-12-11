@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>솔결 스테이 | 숲속 독채</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Fraunces:opsz,wght@9..144,300;9..144,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#0f1210;--bg2:#161a17;--fg:#ece7dd;--mute:rgba(236,231,221,.55);--line:rgba(236,231,221,.12);--moss:#9fae8a;--amber:#d9a46c;
+  --ease:cubic-bezier(.22,.8,.18,1);--spring:cubic-bezier(.32,.72,0,1);
+  --serif:"Nanum Myeongjo","Fraunces",serif;--sans:"Pretendard Variable",Pretendard,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.nav{position:fixed;top:20px;left:20px;right:20px;z-index:60;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.nav>*{pointer-events:auto}
+.logo{font-family:var(--serif);font-size:19px;letter-spacing:.3em;padding:12px 4px;mix-blend-mode:difference}
+.pill{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(15,18,16,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px var(--line)}
+.pill a{font-size:13px;padding:10px 16px;border-radius:999px;color:var(--mute);transition:color .4s var(--ease),background .4s var(--ease)}
+.pill a:hover{color:var(--fg);background:rgba(236,231,221,.08)}
+.pill a.book{background:var(--fg);color:var(--bg);display:flex;align-items:center;gap:8px;padding-right:6px}
+.pill a.book i{width:28px;height:28px;border-radius:50%;background:rgba(15,18,16,.1);display:grid;place-items:center;font-style:normal;transition:transform .6s var(--spring)}
+.pill a.book:hover i{transform:translate(2px,-2px) rotate(-45deg)}
+
+/* 첫 화면: 사진이 열리면서 시작 */
+.hero{position:relative;height:100dvh;min-height:640px;overflow:hidden}
+.hero .bg{position:absolute;inset:0;clip-path:inset(18% 30% 18% 30% round 30px);animation:open 2s var(--spring) .3s forwards}
+.hero .bg img{transform:scale(1.35);animation:zoom 14s var(--ease) .3s forwards}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,18,16,.35) 0%,rgba(15,18,16,0) 30%,rgba(15,18,16,.15) 60%,rgba(15,18,16,.92) 100%);pointer-events:none}
+@keyframes open{to{clip-path:inset(0 0 0 0 round 0)}}
+@keyframes zoom{to{transform:scale(1.04)}}
+.hero-t{position:absolute;left:5vw;right:5vw;bottom:7vh;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:40px}
+.h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8.6vw,150px);line-height:1;letter-spacing:-.04em}
+.h1 .c{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(10px);animation:ch 1.4s var(--spring) forwards}
+@keyframes ch{to{opacity:1;transform:none;filter:none}}
+.hero-t aside{max-width:300px;font-size:15px;line-height:1.8;color:var(--mute);opacity:0;animation:fd 1.4s var(--ease) 2.4s forwards}
+.hero-t aside b{display:block;color:var(--fg);font-weight:500;margin-bottom:8px;font-size:13px;letter-spacing:.2em}
+@keyframes fd{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.scroll{position:absolute;left:50%;bottom:26px;z-index:2;width:1px;height:56px;background:var(--line);overflow:hidden}
+.scroll::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--fg);animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{to{top:100%}}
+
+section{padding:160px 5vw}
+.eyebrow{display:inline-block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--moss);margin-bottom:28px}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.8vw,76px);line-height:1.15;letter-spacing:-.03em}
+
+/* 큰 문장: 스크롤하면 글자가 하나씩 밝아짐 */
+.manifesto p{font-family:var(--serif);font-size:clamp(28px,3.8vw,58px);line-height:1.45;letter-spacing:-.02em;max-width:1200px}
+.manifesto .wd{color:rgba(236,231,221,.14);transition:color .5s var(--ease)}
+.manifesto .wd.lit{color:var(--fg)}
+
+/* 고정되는 이야기: 왼쪽 글은 바뀌고 오른쪽 사진은 겹쳐 넘어감 */
+.pinwrap{height:340vh;position:relative}
+.pin{position:sticky;top:0;height:100dvh;display:grid;grid-template-columns:1fr 1.2fr;gap:5vw;align-items:center;padding:0 5vw}
+.chap{position:relative;height:260px}
+.chap div{position:absolute;inset:0;opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--spring)}
+.chap div.on{opacity:1;transform:none}
+.chap small{font-family:"Fraunces",serif;font-size:15px;color:var(--amber)}
+.chap h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,46px);margin:14px 0 18px;letter-spacing:-.02em}
+.chap p{color:var(--mute);line-height:1.85;font-size:15.5px;max-width:400px}
+.bar{display:flex;gap:8px;margin-top:40px}
+.bar i{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.bar i b{position:absolute;inset:0;background:var(--fg);transform:scaleX(0);transform-origin:left}
+.shots{position:relative;height:76vh;border-radius:30px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.shots img{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--spring)}
+.shots img.on{clip-path:inset(0 0 0 0)}
+.shots img:first-child{clip-path:none}
+
+/* 객실 */
+.rooms{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:80px}
+.room{grid-column:span 7;padding:7px;border-radius:30px;background:rgba(236,231,221,.04);box-shadow:inset 0 0 0 1px var(--line)}
+.room:nth-child(2){grid-column:span 5;margin-top:120px}
+.room .ph{height:min(62vh,560px);border-radius:24px;overflow:hidden;position:relative}
+.room .ph img{transform:scale(1.2);transition:transform 1.8s var(--ease)}
+.room.in .ph img{transform:scale(1.04)}
+.room:hover .ph img{transform:scale(1.09)}
+.room .info{display:flex;justify-content:space-between;align-items:end;padding:22px 16px 14px;gap:20px}
+.room h3{font-family:var(--serif);font-weight:400;font-size:28px}
+.room p{font-size:14px;color:var(--mute);margin-top:6px}
+.room .pr{font-family:"Fraunces",serif;font-size:22px;white-space:nowrap}
+.room .pr small{font-family:var(--sans);font-size:12px;color:var(--mute);margin-left:4px}
+.tag{position:absolute;top:18px;left:18px;font-size:12px;padding:8px 14px;border-radius:999px;background:rgba(15,18,16,.55);backdrop-filter:blur(10px)}
+
+/* 숫자로 보는 하루 */
+.amen{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:80px}
+.amen div{padding:40px 26px 10px 0}
+.amen b{display:block;font-family:"Fraunces",serif;font-weight:300;font-size:clamp(46px,5vw,80px);line-height:1}
+.amen span{display:block;margin-top:14px;color:var(--mute);font-size:14px;line-height:1.7}
+
+/* 후기 띠 */
+.revs{overflow:hidden;padding:30px 0;border-block:1px solid var(--line)}
+.revs .tr{display:flex;gap:18px;width:max-content;animation:flow 50s linear infinite}
+.revs:hover .tr{animation-play-state:paused}
+.rev{width:380px;padding:28px;border-radius:24px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
+.rev p{font-family:var(--serif);font-size:17px;line-height:1.75}
+.rev span{display:block;margin-top:18px;font-size:13px;color:var(--mute)}
+@keyframes flow{to{transform:translateX(-50%)}}
+
+/* 예약 */
+.book-s{position:relative;min-height:90vh;display:grid;place-items:center;text-align:center;overflow:hidden;border-radius:40px;margin:0 16px 16px}
+.book-s>img{position:absolute;inset:-10% 0;height:120%}
+.book-s::before{content:"";position:absolute;inset:0;background:rgba(15,18,16,.55);z-index:1}
+.book-s>div{position:relative;z-index:2;padding:0 5vw}
+.book-s .h2{font-size:clamp(40px,6.4vw,104px)}
+.cal{display:inline-flex;gap:6px;margin:44px 0 30px;padding:6px;border-radius:999px;background:rgba(15,18,16,.5);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--line)}
+.cal span{padding:12px 18px;border-radius:999px;font-size:14px;color:var(--mute)}
+.cal span.full{text-decoration:line-through;opacity:.5}
+.cal span.ok{color:var(--fg);background:rgba(159,174,138,.22)}
+.big{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 28px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:16px;font-weight:500;transition:transform .5s var(--spring)}
+.big i{width:44px;height:44px;border-radius:50%;background:var(--bg);color:var(--fg);display:grid;place-items:center;font-style:normal;transition:transform .6s var(--spring)}
+.big:hover i{transform:translate(3px,-3px) rotate(-45deg) scale(1.05)}
+.big:active{transform:scale(.97)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:34px 5vw 44px;font-size:13px;color:var(--mute)}
+
+.rv{opacity:0;transform:translateY(60px);filter:blur(8px);transition:opacity 1.2s var(--ease),transform 1.3s var(--spring),filter 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.12s!important}.d2{transition-delay:.24s!important}.d3{transition-delay:.36s!important}
+
+@media (max-width:860px){
+  .pill a:not(.book){display:none}
+  .hero-t{flex-direction:column;align-items:start;bottom:9vh}
+  section{padding:100px 22px}
+  .pinwrap{height:auto}
+  .pin{position:relative;height:auto;grid-template-columns:1fr;padding:0 22px 40px;gap:30px}
+  .chap{height:auto}.chap div{position:relative;opacity:1;transform:none;margin-bottom:36px}.bar{display:none}
+  .shots{height:56vh}
+  .rooms{grid-template-columns:1fr}.room,.room:nth-child(2){grid-column:auto;margin-top:0}
+  .amen{grid-template-columns:1fr 1fr}
+  .rev{width:300px}
+  .cal{flex-wrap:wrap;justify-content:center;border-radius:24px}
+  .book-s{border-radius:28px;margin:0 10px 10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero .bg{clip-path:none}.h1 .c,.hero-t aside,.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="#">SOLGYEOL</a>
+  <div class="pill"><a href="#story">머무는 법</a><a href="#rooms">객실</a><a href="#reviews">후기</a><a class="book" href="#book">예약 <i>&rarr;</i></a></div>
+</nav>
+
+<header class="hero">
+  <div class="bg"><img src="https://images.unsplash.com/photo-1761782791727-3994283faa88?w=2000&q=80&auto=format&fit=crop" alt="숲이 보이는 거실"></div>
+  <div class="hero-t">
+    <h1 class="h1" id="h1">숲이 거실이<br>되는 곳</h1>
+    <aside><b>GAPYEONG &middot; 2 CABINS</b>잣나무 숲 한가운데 단 두 채. 체크인부터 체크아웃까지 다른 손님과 마주칠 일이 없어요.</aside>
+  </div>
+  <div class="scroll"></div>
+</header>
+
+<section class="manifesto">
+  <span class="eyebrow rv">Philosophy</span>
+  <p id="mf">우리는 객실을 늘리지 않기로 했어요. 장작 타는 소리, 새벽 숲 냄새, 아무 일정 없는 오후. 여기서는 그 세 가지면 충분하니까요.</p>
+</section>
+
+<div class="pinwrap" id="story">
+  <div class="pin">
+    <div>
+      <span class="eyebrow">How to stay</span>
+      <div class="chap" id="chap">
+        <div class="on"><small>15:00</small><h3>장작 난로에 불 붙이기</h3><p>체크인하면 난로 옆에 마른 장작과 불쏘시개가 준비돼 있어요. 처음이셔도 안내 카드대로 하면 10분이면 따뜻해져요.</p></div>
+        <div><small>19:00</small><h3>통창 앞 저녁</h3><p>지역 정육점 한우와 텃밭 채소로 차린 바비큐 세트를 미리 주문할 수 있어요. 숲이 어두워지는 걸 보며 드세요.</p></div>
+        <div><small>23:00</small><h3>별 보는 침대</h3><p>침대 머리맡 천창으로 맑은 날엔 별이 쏟아져요. 빛 공해가 거의 없는 골짜기라 가능한 일이에요.</p></div>
+        <div><small>08:00</small><h3>숲길 아침 산책</h3><p>뒷문으로 나가면 바로 잣나무 산책로가 이어져요. 돌아오면 드립 커피와 갓 구운 빵이 문 앞에 있어요.</p></div>
+      </div>
+      <div class="bar" id="bar"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+    <div class="shots" id="shots">
+      <img src="https://images.unsplash.com/photo-1631941150945-837cb81fc7e2?w=1400&q=80&auto=format&fit=crop" alt="장작 난로가 있는 거실">
+      <img src="https://images.unsplash.com/photo-1774311237295-a65a4c1ff38a?w=1400&q=80&auto=format&fit=crop" alt="숲이 보이는 큰 창">
+      <img src="https://images.unsplash.com/photo-1657247882823-955a21e2f18a?w=1400&q=80&auto=format&fit=crop" alt="벽난로와 침대">
+      <img src="https://images.unsplash.com/photo-1551927411-95e412943b58?w=1400&q=80&auto=format&fit=crop" alt="창가 침대의 아침">
+    </div>
+  </div>
+</div>
+
+<section id="rooms">
+  <span class="eyebrow rv">Cabins</span>
+  <h2 class="h2 rv d1">두 채, 서로 다른<br>숲의 얼굴</h2>
+  <div class="rooms">
+    <div class="room rv"><div class="ph"><img src="https://images.unsplash.com/photo-1721714808874-35bcb03a8277?w=1600&q=80&auto=format&fit=crop" alt=""><span class="tag">최대 4인 &middot; 복층</span></div>
+      <div class="info"><div><h3>잣나무 동</h3><p>높은 층고와 통창, 거실 장작 난로</p></div><div class="pr">290,000<small>원부터 / 1박</small></div></div></div>
+    <div class="room rv d1"><div class="ph"><img src="https://images.unsplash.com/photo-1713421892519-d8fc52ecc626?w=1200&q=80&auto=format&fit=crop" alt=""><span class="tag">최대 2인 &middot; 커플</span></div>
+      <div class="info"><div><h3>이끼 동</h3><p>창가 벤치와 천창 침실</p></div><div class="pr">240,000<small>원부터 / 1박</small></div></div></div>
+  </div>
+  <div class="amen">
+    <div class="rv"><b data-n="2">0</b><span>단 두 채, 서로 80m 떨어져 있어요</span></div>
+    <div class="rv d1"><b data-n="90">0</b><span>서울에서 차로 오는 시간(분)</span></div>
+    <div class="rv d2"><b data-n="318">0</b><span>지금까지 다녀가신 손님</span></div>
+    <div class="rv d3"><b data-n="96">0</b><span>다시 오고 싶다는 후기 비율(%)</span></div>
+  </div>
+</section>
+
+<div class="revs" id="reviews"><div class="tr" id="rtr">
+  <div class="rev"><p>아이 없이 둘이 온 첫 여행이었는데, 정말 아무것도 안 하고 불만 보다 왔어요.</p><span>이끼 동 &middot; 11월</span></div>
+  <div class="rev"><p>사진보다 실제가 더 좋은 숙소는 처음이에요. 아침 빵이 아직도 생각나요.</p><span>잣나무 동 &middot; 10월</span></div>
+  <div class="rev"><p>옆 동이 멀어서 밤에 음악 크게 틀어도 괜찮았어요. 사장님 안내도 친절했고요.</p><span>잣나무 동 &middot; 10월</span></div>
+  <div class="rev"><p>천창으로 별 보다가 잠들었어요. 겨울에 꼭 다시 올게요.</p><span>이끼 동 &middot; 9월</span></div>
+</div></div>
+
+<div class="book-s" id="book">
+  <img id="bimg" src="https://images.unsplash.com/photo-1631630259742-c0f0b17c6c10?w=2000&q=80&auto=format&fit=crop" alt="">
+  <div class="rv">
+    <span class="eyebrow">Reservation</span>
+    <h2 class="h2">이번 겨울,<br>불 피우러 오세요</h2>
+    <div class="cal"><span class="full">12.19 금</span><span class="full">12.20 토</span><span class="ok">12.24 수</span><span class="ok">12.26 금</span><span class="ok">1.02 금</span></div><br>
+    <a class="big" href="#">빈 날짜 보고 예약하기 <i>&rarr;</i></a>
+  </div>
+</div>
+<footer><span>&copy; Solgyeol Stay</span><span>홈페이지 제작 예시 &middot; 가상의 숙소이며 AI 활용 작업물입니다 &middot; 사진 Unsplash</span></footer>
+
+<script>
+// 제목 글자가 흐릿하게 하나씩 맺힘
+(function(){const h=document.getElementById('h1');let d=1.3;
+h.innerHTML=h.innerHTML.split('<br>').map(line=>[...line].map(c=>c===' '?' ':`<span class="c" style="animation-delay:${(d+=.06).toFixed(2)}s">${c}</span>`).join('')).join('<br>')})();
+// 문장 단어별로 쪼개기
+const mf=document.getElementById('mf');mf.innerHTML=mf.textContent.split(' ').map(w=>`<span class="wd">${w}</span>`).join(' ');
+const wds=[...mf.querySelectorAll('.wd')];
+// 후기 띠 이어 붙이기
+const rt=document.getElementById('rtr');rt.innerHTML+=rt.innerHTML;
+// 나타나기 + 숫자 올라가기
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll?.('[data-n]').forEach(n);if(e.target.dataset.n)n(e.target)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function n(el){const t=+el.dataset.n,s=performance.now();(function f(x){const k=Math.min(1,(x-s)/1600);el.textContent=Math.round(t*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(f)})(s)}
+// 스크롤 연동: 문장 밝히기, 고정 이야기, 예약 사진 시차
+const pw=document.querySelector('.pinwrap'),chs=[...document.querySelectorAll('#chap div')],shs=[...document.querySelectorAll('#shots img')],bars=[...document.querySelectorAll('#bar b')],bi=document.getElementById('bimg');
+function tick(){
+  const r=mf.getBoundingClientRect(),k=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));
+  wds.forEach((w,i)=>w.classList.toggle('lit',i<k*wds.length));
+  if(innerWidth>860){const p=pw.getBoundingClientRect(),q=Math.max(0,Math.min(.9999,-p.top/(p.height-innerHeight))),idx=Math.floor(q*4);
+    chs.forEach((c,i)=>c.classList.toggle('on',i===idx));shs.forEach((s,i)=>s.classList.toggle('on',i<=idx));
+    bars.forEach((b,i)=>b.style.transform=`scaleX(${Math.max(0,Math.min(1,q*4-i))})`)}
+  const b=bi.parentElement.getBoundingClientRect();bi.style.transform=`translateY(${(b.top/innerHeight)*-60}px)`;
+  requestAnimationFrame(tick)}
+tick();
+</script>
+</body>
+</html>
