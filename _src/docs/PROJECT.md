@@ -21,6 +21,8 @@
   assets/             공통 원본이자 결과물 (직접 수정)
     site.css, site.js, icons.svg (Phosphor 아이콘 스프라이트), jszip.min.js, qrcode.js (qrcode-generator 1.4.4, MIT, UTF-8 포함)
     redact.js (PDF 가리기 엔진, 한국어 /pdf-mask/와 다국어 /<언어>/redact-pdf/ 공용), pdfjs/ (pdf.js 4.10.38 legacy, Apache-2.0, cmaps·standard_fonts 포함)
+    pdftools.js (PDF 합치기·나누기·쪽 정리·JPG↔PDF·편집 공용 엔진), pdf-lib.min.js (pdf-lib 1.17.1, MIT, 벡터 유지하며 PDF 쓰기)
+    stars.js (은하수 배경. 홈은 진하게, 도구 페이지는 .fx.soft로 은은하게, 모든 페이지 foot에서 불러옴)
   nukki/m/            누끼 AI 모델(onnx 조각을 .wasm 이름으로), resources.json
   nukki/bg.js         @imgly/background-removal 1.4.5 번들(패치됨)
   _src/               페이지 원본 (검색 제외)
@@ -52,7 +54,7 @@ python3 -m http.server 8768      # 저장소 최상위에서
 ```
 Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인해 왔다.
 
-## 도구 목록 (57개 페이지)
+## 도구 목록 (63개 페이지)
 
 | 묶음 | slug | 이름 |
 |---|---|---|
@@ -60,7 +62,8 @@ Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인
 | 셀러 | thumb | 썸네일 크기 수정 (판매처 규격 + 가로세로 자유 크기) |
 | 셀러 | detail | 상세페이지 크기 조절 (판매처 가로폭, 긴 이미지 나누기) |
 | 셀러 | sign | 사인 누끼 따기 (서명 사진 배경 제거, 직접 그리기, 투명 PNG) |
-| 셀러 | pdf-mask | PDF 개인정보 가리기 (주민번호·전화·이메일·계좌 자동 찾기, 글자 찾기, 손으로 상자, 그림으로 평탄화해 저장) |
+| PDF | pdf-edit, pdf-merge, pdf-split, pdf-pages, jpg-to-pdf, pdf-to-jpg | PDF 편집(글자·서명·사진·도형 넣기, 넣은 것은 그림으로 박힘), 합치기, 나누기, 쪽 정리(회전·삭제·순서), JPG→PDF(EXIF 회전 반영), PDF→JPG(ZIP). 합치기·나누기는 양식 칸과 책갈피를 옮기지 않음 |
+| PDF | pdf-mask | PDF 개인정보 가리기 (주민번호·전화·이메일·계좌 자동 찾기, 글자 찾기, 손으로 상자, 그림으로 평탄화해 저장) |
 | 셀러 | qr | QR코드 만들기 (링크, 와이파이, 연락처, PNG/SVG) |
 | 셀러 | convert | 이미지 변환 (JPG PNG WEBP, 여러 장 ZIP) |
 | 셀러 | compress | 이미지 용량 줄이기 (300KB, 500KB, 1MB, 2MB, 직접 입력) |

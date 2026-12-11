@@ -26,10 +26,16 @@ TOOLS = [
     ('thumb',     '썸네일 크기 수정',    '대표이미지를 판매처 규격이나 원하는 가로세로로', '썸네일',   'seller'),
     ('detail',    '상세페이지 크기 조절', '상세 이미지를 판매처 가로폭에 한 번에 맞추기',   '상세페이지', 'seller'),
     ('sign',      '사인 누끼 따기',      '서명 사진 배경을 지워 투명 PNG로, 직접 그리기',  '사인 누끼', 'seller'),
-    ('pdf-mask',  'PDF 개인정보 가리기', '계약서, 등본의 주민번호와 주소를 가리고 PDF로', 'PDF 가리기', 'seller'),
     ('qr',        'QR코드 만들기',       '링크, 와이파이, 연락처 QR을 PNG, SVG로',        'QR코드',   'seller'),
     ('convert',   '이미지 변환',         'JPG PNG WEBP 서로 바꾸기, 여러 장 ZIP',         '이미지 변환', 'seller'),
     ('compress',  '이미지 용량 줄이기',   '500KB, 1MB처럼 원하는 용량 이하로 맞추기',       '용량',     'seller'),
+    ('pdf-edit',  'PDF 편집',            'PDF에 글자, 서명, 날짜, 체크 넣기',              'PDF 편집', 'pdf'),
+    ('pdf-merge', 'PDF 합치기',          '여러 PDF와 사진을 하나로',                      'PDF 합치기', 'pdf'),
+    ('pdf-split', 'PDF 나누기',          '필요한 쪽만 뽑기, 쪽별로 나누기',                'PDF 나누기', 'pdf'),
+    ('pdf-pages', 'PDF 페이지 정리',     '쪽 삭제, 순서 바꾸기, 회전',                     '페이지 정리', 'pdf'),
+    ('pdf-mask',  'PDF 개인정보 가리기', '계약서, 등본의 주민번호와 주소를 가리고 PDF로', 'PDF 가리기', 'pdf'),
+    ('jpg-to-pdf','JPG PDF 변환',        '사진 여러 장을 PDF 하나로',                     'JPG→PDF', 'pdf'),
+    ('pdf-to-jpg','PDF JPG 변환',        'PDF 쪽을 JPG, PNG 이미지로',                    'PDF→JPG', 'pdf'),
     ('vat',       '부가세 계산기',       '공급가와 부가세 나누기, 한글 금액까지',         '부가세',   'seller'),
     ('yearend',   '연말정산 환급금 계산기', '13월의 월급, 돌려받을 돈 미리 계산',        '연말정산', 'life'),
     ('cartax',    '자동차세 계산기',     '배기량별 1년 세금과 연납 할인',               '자동차세', 'life'),
@@ -76,7 +82,7 @@ TOOLS = [
     ('aitone',    'AI 말투 점검기',      'AI가 쓴 티 나는 표현 찾고 고치기',             'AI 말투',  'ai'),
     ('aiphoto',   'AI 상품 사진 프롬프트', '이미지 생성 AI용 상품 사진 프롬프트',          '상품 사진', 'ai'),
 ]
-GROUPS = [('seller', '셀러 도구'), ('life', '생활 계산기'), ('ai', 'AI 도구')]
+GROUPS = [('seller', '셀러 도구'), ('pdf', 'PDF 도구'), ('life', '생활 계산기'), ('ai', 'AI 도구')]
 GROUP_OF = {t[0]: t[4] for t in TOOLS}
 DOCS = [('about', '사이트 소개'), ('privacy', '개인정보처리방침'), ('contact', '문의하기')]
 
@@ -187,7 +193,8 @@ def toollist(r):
 def foot(r):
     docs = ' '.join(f'<a href="{link(r, s)}">{n}</a>' for s, n in DOCS)
     return f'''<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내">{docs}</nav><span>{BRAND}. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
-<script src="{r}assets/site.js"></script>'''
+<script src="{r}assets/site.js"></script>
+<script src="{r}assets/stars.js" defer></script>'''
 
 
 

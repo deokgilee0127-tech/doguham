@@ -1,0 +1,61 @@
+<!--META{
+"title": "JPG PDF 변환 | 사진 여러 장을 PDF 하나로, 무료",
+"desc": "JPG, PNG 사진을 PDF로 바꿔요. 여러 장을 순서대로 한 파일에, A4에 맞추기와 사진 크기 그대로 선택, 사진 돌리기. 업로드 없이 브라우저에서 바로 변환해요.",
+"css_file": "pdftools.css",
+"faq": [
+[
+"파일이 서버로 올라가나요?",
+"아니요. 파일은 지금 쓰는 브라우저 안에서만 열고 만들어요. 어디에도 업로드되지 않고 창을 닫으면 사라져요. 계약서나 증명서처럼 민감한 문서도 안심하고 쓰세요."
+],
+[
+"아이폰 사진(HEIC)도 되나요?",
+"브라우저가 열 수 있는 사진만 돼요. 사파리에서는 대부분 열리고, 다른 브라우저에서 안 열리면 사진 앱에서 JPG로 저장한 뒤 넣어 주세요."
+],
+[
+"화질이 떨어지나요?",
+"JPG와 PNG는 다시 압축하지 않고 그대로 PDF에 넣어요. 돌린 사진만 한 번 다시 저장돼요."
+],
+[
+"A4에 맞추기와 사진 크기 그대로는 뭐가 다른가요?",
+"A4에 맞추기는 모든 쪽을 A4 용지 크기로 만들고 가운데에 사진을 놓아요. 인쇄하거나 서류로 낼 때 좋아요. 사진 크기 그대로는 쪽 크기를 사진 비율에 맞춰요."
+]
+]
+}-->
+<main class="wrap pt pt-img2pdf">
+  <div class="head rise">
+    <h1>JPG PDF 변환</h1>
+    <p class="lead">사진 여러 장을 순서대로 PDF 한 파일로 만들어요. 영수증, 서류 사진을 제출할 때 좋아요.</p>
+    <p class="safe"><svg class="i"><use href="{R}assets/icons.svg#i-shield-check"/></svg><span><b>파일이 서버로 가지 않아요.</b> 사진은 내 브라우저 안에서만 PDF로 바뀌어요.</span></p>
+  </div>
+  <div id="ptDrop" class="rise" style="--d:1">
+    <div class="rddrop" role="button" tabindex="0"><svg class="i"><use href="{R}assets/icons.svg#i-upload-simple"/></svg><b>사진 고르기 (여러 장)</b><span>JPG, PNG, WEBP. 여기로 끌어 놓거나 캡처를 Ctrl+V로 붙여넣어도 돼요.</span></div>
+    <input type="file" id="ptFile" accept="image/*" multiple hidden>
+  </div>
+  <div class="work" id="ptWork" hidden>
+    <ul class="flist" id="ptList"></ul>
+    <div class="side">
+      <div class="card">
+        <b>PDF 만들기</b>
+        <p class="hint">끌어서 순서를 바꾸고, 옆으로 누운 사진은 돌리기를 누르세요. <span class="cnt" id="ptInfo"></span></p>
+        <div class="seg" id="ptSize"><button type="button" data-v="fit" aria-pressed="true">A4에 맞추기</button><button type="button" data-v="orig" aria-pressed="false">사진 크기 그대로</button></div>
+        <button type="button" class="btn pri" id="ptSave">PDF로 저장</button>
+        <p class="hint" id="ptMsg" aria-live="polite"></p>
+        <div class="row"><button type="button" class="btn sm" id="ptAdd">사진 더 넣기</button><button type="button" class="btn sm" id="ptReset">처음부터</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>사진을 PDF로 바꾸는 방법</h2>
+    <ol><li>위에서 사진을 여러 장 골라요. 휴대폰에서는 갤러리에서 여러 장을 한 번에 고를 수 있어요.</li><li>순서를 맞추고, 누운 사진은 돌리기를 눌러요.</li><li>A4에 맞추기를 고르고 <b>PDF로 저장</b>을 눌러요.</li></ol>
+    <h2>이럴 때 쓰세요</h2>
+    <ul><li>영수증, 진단서, 서류 사진을 PDF로 내라고 할 때</li><li>손글씨 숙제, 필기 사진을 한 파일로 모을 때</li><li>쇼핑몰 상세 자료를 PDF로 보낼 때</li></ul>
+    <p>PDF가 너무 크면 먼저 <a href="{L:compress}">이미지 용량 줄이기</a>로 사진을 줄인 뒤 넣으세요. 반대로 PDF를 사진으로 바꾸려면 <a href="{L:pdf-to-jpg}">PDF JPG 변환</a>을 쓰세요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script src="{R}assets/pdftools.js"></script>
+<script>addEventListener('DOMContentLoaded',()=>PdfTools({mode:'img2pdf'}));</script>

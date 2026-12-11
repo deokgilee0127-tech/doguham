@@ -1,0 +1,60 @@
+<!--META{
+"title": "PDF 페이지 삭제·순서 바꾸기·회전 | 무료 PDF 페이지 정리",
+"desc": "PDF 쪽을 끌어서 순서를 바꾸고, 필요 없는 쪽은 삭제하고, 옆으로 누운 쪽은 돌려서 다시 저장해요. 다른 PDF나 사진 끼워 넣기도 돼요. 업로드 없이 브라우저에서 처리해요.",
+"css_file": "pdftools.css",
+"faq": [
+[
+"파일이 서버로 올라가나요?",
+"아니요. 파일은 지금 쓰는 브라우저 안에서만 열고 만들어요. 어디에도 업로드되지 않고 창을 닫으면 사라져요. 계약서나 증명서처럼 민감한 문서도 안심하고 쓰세요."
+],
+[
+"삭제한 쪽을 다시 살릴 수 있나요?",
+"저장하기 전이면 되살리기를 누르면 돼요. 저장한 파일에는 남은 쪽만 들어가요."
+],
+[
+"화질이 떨어지나요?",
+"아니요. 쪽을 그대로 옮기고 회전 정보만 바꿔서 글자와 화질이 원본과 같아요."
+],
+[
+"휴대폰에서도 순서를 바꿀 수 있나요?",
+"네. 휴대폰에서는 쪽 아래 화살표 버튼으로 한 칸씩 앞뒤로 옮기면 돼요."
+]
+]
+}-->
+<main class="wrap pt pt-pages">
+  <div class="head rise">
+    <h1>PDF 페이지 정리</h1>
+    <p class="lead">쪽을 끌어서 순서를 바꾸고, 삭제하고, 돌려서 새 PDF로 저장해요.</p>
+    <p class="safe"><svg class="i"><use href="{R}assets/icons.svg#i-shield-check"/></svg><span><b>파일이 서버로 가지 않아요.</b> 내 브라우저 안에서만 정리해요.</span></p>
+  </div>
+  <div id="ptDrop" class="rise" style="--d:1">
+    <div class="rddrop" role="button" tabindex="0"><svg class="i"><use href="{R}assets/icons.svg#i-upload-simple"/></svg><b>PDF 고르기</b><span>또는 여기로 끌어 놓기. 다른 PDF나 사진을 더 넣어 끼워 넣을 수도 있어요.</span></div>
+    <input type="file" id="ptFile" accept="application/pdf,.pdf,image/*" multiple hidden>
+  </div>
+  <div class="work" id="ptWork" hidden>
+    <ul class="grid" id="ptList"></ul>
+    <div class="side">
+      <div class="card">
+        <b>페이지 정리</b>
+        <p class="hint">쪽을 끌어서 옮기거나 화살표로 자리를 바꾸고, 돌리기와 삭제 버튼을 쓰세요. 남은 쪽: <span class="cnt" id="ptInfo"></span></p>
+        <button type="button" class="btn pri" id="ptSave">정리한 PDF 저장</button>
+        <p class="hint" id="ptMsg" aria-live="polite"></p>
+        <div class="row"><button type="button" class="btn sm" id="ptAdd">파일 더 넣기</button><button type="button" class="btn sm" id="ptReset">처음부터</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>PDF 페이지 정리하는 방법</h2>
+    <ol><li>위에서 PDF를 열어요.</li><li>쪽 그림을 끌어서 원하는 자리에 놓고, 필요 없는 쪽은 삭제, 누운 쪽은 돌리기를 눌러요.</li><li><b>정리한 PDF 저장</b>을 눌러요.</li></ol>
+    <h2>이럴 때 쓰세요</h2>
+    <ul><li>스캔하다 거꾸로 들어간 쪽 바로 세우기</li><li>빈 쪽, 광고 쪽 빼기</li><li>표지를 맨 앞으로 옮기기</li></ul>
+    <p>글자나 서명을 넣으려면 <a href="{L:pdf-edit}">PDF 편집</a>, 개인정보를 가리려면 <a href="{L:pdf-mask}">PDF 개인정보 가리기</a>를 쓰세요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script src="{R}assets/pdftools.js"></script>
+<script>addEventListener('DOMContentLoaded',()=>PdfTools({mode:'pages'}));</script>

@@ -142,3 +142,12 @@ footer .langs a:hover{color:var(--ink)}footer .langs a[aria-current]{color:var(-
 @media (max-width:640px){.top .mark span{display:none}}
 @media (max-width:480px){#fee-ss,#fee-cp,#fee-etc{grid-template-columns:minmax(0,1fr)}}
 .stack{display:grid;gap:18px;align-content:start}
+
+/* 은하수 배경 (assets/stars.js). 홈은 진하게, 도구 페이지는 .soft로 은은하게 */
+:where(.has-fx) body>:where(:not(.fx):not(script)){position:relative;z-index:1}
+body>.fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;transition:opacity .4s}
+.fx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fx .neb{position:absolute;left:50%;top:50%;width:170vmax;height:34vmax;margin:-17vmax 0 0 -85vmax;will-change:transform}
+.fx .neb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,70,.07),rgba(255,196,70,.028) 55%,transparent);filter:blur(18px)}
+.fx .neb i+i{inset:30% 22% 30% 38%;background:radial-gradient(closest-side,rgba(255,230,160,.08),transparent)}
+@media print{body>.fx{display:none}}

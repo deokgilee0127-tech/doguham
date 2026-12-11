@@ -1,0 +1,63 @@
+<!--META{
+"title": "PDF JPG 변환 | PDF를 사진으로, 쪽별 이미지 저장 무료",
+"desc": "PDF 각 쪽을 JPG나 PNG 이미지로 바꿔요. 원하는 쪽만 고르기, 화질 선택(150·200·300dpi), 여러 쪽은 ZIP으로. 업로드 없이 브라우저에서 바로 변환해요.",
+"css_file": "pdftools.css",
+"faq": [
+[
+"파일이 서버로 올라가나요?",
+"아니요. 파일은 지금 쓰는 브라우저 안에서만 열고 만들어요. 어디에도 업로드되지 않고 창을 닫으면 사라져요. 계약서나 증명서처럼 민감한 문서도 안심하고 쓰세요."
+],
+[
+"어떤 화질을 고르면 되나요?",
+"화면이나 메신저로 보낼 땐 보통(200dpi), 인쇄할 땐 선명하게(300dpi)를 고르세요. 가볍게(150dpi)는 용량이 작아요."
+],
+[
+"쪽을 안 고르면 어떻게 되나요?",
+"아무 쪽도 안 고르면 모든 쪽을 이미지로 바꿔요."
+],
+[
+"JPG와 PNG는 뭐가 다른가요?",
+"JPG는 용량이 작아 사진이 많은 문서에 좋고, PNG는 글자 테두리가 더 또렷하지만 용량이 커요."
+]
+]
+}-->
+<main class="wrap pt pt-pdf2img">
+  <div class="head rise">
+    <h1>PDF JPG 변환</h1>
+    <p class="lead">PDF 각 쪽을 JPG, PNG 이미지로 바꿔 저장해요. 카톡이나 블로그에 올릴 때 좋아요.</p>
+    <p class="safe"><svg class="i"><use href="{R}assets/icons.svg#i-shield-check"/></svg><span><b>파일이 서버로 가지 않아요.</b> 내 브라우저 안에서만 바꿔요.</span></p>
+  </div>
+  <div id="ptDrop" class="rise" style="--d:1">
+    <div class="rddrop" role="button" tabindex="0"><svg class="i"><use href="{R}assets/icons.svg#i-upload-simple"/></svg><b>PDF 고르기</b><span>또는 여기로 끌어 놓기</span></div>
+    <input type="file" id="ptFile" accept="application/pdf,.pdf" hidden>
+  </div>
+  <div class="work" id="ptWork" hidden>
+    <ul class="grid" id="ptList"></ul>
+    <div class="side">
+      <div class="card">
+        <b>이미지로 저장</b>
+        <div class="seg" id="ptFmt"><button type="button" data-v="jpg" aria-pressed="true">JPG</button><button type="button" data-v="png" aria-pressed="false">PNG</button></div>
+        <div class="seg" id="ptQ"><button type="button" data-v="150" aria-pressed="false">가볍게</button><button type="button" data-v="200" aria-pressed="true">보통</button><button type="button" data-v="300" aria-pressed="false">선명하게</button></div>
+        <p class="hint">쪽을 눌러 고르면 그 쪽만, 안 고르면 모든 쪽을 바꿔요. <span class="cnt" id="ptInfo"></span></p>
+        <button type="button" class="btn sm" id="ptAll">모두 고르기 / 풀기</button>
+        <button type="button" class="btn pri" id="ptSave">이미지로 저장</button>
+        <p class="hint" id="ptMsg" aria-live="polite"></p>
+        <div class="row"><button type="button" class="btn sm" id="ptAdd">다른 PDF 열기</button><button type="button" class="btn sm" id="ptReset">처음부터</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>PDF를 JPG로 바꾸는 방법</h2>
+    <ol><li>위에서 PDF를 열어요.</li><li>필요한 쪽만 눌러 고르고(안 고르면 전부), JPG와 화질을 골라요.</li><li><b>이미지로 저장</b>을 누르면 한 쪽은 사진 한 장, 여러 쪽은 ZIP으로 받아요.</li></ol>
+    <h2>이럴 때 쓰세요</h2>
+    <ul><li>PDF 안내문을 카카오톡, 인스타에 올릴 때</li><li>상세페이지에 PDF 자료를 그림으로 넣을 때</li><li>PDF를 못 여는 사람에게 보낼 때</li></ul>
+    <p>사진을 다시 PDF로 묶으려면 <a href="{L:jpg-to-pdf}">JPG PDF 변환</a>, 사진 용량을 줄이려면 <a href="{L:compress}">이미지 용량 줄이기</a>를 쓰세요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script src="{R}assets/pdftools.js"></script>
+<script>addEventListener('DOMContentLoaded',()=>PdfTools({mode:'pdf2img'}));</script>

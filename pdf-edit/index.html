@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF 편집 무료 | PDF에 글자 넣기, 서명 넣기, 체크 표시</title>
+<meta name="description" content="PDF 위에 글자, 서명, 날짜, 체크 표시를 넣고 바로 저장해요. 계약서 서명, 신청서 작성에 좋아요. 원본 글자와 화질은 그대로, 파일은 업로드 없이 브라우저에서만 처리돼요.">
+<meta property="og:title" content="PDF 편집 무료 | PDF에 글자 넣기, 서명 넣기, 체크 표시">
+<meta property="og:description" content="PDF 위에 글자, 서명, 날짜, 체크 표시를 넣고 바로 저장해요. 계약서 서명, 신청서 작성에 좋아요. 원본 글자와 화질은 그대로, 파일은 업로드 없이 브라우저에서만 처리돼요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/pdf-edit/">
+<meta property="og:site_name" content="찰떡도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://tteokdogu.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tteokdogu.com/pdf-edit/">
+<link rel="alternate" type="application/rss+xml" title="찰떡도구" href="https://tteokdogu.com/rss.xml">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c4401a">
+<link rel="apple-touch-icon" href="/assets/pwa/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.pt .head{margin-bottom:18px}
+.safe{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--acc-soft);font-size:15px;max-width:62ch}
+.safe svg.i{color:var(--acc);margin-top:2px}.safe b{color:var(--ink)}
+#ptDrop{padding-bottom:56px}
+.rddrop{display:grid;justify-items:center;gap:8px;width:100%;border:2px dashed var(--line);border-radius:14px;padding:clamp(36px,6vw,64px) 16px;text-align:center;cursor:pointer;background:var(--surface);transition:border-color .2s,background .2s}
+.rddrop.on,.rddrop:hover{border-color:var(--acc)}.rddrop.on{background:var(--acc-soft)}
+.rddrop svg.i{width:36px;height:36px;color:var(--acc)}.rddrop b{font-size:clamp(18px,2vw,21px);letter-spacing:-.02em}.rddrop span{color:var(--mute);font-size:14.5px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(16px,2.4vw,32px);align-items:start;padding-bottom:64px}
+.side{position:sticky;top:12px;display:grid;gap:14px}
+.card{background:var(--surface);border-radius:14px;padding:16px;display:grid;gap:12px;box-shadow:0 10px 30px var(--shadow)}
+.card>b{font-size:14px;font-weight:600}.card .row{gap:8px}.card .row .btn{flex:1}
+#ptMsg{min-height:1.5em}#ptMsg.warn{color:var(--acc)}
+.cnt{font-weight:600}
+ul.flist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fi{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border-radius:14px;padding:10px 12px;cursor:grab}
+.fi .th{max-width:72px;max-height:72px;width:auto;height:auto;justify-self:center;box-shadow:0 2px 8px var(--shadow);background:#fff}
+.fi .nm{display:grid;gap:2px}.fi .nm b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fi .nm span{font-size:13px;color:var(--mute)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.drag{opacity:.4}
+ul.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.pgi{position:relative;display:grid;gap:6px;justify-items:center;background:var(--surface);border-radius:14px;padding:10px;border:2px solid transparent;cursor:pointer;user-select:none}
+.pgi .pth{height:190px;display:grid;place-items:center;width:100%}
+.pgi .pth canvas{max-width:100%;max-height:190px;box-shadow:0 2px 10px var(--shadow);background:#fff}
+.pgi .pn{font:500 13px "IBM Plex Mono",monospace;color:var(--mute)}
+.pgi.on{border-color:var(--acc);background:var(--acc-soft)}
+.pgi.del .pth{opacity:.25}.pgi.del .pn{text-decoration:line-through}
+.pgi .acts{justify-content:center}
+.pt-pages .pgi{cursor:grab}.pt-pages .pgi.on{border-color:transparent;background:var(--surface)}
+ul.edit{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.ew{position:relative;width:100%;background:#fff;box-shadow:0 6px 24px var(--shadow);border-radius:4px;overflow:hidden;cursor:copy}
+.ew canvas{display:block;width:100%;height:100%}
+.it{position:absolute;touch-action:none;cursor:move;outline:1px dashed transparent;outline-offset:2px}
+.it.sel{outline-color:var(--acc)}
+.it .tx{white-space:pre;line-height:1.35;font-weight:500;min-width:1ch;outline:none;cursor:text;font-family:"IBM Plex Sans KR",sans-serif}
+.it .tx:empty::before{content:attr(data-ph);color:#999}
+.it img{display:block;width:100%;height:auto;pointer-events:none}
+.it .rm{position:absolute;top:-12px;right:-12px;width:24px;height:24px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:16px;line-height:1;cursor:pointer;display:none}
+.it .mv{position:absolute;left:-12px;top:-12px;width:20px;height:20px;border-radius:50%;background:var(--ink);opacity:.7;display:none}
+.it.sel .rm,.it.sel .mv{display:block}
+.sig{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px}
+.sig .card{width:min(560px,100%)}
+#ptPad{width:100%;height:220px;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:crosshair}
+.colrow{display:flex;gap:10px;align-items:center}.colrow input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}
+.band .prose ol,.band .prose ul{color:var(--mute);padding-left:1.3em}.band .prose li{margin:6px 0}
+@media (max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.side{position:static}.pt-edit .side{order:-1}ul.grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.pgi .pth{height:150px}.pgi .pth canvas{max-height:150px}.fi{grid-template-columns:56px minmax(0,1fr)}.fi .acts{grid-column:1/-1}}
+</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>찰떡도구</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller">셀러 도구</a><a href="../#pdf" aria-current=page>PDF 도구</a><a href="../#life">생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap pt pt-edit">
+  <div class="head rise">
+    <h1>PDF 편집 (글자·서명 넣기)</h1>
+    <p class="lead">PDF 위에 글자, 서명, 날짜, 체크 표시를 넣어 저장해요. 계약서 서명이나 신청서 작성을 프린터 없이 끝낼 수 있어요.</p>
+    <p class="safe"><svg class="i"><use href="../assets/icons.svg#i-shield-check"/></svg><span><b>파일이 서버로 가지 않아요.</b> 내 브라우저 안에서만 열고 저장해요.</span></p>
+  </div>
+  <div id="ptDrop" class="rise" style="--d:1">
+    <div class="rddrop" role="button" tabindex="0"><svg class="i"><use href="../assets/icons.svg#i-upload-simple"/></svg><b>PDF 고르기</b><span>또는 여기로 끌어 놓기</span></div>
+    <input type="file" id="ptFile" accept="application/pdf,.pdf" hidden>
+  </div>
+  <div class="work" id="ptWork" hidden>
+    <ul class="edit" id="ptList"></ul>
+    <div class="side">
+      <div class="card">
+        <b>넣을 것</b>
+        <div class="seg" id="ptTool"><button type="button" data-v="text" aria-pressed="true">글자</button><button type="button" data-v="sig" aria-pressed="false">서명</button><button type="button" data-v="date" aria-pressed="false">날짜</button><button type="button" data-v="check" aria-pressed="false">체크</button></div>
+        <p class="hint">페이지를 누르면 그 자리에 들어가요. 넣은 것을 끌어서 옮기고, 고른 뒤 크기와 색을 바꾸세요.</p>
+        <div class="field"><label for="ptFs">크기</label><input type="range" id="ptFs" min="6" max="48" value="12"></div>
+        <div class="colrow"><label for="ptColor">색</label><input type="color" id="ptColor" value="#111111"></div>
+        <button type="button" class="btn pri" id="ptSave">PDF로 저장</button>
+        <p class="hint" id="ptMsg" aria-live="polite"></p>
+        <div class="row"><button type="button" class="btn sm" id="ptAdd">다른 PDF 열기</button><button type="button" class="btn sm" id="ptReset">처음부터</button></div>
+      </div>
+    </div>
+  </div>
+<div class="sig" id="ptSig" hidden><div class="card">
+  <b>서명 그리기</b>
+  <canvas id="ptPad"></canvas>
+  <div class="row"><button type="button" class="btn sm" id="ptSigClr">지우기</button><label class="btn sm">이미지 고르기<input type="file" id="ptSigFile" accept="image/*" hidden></label></div>
+  <p class="hint">흰 종이에 쓴 사인 사진은 <a href="../sign/">사인 누끼 따기</a>로 배경을 지운 PNG를 쓰면 깔끔해요.</p>
+  <div class="row"><button type="button" class="btn" id="ptSigNo">취소</button><button type="button" class="btn pri" id="ptSigOk">이 서명 쓰기</button></div>
+</div></div>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>PDF에 글자, 서명 넣는 방법</h2>
+    <ol><li>위에서 PDF를 열어요.</li><li>오른쪽에서 글자를 고르고 넣을 자리를 누른 뒤 바로 타이핑해요. 서명은 한 번 그려 두면 누르는 곳마다 들어가요.</li><li>넣은 것은 끌어서 옮기고, 고른 상태에서 크기와 색을 바꿔요.</li><li><b>PDF로 저장</b>을 누르면 원본 위에 글자와 서명이 들어간 PDF를 받아요.</li></ol>
+    <h2>이럴 때 쓰세요</h2>
+    <ul><li>계약서, 동의서에 이름 쓰고 서명하기</li><li>신청서 빈칸 채우기, 체크 표시하기</li><li>견적서에 날짜와 도장 이미지 넣기</li></ul>
+    <h2>알아 두세요</h2>
+    <p>넣은 글자와 서명은 그림으로 들어가서 저장한 뒤에는 고칠 수 없어요. 고치려면 원본 PDF로 다시 하세요. 원본에 있던 글자는 그대로 선택하고 검색할 수 있어요.</p>
+    <p>쪽을 빼거나 순서를 바꾸려면 <a href="../pdf-pages/">PDF 페이지 정리</a>, 주민번호를 가리려면 <a href="../pdf-mask/">PDF 개인정보 가리기</a>를 쓰세요.</p>
+    <div class="more"><a href="../pdf-merge/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>PDF 합치기</a><a href="../pdf-split/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>PDF 나누기</a><a href="../pdf-pages/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>PDF 페이지 정리</a><a href="../pdf-mask/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>PDF 개인정보 가리기</a><a href="../jpg-to-pdf/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>JPG PDF 변환</a><a href="../pdf-to-jpg/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>PDF JPG 변환</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>파일이 서버로 올라가나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>아니요. 파일은 지금 쓰는 브라우저 안에서만 열고 만들어요. 어디에도 업로드되지 않고 창을 닫으면 사라져요. 계약서나 증명서처럼 민감한 문서도 안심하고 쓰세요.</p></details><details><summary>원래 PDF에 있던 글자를 고칠 수 있나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>원래 글자를 바꾸는 기능은 없어요. 대신 고칠 부분을 흰 상자로 가리고 그 위에 새 글자를 넣으면 돼요. 흰 상자는 <a href="/pdf-mask/">PDF 개인정보 가리기</a>에서 쓸 수 있어요.</p></details><details><summary>넣은 서명은 법적 효력이 있나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>서명 이미지를 넣는 것일 뿐 공인 전자서명은 아니에요. 효력이 중요한 계약은 상대방이 요구하는 전자계약 방식을 따르세요.</p></details><details><summary>저장하면 원본 화질이 떨어지나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>아니요. 원본은 그대로 두고 넣은 글자와 서명만 위에 얹어서 저장해요. 원본 글자 선택도 그대로 돼요.</p></details><details><summary>넣은 글자 크기와 색은 어떻게 바꾸나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>글자를 누르면 고른 상태가 돼요. 오른쪽에서 크기와 색을 바꾸면 바로 바뀌어요. 서명은 크기 칸이 폭(%)이에요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "파일이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 파일은 지금 쓰는 브라우저 안에서만 열고 만들어요. 어디에도 업로드되지 않고 창을 닫으면 사라져요. 계약서나 증명서처럼 민감한 문서도 안심하고 쓰세요."}}, {"@type": "Question", "name": "원래 PDF에 있던 글자를 고칠 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "원래 글자를 바꾸는 기능은 없어요. 대신 고칠 부분을 흰 상자로 가리고 그 위에 새 글자를 넣으면 돼요. 흰 상자는 PDF 개인정보 가리기에서 쓸 수 있어요."}}, {"@type": "Question", "name": "넣은 서명은 법적 효력이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "서명 이미지를 넣는 것일 뿐 공인 전자서명은 아니에요. 효력이 중요한 계약은 상대방이 요구하는 전자계약 방식을 따르세요."}}, {"@type": "Question", "name": "저장하면 원본 화질이 떨어지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 원본은 그대로 두고 넣은 글자와 서명만 위에 얹어서 저장해요. 원본 글자 선택도 그대로 돼요."}}, {"@type": "Question", "name": "넣은 글자 크기와 색은 어떻게 바꾸나요?", "acceptedAnswer": {"@type": "Answer", "text": "글자를 누르면 고른 상태가 돼요. 오른쪽에서 크기와 색을 바꾸면 바로 바뀌어요. 서명은 크기 칸이 폭(%)이에요."}}]}</script>
+<script src="../assets/pdftools.js"></script>
+<script>addEventListener('DOMContentLoaded',()=>PdfTools({mode:'edit'}));</script>
+<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../about/">사이트 소개</a> <a href="../privacy/">개인정보처리방침</a> <a href="../contact/">문의하기</a></nav><span>찰떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/stars.js" defer></script>
+</body>
+</html>

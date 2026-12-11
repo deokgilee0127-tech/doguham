@@ -137,7 +137,8 @@ def run(out_dir, site, adsense, clean=True):
         def foot(r, slug):
             docs = ' '.join(f'<a href="{link(r, d)}">{S[d]["name"]}</a>' for d in DOCS)
             return f'''<footer><div class="wrap">{langbar(r, slug)}<nav class="fnav" aria-label="{G['nav_label']}">{docs}</nav><span>{G['brand']}. {G['foot1']}</span><span>{G['foot2']}</span><span>{G['operator']} contact@tteokdogu.com</span></div></footer>
-<script src="{r}../assets/site.js"></script>'''
+<script src="{r}../assets/site.js"></script>
+<script src="{r}../assets/stars.js" defer></script>'''
 
         def more(r, slug):
             g = GROUP_OF.get(slug)
