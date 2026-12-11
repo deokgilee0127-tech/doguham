@@ -150,11 +150,27 @@ def _hub(kind, r):
         return '<h2>제곱미터별 평수 바로 보기</h2><p>자주 찾는 면적을 숫자별로 정리했어요.</p>' + nums(r, SQM, None, 'pyeong', lambda v: f'{v}㎡')
     return '<h2>나이별 출생연도 바로 보기</h2><p>"47세 몇년생"처럼 나이로 출생연도를 찾을 때 눌러 보세요.</p>' + nums(r, AGES, None, 'age', lambda v: f'{v}세')
 
+# 애드센스 승인 전까지 서치 콘솔 노출이 있던 숫자 페이지만 검색에 남긴다(2026-12-11 DG 결정).
+# 나머지는 noindex,follow + 사이트맵 제외. 승인 나면 HIDE_UNTIL_ADSENSE = False 로 바꾸고 빌드.
+HIDE_UNTIL_ADSENSE = True
+KEEP_SQM = {17}
+KEEP_AGES = {28, 49, 76}
+NOINDEX = '<meta name="robots" content="noindex,follow">'
+
+def _hide(html):
+    return html.replace('<meta name="viewport"', NOINDEX + '\n<meta name="viewport"', 1)
+
 def build_all(OUT, H, write):
     Y = datetime.date.today().year
     urls = []
     for m in SQM:
-        write(f'pyeong/{m}/index.html', py_page(m, '../../', H)); urls.append(f'pyeong/{m}/')
+        h = py_page(m, '../../', H)
+        if HIDE_UNTIL_ADSENSE and m not in KEEP_SQM: h = _hide(h)
+        else: urls.append(f'pyeong/{m}/')
+        write(f'pyeong/{m}/index.html', h)
     for n in AGES:
-        write(f'age/{n}/index.html', age_page(n, '../../', H, Y)); urls.append(f'age/{n}/')
+        h = age_page(n, '../../', H, Y)
+        if HIDE_UNTIL_ADSENSE and n not in KEEP_AGES: h = _hide(h)
+        else: urls.append(f'age/{n}/')
+        write(f'age/{n}/index.html', h)
     return urls
