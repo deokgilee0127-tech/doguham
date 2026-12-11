@@ -1,0 +1,23 @@
+name: lotto-sync
+on:
+  schedule:
+    # 토요일 21:30, 22:30 / 일요일 09:00 KST (UTC 기준)
+    - cron: '30 12 * * 6'
+    - cron: '30 13 * * 6'
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/lotto_sync.py
+      - run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name "lotto-sync"
+          git config user.email "lotto-sync@users.noreply.github.com"
+          git add data/lotto645.json
+          git commit -m "로또 당첨번호 자동 갱신"
+          git push
