@@ -4,6 +4,11 @@ pages/<slug>.html 틀 + i18n/<lang>.json 문구 → OUT/<lang>/<slug>/index.html
 틀 안 표시: {t:key} 이 페이지 문구, {g:key} 공통 문구, {T} 페이지 스크립트용 문구(JSON),
 {R} 상대 루트, {L:slug} 같은 언어 링크, {MORE} 같은 묶음 도구, {FAQ} 자주 묻는 질문.
 build.py 가 마지막에 run()을 부르고, 돌려받은 주소를 sitemap.xml 에 넣는다."""
+import hashlib as _hl
+def AV(name):
+    import os as _o
+    with open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "assets", name), "rb") as f:
+        return _hl.md5(f.read()).hexdigest()[:8]
 import os, re, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -108,7 +113,7 @@ def run(out_dir, site, adsense, clean=True):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family={font}family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}../assets/site.css">
+<link rel="stylesheet" href="{r}../assets/site.css?v={AV('site.css')}">
 <style>{lang_css}{extra_css}</style>
 <script>window.SITE_T={json.dumps({"copied": G['copied'], "copyFail": G['copyFail'], "zipFail": G['zipFail']}, ensure_ascii=False)}</script>
 </head>
@@ -137,8 +142,8 @@ def run(out_dir, site, adsense, clean=True):
         def foot(r, slug):
             docs = ' '.join(f'<a href="{link(r, d)}">{S[d]["name"]}</a>' for d in DOCS)
             return f'''<footer><div class="wrap">{langbar(r, slug)}<nav class="fnav" aria-label="{G['nav_label']}">{docs}</nav><span>{G['brand']}. {G['foot1']}</span><span>{G['foot2']}</span><span>{G['operator']} contact@tteokdogu.com</span></div></footer>
-<script src="{r}../assets/site.js"></script>
-<script src="{r}../assets/stars.js" defer></script>'''
+<script src="{r}../assets/site.js?v={AV('site.js')}"></script>
+<script src="{r}../assets/stars.js?v={AV('stars.js')}" defer></script>'''
 
         def more(r, slug):
             g = GROUP_OF.get(slug)

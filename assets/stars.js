@@ -1,5 +1,12 @@
 /* 은하수 배경 (찰떡도구 자체 구현). 홈은 index.html의 .fx 요소를 쓰고, 다른 페이지는 여기서 만들어 은은하게 깐다 */
-(()=>{if(!document.getElementById('bgfx')){const d=document.createElement('div');d.className='fx soft';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="neb"><i></i><i></i></div><canvas id="bgfx"></canvas><canvas id="bgmet"></canvas>';document.body.prepend(d)}
+(()=>{if(!document.getElementById('fxcss')){const st=document.createElement('style');st.id='fxcss';st.textContent=`:where(.has-fx) body>:where(:not(.fx):not(script)){position:relative;z-index:1}
+body>.fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;transition:opacity .4s}
+.fx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fx .neb{position:absolute;left:50%;top:50%;width:170vmax;height:34vmax;margin:-17vmax 0 0 -85vmax;will-change:transform}
+.fx .neb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,70,.07),rgba(255,196,70,.028) 55%,transparent);filter:blur(18px)}
+.fx .neb i+i{inset:30% 22% 30% 38%;background:radial-gradient(closest-side,rgba(255,230,160,.08),transparent)}
+@media print{body>.fx{display:none}}`;document.head.appendChild(st)}
+if(!document.getElementById('bgfx')){const d=document.createElement('div');d.className='fx soft';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="neb"><i></i><i></i></div><canvas id="bgfx"></canvas><canvas id="bgmet"></canvas>';document.body.prepend(d)}
 document.documentElement.classList.add('has-fx')})();
 (()=>{const cv=document.getElementById('bgfx'),g=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true});
 const RM=matchMedia('(prefers-reduced-motion: reduce)'),DK=matchMedia('(prefers-color-scheme: dark)'),FINE=matchMedia('(pointer: fine)');

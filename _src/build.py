@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """찰떡도구 사이트 빌드: src/*.html 조각에 공통 머리말, 상단, 하단을 붙여 tools-site에 쓴다.
 CLEAN=1 이면 링크를 /margin/ 같은 깔끔한 주소로, 아니면 margin/index.html 로 만든다(미리보기용)."""
-import os, re, json, sys
+import os, re, json, sys, hashlib
+_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+def AV(name):
+    '''assets 파일 내용 해시. 링크에 ?v= 로 붙여 바뀐 파일을 캐시와 상관없이 받게 한다'''
+    with open(os.path.join(_ROOT, 'assets', name), 'rb') as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('OUT', '/home/claude/tools-site')
 CLEAN = os.environ.get('CLEAN') == '1'
@@ -122,7 +127,7 @@ def head(title, desc, r, extra_css='', cur=''):
 <link rel="apple-touch-icon" href="/assets/pwa/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/site.css">
+<link rel="stylesheet" href="{r}assets/site.css?v={AV('site.css')}">
 {extra_css}
 </head>
 <body>'''
@@ -193,8 +198,8 @@ def toollist(r):
 def foot(r):
     docs = ' '.join(f'<a href="{link(r, s)}">{n}</a>' for s, n in DOCS)
     return f'''<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내">{docs}</nav><span>{BRAND}. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
-<script src="{r}assets/site.js"></script>
-<script src="{r}assets/stars.js" defer></script>'''
+<script src="{r}assets/site.js?v={AV('site.js')}"></script>
+<script src="{r}assets/stars.js?v={AV('stars.js')}" defer></script>'''
 
 
 
