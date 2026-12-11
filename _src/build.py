@@ -262,7 +262,24 @@ if CLEAN:
     urls += build_intl.run(OUT, SITE, ADSENSE, CLEAN)
     if MC_ON: urls += build_mc.run(OUT, SITE, ADSENSE)
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sm += ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n'
+    import subprocess as _sp
+    def _gdate(*fns):
+        try:
+            out = _sp.run(['git', 'log', '-1', '--format=%cs', '--', *fns], cwd=SRC, capture_output=True, text=True).stdout.strip()
+            return out or today
+        except Exception:
+            return today
+    _lt = _gdate('longtail.py', 'age.html', 'pyeong.html')
+    def _lm(u):
+        p = u[len(SITE):].strip('/')
+        if p == '': return _gdate('index.html')
+        if '/' not in p and os.path.exists(os.path.join(SRC, p + '.html')): return _gdate(p + '.html')
+        if p.startswith(('age/', 'pyeong/')): return _lt
+        return None
+    def _row(u):
+        d = _lm(u)
+        return f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' if d else f'  <url><loc>{u}</loc></url>\n'
+    sm += ''.join(_row(u) for u in urls) + '</urlset>\n'
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
     open(os.path.join(OUT, 'ads.txt'), 'w', encoding='utf-8').write(f'google.com, {ADSENSE}, DIRECT, f08c47fec0942fa0\n')
     open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(f'User-agent: *\nAllow: /\nDisallow: /_src/\nDisallow: /CLAUDE.md\n\nSitemap: {SITE}/sitemap.xml\n')
