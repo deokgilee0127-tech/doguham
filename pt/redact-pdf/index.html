@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ocultar dados em PDF grátis | Tarjar texto sem enviar arquivos</title>
+<meta name="description" content="Tarje de preto CPF, RG, endereços, telefones e nomes em um PDF ou foto e salve um novo PDF. O texto tarjado vira imagem e não pode ser copiado nem recuperado. Seus arquivos não saem do navegador.">
+<meta property="og:title" content="Ocultar dados em PDF grátis | Tarjar texto sem enviar arquivos">
+<meta property="og:description" content="Tarje de preto CPF, RG, endereços, telefones e nomes em um PDF ou foto e salve um novo PDF. O texto tarjado vira imagem e não pode ser copiado nem recuperado. Seus arquivos não saem do navegador.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/pt/redact-pdf/">
+<meta property="og:site_name" content="Tteokdogu">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://tteokdogu.com/pt/redact-pdf/">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/pdf-mask/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/redact-pdf/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/redact-pdf/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/redact-pdf/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/redact-pdf/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/redact-pdf/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/redact-pdf/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/redact-pdf/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/redact-pdf/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>body{word-break:normal}.inp input{padding-right:66px}.inp .u{font-size:13px}.rd .head{margin-bottom:18px}
+.safe{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--acc-soft);font-size:15px;max-width:62ch}
+.safe svg.i{color:var(--acc);margin-top:2px}
+.safe b{color:var(--ink)}
+#rdDrop{padding-bottom:56px}
+.rddrop{display:grid;justify-items:center;gap:8px;width:100%;border:2px dashed var(--line);border-radius:14px;padding:clamp(36px,6vw,64px) 16px;text-align:center;cursor:pointer;background:var(--surface);transition:border-color .2s,background .2s}
+.rddrop.on,.rddrop:hover{border-color:var(--acc)}
+.rddrop.on{background:var(--acc-soft)}
+.rddrop svg.i{width:36px;height:36px;color:var(--acc)}
+.rddrop b{font-size:clamp(18px,2vw,21px);letter-spacing:-.02em}
+.rddrop span{color:var(--mute);font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--surface);border-radius:10px;padding:12px 14px;font-size:14.5px;color:var(--mute);counter-increment:s}
+.steps li::before{content:counter(s);font:600 13px "IBM Plex Mono",monospace;color:var(--acc);margin-right:8px}
+.steps li b{color:var(--ink)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(16px,2.4vw,32px);align-items:start;padding-bottom:64px}
+.side{position:sticky;top:12px;display:grid;gap:14px;max-height:calc(100vh - 24px);overflow:auto;padding:2px}
+.card{background:var(--surface);border-radius:14px;padding:16px;display:grid;gap:12px;box-shadow:0 10px 30px var(--shadow)}
+.card>b{font-size:14px;font-weight:600}
+.card .row{gap:8px}
+.card .btn{flex:1}
+.cnt{font-weight:600;color:var(--ink);white-space:nowrap}
+.pats{display:grid;gap:8px}
+.pats .chk{justify-content:space-between}
+.pats .chk span{flex:1}
+.pats select{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:4px 6px;font-size:13.5px}
+#rdMsg{min-height:1.5em}
+#rdMsg.warn{color:var(--acc)}
+.pages{display:grid;gap:22px}
+.pg{margin:0;display:grid;gap:8px}
+.pgbar{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.pgbar .pgn{font-family:"IBM Plex Mono",monospace}
+.pgbar .chk{font-size:14px}
+.pg canvas{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 6px 24px var(--shadow);cursor:crosshair;touch-action:none}
+.rd-pan .pg canvas{cursor:default;touch-action:auto}
+.pg.off canvas{opacity:.35}
+.pw{display:grid;gap:8px}
+.pw .row input{flex:1;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface)}
+.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}
+.band .prose ol,.band .prose ul{color:var(--mute);padding-left:1.3em}
+.band .prose li{margin:6px 0}
+@media (max-width:900px){
+  .work{grid-template-columns:minmax(0,1fr)}
+  .side{display:contents}
+  .card.tools{position:sticky;top:0;z-index:5;order:-1;border-radius:0 0 14px 14px;margin:0 calc(-1*max(4vw,16px));padding:10px max(4vw,16px)}
+  .card.tools .hide-m{display:none}
+  .steps{grid-template-columns:minmax(0,1fr)}
+}</style>
+<script>window.SITE_T={"copied": "Copiado", "copyFail": "Não foi possível copiar. Selecione e copie manualmente.", "zipFail": "Não foi possível criar o ZIP. Salve as imagens uma por uma."}</script>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>Tteokdogu</span></a>
+  <nav aria-label="Grupos de ferramentas"><a href="../#calc">Calculadoras</a><a href="../#image" aria-current=page>Imagens</a><a href="../#korea">Coreia</a></nav>
+</header></div>
+<main class="wrap rd">
+  <div class="head rise">
+    <h1>Ocultar dados em PDF</h1>
+    <p class="lead">Esconda dados pessoais em contratos, extratos e cópias de documentos e salve um PDF limpo para enviar. Deixe só o que a outra parte precisa.</p>
+    <p class="safe"><svg class="i"><use href="../../assets/icons.svg#i-shield-check"/></svg><span><b>Seu arquivo nunca é enviado.</b> Ele é aberto, tarjado e salvo dentro do seu navegador. O texto tarjado é incorporado à imagem da página, então não pode ser copiado, pesquisado nem revelado.</span></p>
+  </div>
+  <div id="rdDrop" class="rise" style="--d:1">
+    <div class="rddrop" role="button" tabindex="0"><svg class="i"><use href="../../assets/icons.svg#i-upload-simple"/></svg><b>Escolha um PDF ou imagem</b><span>ou solte aqui, ou cole uma captura com Ctrl+V. Você pode abrir vários arquivos de uma vez.</span></div>
+    <input type="file" id="rdFile" accept="application/pdf,.pdf,image/*" multiple hidden>
+    <ol class="steps"><li><b>Abrir</b> PDF, JPG, PNG</li><li><b>Tarjar</b> desenhe caixas ou encontre dados automaticamente</li><li><b>Salvar</b> como PDF ou imagens</li></ol>
+  </div>
+  <div class="work" id="rdWork" hidden>
+    <div class="pages" id="rdPages"></div>
+    <div class="side">
+      <div class="card tools">
+        <b class="hide-m">Estilo</b>
+        <div class="seg" id="rdSty"><button type="button" data-s="black" aria-pressed="true">Tarja preta</button><button type="button" data-s="white" aria-pressed="false">Tarja branca</button><button type="button" data-s="mosaic" aria-pressed="false">Pixelar</button></div>
+        <div class="seg" id="rdMode"><button type="button" data-m="draw" aria-pressed="true">Desenhar</button><button type="button" data-m="pan" aria-pressed="false">Rolar</button></div>
+        <div class="row"><button type="button" class="btn sm" id="rdUndo">Desfazer</button><button type="button" class="btn sm" id="rdDel">Apagar caixa</button><button type="button" class="btn sm" id="rdClr">Limpar tudo</button></div>
+        <p class="hint hide-m">Arraste sobre a página para desenhar uma caixa. Clique em uma caixa para mover ou apagar (tecla Delete, Ctrl+Z para desfazer).</p>
+        <span class="cnt" id="rdCount"></span>
+      </div>
+      <div class="card">
+        <b>Encontrar e tarjar automaticamente</b>
+        <div class="pats">
+          <label class="chk"><input type="checkbox" id="rdP_email" checked><span>E-mails</span></label>
+          <label class="chk"><input type="checkbox" id="rdP_phone" checked><span>Telefones</span></label>
+          <label class="chk"><input type="checkbox" id="rdP_card"><span>Números de cartão</span></label>
+          <label class="chk"><input type="checkbox" id="rdP_iban"><span>IBAN</span></label>
+        </div>
+        <input class="txt" id="rdKw" type="text" placeholder="Palavras a ocultar (ex.: um nome, uma rua)" aria-label="Palavras a ocultar (ex.: um nome, uma rua)">
+        <p class="hint">Nomes e endereços não têm formato fixo, digite aqui. Separe vários com vírgulas.</p>
+        <button type="button" class="btn" id="rdFind">Encontrar e tarjar</button>
+      </div>
+      <div class="card">
+        <b>Salvar</b>
+        <div class="seg" id="rdFmt"><button type="button" data-f="pdf" aria-pressed="true">PDF</button><button type="button" data-f="jpg" aria-pressed="false">JPG</button><button type="button" data-f="png" aria-pressed="false">PNG</button></div>
+        <div class="seg" id="rdQ"><button type="button" data-q="150" aria-pressed="false">Leve</button><button type="button" data-q="200" aria-pressed="true">Normal</button><button type="button" data-q="300" aria-pressed="false">Nítido</button></div>
+        <button type="button" class="btn pri" id="rdSave">Salvar arquivo tarjado</button>
+        <p class="hint" id="rdMsg" aria-live="polite"></p>
+        <div class="pw" id="rdPw" hidden><p class="hint" id="rdPwT"></p><div class="row"><input type="password" id="rdPwIn" aria-label="Password"><button type="button" class="btn sm pri" id="rdPwOk">Abrir</button><button type="button" class="btn sm" id="rdPwNo">Cancelar</button></div></div>
+        <div class="row"><button type="button" class="btn sm" id="rdAdd">Adicionar arquivos</button><button type="button" class="btn sm" id="rdNew">Recomeçar</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>Como ocultar dados em um PDF</h2>
+  <ol><li>Abra seu PDF acima. Fotos e capturas de tela também funcionam.</li><li>Marque o que procurar, digite nomes ou endereços e toque em <b>Encontrar e tarjar</b>. Em PDFs com texto selecionável, cada ocorrência ganha uma caixa.</li><li>Arraste sobre a página para cobrir qualquer outra coisa. Desmarque as páginas que não quer enviar.</li><li>Toque em <b>Salvar arquivo tarjado</b> e abra o resultado para conferir se nada ficou de fora.</li></ol>
+  <h2>Por que um retângulo preto não basta</h2><p>Desenhar uma forma preta sobre o texto em um editor de PDF só esconde na tela. O texto continua por baixo e qualquer pessoa pode copiá-lo, mover a forma ou extraí-lo. Dados já vazaram de processos judiciais e relatórios de empresas assim.</p><p>Esta ferramenta redesenha cada página como imagem ao salvar, então a área coberta é só pixel preto. A camada de texto original, os links e os metadados ficam fora do novo arquivo.</p>
+  <h2>Bom saber</h2><p>O PDF salvo é uma imagem, então o texto não pode mais ser selecionado nem pesquisado. Não esconda dados que foram pedidos e guarde o original em local seguro.</p>
+  <div class="more"><a href="../compress/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Comprimir imagem</a><a href="../resize/"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Redimensionar imagem</a><a href="../"><svg class="i"><use href="../../assets/icons.svg#i-arrow-right"/></svg>Todas as ferramentas</a></div>
+</div></section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>Perguntas frequentes</h2><div><details><summary>Meu arquivo é enviado?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Não. PDFs e imagens são processados só no seu navegador e somem ao fechar a aba. A ferramenta foi feita para documentos sensíveis como contratos, RG e extratos.</p></details><details><summary>O texto tarjado pode ser recuperado?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Não. Cada página é redesenhada como uma única imagem e nada do texto original é copiado, então não há nada embaixo das tarjas.</p></details><details><summary>Por que a busca automática não encontrou nada?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Páginas escaneadas e fotos não têm texto, só pixels. Nessas páginas, desenhe as caixas à mão.</p></details><details><summary>Funciona no celular?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Sim. Arraste com o dedo para desenhar e mude para Rolar quando quiser descer a página.</p></details><details><summary>Pixelar é seguro?<svg class="i"><use href="../../assets/icons.svg#i-caret-down"/></svg></summary><p>Para rostos e placas tudo bem. Para números como CPF ou conta bancária, a tarja preta é a opção mais segura.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Meu arquivo é enviado?", "acceptedAnswer": {"@type": "Answer", "text": "Não. PDFs e imagens são processados só no seu navegador e somem ao fechar a aba. A ferramenta foi feita para documentos sensíveis como contratos, RG e extratos."}}, {"@type": "Question", "name": "O texto tarjado pode ser recuperado?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Cada página é redesenhada como uma única imagem e nada do texto original é copiado, então não há nada embaixo das tarjas."}}, {"@type": "Question", "name": "Por que a busca automática não encontrou nada?", "acceptedAnswer": {"@type": "Answer", "text": "Páginas escaneadas e fotos não têm texto, só pixels. Nessas páginas, desenhe as caixas à mão."}}, {"@type": "Question", "name": "Funciona no celular?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Arraste com o dedo para desenhar e mude para Rolar quando quiser descer a página."}}, {"@type": "Question", "name": "Pixelar é seguro?", "acceptedAnswer": {"@type": "Answer", "text": "Para rostos e placas tudo bem. Para números como CPF ou conta bancária, a tarja preta é a opção mais segura."}}]}</script>
+<script src="../../assets/redact.js"></script>
+<script>document.querySelectorAll("input[inputmode=decimal]").forEach(function(e){if(/^[0-9.,]+$/.test(e.value))e.value=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:4}).format(parseFloat(e.value.replace(/,/g,"")))})</script><script>
+addEventListener('DOMContentLoaded',()=>Redact({presets:[
+  {id:'email',re:'[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+'},
+  {id:'phone',re:'(?<![\\d+])(?=(?:[-.()/+]?\\d){9,15}(?![\\d]))\\+?\\(?\\d[\\d().\\/-]{7,20}\\d(?!\\d)'},
+  {id:'card',re:'(?<!\\d)\\d{4}-?\\d{4}-?\\d{4}-?\\d{1,7}(?!\\d)'},
+  {id:'iban',re:'(?<![A-Z0-9])[A-Z]{2}\\d{2}[A-Z0-9]{11,30}(?![A-Z0-9])'}
+],t:{"page": "# / $", "include": "Incluir", "loading": "Abrindo", "rendering": "Desenhando página #", "pw": "Este PDF tem senha. Digite a senha.", "pwBad": "Senha incorreta. Tente de novo.", "cantOpen": "#: não foi possível abrir. Use PDF, JPG, PNG ou WEBP.", "tooMany": "Páginas demais. Só as primeiras # foram abertas.", "found": "# trechos encontrados e cobertos. Confira com seus próprios olhos se nada ficou de fora.", "none": "Nada encontrado. Páginas escaneadas ou fotos não têm texto, desenhe as caixas à mão.", "noText": "# página(s) sem texto (escaneada ou foto). Desenhe as caixas à mão nelas.", "pick": "Marque pelo menos uma opção ou digite palavras para procurar.", "saving": "Salvando página # de $", "saved": "Salvo. As áreas tarjadas fazem parte da imagem e não podem ser recuperadas.", "noPage": "Nenhuma página para salvar. Ative Incluir em pelo menos uma.", "boxes": "# tarjas", "suffix": "_tarjado", "fail": "Não foi possível salvar. Tente uma qualidade menor ou menos páginas.", "selHint": "Clique em uma caixa para selecionar, mover ou apagar."}}));
+</script>
+<footer><div class="wrap"><nav class="langs" aria-label="Language"><a href="../../en/redact-pdf/" hreflang="en">English</a><a href="../../ja/redact-pdf/" hreflang="ja">日本語</a><a href="../../zh-tw/redact-pdf/" hreflang="zh-tw">繁體中文</a><a href="../../es/redact-pdf/" hreflang="es">Español</a><a href="../../pt/redact-pdf/" hreflang="pt" aria-current="true">Português</a><a href="../../de/redact-pdf/" hreflang="de">Deutsch</a><a href="../../fr/redact-pdf/" hreflang="fr">Français</a><a href="../../pdf-mask/" hreflang="ko">한국어</a></nav><nav class="fnav" aria-label="Grupos de ferramentas"><a href="../about/">Sobre</a> <a href="../privacy/">Política de privacidade</a> <a href="../contact/">Contato</a></nav><span>Tteokdogu. Ferramentas grátis que funcionam na hora. Todos os cálculos e edições de imagem acontecem no seu navegador.</span><span>Os resultados são estimativas de referência. Confirme números importantes com um profissional.</span><span>Mantido pela Jueun Company. contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

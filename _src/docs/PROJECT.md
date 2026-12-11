@@ -20,6 +20,7 @@
   _headers            Cloudflare 캐시 규칙, /_src/* noindex
   assets/             공통 원본이자 결과물 (직접 수정)
     site.css, site.js, icons.svg (Phosphor 아이콘 스프라이트), jszip.min.js, qrcode.js (qrcode-generator 1.4.4, MIT, UTF-8 포함)
+    redact.js (PDF 가리기 엔진, 한국어 /pdf-mask/와 다국어 /<언어>/redact-pdf/ 공용), pdfjs/ (pdf.js 4.10.38 legacy, Apache-2.0, cmaps·standard_fonts 포함)
   nukki/m/            누끼 AI 모델(onnx 조각을 .wasm 이름으로), resources.json
   nukki/bg.js         @imgly/background-removal 1.4.5 번들(패치됨)
   _src/               페이지 원본 (검색 제외)
@@ -51,7 +52,7 @@ python3 -m http.server 8768      # 저장소 최상위에서
 ```
 Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인해 왔다.
 
-## 도구 목록 (56개 페이지)
+## 도구 목록 (57개 페이지)
 
 | 묶음 | slug | 이름 |
 |---|---|---|
@@ -59,6 +60,7 @@ Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인
 | 셀러 | thumb | 썸네일 크기 수정 (판매처 규격 + 가로세로 자유 크기) |
 | 셀러 | detail | 상세페이지 크기 조절 (판매처 가로폭, 긴 이미지 나누기) |
 | 셀러 | sign | 사인 누끼 따기 (서명 사진 배경 제거, 직접 그리기, 투명 PNG) |
+| 셀러 | pdf-mask | PDF 개인정보 가리기 (주민번호·전화·이메일·계좌 자동 찾기, 글자 찾기, 손으로 상자, 그림으로 평탄화해 저장) |
 | 셀러 | qr | QR코드 만들기 (링크, 와이파이, 연락처, PNG/SVG) |
 | 셀러 | convert | 이미지 변환 (JPG PNG WEBP, 여러 장 ZIP) |
 | 셀러 | compress | 이미지 용량 줄이기 (300KB, 500KB, 1MB, 2MB, 직접 입력) |
@@ -79,7 +81,7 @@ Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인
 ## 다국어판 (2026-12-04 작성, 애드센스 승인 후 main 병합)
 
 - 주소: `/<언어>/<slug>/`. 언어 7개 en, ja, zh-tw, es, pt, de, fr (`_src/intl/build_intl.py`의 `LANGS`)
-- 도구 12개(slug는 모든 언어 공통 영어): bmi, percentage, age, days, loan, compound-interest, area, word-counter, compress, resize, korean-age, korean-size. 언어마다 about, privacy, contact
+- 도구 13개(slug는 모든 언어 공통 영어): bmi, percentage, age, days, loan, compound-interest, area, word-counter, compress, resize, redact-pdf, korean-age, korean-size. 언어마다 about, privacy, contact
 - 구조: `_src/intl/pages/<slug>.html` 틀(언어 중립, `{t:키}` 자리) + `_src/intl/i18n/<언어>.json` 문구. 문서 3개는 `pages/doc.html` 하나로
 - `build.py`가 마지막에 `build_intl.run()`을 불러 함께 빌드하고 sitemap에 넣는다. 따로 돌릴 필요 없음
 - hreflang: 다국어 페이지끼리 + 짝이 있는 한국어 페이지(`KO_MAP`: 홈, bmi, percent, age, dday, count, loan, pyeong, compress, about, privacy, contact). x-default는 en
@@ -138,3 +140,10 @@ Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인
 - 네이버 서치어드바이저: `https://tteokdogu.com` 확인 완료, sitemap 제출, 주요 페이지 수집 요청
 - 확인 태그 4개(구글 2, 네이버 2)는 `build.py`의 `VERIFY`에 있고 홈 `<head>`에만 들어감
 - 애드센스: 운영자 구글 계정에 기존 계정이 있음(앱 광고용으로 만든 것). 여기에 사이트만 추가하면 됨(1인 1계정)
+
+## PDF 개인정보 가리기 메모 (`assets/redact.js`)
+
+- 저장할 때 모든 페이지를 그림(JPEG)으로 다시 그려 PDF를 새로 만든다(직접 쓴 작은 PDF 작성기, DCTDecode). 원본 글자층·링크·메타데이터는 옮기지 않으므로 가린 글자는 복구 불가. 2026-12-11 블라인드 검증(검토자 2명)에서 pdftotext 0자, 메타데이터 없음 확인
+- 자동 찾기: pdf.js 글자 위치(글자 폭은 canvas measureText로 어림) + 정규식. 공백을 뺀 글자열에서 찾음. 입력칸(폼) 값은 찾으면 칸 전체를 가림. 스캔본·사진은 글자가 없어 손으로 그려야 함
+- 찾기 규칙은 페이지 쪽에 있음: 한국어(주민·외국인등록번호 생년월일 검사, 전화, 이메일, 계좌), 다국어(이메일, 전화, 카드, IBAN)
+- 상자 좌표는 0~1 비율. 최대 500쪽

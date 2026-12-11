@@ -30,6 +30,7 @@ TOOLS = [
     ('word-counter', 'calc', 'text-aa'),
     ('compress', 'image', 'file-arrow-down'),
     ('resize', 'image', 'crop'),
+    ('redact-pdf', 'image', 'eraser'),
     ('korean-age', 'korea', 'cake'),
     ('korean-size', 'korea', 'tag'),
 ]
@@ -40,7 +41,7 @@ ICON_OF = {t[0]: t[2] for t in TOOLS}
 
 # 한국어 페이지와 같은 내용인 다국어 페이지 (hreflang 연결용). 한국어 slug → 다국어 slug
 KO_MAP = {'': '', 'bmi': 'bmi', 'percent': 'percentage', 'age': 'age', 'dday': 'days',
-          'count': 'word-counter', 'loan': 'loan', 'pyeong': 'area', 'compress': 'compress',
+          'count': 'word-counter', 'loan': 'loan', 'pyeong': 'area', 'compress': 'compress', 'pdf-mask': 'redact-pdf',
           'about': 'about', 'privacy': 'privacy', 'contact': 'contact'}
 INTL_TO_KO = {v: k for k, v in KO_MAP.items()}
 

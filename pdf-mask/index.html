@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF 개인정보 가리기 | 주민번호·주소 마스킹, 업로드 없이 무료</title>
+<meta name="description" content="PDF와 사진에서 주민번호, 주소, 전화번호를 검은 상자로 가리고 다시 PDF로 저장해요. 주민번호 뒷자리 자동 찾기, 가린 글자는 복사나 검색으로 되살릴 수 없게 그림으로 합쳐요. 파일은 서버로 가지 않고 브라우저 안에서만 처리돼요.">
+<meta property="og:title" content="PDF 개인정보 가리기 | 주민번호·주소 마스킹, 업로드 없이 무료">
+<meta property="og:description" content="PDF와 사진에서 주민번호, 주소, 전화번호를 검은 상자로 가리고 다시 PDF로 저장해요. 주민번호 뒷자리 자동 찾기, 가린 글자는 복사나 검색으로 되살릴 수 없게 그림으로 합쳐요. 파일은 서버로 가지 않고 브라우저 안에서만 처리돼요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/pdf-mask/">
+<meta property="og:site_name" content="찰떡도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://tteokdogu.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tteokdogu.com/pdf-mask/">
+<link rel="alternate" type="application/rss+xml" title="찰떡도구" href="https://tteokdogu.com/rss.xml">
+<link rel="alternate" hreflang="ko" href="https://tteokdogu.com/pdf-mask/">
+<link rel="alternate" hreflang="en" href="https://tteokdogu.com/en/redact-pdf/">
+<link rel="alternate" hreflang="ja" href="https://tteokdogu.com/ja/redact-pdf/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tteokdogu.com/zh-tw/redact-pdf/">
+<link rel="alternate" hreflang="es" href="https://tteokdogu.com/es/redact-pdf/">
+<link rel="alternate" hreflang="pt" href="https://tteokdogu.com/pt/redact-pdf/">
+<link rel="alternate" hreflang="de" href="https://tteokdogu.com/de/redact-pdf/">
+<link rel="alternate" hreflang="fr" href="https://tteokdogu.com/fr/redact-pdf/">
+<link rel="alternate" hreflang="x-default" href="https://tteokdogu.com/en/redact-pdf/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#c4401a">
+<link rel="apple-touch-icon" href="/assets/pwa/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>.rd .head{margin-bottom:18px}
+.safe{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--acc-soft);font-size:15px;max-width:62ch}
+.safe svg.i{color:var(--acc);margin-top:2px}
+.safe b{color:var(--ink)}
+#rdDrop{padding-bottom:56px}
+.rddrop{display:grid;justify-items:center;gap:8px;width:100%;border:2px dashed var(--line);border-radius:14px;padding:clamp(36px,6vw,64px) 16px;text-align:center;cursor:pointer;background:var(--surface);transition:border-color .2s,background .2s}
+.rddrop.on,.rddrop:hover{border-color:var(--acc)}
+.rddrop.on{background:var(--acc-soft)}
+.rddrop svg.i{width:36px;height:36px;color:var(--acc)}
+.rddrop b{font-size:clamp(18px,2vw,21px);letter-spacing:-.02em}
+.rddrop span{color:var(--mute);font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--surface);border-radius:10px;padding:12px 14px;font-size:14.5px;color:var(--mute);counter-increment:s}
+.steps li::before{content:counter(s);font:600 13px "IBM Plex Mono",monospace;color:var(--acc);margin-right:8px}
+.steps li b{color:var(--ink)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(16px,2.4vw,32px);align-items:start;padding-bottom:64px}
+.side{position:sticky;top:12px;display:grid;gap:14px;max-height:calc(100vh - 24px);overflow:auto;padding:2px}
+.card{background:var(--surface);border-radius:14px;padding:16px;display:grid;gap:12px;box-shadow:0 10px 30px var(--shadow)}
+.card>b{font-size:14px;font-weight:600}
+.card .row{gap:8px}
+.card .btn{flex:1}
+.cnt{font-weight:600;color:var(--ink);white-space:nowrap}
+.pats{display:grid;gap:8px}
+.pats .chk{justify-content:space-between}
+.pats .chk span{flex:1}
+.pats select{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:4px 6px;font-size:13.5px}
+#rdMsg{min-height:1.5em}
+#rdMsg.warn{color:var(--acc)}
+.pages{display:grid;gap:22px}
+.pg{margin:0;display:grid;gap:8px}
+.pgbar{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.pgbar .pgn{font-family:"IBM Plex Mono",monospace}
+.pgbar .chk{font-size:14px}
+.pg canvas{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 6px 24px var(--shadow);cursor:crosshair;touch-action:none}
+.rd-pan .pg canvas{cursor:default;touch-action:auto}
+.pg.off canvas{opacity:.35}
+.pw{display:grid;gap:8px}
+.pw .row input{flex:1;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface)}
+.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}
+.band .prose ol,.band .prose ul{color:var(--mute);padding-left:1.3em}
+.band .prose li{margin:6px 0}
+@media (max-width:900px){
+  .work{grid-template-columns:minmax(0,1fr)}
+  .side{display:contents}
+  .card.tools{position:sticky;top:0;z-index:5;order:-1;border-radius:0 0 14px 14px;margin:0 calc(-1*max(4vw,16px));padding:10px max(4vw,16px)}
+  .card.tools .hide-m{display:none}
+  .steps{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../"><i></i><span>찰떡도구</span></a>
+  <nav aria-label="도구 묶음"><a href="../#seller" aria-current=page>셀러 도구</a><a href="../#life">생활 계산기</a><a href="../#ai">AI 도구</a></nav>
+</header></div>
+<main class="wrap rd">
+  <div class="head rise">
+    <h1>PDF 개인정보 가리기</h1>
+    <p class="lead">계약서, 등본, 신분증 사본의 주민번호와 주소를 가리고 다시 PDF로 저장해요. 제출 서류에서 꼭 필요한 부분만 남길 때 쓰세요.</p>
+    <p class="safe"><svg class="i"><use href="../assets/icons.svg#i-shield-check"/></svg><span><b>파일이 서버로 가지 않아요.</b> 내 브라우저 안에서만 열고 가리고 저장해요. 가린 글자는 그림으로 합쳐져서 복사나 검색으로도 되살릴 수 없어요.</span></p>
+  </div>
+
+  <div id="rdDrop" class="rise" style="--d:1">
+    <div class="rddrop" role="button" tabindex="0"><svg class="i"><use href="../assets/icons.svg#i-upload-simple"/></svg><b>PDF나 사진 고르기</b><span>또는 여기로 끌어 놓기, 캡처는 Ctrl+V로 붙여넣기. 여러 개를 한 번에 열어도 돼요.</span></div>
+    <input type="file" id="rdFile" accept="application/pdf,.pdf,image/*" multiple hidden>
+    <ol class="steps"><li><b>파일 열기</b> PDF, JPG, PNG</li><li><b>가리기</b> 끌어서 상자 그리기, 주민번호 자동 찾기</li><li><b>저장</b> PDF나 이미지로</li></ol>
+  </div>
+
+  <div class="work" id="rdWork" hidden>
+    <div class="pages" id="rdPages"></div>
+    <div class="side">
+      <div class="card tools">
+        <b class="hide-m">가리는 방법</b>
+        <div class="seg" id="rdSty"><button type="button" data-s="black" aria-pressed="true">검은 상자</button><button type="button" data-s="white" aria-pressed="false">흰 상자</button><button type="button" data-s="mosaic" aria-pressed="false">모자이크</button></div>
+        <div class="seg" id="rdMode"><button type="button" data-m="draw" aria-pressed="true">상자 그리기</button><button type="button" data-m="pan" aria-pressed="false">화면 이동</button></div>
+        <div class="row"><button type="button" class="btn sm" id="rdUndo">되돌리기</button><button type="button" class="btn sm" id="rdDel">선택 지우기</button><button type="button" class="btn sm" id="rdClr">모두 지우기</button></div>
+        <p class="hint hide-m">페이지 위를 끌어서 상자를 그려요. 상자를 누르면 옮기거나 지울 수 있어요(Delete 키, Ctrl+Z 되돌리기).</p>
+        <span class="cnt" id="rdCount"></span>
+      </div>
+      <div class="card">
+        <b>자동으로 찾아서 가리기</b>
+        <div class="pats">
+          <label class="chk"><input type="checkbox" id="rdP_rrn" checked><span>주민·외국인등록번호</span><select id="rdPart_rrn" aria-label="가릴 부분"><option value="2" selected>뒷자리</option><option value="4">뒷자리 6자리</option><option value="all">전체</option></select></label>
+          <label class="chk"><input type="checkbox" id="rdP_phone"><span>전화번호</span></label>
+          <label class="chk"><input type="checkbox" id="rdP_email"><span>이메일</span></label>
+          <label class="chk"><input type="checkbox" id="rdP_acct"><span>계좌번호 (숫자-숫자-숫자)</span></label>
+        </div>
+        <input class="txt" id="rdKw" type="text" placeholder="가릴 글자 (예: 노원구, 홍길동)" aria-label="가릴 글자">
+        <p class="hint">이름, 주소처럼 정해진 모양이 없는 건 위 칸에 적으세요. 쉼표로 여러 개를 넣을 수 있어요.</p>
+        <button type="button" class="btn" id="rdFind">찾아서 가리기</button>
+      </div>
+      <div class="card">
+        <b>저장</b>
+        <div class="seg" id="rdFmt"><button type="button" data-f="pdf" aria-pressed="true">PDF</button><button type="button" data-f="jpg" aria-pressed="false">JPG</button><button type="button" data-f="png" aria-pressed="false">PNG</button></div>
+        <div class="seg" id="rdQ"><button type="button" data-q="150" aria-pressed="false">가볍게</button><button type="button" data-q="200" aria-pressed="true">보통</button><button type="button" data-q="300" aria-pressed="false">선명하게</button></div>
+        <button type="button" class="btn pri" id="rdSave">가린 파일 저장</button>
+        <p class="hint" id="rdMsg" aria-live="polite"></p>
+        <div class="pw" id="rdPw" hidden><p class="hint" id="rdPwT"></p><div class="row"><input type="password" id="rdPwIn" aria-label="PDF 비밀번호"><button type="button" class="btn sm pri" id="rdPwOk">열기</button><button type="button" class="btn sm" id="rdPwNo">취소</button></div></div>
+        <div class="row"><button type="button" class="btn sm" id="rdAdd">파일 더 열기</button><button type="button" class="btn sm" id="rdNew">처음부터</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>PDF에서 주민번호 가리는 방법</h2>
+    <ol>
+      <li>위에서 PDF를 열어요. 사진이나 캡처 이미지도 돼요.</li>
+      <li>'자동으로 찾아서 가리기'에서 주민등록번호를 고르고 <b>찾아서 가리기</b>를 눌러요. 글자를 선택할 수 있는 PDF면 주민번호를 모두 찾아 상자를 씌워요.</li>
+      <li>주소나 이름은 가릴 글자를 칸에 적어 찾거나, 페이지 위를 끌어서 직접 상자를 그려요.</li>
+      <li>필요 없는 페이지는 '저장에 넣기'를 꺼요. 계약서 4쪽 중 이름과 날짜가 있는 쪽만 내야 할 때 좋아요.</li>
+      <li><b>가린 파일 저장</b>을 눌러 PDF로 받아요. 저장한 파일을 열어 빠진 곳이 없는지 한 번 더 확인하세요.</li>
+    </ol>
+
+    <h2>그냥 검은 네모를 올리면 안 되는 이유</h2>
+    <p>PDF 편집 프로그램이나 미리보기 앱에서 검은 도형을 올려 가리면 화면에는 가려져 보여도 그 밑의 글자는 그대로 남아 있어요. 받은 사람이 글자를 드래그해서 복사하거나, 도형을 옮기거나, 텍스트 추출 프로그램을 돌리면 주민번호가 그대로 나와요. 실제로 공공기관과 기업 문서에서 이렇게 가린 정보가 새어 나간 일이 여러 번 있었어요.</p>
+    <p>이 도구는 저장할 때 페이지를 그림으로 다시 그려 새 PDF를 만들어요. 가린 부분은 처음부터 검은 칸으로 그려진 그림이라 되살릴 방법이 없어요. 원본의 글자, 링크, 작성자 정보 같은 메타데이터도 함께 빠져요.</p>
+
+    <h2>이럴 때 쓰세요</h2>
+    <ul>
+      <li>임대차 계약서, 근로계약서를 회사나 기관에 사본으로 낼 때 주민번호 뒷자리와 집 주소 가리기</li>
+      <li>주민등록등본, 가족관계증명서에서 다른 가족의 주민번호 가리기</li>
+      <li>신분증, 통장 사본에서 필요 없는 번호 가리기</li>
+      <li>구글, 앱스토어, 쇼핑몰 판매자 인증에 서류를 낼 때 요구하지 않은 개인정보 빼기</li>
+      <li>견적서, 거래 내역 캡처를 블로그나 카페에 올릴 때 이름, 전화번호 지우기</li>
+    </ul>
+
+    <h2>제출 전에 확인할 것</h2>
+    <p>제출처가 요구하는 정보는 가리면 안 돼요. 예를 들어 주소 확인용 서류라면 주소는 남기고 주민번호만 가려야 해요. 원본이 꼭 필요한 곳(관공서 원본 대조, 금융기관)은 가린 사본을 받지 않을 수 있으니 먼저 물어보세요.</p>
+    <p>도장이나 서명만 따로 투명 PNG로 만들려면 <a href="../sign/">사인 누끼 따기</a>, 사진 용량이 커서 안 올라가면 <a href="../compress/">이미지 용량 줄이기</a>를 쓰세요.</p>
+    <div class="more"><a href="../nukki/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>누끼 따기</a><a href="../thumb/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>썸네일 크기 수정</a><a href="../detail/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>상세페이지 크기 조절</a><a href="../sign/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>사인 누끼 따기</a><a href="../qr/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>QR코드 만들기</a><a href="../convert/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>이미지 변환</a><a href="../compress/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>이미지 용량 줄이기</a><a href="../vat/"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>부가세 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a></div>
+  </div>
+</section>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>파일이 서버로 올라가나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>아니요. PDF와 사진은 지금 쓰는 브라우저 안에서만 열고, 가리고, 저장해요. 어디에도 업로드되지 않고 창을 닫으면 사라져요. 계약서, 신분증, 등본처럼 민감한 문서에 쓰라고 만든 도구예요.</p></details><details><summary>가린 글자를 나중에 되살릴 수 있나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>없어요. 저장할 때 모든 페이지를 그림 한 장으로 다시 그려서 새 PDF를 만들어요. 원본의 글자 정보는 옮기지 않으니 가린 부분을 복사하거나 검색하거나 상자를 치워서 되살릴 수 없어요. 대신 저장한 PDF에서는 글자를 선택, 검색할 수 없어요.</p></details><details><summary>PDF 편집기에서 검은 네모를 올리면 안 되나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>글자 위에 도형만 얹으면 겉으로는 가려져 보여도 글자는 그대로 남아 있어요. 받은 사람이 도형을 옮기거나 글자를 복사하면 주민번호가 그대로 나와요. 꼭 그림으로 합쳐 저장하는 방식으로 가려야 해요.</p></details><details><summary>주민번호 자동 찾기는 어떤 PDF에서 되나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>한글, 워드, 엑셀에서 PDF로 저장한 문서처럼 글자를 선택할 수 있는 PDF에서 돼요. 종이를 스캔했거나 사진을 PDF로 만든 문서는 글자가 그림이라 자동으로 못 찾아요. 그때는 가릴 곳을 손으로 끌어서 상자를 그리면 돼요.</p></details><details><summary>주민번호는 뒷자리만 가려도 되나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>제출처에 따라 달라요. 보통 생년월일 확인이 필요하면 앞 6자리는 두고 뒷자리를 가려요. 뒷자리 첫 숫자(성별)를 남겨 달라는 곳도 있어서 '뒷자리 6자리'도 고를 수 있어요. 필요 없으면 전체를 가리는 편이 안전해요.</p></details><details><summary>휴대폰에서도 되나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>돼요. 손가락으로 끌어서 상자를 그리고, 화면을 내리고 싶을 때는 위의 '화면 이동'을 누르세요. 페이지가 많은 PDF는 컴퓨터에서 하는 편이 편해요.</p></details><details><summary>모자이크로 가려도 안전한가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>사진 속 얼굴이나 차 번호판은 모자이크도 괜찮아요. 주민번호, 계좌번호 같은 숫자는 검은 상자가 가장 안전해요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "파일이 서버로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. PDF와 사진은 지금 쓰는 브라우저 안에서만 열고, 가리고, 저장해요. 어디에도 업로드되지 않고 창을 닫으면 사라져요. 계약서, 신분증, 등본처럼 민감한 문서에 쓰라고 만든 도구예요."}}, {"@type": "Question", "name": "가린 글자를 나중에 되살릴 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "없어요. 저장할 때 모든 페이지를 그림 한 장으로 다시 그려서 새 PDF를 만들어요. 원본의 글자 정보는 옮기지 않으니 가린 부분을 복사하거나 검색하거나 상자를 치워서 되살릴 수 없어요. 대신 저장한 PDF에서는 글자를 선택, 검색할 수 없어요."}}, {"@type": "Question", "name": "PDF 편집기에서 검은 네모를 올리면 안 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "글자 위에 도형만 얹으면 겉으로는 가려져 보여도 글자는 그대로 남아 있어요. 받은 사람이 도형을 옮기거나 글자를 복사하면 주민번호가 그대로 나와요. 꼭 그림으로 합쳐 저장하는 방식으로 가려야 해요."}}, {"@type": "Question", "name": "주민번호 자동 찾기는 어떤 PDF에서 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "한글, 워드, 엑셀에서 PDF로 저장한 문서처럼 글자를 선택할 수 있는 PDF에서 돼요. 종이를 스캔했거나 사진을 PDF로 만든 문서는 글자가 그림이라 자동으로 못 찾아요. 그때는 가릴 곳을 손으로 끌어서 상자를 그리면 돼요."}}, {"@type": "Question", "name": "주민번호는 뒷자리만 가려도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "제출처에 따라 달라요. 보통 생년월일 확인이 필요하면 앞 6자리는 두고 뒷자리를 가려요. 뒷자리 첫 숫자(성별)를 남겨 달라는 곳도 있어서 '뒷자리 6자리'도 고를 수 있어요. 필요 없으면 전체를 가리는 편이 안전해요."}}, {"@type": "Question", "name": "휴대폰에서도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "돼요. 손가락으로 끌어서 상자를 그리고, 화면을 내리고 싶을 때는 위의 '화면 이동'을 누르세요. 페이지가 많은 PDF는 컴퓨터에서 하는 편이 편해요."}}, {"@type": "Question", "name": "모자이크로 가려도 안전한가요?", "acceptedAnswer": {"@type": "Answer", "text": "사진 속 얼굴이나 차 번호판은 모자이크도 괜찮아요. 주민번호, 계좌번호 같은 숫자는 검은 상자가 가장 안전해요."}}]}</script>
+<script src="../assets/redact.js"></script>
+<script>
+addEventListener('DOMContentLoaded',()=>Redact({presets:[
+  {id:'rrn',re:'(?<!\\d)(\\d\\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01]))\\n?[-.\\u2010-\\u2015\\u2212\\uFF0D]?\\n?(([1-8])(\\d{6}))(?!\\d)',part:true},
+  {id:'phone',re:'(?<![\\d+])(?:(?:\\+82[-.]?(?:\\(0\\))?1[016789]|01[016789])[-.]?\\d{3,4}[-.]?\\d{4}|050\\d[-.]?\\d{3,4}[-.]?\\d{4}|(?:\\+82[-.]?\\d{1,2}|\\(0\\d{1,2}\\)|0\\d{1,2})[-.)]?\\d{3,4}[-.]\\d{4}|1[568]\\d\\d-\\d{4})(?!\\d)'},
+  {id:'email',re:'[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+'},
+  {id:'acct',re:'(?<![\\d-])(?!\\d{6}-[1-8]\\d{6}(?!\\d))(?!01[016789]-)(?=(?:\\d-?){10,16}(?![\\d-]))\\d{2,6}(?:-\\d{2,8}){1,3}(?![\\d-])'}
+]}));
+</script>
+<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../about/">사이트 소개</a> <a href="../privacy/">개인정보처리방침</a> <a href="../contact/">문의하기</a></nav><span>찰떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
