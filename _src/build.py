@@ -20,6 +20,7 @@ VERIFY = [
 ]
 SITE = os.environ.get('SITE', 'https://tteokdogu.com').rstrip('/')
 ADSENSE = 'pub-2538261500485459'  # 애드센스 게시자 ID (공개 정보)
+NO_ADS = {'pdf-mask'}  # 민감한 파일을 다루는 페이지는 광고 스크립트를 넣지 않는다
 sys.path.insert(0, os.path.join(SRC, 'intl'))
 import build_intl  # 다국어판 (intl/), 한국어 페이지 hreflang 연결도 여기서
 sys.path.insert(0, os.path.join(SRC, 'minecraft'))
@@ -119,7 +120,7 @@ def head(title, desc, r, extra_css='', cur=''):
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="application/rss+xml" title="{BRAND}" href="{SITE}/rss.xml">
 {build_intl.ko_alternates(SITE, cur)}
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{ADSENSE}" crossorigin="anonymous"></script>
+{"" if cur in NO_ADS else f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{ADSENSE}" crossorigin="anonymous"></script>'}
 {"".join(v + chr(10) for v in VERIFY) if not cur else ""}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="manifest" href="/manifest.webmanifest">
