@@ -20,11 +20,15 @@ VERIFY = [
 ]
 SITE = os.environ.get('SITE', 'https://tteokdogu.com').rstrip('/')
 ADSENSE = 'pub-2538261500485459'  # 애드센스 게시자 ID (공개 정보)
-NO_ADS = {'pdf-mask'}  # 민감한 파일을 다루는 페이지는 광고 스크립트를 넣지 않는다
+NO_ADS = {'pdf-mask', 'about', 'privacy', 'contact'}  # 민감한 파일을 다루는 페이지와 안내 페이지(소개·방침·문의)는 광고 스크립트를 넣지 않는다
 sys.path.insert(0, os.path.join(SRC, 'intl'))
 import build_intl  # 다국어판 (intl/), 한국어 페이지 hreflang 연결도 여기서
 sys.path.insert(0, os.path.join(SRC, 'minecraft'))
 import build_mc  # 마인크래프트 도감 (minecraft/)
+# 2026-12-13 애드센스 '가치가 별로 없는 콘텐츠' 거절 후: 승인 전까지 다국어판과 숫자별 페이지를 내린다.
+# 승인 뒤에도 한 번에 켜지 말고 몇 주에 걸쳐 나눠서 켤 것(검토 때와 사이트가 크게 달라지면 위험).
+INTL_ON = False  # 다국어판 7개 언어(/en/ 등). True 로 바꾸면 다시 생성
+LT_ON = False    # 숫자별 페이지 /age/<N>/, /pyeong/<㎡>/. True 로 바꾸면 다시 생성
 MC_ON = False  # 애드센스 승인 전에는 도감(약 1만1천 쪽)을 배포하지 않음. 승인 후 True로 바꾸고 빌드
 
 TOOLS = [
@@ -119,7 +123,7 @@ def head(title, desc, r, extra_css='', cur=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="application/rss+xml" title="{BRAND}" href="{SITE}/rss.xml">
-{build_intl.ko_alternates(SITE, cur)}
+{build_intl.ko_alternates(SITE, cur) if INTL_ON else ''}
 {"" if cur in NO_ADS else f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{ADSENSE}" crossorigin="anonymous"></script>'}
 {"".join(v + chr(10) for v in VERIFY) if not cur else ""}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
@@ -233,7 +237,7 @@ def render(name, r, cur):
     body = body.replace('{DOCNAV}', docnav(r, cur)).replace('{TOOLLIST}', toollist(r))
     for s in [t[0] for t in TOOLS] + [d[0] for d in DOCS]:
         body = body.replace('{L:' + s + '}', link(r, s))
-    body = body.replace('{LT_PYEONG}', longtail.hub_links('pyeong', r)).replace('{LT_AGE}', longtail.hub_links('age', r))
+    body = body.replace('{LT_PYEONG}', longtail.hub_links('pyeong', r) if LT_ON else '').replace('{LT_AGE}', longtail.hub_links('age', r) if LT_ON else '')
     page += body + foot(r) + tail + '\n</body>\n</html>\n'
     return page
 
@@ -253,14 +257,14 @@ def _write(out, html):
         if ch in html: print('DASH in', out)
     p = os.path.join(OUT, out); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(html)
-EXTRA = longtail.build_all(OUT, {'head': head, 'top': top, 'foot': foot, 'faq': lambda r, qa: faq_html(r, qa) + faq_ld(qa)}, _write) if CLEAN else []
+EXTRA = longtail.build_all(OUT, {'head': head, 'top': top, 'foot': foot, 'faq': lambda r, qa: faq_html(r, qa) + faq_ld(qa)}, _write) if CLEAN and LT_ON else []
 print('built longtail', len(EXTRA))
 
 if CLEAN:
     import datetime
     today = datetime.date.today().isoformat()
     urls = [SITE + '/'] + [f'{SITE}/{t[0]}/' for t in TOOLS if os.path.exists(os.path.join(SRC, t[0] + '.html'))] + [f'{SITE}/{d[0]}/' for d in DOCS] + [f'{SITE}/{u}' for u in EXTRA]
-    urls += build_intl.run(OUT, SITE, ADSENSE, CLEAN)
+    if INTL_ON: urls += build_intl.run(OUT, SITE, ADSENSE, CLEAN)
     if MC_ON: urls += build_mc.run(OUT, SITE, ADSENSE)
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     import subprocess as _sp
