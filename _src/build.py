@@ -30,8 +30,13 @@ import build_mc  # 마인크래프트 도감 (minecraft/)
 INTL_ON = False  # 다국어판 7개 언어(/en/ 등). True 로 바꾸면 다시 생성
 LT_ON = False    # 숫자별 페이지 /age/<N>/, /pyeong/<㎡>/. True 로 바꾸면 다시 생성
 MC_ON = False
-# 토스 '2027 공휴일 달력' 미니앱 주소. 애드센스 승인 뒤 주소를 넣고 빌드하면 달력·공휴일 페이지에 안내 상자가 생긴다
-TOSS_HOLIDAY_URL = ''  # 애드센스 승인 전에는 도감(약 1만1천 쪽)을 배포하지 않음. 승인 후 True로 바꾸고 빌드
+# 토스 미니앱 링크(웹에서 열리는 minion 주소). 페이지 slug: (앱 이름, 주소, 한 줄 안내). 도구 바로 아래 설명 첫머리에 한 줄로 붙는다
+_T_HOL = ('2027 공휴일 달력', 'https://minion.toss.im/5u0jJyt1', '연휴와 연차 계획을 휴대폰 토스에서도 바로 볼 수 있어요.')
+_T_AGE = ('만나이 계산기', 'https://minion.toss.im/111KOYac', '만 나이와 띠, 다음 생일을 토스에서도 바로 확인할 수 있어요.')
+_T_SAL = ('연봉 실수령액 계산기', 'https://minion.toss.im/3l3MT1An', '내 연봉 실수령액을 토스에서도 바로 계산할 수 있어요.')
+_T_JOB = ('실업급여 계산기', 'https://minion.toss.im/HEyloPVw', '받을 수 있는 실업급여를 토스에서도 바로 계산할 수 있어요.')
+TOSS = {'holidays': _T_HOL, 'calendar': _T_HOL, 'age': _T_AGE, 'age-table': _T_AGE,
+        'salary': _T_SAL, 'insurance': _T_SAL, 'bonus': _T_SAL, 'unemployment': _T_JOB, 'severance': _T_JOB}  # 애드센스 승인 전에는 도감(약 1만1천 쪽)을 배포하지 않음. 승인 후 True로 바꾸고 빌드
 
 TOOLS = [
     ('nukki',     '누끼 따기',          '캡처를 붙여넣으면 배경을 지워 투명 PNG로',      '누끼',     'seller'),
@@ -239,7 +244,9 @@ def render(name, r, cur):
     body = body.replace('{DOCNAV}', docnav(r, cur)).replace('{TOOLLIST}', toollist(r))
     for s in [t[0] for t in TOOLS] + [d[0] for d in DOCS]:
         body = body.replace('{L:' + s + '}', link(r, s))
-    body = body.replace('{TOSS_HOLIDAY}', f'<p class="tossbox">휴대폰에서 보려면 토스 앱 미니앱 <a href="{TOSS_HOLIDAY_URL}" rel="noopener">2027 공휴일 달력</a>을 열어 보세요. 연휴와 연차 계획을 토스에서 바로 확인할 수 있어요.</p>' if TOSS_HOLIDAY_URL else '')
+    if cur in TOSS:
+        _n, _u, _d = TOSS[cur]
+        body = body.replace('<div class="wrap prose reveal">', f'<div class="wrap prose reveal">\n    <p class="tossln" style="background:var(--acc-soft);border-radius:12px;padding:12px 16px;margin:0 0 28px">토스에서도 바로 열기: <a href="{_u}" rel="noopener">{_n}</a>. {_d}</p>', 1)
     body = body.replace('{LT_PYEONG}', longtail.hub_links('pyeong', r) if LT_ON else '').replace('{LT_AGE}', longtail.hub_links('age', r) if LT_ON else '')
     page += body + foot(r) + tail + '\n</body>\n</html>\n'
     return page
