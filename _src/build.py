@@ -29,7 +29,9 @@ import build_mc  # 마인크래프트 도감 (minecraft/)
 # 승인 뒤에도 한 번에 켜지 말고 몇 주에 걸쳐 나눠서 켤 것(검토 때와 사이트가 크게 달라지면 위험).
 INTL_ON = False  # 다국어판 7개 언어(/en/ 등). True 로 바꾸면 다시 생성
 LT_ON = False    # 숫자별 페이지 /age/<N>/, /pyeong/<㎡>/. True 로 바꾸면 다시 생성
-MC_ON = False  # 애드센스 승인 전에는 도감(약 1만1천 쪽)을 배포하지 않음. 승인 후 True로 바꾸고 빌드
+MC_ON = False
+# 토스 '2027 공휴일 달력' 미니앱 주소. 애드센스 승인 뒤 주소를 넣고 빌드하면 달력·공휴일 페이지에 안내 상자가 생긴다
+TOSS_HOLIDAY_URL = ''  # 애드센스 승인 전에는 도감(약 1만1천 쪽)을 배포하지 않음. 승인 후 True로 바꾸고 빌드
 
 TOOLS = [
     ('nukki',     '누끼 따기',          '캡처를 붙여넣으면 배경을 지워 투명 PNG로',      '누끼',     'seller'),
@@ -237,6 +239,7 @@ def render(name, r, cur):
     body = body.replace('{DOCNAV}', docnav(r, cur)).replace('{TOOLLIST}', toollist(r))
     for s in [t[0] for t in TOOLS] + [d[0] for d in DOCS]:
         body = body.replace('{L:' + s + '}', link(r, s))
+    body = body.replace('{TOSS_HOLIDAY}', f'<p class="tossbox">휴대폰에서 보려면 토스 앱 미니앱 <a href="{TOSS_HOLIDAY_URL}" rel="noopener">2027 공휴일 달력</a>을 열어 보세요. 연휴와 연차 계획을 토스에서 바로 확인할 수 있어요.</p>' if TOSS_HOLIDAY_URL else '')
     body = body.replace('{LT_PYEONG}', longtail.hub_links('pyeong', r) if LT_ON else '').replace('{LT_AGE}', longtail.hub_links('age', r) if LT_ON else '')
     page += body + foot(r) + tail + '\n</body>\n</html>\n'
     return page
