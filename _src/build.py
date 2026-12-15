@@ -240,6 +240,7 @@ def render(name, r, cur):
     if meta.get('script_file'): tail = '<script>\n' + open(os.path.join(SRC, meta['script_file']), encoding='utf-8').read() + '\n</script>'
     page = head(meta['title'], meta['desc'], r, f'<style>{css}</style>' if css else '', cur) + top(r, cur)
     body = body.replace('{R}', r).replace('{MORE}', more(r, cur))
+    body = re.sub(r'\{V:([\w./-]+)\}', lambda m: AV(m.group(1)), body)  # {V:qrcode.js} -> 내용 해시
     body = body.replace('{FAQ}', faq_html(r, qa) + faq_ld(qa) if qa else '')
     body = body.replace('{DOCNAV}', docnav(r, cur)).replace('{TOOLLIST}', toollist(r))
     for s in [t[0] for t in TOOLS] + [d[0] for d in DOCS]:

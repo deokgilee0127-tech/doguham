@@ -64,7 +64,7 @@ Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인
 | 셀러 | sign | 사인 누끼 따기 (서명 사진 배경 제거, 직접 그리기, 투명 PNG) |
 | PDF | pdf-edit, pdf-merge, pdf-split, pdf-pages, jpg-to-pdf, pdf-to-jpg | PDF 편집(글자·서명·사진·도형 넣기, 넣은 것은 그림으로 박힘), 합치기, 나누기, 쪽 정리(회전·삭제·순서), JPG→PDF(EXIF 회전 반영), PDF→JPG(ZIP). 합치기·나누기는 양식 칸과 책갈피를 옮기지 않음 |
 | PDF | pdf-mask | PDF 개인정보 가리기 (주민번호·전화·이메일·계좌 자동 찾기, 글자 찾기, 손으로 상자, 그림으로 평탄화해 저장) |
-| 셀러 | qr | QR코드 만들기 (링크, 와이파이, 연락처, PNG/SVG) |
+| 셀러 | qr | QR코드 만들기 (링크, 와이파이, 연락처, PNG/SVG, 디자인 QR: 점·눈 모양, 그라데이션, 로고, 사진 섞기, 고양이·강아지·하트·말풍선 틀, jsQR 읽힘 검사. 엔진 assets/qrdesign.js) |
 | 셀러 | convert | 이미지 변환 (JPG PNG WEBP, 여러 장 ZIP) |
 | 셀러 | compress | 이미지 용량 줄이기 (300KB, 500KB, 1MB, 2MB, 직접 입력) |
 | 셀러 | vat | 부가세 계산기 |
