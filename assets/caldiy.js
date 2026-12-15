@@ -424,11 +424,12 @@ function newText(p,s){const t=(s!=null?s:$('cdTxt').value.trim())||'글자를 �
   if(!colT.txt&&!tbg&&onPhoto(p)){o.bg='box';o.bc='#ffffff';o.c='#2d3440'}if(tbg&&!colT.txt)o.c=tbg==='mark'?th().ink:'#3b302a';addObj(o);tmeasure(cx,o);keepIn(o);return o}
 function tbgCol(){return{pill:'#ffe1e7',box:'#dceafb',note:'#fff1a8',tape:'#bfe9d4',bubble:'#ffffff',ribbon:'#f7c6d6',mark:'#fff1a8'}[tbg]||'#fff1a8'}
 function stkSize(){return Math.max(Math.round(dim().W*.11),Math.round(64*U()))}
-function addSticker(spec,p){if(spec.line&&!window.__lt){window.__lt=1;setTimeout(()=>S.toast('도안을 붙였어요. 붓에서 칠하기를 고르고 칸 안을 톡 누르면 색칠돼요'),300)}$('cdSheet')?.classList.remove('big');const s=spec.k==='tape'?null:stkSize();let o;
+function addSticker(spec,p){const stamp_=!!p;if(spec.line&&!window.__lt){window.__lt=1;setTimeout(()=>S.toast('도안을 붙였어요. 붓에서 칠하기를 고르고 칸 안을 톡 누르면 색칠돼요'),300)}$('cdSheet')?.classList.remove('big');const s=spec.k==='tape'?null:stkSize();let o;
   if(spec.k==='tape'){const w=Math.round(dim().W*.26),h=Math.round(w*.2);p=p||freeSpot(w,h);o={k:'tape',pat:spec.pat,c:colT.stk||spec.c,c2:spec.c2,x:p.x,y:p.y,w,h,r:-.06+Math.random()*.12}}
   else if(spec.k==='art'&&spec.line){const D_=lay(pg).deco;const z=Math.round(D_?Math.min(D_.w,D_.h)*.9:s*3.4);p=p||freeSpot(z,z);o={k:'art',a:spec.a,x:p.x,y:p.y,w:z,h:z,r:0,ol:0,line:1}}
   else if(spec.k==='art'){p=p||freeSpot(s*1.3,s*1.3);o={k:'art',a:spec.a,x:p.x,y:p.y,w:Math.round(s*1.3),h:Math.round(s*1.3),r:0,ol:1}}
   else{p=p||freeSpot(s,s);o={k:'stk',ic:spec.ic,c:colT.stk||null,x:p.x,y:p.y,w:s,h:s,r:0,ol:1}}
+  if(stamp_&&o.k!=='tape'&&!o.line){const j=.86+Math.random()*.28;o.w=Math.round(o.w*j);o.h=Math.round(o.h*j);o.r=(Math.random()-.5)*.36}
   act(()=>{addObj(o);keepIn(o)});select(o);showStage();return o}
 /* 지우개: 문지른 부분만 지우기(획을 나눔) 또는 선 하나 통째로 */
 const eraDirty=new Set();
@@ -511,7 +512,7 @@ let pkT=0;function endDrag(){if(MOB()&&$('cdSheet').classList.contains('peek')){
   if(m==='era'&&eraDirty.size){flushPaint()}
   if(m==='shape'){const o=d.o;if(o.w<12&&o.h<12){const s=Math.round(dim().W*.16);if(/line|arrow/.test(o.sh)){o.w=s*1.4;o.h=Math.max(20,o.s*2)}else{o.w=s;o.h=s}}commit();select(null);draw();return}
   if((m==='move'||m==='sc'||m==='rot'||m==='sx')&&d.L)for(const o of d.L)keepIn(o);
-  if(m==='pen'&&d.o.b==='fill'){const b=bboxOf(d.o),tiny=Math.max(b.x2-b.x1,b.y2-b.y1)-d.o.s<dim().W*.015;if(tiny){const a=cur(),i=a.indexOf(d.o);if(i>=0)a.splice(i,1);pend=null;root.classList.add('filling');bucketP=bucket(d.p0,d.o.c,d.o.a).finally(()=>root.classList.remove('filling'));draw();return}}
+  if(m==='pen'&&d.o.b==='fill'){const b=bboxOf(d.o),tiny=Math.max(b.x2-b.x1,b.y2-b.y1)-d.o.s<dim().W*.015;{const P=d.o.pts,n=P.length;if(!tiny&&n>=4&&Math.hypot(P[0]-P[n-2],P[1]-P[n-1])>Math.max(b.x2-b.x1,b.y2-b.y1)*.4){const a=cur(),i=a.indexOf(d.o);if(i>=0)a.splice(i,1);pend=null;draw();S.toast('칠하기는 칠할 곳을 톡 누르거나, 칠할 곳을 빙 둘러 그리면 돼요');return}}if(tiny){const a=cur(),i=a.indexOf(d.o);if(i>=0)a.splice(i,1);pend=null;root.classList.add('filling');bucketP=bucket(d.p0,d.o.c,d.o.a).finally(()=>root.classList.remove('filling'));draw();return}}
   if(m==='pen'&&!d.line&&d.o.pts.length>=8){const P=d.o.pts,Q=P.slice();for(let i=2;i<P.length-2;i+=2){const ax=P[i]-P[i-2],ay=P[i+1]-P[i-1],bx=P[i+2]-P[i],by=P[i+3]-P[i+1],la=Math.hypot(ax,ay),lb=Math.hypot(bx,by);if(la&&lb&&(ax*bx+ay*by)/(la*lb)<.64)continue;Q[i]=Math.round((P[i-2]+2*P[i]+P[i+2])/4);Q[i+1]=Math.round((P[i-1]+2*P[i+1]+P[i+3])/4)}d.o.pts=Q}
   if(m==='pen'&&d.o.wf){const F=d.o.wf;if(F.length!==d.o.pts.length/2||F.length<4)delete d.o.wf;else{const n=F.length,k=Math.min(4,Math.floor(n/5));for(let i=0;i<k;i++){const t=.65+.35*i/k;F[i]=Math.round(F[i]*t);F[n-1-i]=Math.round(F[n-1-i]*t)}}}
   commit();if(m!=='pen'&&m!=='era')ui();draw()}
@@ -685,6 +686,7 @@ $('cdBc').addEventListener('input',e=>{const L=selNow().filter(o=>o.k==='txt'||o
 /* 보이는 칸 정하기: 지금 도구 + 고른 것의 종류 */
 function ui(){const L=selNow(),o=L[0]||null,t=$('cdSel');const kinds=new Set(L.map(x=>x.k));const k1=L.length&&kinds.size===1?o.k:L.length?'many':'';
   const show=new Set([tool==='sel'&&L.length?'_':tool]);if(k1==='txt')show.add('txt');if(L.length&&[...kinds].some(k=>/txt|stk|pen|shp|tape/.test(k)))show.add('col');if(/pen|hl|txt|stk|shp/.test(tool))show.add('col');if(k1==='shp')show.add('shp');
+  {const cs=document.querySelector('#cdSheet [data-for=col]');if(cs){if(!cs._home)cs._home=cs.nextElementSibling;const ts=/^(stk|txt|shp)$/.test(tool)?document.querySelector(`#cdSheet [data-for=${tool}]`):null;if(ts){if(ts.nextElementSibling!==cs)ts.after(cs)}else if(cs.nextElementSibling!==cs._home)cs._home.before(cs)}}
   for(const s of document.querySelectorAll('#cdSheet [data-for]'))s.hidden=!s.dataset.for.split(' ').some(x=>show.has(x));
   t.hidden=!L.length;{const sk=document.querySelector('#cdSheet [data-for=stk]'),an=(tool==='stk'&&/^(stk|art|tape)$/.test(k1)&&sk)?sk:$('cdSheetT');if(an&&an.nextElementSibling!==t)an.after(t)}
   if(L.length){t.dataset.k=k1==='many'?'many':k1;$('cdSelT').textContent=L.length>1?(L.every(x=>x.g!=null&&x.g===o.g)?'고른 그림 묶음':`${L.length}개 고름`):{img:o.paint?'고른 칠':'고른 사진',stk:'고른 스티커',art:'고른 스티커',tape:'고른 마스킹테이프',txt:'고른 글자',pen:'고른 그림',shp:'고른 도형'}[o.k];
