@@ -191,7 +191,7 @@ function monthGrid(c,p,cf,T,F,o){const G=geo(p,cf),{g,s,first,nd,rows,hh,cw,rh,n
     c.fillStyle=ho||w===0?T.sun:w===6?T.sat:T.ink;c.font=`${ho?800:600} ${ns}px ${F}`;if(halo){c.lineWidth=ns*.16;c.strokeText(String(d),cx+pad,cy+pad*.8)}c.fillText(String(d),cx+pad,cy+pad*.8);
     if(ho){c.fillStyle=T.sun;const hn=ho==='대체공휴일'?'대체휴일':ho;if(hn.length>4){const sp_=hn.indexOf(' '),k_=sp_>0?sp_:Math.ceil(hn.length/2),s1=hn.slice(0,k_),s2=hn.slice(k_).trim();c.fillText(fitF(c,s1,cw-pad*2,600,es*.86,F),cx+pad,cy+top0);c.fillText(fitF(c,s2,cw-pad*2,600,es*.86,F),cx+pad,cy+top0+es*.98)}else c.fillText(fitF(c,hn,cw-pad*2,600,es*.92,F),cx+pad,cy+top0)}}
   /* 일정: 같은 줄(레인)에 이어지는 막대 */
-  const L=evLanes(cf,p),cnt={},shown={};const y0=d=>{const k=first+d-1;return g.y+hh+Math.floor(k/7)*rh+top0+(HOL[p2(p)+'-'+p2(d)]?holH*((HOL[p2(p)+'-'+p2(d)]==='대체공휴일'?4:HOL[p2(p)+'-'+p2(d)].length)>4?1.8:1):0)};
+  const L=evLanes(cf,p),cnt={},shown={},drawnE={};const y0=d=>{const k=first+d-1;return g.y+hh+Math.floor(k/7)*rh+top0+(HOL[p2(p)+'-'+p2(d)]?holH*((HOL[p2(p)+'-'+p2(d)]==='대체공휴일'?4:HOL[p2(p)+'-'+p2(d)].length)>4?1.8:1):0)};
   const maxL=d=>{const k=first+d-1,cy=g.y+hh+Math.floor(k/7)*rh;return Math.max(1,Math.floor((cy+rh-pad*.4-y0(d))/(bh+es*.2)))};
   for(const x of L)for(let d=x.s;d<=x.t;d++)cnt[d]=(cnt[d]||0)+1;
   for(const x of L){const e=x.e,col=e.c||T.acc;let d=x.s;
@@ -205,9 +205,16 @@ function monthGrid(c,p,cf,T,F,o){const G=geo(p,cf),{g,s,first,nd,rows,hh,cw,rh,n
         c.save();c.globalAlpha=T.dark?.4:.26;c.fillStyle=col;rr(c,x1,yy,x2-x1,bH,Math.min(bh/2,bH/2));c.fill();c.restore();
         let tx=x1+es*.45;if(e.ic&&STK[e.ic]){c.save();c.translate(tx,yy+bh*.12);const sc=bh*.76/256;c.scale(sc,sc);c.fillStyle=T.dark?T.ink:col;c.fill(path(e.ic));c.restore();tx+=bh*.86}
         c.fillStyle=T.dark?T.ink:shade(col);c.font=`700 ${es}px ${F}`;c.textBaseline='middle';if(two){const w2=x2-tx-es*.3;two.ls.forEach((t_,i)=>{c.font=`700 ${two.f}px ${F}`;c.fillText(fit(c,t_,w2),tx,yy+two.f*(.2+.56+i*1.12))})}else if(label)c.fillText(fitF(c,label,x2-tx-es*.3,700,es,F),tx,yy+bh/2);c.textBaseline='top';
-        for(const q of vis)shown[q]=(shown[q]||0)+1}
+        for(const q of vis){shown[q]=(shown[q]||0)+1;(drawnE[q]=drawnE[q]||new Set()).add(x)}}
       d=d2+1}}
   for(let d=1;d<=nd;d++){const more=(cnt[d]||0)-(shown[d]||0);if(more>0){const k=first+d-1,cx=g.x+(k%7)*cw,cy=g.y+hh+Math.floor(k/7)*rh;c.font=`700 ${es*.95}px ${F}`;c.fillStyle=T.acc;c.textAlign='right';c.textBaseline='top';c.fillText('+'+more,cx+cw-pad*.6,cy+pad*.8);c.textAlign='left'}}
+  /* 칸에 다 못 들어간 일정은 빈 칸(달 앞뒤)이나 아래 여백에 목록으로 */
+  {const hid=[];const seen=new Set();for(let d=1;d<=nd;d++){if((cnt[d]||0)<=(shown[d]||0))continue;for(const x of L)if(x.s<=d&&d<=x.t&&!(drawnE[d]&&drawnE[d].has(x))&&!seen.has(x)){seen.add(x);hid.push({d,t:x.e.t,c:x.e.c||T.acc})}}
+   if(hid.length){hid.sort((a,b)=>a.d-b.d);const tail=rows*7-(first+nd),useTail=tail>=first,nC=useTail?tail:first;const fs=es*.78,lh=fs*1.25;c.textAlign='left';c.textBaseline='top';
+    if(nC>=2){const k0=useTail?first+nd:0,bx=g.x+(k0%7)*cw+pad,by=g.y+hh+Math.floor(k0/7)*rh+pad*.7,bw=nC*cw-pad*2,mx=Math.max(1,Math.floor((rh-pad*1.2)/lh));c.font=`700 ${fs}px ${F}`;c.fillStyle=T.mute;c.fillText('칸에 다 못 쓴 일정',bx,by);
+      const cols=Math.max(1,Math.min(3,Math.floor(nC/2))),colW=bw/cols,per=mx-1,items=hid.slice(0,per*cols);items.forEach((h,i)=>{const ci=Math.floor(i/per),ri=i%per,xx=bx+ci*colW,yy=by+lh*(ri+1);c.fillStyle=h.c;c.beginPath();c.arc(xx+fs*.3,yy+fs*.5,fs*.22,0,7);c.fill();c.fillStyle=T.ink;c.font=`600 ${fs}px ${F}`;c.fillText(fit(c,`${h.d}일 ${h.t}`,colW-fs*1.2),xx+fs*.75,yy)});
+      if(hid.length>items.length){c.fillStyle=T.mute;c.font=`600 ${fs}px ${F}`;c.textAlign='right';c.fillText(`외 ${hid.length-items.length}개`,bx+bw,by);c.textAlign='left'}}
+    else{const {H}=dim(cf),yy=g.y+g.h+fs*.6;if(yy+fs<H-30){c.font=`600 ${fs}px ${F}`;c.fillStyle=T.ink;c.fillText(fit(c,'더 있는 일정: '+hid.map(h=>`${h.d}일 ${h.t}`).join(' · '),g.w),g.x,yy)}}}}
   if(halo)c.restore()}
 function shade(hex){const n=parseInt((hex||'#000').slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const k=.62;return`rgb(${Math.round(r*k)},${Math.round(g*k)},${Math.round(b*k)})`}
 function yearGrid(c,g,cf,T,F){const {W,H}=dim(cf),cols=W>H?4:3,rws=12/cols,gap=56,bw=(g.w-gap*(cols-1))/cols,bh=(g.h-gap*(rws-1))/rws;
@@ -813,11 +820,11 @@ function renderWall(x,p){const Wd=1080,Hd=2340,T=th(),cf=Object.assign({},cfg),F
 $('cdWall').onclick=async()=>{busy(true,'배경화면을 만드는 중이에요');try{await ready();const c=document.createElement('canvas');c.width=1080;c.height=2340;renderWall(c.getContext('2d'),pg);savedMsg(await S.save(await jpgEnc(c,1,'image/png'),fname(pg,'-wallpaper.png')),1)}finally{busy(false)}};
 let bucketP=Promise.resolve();let pdfP=null;const pdflib=()=>pdfP||(pdfP=new Promise((ok,no)=>{if(window.PDFLib)return ok(window.PDFLib);const s=document.createElement('script');s.src=BASE+'pdf-lib.min.js';s.onload=()=>ok(window.PDFLib);s.onerror=()=>{pdfP=null;no()};document.head.appendChild(s)}));
 {const q=$('qPdf');if(q){q.addEventListener('pointerdown',()=>pdflib().catch(()=>{}));q.addEventListener('click',()=>$('cdPdf')?.click())}}
-$('cdPdf').onclick=async()=>{busy(true);prog(0,13,'PDF 준비 중');try{await ready();const L=await pdflib(),doc=await L.PDFDocument.create();const pw=cfg.orient==='p'?595.28:841.89,ph=cfg.orient==='p'?841.89:595.28;
+let pdfLite=0;$('cdPdfS')&&($('cdPdfS').onclick=()=>{pdfLite=1;$('cdPdf').click()});$('cdPdf').onclick=async()=>{const lite=pdfLite;pdfLite=0;busy(true);prog(0,13,'PDF 준비 중');try{await ready();const L=await pdflib(),doc=await L.PDFDocument.create();const pw=cfg.orient==='p'?595.28:841.89,ph=cfg.orient==='p'?841.89:595.28;
     const ord=order(),N=ord.length,K=MOB()?2:Math.max(2,Math.min(4,(navigator.hardwareConcurrency||4)-1)),bl=new Array(N);let done=0,next=0;prog(0,N,`PDF 만드는 중 0/${N}쪽`);
-    const work=async()=>{while(next<N){const i=next++;const c=await pageCanvas(ord[i],pxW());await new Promise(r=>setTimeout(r));bl[i]=await jpgEnc(c,.92);c.width=c.height=1;done++;prog(done,N,`PDF 만드는 중 ${done}/${N}쪽 · 사진이 많으면 조금 걸려요`)}};await Promise.all(Array.from({length:K},work));
+    const work=async()=>{while(next<N){const i=next++;const c=await pageCanvas(ord[i],lite?Math.round(pxW()*.55):pxW());await new Promise(r=>setTimeout(r));bl[i]=await jpgEnc(c,lite?.8:.92);c.width=c.height=1;done++;prog(done,N,`PDF 만드는 중 ${done}/${N}쪽 · 사진이 많으면 조금 걸려요`)}};await Promise.all(Array.from({length:K},work));
     for(const b of bl){const j=await doc.embedJpg(await b.arrayBuffer());const pa=doc.addPage([pw,ph]);pa.drawImage(j,{x:0,y:0,width:pw,height:ph})}
-    doc.setTitle('2027년 달력');doc.setCreator('찰떡도구 tteokdogu.com');savedMsg(await S.save(new Blob([await doc.save()],{type:'application/pdf'}),'calendar-2027-diy.pdf'))}catch(e){S.toast(navigator.onLine===false?'PDF 도구를 아직 못 받았어요. 인터넷을 잠깐 켜고 다시 누르세요(사진은 보내지 않아요)':'PDF를 만들지 못했어요. 인쇄 창에서 PDF로 저장해 보세요')}finally{busy(false)}};
+    doc.setTitle('2027년 달력');doc.setCreator('찰떡도구 tteokdogu.com');savedMsg(await S.save(new Blob([await doc.save()],{type:'application/pdf'}),lite?'calendar-2027-diy-small.pdf':'calendar-2027-diy.pdf'))}catch(e){S.toast(navigator.onLine===false?'PDF 도구를 아직 못 받았어요. 인터넷을 잠깐 켜고 다시 누르세요(사진은 보내지 않아요)':'PDF를 만들지 못했어요. 인쇄 창에서 PDF로 저장해 보세요')}finally{busy(false)}};
 let prtUrls=[],prtReady=false;
 function prtStyle(){$('prtPage').textContent=`@page{size:A4 ${cfg.orient==='p'?'portrait':'landscape'};margin:0}#prt img{width:${cfg.orient==='p'?'209.5mm':'296.5mm'};height:${cfg.orient==='p'?'296.5mm':'209.5mm'}}`}
 function prtClear(){const box=$('prt');if(box)box.innerHTML='';prtUrls.forEach(u=>URL.revokeObjectURL(u));prtUrls=[];prtReady=false}
