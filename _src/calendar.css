@@ -225,3 +225,4 @@ html.cdfocus main.wrap{z-index:50}html.cdfocus main.wrap>:not(#cd),html.cdfocus 
 .cdstq{width:100%;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:14px;margin-bottom:8px}@media (max-width:900px){.cdsheet:not(.big) .cdstq{display:none}}
 @media (min-width:901px){#cdFocus .fl{display:inline;font:600 12px "IBM Plex Sans KR",sans-serif;margin-left:4px}#cdFocus{display:inline-flex;align-items:center;width:auto;padding:0 10px}}
 .cd.focus .cdzoom{position:sticky;bottom:8px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.brprev{display:block;width:100%;height:auto;aspect-ratio:560/84;border-radius:10px;margin:8px 0 4px;border:1px solid var(--line)}@media (max-width:900px){.cdsheet:not(.big) .brprev{display:none}}

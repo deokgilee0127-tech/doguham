@@ -131,7 +131,7 @@ const put=(k,v)=>idb('readwrite',s=>s.put(v,k)).catch(()=>{});
 const get=k=>idb('readonly',s=>s.get(k)).catch(()=>undefined);
 const del=k=>idb('readwrite',s=>s.delete(k)).catch(()=>{});
 const keys=()=>idb('readonly',s=>s.getAllKeys()).catch(()=>[]);
-let svT=0;function saveSoon(){clearTimeout(svT);svT=setTimeout(()=>{put('state',{v:2,cfg,pages,seq,gseq,pg});put('hist',{HU:HU.slice(-40),HR:HR.slice(-40)})},400);marks()}
+let svT=0;function saveSoon(){clearTimeout(svT);svT=setTimeout(()=>{put('state',{v:2,cfg,pages,seq,gseq,pg});put('hist',{HU:HU.slice(-40),HR:HR.slice(-40)});try{if(window._booted&&!localStorage.getItem('cd-svtip')&&Object.values(pages).some(a=>a&&a.length)){localStorage.setItem('cd-svtip','1');setTimeout(()=>S.toast('꾸민 건 이 기기 브라우저에 자동 저장돼요. 다른 기기로 옮기려면 아래 작업 파일 저장을 쓰세요'),2500)}}catch{}},400);marks()}
 
 /* ---------- 모양 계산 ---------- */
 const dim=cf=>(cf||cfg).orient==='p'?{W:2100,H:2970}:{W:2970,H:2100};
@@ -605,7 +605,7 @@ function setTool(t){tool=t;if(MOB()&&/^(pen|hl|era)$/.test(t)&&!window._swTip&&d
 /* 휴대폰: '선택'에서 아무것도 안 골랐고 확대 안 했을 땐 종이 위를 쓸어도 화면이 내려가게 */
 function touchMode(){cv.style.touchAction=(tool==='sel'||tool==='img'||tool==='ev')&&!SL.length&&V.z<=1.01?'pan-y':'none'}
 function showStage(){const r=stage.getBoundingClientRect(),mob=MOB(),tb=mob?($('cdTools').offsetHeight||56):0;if(r.top<tb-4||r.bottom>innerHeight-(mob?($('cdSheet').offsetHeight||0):0)+40){const t=r.top-tb-8;scrollTo({top:scrollY+t,behavior:'smooth'})}}
-$('cdTools').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){setTool(b.dataset.t);if(b.dataset.t==='img'&&!cur().some(o=>o.k==='img'&&o.src))$('cdFile').click();if(MOB())showStage()}else if(b.dataset.a==='undo')undo();else if(b.dataset.a==='redo')redo()};
+$('cdTools').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){setTool(b.dataset.t);if(b.dataset.t==='txt')fontPrev();if(b.dataset.t==='img'&&!cur().some(o=>o.k==='img'&&o.src))$('cdFile').click();if(MOB())showStage()}else if(b.dataset.a==='undo')undo();else if(b.dataset.a==='redo')redo()};
 if($('cdZu')){$('cdZu').onclick=()=>undo();$('cdZr').onclick=()=>redo()}
 if($('cdMp')){$('cdMp').onclick=()=>{if(!play)goto(pg>1?pg-1:13)};$('cdMn').onclick=()=>{if(!play)goto(pg<13?pg+1:1)}}
 /* 색: 도구마다 따로 기억. '자동'은 테마 글자색(스티커는 원래 색) */
@@ -622,6 +622,11 @@ range('cdPen',()=>size.pen,v=>size.pen=v);range('cdHl',()=>size.hl,v=>size.hl=v)
 function setFocus(on){root.classList.toggle('focus',on);document.documentElement.classList.toggle('cdfocus',on);$('cdFocus').setAttribute('aria-pressed',String(on));$('cdFocus').setAttribute('aria-label',on?'넓게 보기 끝':'넓게 보기');lastSz='';sizeStage();if(on&&!window.__fct&&(window.__fct=1))S.toast(MOB()?'넓게 보기예요. 같은 버튼을 다시 누르면 돌아가요':'넓게 보기예요. 끝내려면 Esc나 같은 버튼을 누르세요')}
 $('cdFocus').onclick=()=>setFocus(!root.classList.contains('focus'));addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('focus')&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))setFocus(false)});
 range('cdPa',()=>Math.round(alpha.pen*100),v=>alpha.pen=v/100);
+function brPrev(){const c=$('cdBrPrev');if(!c||!c.offsetParent)return;const x=c.getContext('2d'),k=c.width/1000;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);x.setTransform(k,0,0,k,0,0);
+  if(brush==='fill'){x.fillStyle=colT.pen||th().ink;x.globalAlpha=alpha.pen;x.beginPath();x.ellipse(500,75,420,48,0,0,7);x.fill();x.globalAlpha=1;x.strokeStyle='#2a2422';x.lineWidth=7;x.stroke();return}
+  const P=[],F=[];for(let i=0;i<=60;i++){const t=i/60;P.push(Math.round(60+t*880),Math.round(75+Math.sin(t*Math.PI*2)*36));F.push(Math.round(70+Math.sin(t*Math.PI)*50))}
+  const o={k:'pen',pts:P,s:size.pen,c:colT.pen||th().ink,b:brush,n:0};if(alpha.pen<1)o.a=alpha.pen;if(brush==='pen'&&!even)o.wf=F;try{drawObj(x,o,null,cfg,1)}catch{}}
+{let q=0;const f=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;brPrev()})};document.addEventListener('click',f,true);document.addEventListener('input',f,true);addEventListener('load',f)}
 let stab=+(localStorage.getItem('cd-stab')??3),even=localStorage.getItem('cd-even')==='1',picking=false;
 range('cdStab',()=>stab,v=>{stab=v;try{localStorage.setItem('cd-stab',v)}catch{}});
 {const ev_=$('cdEven');ev_.checked=even;ev_.onchange=()=>{even=ev_.checked;try{localStorage.setItem('cd-even',even?'1':'0')}catch{}}}
@@ -645,6 +650,7 @@ let lastStk=null;$('cdStk').onclick=e=>{const b=e.target.closest('[data-i]');if(
 /* 글자 */
 $('cdTf').innerHTML=Object.entries(FONTS).map(([k,v])=>`<button type="button" class="fbtn" data-f="${k}" style="font-family:${ff(k)}">${v.n}</button>`).join('');
 function markFont(f){for(const b of $('cdTf').children)b.setAttribute('aria-pressed',String(b.dataset.f===f))}markFont(tfont);
+let fpv=0;function fontPrev(){if(fpv)return;fpv=1;const ks=Object.keys(FONTS).filter(k=>FONTS[k].g);const txt=encodeURIComponent([...new Set(Object.values(FONTS).map(v=>v.n).join('')+'가나다글자')].join(''));const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+ks.map(k=>'family='+FONTS[k].g).join('&')+'&text='+txt+'&display=swap';document.head.appendChild(l)}
 $('cdTf').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;tfont=b.dataset.f;markFont(tfont);loadFonts([tfont]);const L=selNow().filter(o=>o.k==='txt');if(L.length)act(()=>L.forEach(o=>{o.f=tfont;tmeasure(cx,o)}))};
 $('cdTst').innerHTML=Object.entries(TBG).map(([k,v])=>`<button type="button" class="chip" data-v="${k}">${v}</button>`).join('');
 function markTbg(v){for(const b of $('cdTst').children)b.setAttribute('aria-pressed',String(b.dataset.v===v))}markTbg(tbg);
