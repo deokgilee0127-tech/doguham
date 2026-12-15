@@ -147,9 +147,10 @@
 .fbtn[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .tpb{border-left:14px solid var(--c)!important}
 .cdinl{position:absolute;z-index:6;border:2px solid var(--acc);border-radius:8px;padding:4px 8px;background:rgba(255,255,255,.96);color:#222;resize:none;line-height:1.25;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.cdzoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column-reverse;gap:2px;background:rgba(20,21,24,.72);border-radius:10px;padding:3px;z-index:4}
-.cdzoom button{border:0;background:transparent;color:#fff;min-width:36px;min-height:34px;border-radius:7px;cursor:pointer;font:600 12.5px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
-.cdzoom button:hover{background:rgba(255,255,255,.15)}.cdzoom svg.i{width:18px;height:18px}
+.cdstage{flex-direction:column;align-items:center}
+.cdzoom{order:2;display:flex;flex-direction:row;gap:4px;margin-top:10px;align-self:center;background:var(--surface);border-radius:12px;padding:4px;z-index:4}
+.cdzoom button{border:0;background:transparent;color:var(--ink);min-width:36px;min-height:34px;border-radius:7px;cursor:pointer;font:600 12.5px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.cdzoom button:hover{background:var(--sunk)}.cdzoom svg.i{width:18px;height:18px}
 .cdzoom .mo{display:none}
 .cdmini{position:absolute;left:8px;bottom:8px;width:64px;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.25);border-radius:4px;z-index:4;pointer-events:none}
 .cdmini[hidden]{display:none}.cdmini b{position:absolute;border:2px solid #c4401a;background:rgba(196,64,26,.12)}
@@ -194,6 +195,16 @@
 .cdsteps li{display:flex;align-items:center;gap:7px}
 .cdsteps b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font:600 11px "IBM Plex Mono",monospace;color:var(--ink)}
 @media (max-width:859px){.cdsteps{gap:10px;font-size:12px}.cdsteps li:nth-child(2){display:none}}
+
+.cdmo{align-items:center;gap:2px;margin-right:auto;background:var(--surface);border-radius:10px;padding:0 2px}
+.cdzoom .cdmo{display:none}
+.cdmo b{font:600 14px "IBM Plex Sans KR",sans-serif;min-width:38px;text-align:center}
+.cdmo button{background:transparent!important;font-size:22px!important;min-width:34px!important}
+@media (max-width:859px){
+  .cdzoom .cdmo{display:flex}
+  .cdzoom{order:-1;margin-top:0}
+  .cdsheet:not(.big) .sws,.cdsheet:not(.big) .chips,.cdsheet:not(.big) .cdbtns,.cdsheet:not(.big) .fonts,.cdsheet:not(.big) .evi,.cdsheet:not(.big) .stks{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+}
 </style>
 </head>
 <body><div class="wrap"><header class="top">
@@ -229,7 +240,7 @@
       <div class="cdstage" id="cdStage">
         <canvas id="cdCv" role="img" aria-label="꾸미는 달력 미리보기"></canvas>
         <textarea id="cdInl" class="cdinl" hidden aria-label="글자 고치기"></textarea>
-        <div class="cdzoom" aria-label="확대"><button type="button" class="mo" id="cdZu" aria-label="되돌리기"><svg class="i"><use href="../assets/icons.svg#i-arrow-counter-clockwise"/></svg></button><button type="button" class="mo" id="cdZr" aria-label="다시"><svg class="i"><use href="../assets/icons.svg#i-arrow-clockwise"/></svg></button><button type="button" id="cdZout" aria-label="작게 보기"><svg class="i"><use href="../assets/icons.svg#i-magnifying-glass-minus"/></svg></button><button type="button" id="cdZv" aria-label="전체 보기">100%</button><button type="button" id="cdZin" aria-label="크게 보기"><svg class="i"><use href="../assets/icons.svg#i-magnifying-glass-plus"/></svg></button></div>
+        <div class="cdzoom" aria-label="확대"><button type="button" class="mo" id="cdZu" aria-label="되돌리기"><svg class="i"><use href="../assets/icons.svg#i-arrow-counter-clockwise"/></svg></button><button type="button" class="mo" id="cdZr" aria-label="다시"><svg class="i"><use href="../assets/icons.svg#i-arrow-clockwise"/></svg></button><span class="mo cdmo"><button type="button" id="cdMp" aria-label="이전 달">&lsaquo;</button><b id="cdMl">1월</b><button type="button" id="cdMn" aria-label="다음 달">&rsaquo;</button></span><button type="button" id="cdZout" aria-label="작게 보기"><svg class="i"><use href="../assets/icons.svg#i-magnifying-glass-minus"/></svg></button><button type="button" id="cdZv" aria-label="전체 보기">100%</button><button type="button" id="cdZin" aria-label="크게 보기"><svg class="i"><use href="../assets/icons.svg#i-magnifying-glass-plus"/></svg></button></div>
         <div class="cdmini" id="cdMini" hidden><b></b></div>
         <div class="cdplay" id="cdPlayBar" hidden><span id="cdPlayMsg">그리는 과정을 다시 보는 중이에요</span><button type="button" class="btn pri" id="cdTake" hidden>내 달력에 가져오기</button><button type="button" class="btn" id="cdTakeAdd" hidden>지금 것에 더하기</button><button type="button" class="btn" id="cdStop">닫기</button></div>
       </div>
@@ -244,7 +255,7 @@
         <section data-for="pen"><h3>붓 종류</h3><div class="chips" id="cdBr"></div>
           <div class="cdrow"><label for="cdPen">굵기</label><input type="range" id="cdPen" min="2" max="90" step="1"><span class="val" id="cdPenV"></span></div>
           <div class="cdrow"><label for="cdPa">진하기</label><input type="range" id="cdPa" min="15" max="100" step="5"><span class="val" id="cdPaV"></span></div>
-          <p class="hint">펜은 빨리 그으면 가늘게, 천천히 그으면 굵게 나와요(태블릿 펜은 누르는 힘대로). 칠하기는 빙 둘러 그리면 안쪽이 채워져요. 두 손가락으로 벌리면 크게, 두 손가락으로 쓸면 화면이 움직여요. PC는 Shift를 누르고 그으면 곧은 선이에요.</p></section>
+          <p class="hint">펜은 빨리 그으면 가늘게, 천천히 그으면 굵게 나와요(태블릿 펜은 누르는 힘대로). 칠하기는 선으로 둘러싸인 곳을 톡 누르면 채워지고, 빙 둘러 그리면 그 안이 채워져요. 두 손가락으로 벌리면 크게, 두 손가락으로 쓸면 화면이 움직여요. PC는 Shift를 누르고 그으면 곧은 선이에요.</p></section>
         <section data-for="hl"><div class="cdrow"><label for="cdHl">형광펜 굵기</label><input type="range" id="cdHl" min="12" max="140" step="2"><span class="val" id="cdHlV"></span></div><p class="hint">날짜 위에 칠하면 밑줄처럼 보여요. 기본은 노랑이에요.</p></section>
         <section data-for="era"><h3>지우는 방법</h3><div class="chips" id="cdEm"></div><div class="cdrow"><label for="cdEra">크기</label><input type="range" id="cdEra" min="10" max="200" step="5"><span class="val" id="cdEraV"></span></div><p class="hint">그린 선만 지워져요. 사진, 스티커, 글자는 눌러서 고른 뒤 X로 지우세요.</p></section>
         <section data-for="img"><button type="button" class="btn pri" onclick="document.getElementById('cdFile').click()"><svg class="i"><use href="../assets/icons.svg#i-upload-simple"/></svg>사진 고르기 (여러 장 가능)</button><input type="file" id="cdFile" accept="image/*" multiple hidden>
@@ -352,7 +363,7 @@
 <section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>2027년 달력을 어떻게 인쇄하나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>맨 위 '달력 인쇄하기'를 누르면 1월부터 12월까지 한 달에 한 장, 마지막에 1년을 한 장에 담은 쪽까지 13쪽이 A4로 나와요. 꾸미지 않은 달은 날짜 칸이 큰 달력으로 나와요. 인쇄 창에서 'PDF로 저장'을 고르거나 'PDF 저장' 버튼을 누르면 파일로도 받을 수 있어요.</p></details><details><summary>특정 달만 인쇄할 수 있나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>돼요. 위의 달 탭에서 원하는 달을 고르고 '이 쪽만 인쇄'를 누르세요. 여러 달을 고르려면 전체 인쇄 창의 페이지 칸에 쪽 번호를 넣으면 돼요. 1월은 1쪽, 12월은 12쪽, 1년 한 장은 13쪽이에요.</p></details><details><summary>달력을 직접 꾸밀 수 있나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>네. 달마다 사진을 여러 장 넣으면 콜라주로 나눠 들어가고, 붓 6가지(펜, 연필, 크레용, 마커, 점선, 반짝이)와 형광펜으로 그릴 수 있어요. 색 그림 스티커 50가지, 마스킹 테이프, 라벨 글자, 도형도 있어요. 넣은 것은 눌러서 옮기고, 모서리를 끌어 크기를 바꾸고, 위쪽 점으로 돌려요. 여러 개를 묶어 한꺼번에 옮길 수도 있고, 잘못하면 되돌리기를 누르세요. 손이 바쁘면 디자인 세트를 눌러 한 번에 꾸며도 돼요.</p></details><details><summary>넣은 사진은 어디에 저장되나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>사진과 꾸민 내용은 서버로 보내지 않고 지금 쓰는 기기의 브라우저 안에만 저장돼요. 같은 브라우저로 다시 오면 이어서 꾸밀 수 있어요. 브라우저 기록을 지우거나 오래 방문하지 않으면 지워질 수 있으니, 다 만들면 PDF로 저장해 두세요.</p></details><details><summary>공휴일과 내 기념일은 어떻게 표시되나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>공휴일과 대체공휴일은 빨간 날짜에 이름이 적혀요. 2026년부터 공휴일이 된 노동절(5월 1일)과 제헌절(7월 17일)도 들어 있어요. 왼쪽 '일정' 도구를 고르고 날짜 칸을 누르면 생일, 여행 같은 일정을 넣을 수 있어요. 여러 날 일정은 막대로 이어져요.</p></details><details><summary>월요일 시작 달력이나 가로 달력도 있나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>있어요. '달력 모양'에서 시작 요일을 월요일로, 종이를 A4 가로로 바꿀 수 있어요. 꾸미기 칸 없이 날짜 칸만 크게 쓰려면 '달력만 크게'를 고르세요. 잉크를 아끼려면 색 테마에서 '잉크 절약'을 고르세요.</p></details><details><summary>휴대폰에서도 꾸밀 수 있나요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>돼요. 휴대폰에서는 아래쪽 판에서 색과 굵기를 고르고, 두 손가락으로 벌려 크게 보며 작은 날짜 칸에도 그릴 수 있어요. 화면을 넘기고 싶을 때는 '선택' 도구를 고르면 손가락으로 쓸어도 그려지지 않아요.</p></details><details><summary>그리는 과정 영상은 무엇인가요?<svg class="i"><use href="../assets/icons.svg#i-caret-down"/></svg></summary><p>꾸민 순서대로 다시 그려 보여 주는 기능이에요. '과정 영상 저장'을 누르면 그 과정을 영상 파일로 받아 SNS에 올릴 수 있어요. 크롬, 엣지, 최신 사파리에서 돼요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2027년 달력을 어떻게 인쇄하나요?", "acceptedAnswer": {"@type": "Answer", "text": "맨 위 '달력 인쇄하기'를 누르면 1월부터 12월까지 한 달에 한 장, 마지막에 1년을 한 장에 담은 쪽까지 13쪽이 A4로 나와요. 꾸미지 않은 달은 날짜 칸이 큰 달력으로 나와요. 인쇄 창에서 'PDF로 저장'을 고르거나 'PDF 저장' 버튼을 누르면 파일로도 받을 수 있어요."}}, {"@type": "Question", "name": "특정 달만 인쇄할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "돼요. 위의 달 탭에서 원하는 달을 고르고 '이 쪽만 인쇄'를 누르세요. 여러 달을 고르려면 전체 인쇄 창의 페이지 칸에 쪽 번호를 넣으면 돼요. 1월은 1쪽, 12월은 12쪽, 1년 한 장은 13쪽이에요."}}, {"@type": "Question", "name": "달력을 직접 꾸밀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 달마다 사진을 여러 장 넣으면 콜라주로 나눠 들어가고, 붓 6가지(펜, 연필, 크레용, 마커, 점선, 반짝이)와 형광펜으로 그릴 수 있어요. 색 그림 스티커 50가지, 마스킹 테이프, 라벨 글자, 도형도 있어요. 넣은 것은 눌러서 옮기고, 모서리를 끌어 크기를 바꾸고, 위쪽 점으로 돌려요. 여러 개를 묶어 한꺼번에 옮길 수도 있고, 잘못하면 되돌리기를 누르세요. 손이 바쁘면 디자인 세트를 눌러 한 번에 꾸며도 돼요."}}, {"@type": "Question", "name": "넣은 사진은 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "사진과 꾸민 내용은 서버로 보내지 않고 지금 쓰는 기기의 브라우저 안에만 저장돼요. 같은 브라우저로 다시 오면 이어서 꾸밀 수 있어요. 브라우저 기록을 지우거나 오래 방문하지 않으면 지워질 수 있으니, 다 만들면 PDF로 저장해 두세요."}}, {"@type": "Question", "name": "공휴일과 내 기념일은 어떻게 표시되나요?", "acceptedAnswer": {"@type": "Answer", "text": "공휴일과 대체공휴일은 빨간 날짜에 이름이 적혀요. 2026년부터 공휴일이 된 노동절(5월 1일)과 제헌절(7월 17일)도 들어 있어요. 왼쪽 '일정' 도구를 고르고 날짜 칸을 누르면 생일, 여행 같은 일정을 넣을 수 있어요. 여러 날 일정은 막대로 이어져요."}}, {"@type": "Question", "name": "월요일 시작 달력이나 가로 달력도 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "있어요. '달력 모양'에서 시작 요일을 월요일로, 종이를 A4 가로로 바꿀 수 있어요. 꾸미기 칸 없이 날짜 칸만 크게 쓰려면 '달력만 크게'를 고르세요. 잉크를 아끼려면 색 테마에서 '잉크 절약'을 고르세요."}}, {"@type": "Question", "name": "휴대폰에서도 꾸밀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "돼요. 휴대폰에서는 아래쪽 판에서 색과 굵기를 고르고, 두 손가락으로 벌려 크게 보며 작은 날짜 칸에도 그릴 수 있어요. 화면을 넘기고 싶을 때는 '선택' 도구를 고르면 손가락으로 쓸어도 그려지지 않아요."}}, {"@type": "Question", "name": "그리는 과정 영상은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "꾸민 순서대로 다시 그려 보여 주는 기능이에요. '과정 영상 저장'을 누르면 그 과정을 영상 파일로 받아 SNS에 올릴 수 있어요. 크롬, 엣지, 최신 사파리에서 돼요."}}]}</script>
 <style id="prtPage"></style>
 <div id="prt"></div>
-<script defer src="../assets/caldiy.js?v=fba7bab1"></script>
+<script defer src="../assets/caldiy.js?v=ddd272e4"></script>
 
 <footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../about/">사이트 소개</a> <a href="../privacy/">개인정보처리방침</a> <a href="../contact/">문의하기</a></nav><span>찰떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
 <script src="../assets/site.js?v=2334a3a6"></script>
