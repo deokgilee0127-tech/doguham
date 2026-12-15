@@ -209,16 +209,26 @@ addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='INPUT'||tg==='
 /* ---------- 사진 ---------- */
 const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 async function blobToImg(b){try{return await createImageBitmap(b,{imageOrientation:'from-image'})}catch{}return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(b)})}
+async function prepPhoto(f){let im=await blobToImg(f);const mx=2400,sc=Math.min(1,mx/Math.max(im.width,im.height));let blob=f;
+  if(sc<1||f.size>2.5e6||!/png|jpeg|webp/.test(f.type)){const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    const png=/png/.test(f.type);blob=await new Promise(r=>c.toBlob(r,png?'image/png':'image/jpeg',.9));im=await blobToImg(blob)}
+  const id=rid();await put('img:'+id,blob);IM.set(id,im);return{id,im}}
+function photoObj(p,id,im){const {W,H}=dim(),L=lay(p),a=pages[p]||[],ar=im.height/im.width;
+  if(L.deco&&!a.some(x=>x.k==='img'&&x.fill)){const d=L.deco;return{k:'img',src:id,x:d.x+d.w/2,y:d.y+d.h/2,w:d.w,h:d.h,r:0,sh:'round',fr:'',back:1,fill:1}}
+  const w=W*.42,n=a.filter(x=>x.k==='img').length;const c=L.deco?{x:L.deco.x+L.deco.w/2,y:L.deco.y+L.deco.h/2}:{x:W/2,y:H/2};return{k:'img',src:id,x:c.x+n*40,y:c.y+n*40,w,h:w*ar,r:(n%2?1:-1)*.04,sh:'rect',fr:'white'}}
 async function addPhotos(files){files=[...files].filter(f=>/^image\//.test(f.type));if(!files.length)return;S.toast('사진을 넣는 중이에요');
-  for(const f of files){try{let im=await blobToImg(f);const mx=2400,sc=Math.min(1,mx/Math.max(im.width,im.height));let blob=f;
-      if(sc<1||f.size>2.5e6||!/png|jpeg|webp/.test(f.type)){const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-        const png=/png/.test(f.type);blob=await new Promise(r=>c.toBlob(r,png?'image/png':'image/jpeg',.9));im=await blobToImg(blob)}
-      const id=rid();await put('img:'+id,blob);IM.set(id,im);
-      act(()=>{const {W}=dim(),L=lay(pg),a=cur(),ar=im.height/im.width;let o;
-        if(L.deco&&!a.some(x=>x.k==='img')){const d=L.deco;o={k:'img',src:id,x:d.x+d.w/2,y:d.y+d.h/2,w:d.w,h:d.h,r:0,sh:'round',fr:'',back:1,fill:1}}
-        else{const w=W*.42,n=a.filter(x=>x.k==='img').length;const c=L.deco?{x:L.deco.x+L.deco.w/2,y:L.deco.y+L.deco.h/2}:{x:W/2,y:dim().H/2};o={k:'img',src:id,x:c.x+n*40,y:c.y+n*40,w,h:w*ar,r:(n%2?1:-1)*.04,sh:'rect',fr:'white'}}
-        addObj(o);sel=o})}catch(err){S.toast('이 사진은 열지 못했어요')}}
+  for(const f of files){try{const {id,im}=await prepPhoto(f);act(()=>{const o=photoObj(pg,id,im);addObj(o);sel=o})}catch(err){S.toast('이 사진은 열지 못했어요')}}
   setTool('sel');touchMode();ui();draw();showStage();S.toast('사진을 넣었어요')}
+/* 5분 달력: 사진 여러 장을 고르면 1월부터 한 달에 한 장씩 꾸미기 칸에 넣음 */
+async function addYear(files){files=[...files].filter(f=>/^image\//.test(f.type)).slice(0,12);if(!files.length)return;S.toast(`사진 ${files.length}장을 1월부터 넣는 중이에요`);busy(true);
+  try{if(cfg.lay!=='deco'){cfg.lay='deco';setUI();refit()}
+    for(let i=0;i<files.length;i++){const p=i+1;try{const {id,im}=await prepPhoto(files[i]);const keep=pg;pg=p;act(()=>{const a=cur();for(let j=a.length-1;j>=0;j--)if(a[j].k==='img'&&a[j].fill)a.splice(j,1);addObj(photoObj(p,id,im))});pg=keep}catch{}}
+    saveSoon();marks();goto(1);sizeStage();S.toast(`${files.length}달에 사진을 넣었어요. 인쇄나 PDF 저장을 누르면 끝이에요`)}finally{busy(false)}}
+$('cdYear').onchange=e=>{addYear(e.target.files);e.target.value=''};
+/* 휴대폰 배경화면: 지금 쪽을 세로 화면(1080×2340)에 맞춰 저장. 위쪽은 시계 자리로 비움 */
+$('cdWall').onclick=async()=>{busy(true,'배경화면을 만드는 중이에요');try{await ready();const c=document.createElement('canvas');c.width=1080;c.height=2340;const x=c.getContext('2d'),T=th();x.fillStyle=T.bg;x.fillRect(0,0,c.width,c.height);
+    const pc=pageCanvasSync(pg,1000);const k=Math.min(1000/pc.width,(2340-620)/pc.height),w=pc.width*k,h=pc.height*k;x.drawImage(pc,(1080-w)/2,560,w,h);
+    await S.save(await toBlob(c,'image/png'),`calendar-2027-${pg===13?'year':String(pg).padStart(2,'0')}-wallpaper.png`)}finally{busy(false)}};
 $('cdFile').onchange=e=>{addPhotos(e.target.files);e.target.value=''};
 stage.addEventListener('dragover',e=>{e.preventDefault()});stage.addEventListener('drop',e=>{e.preventDefault();addPhotos(e.dataTransfer.files)});
 addEventListener('paste',e=>{const tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();addPhotos(f)}});

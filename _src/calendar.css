@@ -95,3 +95,5 @@
 .cdset summary{position:relative;padding-right:24px!important}
 .cdset summary::after{content:"";position:absolute;right:6px;top:9px;width:8px;height:8px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
 .cdset[open] summary::after{transform:rotate(-135deg);top:13px}
+.cdquick{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.cdquick .pbtn{margin-top:0}
+.pbtn.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
