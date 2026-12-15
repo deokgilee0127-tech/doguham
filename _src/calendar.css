@@ -175,3 +175,14 @@
   .cdzoom{order:-1;margin-top:0}
   .cdsheet:not(.big) .sws,.cdsheet:not(.big) .chips,.cdsheet:not(.big) .cdbtns,.cdsheet:not(.big) .fonts,.cdsheet:not(.big) .evi,.cdsheet:not(.big) .stks{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
 }
+
+#toast{bottom:auto;top:76px}
+@media (max-width:859px){
+  .cdsheet.on.peek{transform:translateY(calc(100% - 26px))}
+  .cdsheet:not(.big) section[data-for=ev]{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .cdsheet:not(.big) section[data-for=ev] > :not(h3):not(#cdEvT):not(.cdbtns){display:none}
+  .cdsheet:not(.big) section[data-for=ev] h3:first-of-type{display:block;grid-column:1/-1;margin:0;font-size:13px}
+  .cdsheet:not(.big) section[data-for=ev] h3 ~ h3{display:none}
+  .cdsheet:not(.big) section[data-for=ev] .cdbtns{display:flex}
+}
+@media (max-width:859px){.cdsheet:not(.big) section[data-for=ev] .cdbtns{-webkit-mask-image:none;mask-image:none}}
