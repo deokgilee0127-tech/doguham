@@ -13,7 +13,7 @@
 ],
 [
 "달력을 직접 꾸밀 수 있나요?",
-"네. 달마다 사진을 넣고 붓과 형광펜으로 그리고, 스티커 35가지와 손글씨 글꼴 글자를 붙일 수 있어요. 넣은 것은 눌러서 옮기고, 모서리를 끌어 크기를 바꾸고, 위쪽 점으로 돌릴 수 있어요. 잘못하면 되돌리기를 누르세요."
+"네. 달마다 사진을 여러 장 넣으면 콜라주로 나눠 들어가고, 붓 6가지(펜, 연필, 크레용, 마커, 점선, 반짝이)와 형광펜으로 그릴 수 있어요. 색 그림 스티커 50가지, 마스킹 테이프, 라벨 글자, 도형도 있어요. 넣은 것은 눌러서 옮기고, 모서리를 끌어 크기를 바꾸고, 위쪽 점으로 돌려요. 여러 개를 묶어 한꺼번에 옮길 수도 있고, 잘못하면 되돌리기를 누르세요. 손이 바쁘면 디자인 세트를 눌러 한 번에 꾸며도 돼요."
 ],
 [
 "넣은 사진은 어디에 저장되나요?",
@@ -21,11 +21,15 @@
 ],
 [
 "공휴일과 내 기념일은 어떻게 표시되나요?",
-"공휴일과 대체공휴일은 빨간 날짜에 이름이 적혀요. 2026년부터 공휴일이 된 노동절(5월 1일)과 제헌절(7월 17일)도 들어 있어요. '달력 모양'의 내 기념일에 날짜와 이름을 넣으면 그 날짜 칸에 표시돼요."
+"공휴일과 대체공휴일은 빨간 날짜에 이름이 적혀요. 2026년부터 공휴일이 된 노동절(5월 1일)과 제헌절(7월 17일)도 들어 있어요. 왼쪽 '일정' 도구를 고르고 날짜 칸을 누르면 생일, 여행 같은 일정을 넣을 수 있어요. 여러 날 일정은 막대로 이어져요."
 ],
 [
 "월요일 시작 달력이나 가로 달력도 있나요?",
 "있어요. '달력 모양'에서 시작 요일을 월요일로, 종이를 A4 가로로 바꿀 수 있어요. 꾸미기 칸 없이 날짜 칸만 크게 쓰려면 '달력만 크게'를 고르세요. 잉크를 아끼려면 색 테마에서 '잉크 절약'을 고르세요."
+],
+[
+"휴대폰에서도 꾸밀 수 있나요?",
+"돼요. 휴대폰에서는 아래쪽 판에서 색과 굵기를 고르고, 두 손가락으로 벌려 크게 보며 작은 날짜 칸에도 그릴 수 있어요. 화면을 넘기고 싶을 때는 '선택' 도구를 고르면 손가락으로 쓸어도 그려지지 않아요."
 ],
 [
 "그리는 과정 영상은 무엇인가요?",
@@ -43,59 +47,89 @@
 
   <div class="inputs rise cd" style="--d:1" id="cd" data-base="{R}assets/" data-ex="{R}assets/caldiy-ex.js?v={V:caldiy-ex.js}">
     <div class="cdtabs" id="cdTabs" role="tablist" aria-label="꾸밀 쪽 고르기"></div>
+    <ol class="cdsteps"><li><b>1</b>꾸밀 달 고르기</li><li><b>2</b>도구를 골라 종이에 그리거나 누르기</li><li><b>3</b>인쇄하거나 PDF로 저장</li></ol>
     <div class="cdbody">
       <div class="cdtools" id="cdTools" role="toolbar" aria-label="꾸미기 도구">
-        <button type="button" data-t="sel" title="옮기기·크기"><svg class="i"><use href="{R}assets/icons.svg#i-cursor"/></svg>선택</button>
+        <button type="button" data-t="sel" title="고르기·옮기기 (여러 개는 끌어서 상자로)"><svg class="i"><use href="{R}assets/icons.svg#i-cursor"/></svg>선택</button>
         <button type="button" data-t="pen" title="붓"><svg class="i"><use href="{R}assets/icons.svg#i-pencil-simple"/></svg>붓</button>
         <button type="button" data-t="hl" title="형광펜"><svg class="i"><use href="{R}assets/icons.svg#i-highlighter"/></svg>형광펜</button>
-        <button type="button" data-t="era" title="그린 선 지우기"><svg class="i"><use href="{R}assets/icons.svg#i-eraser"/></svg>지우개</button>
+        <button type="button" data-t="era" title="지우개"><svg class="i"><use href="{R}assets/icons.svg#i-eraser"/></svg>지우개</button>
         <button type="button" data-t="img" title="사진 넣기"><svg class="i"><use href="{R}assets/icons.svg#i-image-square"/></svg>사진</button>
-        <button type="button" data-t="stk" title="스티커"><svg class="i"><use href="{R}assets/icons.svg#i-sticker"/></svg>스티커</button>
+        <button type="button" data-t="stk" title="스티커·마스킹테이프"><svg class="i"><use href="{R}assets/icons.svg#i-sticker"/></svg>스티커</button>
         <button type="button" data-t="txt" title="글자"><svg class="i"><use href="{R}assets/icons.svg#i-text-t"/></svg>글자</button>
+        <button type="button" data-t="shp" title="도형"><svg class="i"><use href="{R}assets/icons.svg#i-shapes"/></svg>도형</button>
+        <button type="button" data-t="ev" title="날짜 칸에 일정 넣기"><svg class="i"><use href="{R}assets/icons.svg#i-calendar-plus"/></svg>일정</button>
         <hr>
         <button type="button" data-a="undo" title="되돌리기 (Ctrl+Z)"><svg class="i"><use href="{R}assets/icons.svg#i-arrow-counter-clockwise"/></svg>되돌리기</button>
         <button type="button" data-a="redo" title="다시 하기 (Ctrl+Y)"><svg class="i"><use href="{R}assets/icons.svg#i-arrow-clockwise"/></svg>다시</button>
       </div>
       <div class="cdstage" id="cdStage">
         <canvas id="cdCv" role="img" aria-label="꾸미는 달력 미리보기"></canvas>
-        <div class="cdplay" id="cdPlayBar" hidden><span id="cdPlayMsg">그리는 과정을 다시 보는 중이에요</span><button type="button" class="btn pri" id="cdTake" hidden>내 달력에 가져오기</button><button type="button" class="btn" id="cdStop">닫기</button></div>
+        <textarea id="cdInl" class="cdinl" hidden aria-label="글자 고치기"></textarea>
+        <div class="cdzoom" aria-label="확대"><button type="button" class="mo" id="cdZu" aria-label="되돌리기"><svg class="i"><use href="{R}assets/icons.svg#i-arrow-counter-clockwise"/></svg></button><button type="button" class="mo" id="cdZr" aria-label="다시"><svg class="i"><use href="{R}assets/icons.svg#i-arrow-clockwise"/></svg></button><button type="button" id="cdZout" aria-label="작게 보기"><svg class="i"><use href="{R}assets/icons.svg#i-magnifying-glass-minus"/></svg></button><button type="button" id="cdZv" aria-label="전체 보기">100%</button><button type="button" id="cdZin" aria-label="크게 보기"><svg class="i"><use href="{R}assets/icons.svg#i-magnifying-glass-plus"/></svg></button></div>
+        <div class="cdmini" id="cdMini" hidden><b></b></div>
+        <div class="cdplay" id="cdPlayBar" hidden><span id="cdPlayMsg">그리는 과정을 다시 보는 중이에요</span><button type="button" class="btn pri" id="cdTake" hidden>내 달력에 가져오기</button><button type="button" class="btn" id="cdTakeAdd" hidden>지금 것에 더하기</button><button type="button" class="btn" id="cdStop">닫기</button></div>
       </div>
       <div class="cdpanel" id="cdPanel">
-        <section data-for="pen hl txt stk">
+        <div class="cdsheet" id="cdSheet">
+        <button type="button" class="cdsheett" id="cdSheetT" aria-expanded="false" aria-label="옵션 크게 보기"><i></i></button>
+        <section data-for="sel"><p class="hint selhint">종이 위의 사진, 스티커, 글자, 그림을 눌러 고르세요. 고른 것은 끌어서 옮기고 모서리 점으로 크기를 바꿔요. PC에서는 빈 곳을 끌어 여러 개를 한 번에 고를 수 있어요.</p></section>
+        <section data-for="col">
           <h3>색</h3>
           <div class="sws" id="cdCols"></div>
         </section>
-        <section data-for="pen"><div class="cdrow"><label for="cdPen">붓 굵기</label><input type="range" id="cdPen" min="3" max="80" step="1"><span class="val" id="cdPenV"></span></div><p class="hint">종이 위에 손가락이나 마우스로 그리세요. 꾸미기 칸 밖, 날짜 칸에도 그릴 수 있어요.</p></section>
-        <section data-for="hl"><div class="cdrow"><label for="cdHl">형광펜 굵기</label><input type="range" id="cdHl" min="12" max="140" step="2"><span class="val" id="cdHlV"></span></div><p class="hint">반투명하게 칠해져서 날짜 위에 밑줄 긋기 좋아요.</p></section>
-        <section data-for="era"><div class="cdrow"><label for="cdEra">지우개 크기</label><input type="range" id="cdEra" min="10" max="200" step="5"><span class="val" id="cdEraV"></span></div><p class="hint">지우개로 문지른 선은 한 획씩 지워져요. 사진, 스티커, 글자는 눌러서 고른 뒤 X 표시로 지우세요.</p></section>
-        <section data-for="img"><button type="button" class="btn pri" onclick="document.getElementById('cdFile').click()"><svg class="i"><use href="{R}assets/icons.svg#i-upload-simple"/></svg>사진 고르기</button><input type="file" id="cdFile" accept="image/*" multiple hidden><p class="hint">첫 사진은 꾸미기 칸에 꽉 차게 들어가요. 더 넣으면 흰 테두리 사진으로 올라가요. 사진을 끌어다 놓거나 Ctrl+V로 붙여넣어도 돼요.</p></section>
-        <section data-for="stk"><h3>스티커</h3><div class="stks" id="cdStk"></div><p class="hint">스티커를 누르면 종이에 붙어요. 스티커를 고른 채로 종이를 누르면 그 자리에 붙어요.</p></section>
-        <section data-for="txt"><h3>글자</h3><textarea id="cdTxt" placeholder="예) 엄마 생신, 우리 가족 여행"></textarea>
-          <select id="cdTf" aria-label="글꼴"></select>
-          <div class="cdrow"><label for="cdTs">크기</label><input type="range" id="cdTs" min="40" max="400" step="5"><span class="val" id="cdTsV"></span></div>
-          <button type="button" class="btn" id="cdTadd"><svg class="i"><use href="{R}assets/icons.svg#i-text-t"/></svg>글자 넣기</button><p class="hint">종이 빈 곳을 눌러도 그 자리에 들어가요. 넣은 글자를 고르면 위 칸에서 바로 고칠 수 있어요.</p></section>
+        <section data-for="pen"><h3>붓 종류</h3><div class="chips" id="cdBr"></div>
+          <div class="cdrow"><label for="cdPen">굵기</label><input type="range" id="cdPen" min="2" max="90" step="1"><span class="val" id="cdPenV"></span></div>
+          <div class="cdrow"><label for="cdPa">진하기</label><input type="range" id="cdPa" min="15" max="100" step="5"><span class="val" id="cdPaV"></span></div>
+          <p class="hint">펜은 빨리 그으면 가늘게, 천천히 그으면 굵게 나와요(태블릿 펜은 누르는 힘대로). 칠하기는 빙 둘러 그리면 안쪽이 채워져요. 두 손가락으로 벌리면 크게, 두 손가락으로 쓸면 화면이 움직여요. PC는 Shift를 누르고 그으면 곧은 선이에요.</p></section>
+        <section data-for="hl"><div class="cdrow"><label for="cdHl">형광펜 굵기</label><input type="range" id="cdHl" min="12" max="140" step="2"><span class="val" id="cdHlV"></span></div><p class="hint">날짜 위에 칠하면 밑줄처럼 보여요. 기본은 노랑이에요.</p></section>
+        <section data-for="era"><h3>지우는 방법</h3><div class="chips" id="cdEm"></div><div class="cdrow"><label for="cdEra">크기</label><input type="range" id="cdEra" min="10" max="200" step="5"><span class="val" id="cdEraV"></span></div><p class="hint">그린 선만 지워져요. 사진, 스티커, 글자는 눌러서 고른 뒤 X로 지우세요.</p></section>
+        <section data-for="img"><button type="button" class="btn pri" onclick="document.getElementById('cdFile').click()"><svg class="i"><use href="{R}assets/icons.svg#i-upload-simple"/></svg>사진 고르기 (여러 장 가능)</button><input type="file" id="cdFile" accept="image/*" multiple hidden>
+          <h3>사진 배치 틀</h3><div class="chips cltray" id="cdCl"></div>
+          <p class="hint">사진을 여러 장 고르면 꾸미기 칸에 나눠 들어가요. 사진을 두 번 누르면 보이는 부분을 옮길 수 있어요.</p></section>
+        <section data-for="stk"><div class="chips scroll" id="cdSc"></div><div class="stks" id="cdStk"></div><p class="hint">누르면 빈 자리에 붙어요. 모서리 점으로 크기를 바꾸고, 위쪽 점으로 돌려요.</p></section>
+        <section data-for="txt"><h3>새 글자</h3><textarea id="cdTxt" placeholder="적고 아래 글자 넣기를 누르세요. 예) 엄마 생신"></textarea>
+          <button type="button" class="btn pri" id="cdTadd"><svg class="i"><use href="{R}assets/icons.svg#i-text-t"/></svg>글자 넣기</button>
+          <h3>라벨 모양</h3><div class="chips" id="cdTst"></div>
+          <h3>글꼴</h3><div class="fonts" id="cdTf"></div>
+          <div class="cdrow"><label for="cdTs">크기</label><input type="range" id="cdTs" min="40" max="500" step="5"><span class="val" id="cdTsV"></span></div>
+          <div class="chips" id="cdTa"></div>
+          <p class="hint">종이 빈 곳을 누르면 그 자리에 바로 적을 수 있어요. 넣은 글자는 두 번 누르거나 '글자 고치기'로 고쳐요. 글꼴·크기·라벨은 고른 글자에 바로 바뀌어요.</p></section>
+        <section data-for="shp"><h3>도형</h3><div class="chips" id="cdSh"></div><div class="chips" id="cdShf"></div><div class="cdrow"><label for="cdShw">선 굵기</label><input type="range" id="cdShw" min="2" max="60" step="1"><span class="val" id="cdShwV"></span></div><p class="hint">종이 위를 끌면 그 크기로 그려져요.</p></section>
+        <section data-for="ev"><h3>일정 넣기 <span id="cdEvH" class="evh"></span></h3>
+          <p class="hint">달력의 날짜 칸을 누르면 그 날이 골라져요.</p>
+          <div class="evf"><label>날짜<input type="date" id="cdEvD" min="2027-01-01" max="2027-12-31" value="2027-01-01"></label><label>끝나는 날 (여러 날이면)<input type="date" id="cdEvE" min="2027-01-01" max="2027-12-31"></label></div>
+          <input type="text" id="cdEvT" maxlength="30" placeholder="예) 엄마 생신, 중간고사" aria-label="일정 이름">
+          <div class="sws evc" id="cdEvC"></div><div class="evi" id="cdEvI"></div>
+          <div class="cdbtns"><button type="button" class="btn pri" id="cdEvAdd">넣기</button><button type="button" class="btn" id="cdEvDel" hidden>이 일정 지우기</button></div>
+          <h3>이 달 일정 <span id="cdEvN" class="evh"></span></h3><ul class="evl" id="cdEvL"></ul>
+          <label class="cdchk"><input type="checkbox" id="cdEvBig"> 일정 글자 크게</label></section>
         <section id="cdSel" hidden>
           <h3 id="cdSelT">고른 것</h3>
-          <div class="cdbtns" data-only="img"><button type="button" class="btn" data-sh="rect">네모</button><button type="button" class="btn" data-sh="round">둥근 네모</button><button type="button" class="btn" data-sh="circle">동그라미</button></div>
+          <div class="cdbtns" data-only="txt"><button type="button" class="btn pri" data-k="edit">글자 고치기</button><button type="button" class="btn" data-k="b">굵게</button><button type="button" class="btn" data-k="ol">흰 테두리</button></div>
+          <div class="cdbtns" data-only="img"><button type="button" class="btn" data-sh="rect">네모</button><button type="button" class="btn" data-sh="round">둥근 네모</button><button type="button" class="btn" data-sh="circle">동그라미</button><button type="button" class="btn" data-sh="heart">하트</button></div>
           <div class="cdbtns" data-only="img"><button type="button" class="btn" data-fr="">테두리 없음</button><button type="button" class="btn" data-fr="white">흰 테두리</button><button type="button" class="btn" data-fr="pol">폴라로이드</button></div>
-          <div class="cdbtns" data-only="img"><button type="button" class="btn" data-k="pan"><svg class="i"><use href="{R}assets/icons.svg#i-arrows-out-cardinal"/></svg>사진 위치 맞추기</button><button type="button" class="btn" data-k="fill">꾸미기 칸 채우기</button><button type="button" class="btn" data-k="ratio">원래 비율</button></div>
+          <div class="cdbtns" data-only="img"><button type="button" class="btn" data-flt="">원본</button><button type="button" class="btn" data-flt="bright">밝게</button><button type="button" class="btn" data-flt="warm">따뜻하게</button><button type="button" class="btn" data-flt="cool">시원하게</button><button type="button" class="btn" data-flt="soft">뽀얗게</button><button type="button" class="btn" data-flt="vint">옛날 사진</button><button type="button" class="btn" data-flt="bw">흑백</button></div>
+          <div class="cdbtns" data-only="img"><button type="button" class="btn" data-k="pan"><svg class="i"><use href="{R}assets/icons.svg#i-arrows-out-cardinal"/></svg>사진 위치 맞추기</button><button type="button" class="btn" data-k="fill">꾸미기 칸에 넣기</button><button type="button" class="btn" data-k="free">칸에서 빼기</button><button type="button" class="btn" data-k="ratio">원래 비율</button></div>
           <div class="cdrow" data-only="img"><label for="cdZ">확대</label><input type="range" id="cdZ" min="1" max="3" step=".05"></div>
-          <div class="cdbtns" data-only="txt"><button type="button" class="btn" data-k="b">굵게</button><button type="button" class="btn" data-k="ol">테두리</button></div>
-          <div class="cdbtns" data-only="stk"><button type="button" class="btn" data-k="ol">흰 테두리</button></div>
-          <div class="cdbtns"><button type="button" class="btn" data-k="front">맨 앞으로</button><button type="button" class="btn" data-k="back">달력 뒤로</button><button type="button" class="btn" data-k="dup"><svg class="i"><use href="{R}assets/icons.svg#i-copy-simple"/></svg>복제</button><button type="button" class="btn" data-k="rot0">똑바로</button><button type="button" class="btn" data-k="del"><svg class="i"><use href="{R}assets/icons.svg#i-trash"/></svg>지우기</button></div>
-          <p class="hint">모서리 점을 끌면 크기, 위쪽 점은 돌리기, 검은 X는 지우기예요.</p>
+          <div class="cdbtns" data-only="stk art"><button type="button" class="btn" data-k="ol">흰 테두리</button></div>
+          <div class="cdbtns" data-only="tape"><button type="button" class="btn tpb" data-tp="0" style="--c:#ffc1d3">줄무늬</button><button type="button" class="btn tpb" data-tp="1" style="--c:#bfe9d4">물방울</button><button type="button" class="btn tpb" data-tp="2" style="--c:#fff1a8">모눈</button><button type="button" class="btn tpb" data-tp="3" style="--c:#b9dcff">체크</button><button type="button" class="btn tpb" data-tp="4" style="--c:#ffe1e7">하트</button><button type="button" class="btn tpb" data-tp="5" style="--c:#d9c8ff">민무늬</button><button type="button" class="btn tpb" data-tp="6" style="--c:#f2d6b3">줄무늬</button><button type="button" class="btn tpb" data-tp="7" style="--c:#3a4a6b">물방울</button><button type="button" class="btn tpb" data-tp="8" style="--c:#ffe7c2">별</button><button type="button" class="btn tpb" data-tp="9" style="--c:#ffb3a7">민무늬</button></div>
+          <div class="cdrow bcrow"><label for="cdBc">바탕색</label><input type="color" id="cdBc" value="#fff1a8"></div>
+          <div class="cdbtns"><button type="button" class="btn" data-k="up"><svg class="i"><use href="{R}assets/icons.svg#i-arrow-up"/></svg>앞으로</button><button type="button" class="btn" data-k="down"><svg class="i"><use href="{R}assets/icons.svg#i-arrow-down"/></svg>뒤로</button><button type="button" class="btn" data-k="front">맨 앞</button><button type="button" class="btn" data-k="back">달력 뒤로</button></div>
+          <div class="cdbtns"><button type="button" class="btn" data-k="dup"><svg class="i"><use href="{R}assets/icons.svg#i-copy-simple"/></svg>복제</button><button type="button" class="btn" data-k="grp" hidden>하나로 묶기</button><button type="button" class="btn" data-k="rot0">똑바로</button><button type="button" class="btn" data-k="del"><svg class="i"><use href="{R}assets/icons.svg#i-trash"/></svg>지우기</button></div>
+          <div class="cdrow"><label for="cdCopyTo">다른 달에도</label><select id="cdCopyTo"><option value="">붙일 달 고르기</option><option value="all">모든 달에</option><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option></select></div>
+          <p class="hint">모서리 점은 크기, 위쪽 점은 돌리기, 검은 X는 지우기. PC 단축키: 화살표 조금씩 옮기기, Ctrl+C·V 복사, Ctrl+D 복제, Ctrl+G 묶기, Delete 지우기, Ctrl+Z 되돌리기.</p>
         </section>
-        <details class="cdbox cdset">
-          <summary><b>달력 모양</b> <span>색 테마, 가로·세로, 내 기념일</span></summary>
+        </div>
+        <details class="cdbox cdset" id="cdSetBox">
+          <summary><b>달력 모양</b> <span>색 테마, 사진 칸 크기, 가로·세로</span></summary>
           <h3>색 테마</h3><div class="thm" id="cdThemes"></div>
           <div class="cdrow"><label for="cdAcc">강조색</label><input type="color" id="cdAcc"><button type="button" class="btn" id="cdAccReset">테마 색으로</button></div>
+          <h3>꾸미기 칸</h3><div class="seg seg4" id="cdLay"><button type="button" data-l="deco">보통</button><button type="button" data-l="big">크게</button><button type="button" data-l="band">얇은 띠</button><button type="button" data-l="full">없음</button></div>
           <h3>종이</h3><div class="seg" id="cdOr"><button type="button" data-o="p">A4 세로</button><button type="button" data-o="l">A4 가로</button></div>
-          <div class="seg" id="cdLay"><button type="button" data-l="deco">꾸미기 칸 + 달력</button><button type="button" data-l="full">달력만 크게</button></div>
           <h3>시작 요일</h3><div class="seg" id="cdSt"><button type="button" data-s="0">일요일</button><button type="button" data-s="1">월요일</button></div>
           <h3>달력 글꼴</h3><select id="cdFont" aria-label="달력 글꼴"></select>
-          <h3>내 기념일</h3>
-          <div class="cdrow"><input type="date" id="cdEvD" min="2027-01-01" max="2027-12-31" value="2027-01-01" aria-label="날짜"><input type="text" id="cdEvT" maxlength="20" placeholder="예) 엄마 생신" aria-label="기념일 이름"><button type="button" class="btn" id="cdEvAdd">넣기</button></div>
-          <ul class="evl" id="cdEvL"></ul>
+          <p class="hint">모양을 바꿔도 날짜 칸에 그린 것은 같은 날짜를 따라가요. 바꾼 것도 되돌리기로 돌아갈 수 있어요.</p>
         </details>
         <div class="cdbox cdout">
           <button type="button" class="btn pri" id="cdPrint"><svg class="i"><use href="{R}assets/icons.svg#i-printer"/></svg>전체 인쇄 (12달 + 1년)</button>
@@ -108,7 +142,10 @@
     </div>
     <p class="cdhint">꾸민 것은 이 브라우저에 자동 저장돼요. 브라우저 기록을 지우면 사라질 수 있으니 다 만들면 PDF로 저장해 두세요.</p>
     <div class="cdex">
-      <h2>예시 달력 구경하기</h2>
+      <h2>디자인 세트로 한 번에 꾸미기</h2>
+      <p class="hint">12달에 계절 스티커, 마스킹테이프, 글자를 한 번에 붙여 줘요. 붙인 뒤 하나씩 고치거나 지워도 돼요.</p>
+      <div class="exs" id="cdSets"></div>
+      <h2 style="margin-top:28px">손그림 예시 구경하기</h2>
       <p class="hint">찰떡도구가 직접 그린 예시예요. 그리는 과정을 처음부터 다시 볼 수 있고, 마음에 들면 내 달력에 가져와 고쳐 써도 돼요.</p>
       <div class="exs" id="cdEx"></div>
     </div>

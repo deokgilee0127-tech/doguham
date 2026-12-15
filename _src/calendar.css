@@ -12,7 +12,7 @@
 .cdtabs button{flex:none;border:0;background:transparent;border-radius:9px;min-height:40px;padding:0 13px;cursor:pointer;font:500 14.5px "IBM Plex Sans KR",sans-serif;color:var(--mute);position:relative}
 .cdtabs button[aria-selected=true]{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 2px var(--shadow)}
 .cdtabs button.has::after{content:"";position:absolute;top:7px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
-.cdbody{display:grid;grid-template-columns:64px minmax(0,1fr) 300px;gap:16px;align-items:start;margin-top:14px}
+.cdbody{display:grid;grid-template-columns:64px minmax(0,1fr) 320px;gap:16px;align-items:start;margin-top:14px}
 .cdtools{display:flex;flex-direction:column;gap:4px;background:var(--surface);border-radius:14px;padding:6px;position:sticky;top:12px}
 .cdtools button{border:0;background:transparent;border-radius:10px;min-height:52px;cursor:pointer;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 11px "IBM Plex Sans KR",sans-serif;padding:4px 2px}
 .cdtools button svg.i{width:22px;height:22px}
@@ -36,9 +36,9 @@
 .sw[aria-pressed=true]{outline:2px solid var(--acc);outline-offset:2px}
 .sw.cust{background:conic-gradient(#e0453a,#f5c518,#3aa564,#3a78d8,#8a5cd6,#e0453a);overflow:hidden}
 .sw.cust input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-.stks{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.stks{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-height:330px;overflow:auto;padding:2px}
 .stks button{border:0;background:var(--sunk);border-radius:8px;aspect-ratio:1;cursor:pointer;color:var(--ink);padding:6px;display:flex;align-items:center;justify-content:center}
-.stks button svg{width:100%;height:100%;fill:currentColor}
+.stks button canvas{width:100%;height:100%;display:block}
 .stks button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
 .cdpanel textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);font:16px/1.4 "IBM Plex Sans KR",sans-serif;resize:vertical}
 .cdpanel select,.cdpanel input[type=text],.cdpanel input[type=date]{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);font-size:15px}
@@ -50,7 +50,8 @@
 .cdbtns .btn[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
 .cdbtns .btn svg.i,.cdpanel .btn svg.i{width:17px;height:17px}
 #cdSel [data-only]{display:none}
-#cdSel[data-k=img] [data-only~=img],#cdSel[data-k=txt] [data-only~=txt],#cdSel[data-k=stk] [data-only~=stk]{display:flex}
+#cdSel[data-k=img] [data-only~=img],#cdSel[data-k=txt] [data-only~=txt],#cdSel[data-k=stk] [data-only~=stk],#cdSel[data-k=art] [data-only~=art],#cdSel[data-k=tape] [data-only~=tape]{display:flex}
+#cdSel .bcrow[hidden]{display:none}
 .thm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .thm button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 4px;cursor:pointer;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .thm button i{width:28px;height:20px;border-radius:5px;background:linear-gradient(135deg,var(--s) 50%,var(--b) 50%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),inset 0 -5px 0 var(--a)}
@@ -97,3 +98,69 @@
 .cdset[open] summary::after{transform:rotate(-135deg);top:13px}
 .cdquick{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.cdquick .pbtn{margin-top:0}
 .pbtn.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+
+/* v2 */
+.cdpanel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin;padding-bottom:4px}
+.cdsheet{display:grid;gap:14px}
+.cdsheet section{background:var(--surface);border-radius:14px;padding:14px;display:grid;gap:10px}
+.cdsheet section[hidden]{display:none}
+.cdsheett{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:34px;padding:0 12px;font:500 13.5px "IBM Plex Sans KR",sans-serif;cursor:pointer;white-space:nowrap;flex:none}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:700}
+.clb{padding:0 8px}.clb svg{width:40px;height:26px;display:block}.clb rect{fill:currentColor;opacity:.55}
+.sw.auto{width:auto;padding:0 9px;border-radius:15px;font-size:12px;color:var(--ink);background:var(--bg)}
+.swsep{width:1px;align-self:stretch;background:var(--line);margin:0 2px}
+.fonts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.fbtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;min-height:40px;font-size:17px;cursor:pointer;padding:0 4px;white-space:nowrap;overflow:hidden}
+.fbtn[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.tpb{border-left:14px solid var(--c)!important}
+.cdinl{position:absolute;z-index:6;border:2px solid var(--acc);border-radius:8px;padding:4px 8px;background:rgba(255,255,255,.96);color:#222;resize:none;line-height:1.25;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.cdzoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column-reverse;gap:2px;background:rgba(20,21,24,.72);border-radius:10px;padding:3px;z-index:4}
+.cdzoom button{border:0;background:transparent;color:#fff;min-width:36px;min-height:34px;border-radius:7px;cursor:pointer;font:600 12.5px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.cdzoom button:hover{background:rgba(255,255,255,.15)}.cdzoom svg.i{width:18px;height:18px}
+.cdzoom .mo{display:none}
+.cdmini{position:absolute;left:8px;bottom:8px;width:64px;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.25);border-radius:4px;z-index:4;pointer-events:none}
+.cdmini[hidden]{display:none}.cdmini b{position:absolute;border:2px solid #c4401a;background:rgba(196,64,26,.12)}
+.cdstage.zoomed canvas{cursor:grab}
+.evh{color:var(--mute);font-weight:500;font-size:13px}
+.evf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.evf label{font-size:12.5px;color:var(--mute);display:grid;gap:4px}
+.evc .sw{width:28px;height:28px}.evc .sw.auto{width:auto}
+.evi{display:flex;flex-wrap:wrap;gap:4px}.evi button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-width:34px;height:34px;padding:0 6px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center}
+.evi button svg{width:18px;height:18px;fill:currentColor}.evi button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.evl .evi{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;flex:1;min-width:0}
+.evl li b{border-left:4px solid var(--c);padding-left:6px}
+.cdchk{display:flex;gap:8px;align-items:center;font-size:14px}
+.seg4{display:grid!important;grid-template-columns:repeat(4,1fr)}
+.cdtools{max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:none}
+.cdtools button{min-height:48px}
+@media (max-width:859px){
+  .cdtools{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr));gap:1px;max-height:none;overflow:visible}
+  .cdtools hr,.cdtools button[data-a]{display:none}
+  .cdtools button{min-width:0;min-height:50px;font-size:10.5px;letter-spacing:-.03em}
+  .cd{padding-bottom:220px}
+  .cdpanel{position:static;max-height:none;overflow:visible}
+  .cdsheet{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--surface);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.35);padding:4px 10px calc(8px + env(safe-area-inset-bottom));gap:6px;max-height:206px;overflow:hidden;transform:translateY(110%);transition:transform .2s}
+  .cdsheet.on{transform:none}
+  .cdsheet.big{max-height:62vh;overflow:auto}
+  .cdsheett{display:flex;justify-content:center;border:0;background:none;padding:4px 0 2px;cursor:pointer;width:100%}.cdsheett i{width:40px;height:5px;border-radius:3px;background:var(--line)}
+  .cdsheet section{padding:0;background:none;gap:6px}
+  .cdsheet:not(.big) section h3,.cdsheet:not(.big) .hint:not(.selhint){display:none}
+  .cdsheet:not(.big) .sws,.cdsheet:not(.big) .chips,.cdsheet:not(.big) .cdbtns,.cdsheet:not(.big) .fonts,.cdsheet:not(.big) .evi{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;display:flex}
+  .cdsheet:not(.big) .stks{grid-auto-flow:column;grid-template-rows:repeat(2,50px);grid-template-columns:none;grid-auto-columns:50px;overflow-x:auto;max-height:none}
+  .cdsheet:not(.big) .fbtn{flex:0 0 auto;padding:0 10px}
+  .cdsheet:not(.big) textarea{min-height:40px;height:40px}
+  .cdsheet .btn{flex:0 0 auto}
+  .cdplay{top:62px;bottom:auto}
+  .cdstage{flex-direction:column;align-items:center}
+  .cdzoom{position:static;order:-1;align-self:stretch;flex-direction:row;background:none;padding:0 0 6px;gap:4px}
+  .cdzoom button{color:var(--ink);background:var(--surface);min-height:38px;min-width:42px;border-radius:10px}
+  .cdzoom button:disabled{opacity:.35}
+  .cdzoom .mo{display:flex}.cdzoom #cdZr{margin-right:auto}
+}
+
+.cdsteps{list-style:none;display:flex;gap:18px;margin:10px 2px 0;padding:0;color:var(--mute);font-size:13px;flex-wrap:wrap}
+.cdsteps li{display:flex;align-items:center;gap:7px}
+.cdsteps b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font:600 11px "IBM Plex Mono",monospace;color:var(--ink)}
+@media (max-width:859px){.cdsteps{gap:10px;font-size:12px}.cdsteps li:nth-child(2){display:none}}
