@@ -238,3 +238,4 @@ html.cdfocus main.wrap{z-index:50}html.cdfocus main.wrap>:not(#cd),html.cdfocus 
 @media (hover:hover){.cd.stamping canvas{cursor:copy}}
 @media (min-width:860px){#toast{top:auto;bottom:20px;transform:translate(-50%,20px)}#toast.on{transform:translate(-50%,0)}}
 #cdSets canvas[data-s]{cursor:pointer}
+@media (min-width:860px){#toast,html.cdfocus #toast{left:auto;right:24px;bottom:24px;top:auto;transform:translateY(20px)}#toast.on,html.cdfocus #toast.on{transform:none}}
