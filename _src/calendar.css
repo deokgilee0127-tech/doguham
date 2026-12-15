@@ -104,7 +104,7 @@
 .cdsheet{display:grid;gap:14px}
 .cdsheet section{background:var(--surface);border-radius:14px;padding:14px;display:grid;gap:10px}
 .cdsheet section[hidden]{display:none}
-.cdsheett{display:none}
+.cdsheett{display:none}.cdpk{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:34px;padding:0 12px;font:500 13.5px "IBM Plex Sans KR",sans-serif;cursor:pointer;white-space:nowrap;flex:none}
@@ -164,10 +164,10 @@
 .cdsteps{list-style:none;display:flex;gap:18px;margin:10px 2px 0;padding:0;color:var(--mute);font-size:13px;flex-wrap:wrap}
 .cdsteps li{display:flex;align-items:center;gap:7px}
 .cdsteps b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font:600 11px "IBM Plex Mono",monospace;color:var(--ink)}
-@media (max-width:859px){.cdsteps{gap:10px;font-size:12px}.cdsteps li:nth-child(2){display:none}}
+@media (max-width:859px){.cdsteps{gap:10px;font-size:12px}}
 
 .cdmo{align-items:center;gap:2px;margin-right:auto;background:var(--surface);border-radius:10px;padding:0 2px}
-.cdzoom .cdmo{display:none}
+.cdzoom .cdmo{display:flex;margin-right:6px}
 .cdmo b{font:600 14px "IBM Plex Sans KR",sans-serif;min-width:38px;text-align:center}
 .cdmo button{background:transparent!important;font-size:22px!important;min-width:34px!important}
 @media (max-width:859px){
@@ -178,7 +178,8 @@
 
 #toast{bottom:auto;top:76px}
 @media (max-width:859px){
-  .cdsheet.on.peek{transform:translateY(calc(100% - 26px))}
+  .cdsheet.on.peek{transform:translateY(calc(100% - 40px))}
+  .cdsheet.on.peek .cdsheett{flex-direction:column;align-items:center;gap:3px}.cdsheet.on.peek .cdpk{display:block;font:600 12px "IBM Plex Sans KR",sans-serif;color:var(--mute)}
   .cdsheet:not(.big) section[data-for=ev]{grid-template-columns:minmax(0,1fr) auto;align-items:center}
   .cdsheet:not(.big) section[data-for=ev] > :not(h3):not(#cdEvT):not(.cdbtns){display:none}
   .cdsheet:not(.big) section[data-for=ev] h3:first-of-type{display:block;grid-column:1/-1;margin:0;font-size:13px}
