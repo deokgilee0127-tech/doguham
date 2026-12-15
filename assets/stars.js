@@ -34,7 +34,7 @@ g.attachShader(pr,sh(g.VERTEX_SHADER,V));g.attachShader(pr,sh(g.FRAGMENT_SHADER,
 if(g.getProgramParameter(pr,g.LINK_STATUS)){g.useProgram(pr);
 const U=n=>g.getUniformLocation(pr,n);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const gau=()=>{let s=0;for(let i=0;i<4;i++)s+=rnd();return (s-2)/1.2};
-let N=0;function build(){const w=cv.clientWidth,h=cv.clientHeight,n=Math.round(Math.min(2100,w*h/(w<640?1440:1120)));if(Math.abs(n-N)<50)return;
+let N=0;function build(){const w=cv.clientWidth,h=cv.clientHeight,n=Math.round(Math.min(2100,w*h/(w<640?820:1120)));if(Math.abs(n-N)<50)return;
  const nb=Math.round(n*.55),nu=n-nb,P=new Float32Array(n*4),Q=new Float32Array(n*3);seed=7;
  const c=Math.round(Math.sqrt(nu*w/h)),rows=Math.ceil(nu/c);let i=0;
  for(let y=0;y<rows&&i<nu;y++)for(let x=0;x<c&&i<nu;x++,i++){P.set([(x+rnd())/c,(y+rnd())/rows,rnd(),rnd()],i*4);Q.set([rnd(),rnd(),0],i*3)}
@@ -44,7 +44,7 @@ draw=(sz)=>{if(sz){const D=Math.min(devicePixelRatio||1,2);cv.width=Math.max(1,c
  const k=cv.width/cv.height,dk=dark();
  const lx=(.75*k*Math.cos(clock*.11))*(1-mon)+(mx/innerWidth-.5)*2.06*k*mon,ly=(.6*Math.sin(clock*.17))*(1-mon)+(.5-my/innerHeight)*2.06*mon;
  g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
- g.uniform2f(U('R'),cv.width,cv.height);g.uniform2f(U('L'),lx,ly);g.uniform1f(U('T'),clock*1.6);g.uniform1f(U('S'),Math.max(1.6,Math.min(cv.width,cv.height)/1080*3.4));
+ g.uniform2f(U('R'),cv.width,cv.height);g.uniform2f(U('L'),lx,ly);g.uniform1f(U('T'),clock*1.6);{const D=Math.min(devicePixelRatio||1,2);g.uniform1f(U('S'),D*Math.max(2.4,Math.min(cv.clientWidth,cv.clientHeight)/1080*3.4))}
  g.uniform1f(U('Y'),sy/innerHeight);g.uniform1f(U('O'),bandOff());g.uniform1f(U('A'),ANG);
  if(dk){g.uniform3f(U('C'),1,.8,.3);g.uniform3f(U('H'),1,.96,.78);g.uniform1f(U('G'),.8)}else{g.uniform3f(U('C'),.72,.5,.05);g.uniform3f(U('H'),.86,.6,.04);g.uniform1f(U('G'),.7)}
  g.drawArrays(g.POINTS,0,N)}}}
