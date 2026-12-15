@@ -3,7 +3,7 @@
    COLOUR: 쿨그레이 바탕, 먹색 글자, 번트 오렌지 하나 (모든 페이지 동일)
    TYPE: IBM Plex Sans KR, 숫자와 단축키는 IBM Plex Mono
    모서리 규칙: 큰 판 14px, 버튼과 입력 10px, 세그먼트 안쪽과 키캡 8px */
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#f2f3f5,#111214);--surface:light-dark(#ffffff,#1a1b1e);--sunk:light-dark(#e8eaed,#222428);
 --ink:light-dark(#16171a,#ececee);--mute:light-dark(#555a62,#a2a6ad);--line:light-dark(#dcdfe3,#2c2e33);
 --acc:light-dark(#c4401a,#ff6b3d);--acc-ink:light-dark(#ffffff,#16171a);--acc-soft:light-dark(#fbe9e3,#2b1d18);
@@ -151,3 +151,6 @@ body>.fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;tr
 .fx .neb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,70,.07),rgba(255,196,70,.028) 55%,transparent);filter:blur(18px)}
 .fx .neb i+i{inset:30% 22% 30% 38%;background:radial-gradient(closest-side,rgba(255,230,160,.08),transparent)}
 @media print{body>.fx{display:none}}
+
+/* 기본은 은은한 검정 화면. 인쇄할 때만 밝은 색 */
+@media print{:root,:root[data-theme=dark]{color-scheme:light}}

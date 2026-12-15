@@ -10,7 +10,7 @@ if(!document.getElementById('bgfx')){const d=document.createElement('div');d.cla
 document.documentElement.classList.add('has-fx')})();
 (()=>{const cv=document.getElementById('bgfx'),g=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true});
 const RM=matchMedia('(prefers-reduced-motion: reduce)'),DK=matchMedia('(prefers-color-scheme: dark)'),FINE=matchMedia('(pointer: fine)');
-const dark=()=>{const a=document.documentElement.dataset.theme;return a?a==='dark':DK.matches};
+const dark=()=>{const a=document.documentElement.dataset.theme;return a?a==='dark':true};
 const fxw=document.querySelector('.fx'),neb=document.querySelector('.fx .neb'),ANG=-0.42,SOFT=fxw.classList.contains('soft'),K=SOFT?.6:1;
 let clock=0,last=performance.now(),raf=0,run=!document.hidden,scy=scrollY,sy=scrollY,mx=-1,my=-1,mon=0,mwant=0;
 const bandOff=()=>.28*Math.sin(sy/innerHeight*.55);
