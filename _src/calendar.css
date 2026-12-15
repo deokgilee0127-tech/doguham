@@ -177,7 +177,7 @@
 }
 
 #toast{bottom:auto;top:76px}
-@media (min-width:860px){#toast{top:auto;bottom:24px;left:auto;right:24px;transform:translateY(20px);max-width:400px;z-index:60}#toast.on{transform:none}}
+@media (min-width:860px){#toast{top:16px;bottom:auto;left:50%;right:auto;transform:translate(-50%,-20px);max-width:520px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.35)}#toast.on{transform:translate(-50%,0)}}
 .playing .cdzoom{visibility:hidden}
 @media (max-width:859px){
   .cdsheet.on.peek{transform:translateY(calc(100% - 40px))}
@@ -226,3 +226,4 @@ html.cdfocus main.wrap{z-index:50}html.cdfocus main.wrap>:not(#cd),html.cdfocus 
 @media (min-width:901px){#cdFocus .fl{display:inline;font:600 12px "IBM Plex Sans KR",sans-serif;margin-left:4px}#cdFocus{display:inline-flex;align-items:center;width:auto;padding:0 10px}}
 .cd.focus .cdzoom{position:sticky;bottom:8px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .brprev{display:block;width:100%;height:auto;aspect-ratio:560/84;border-radius:10px;margin:8px 0 4px;border:1px solid var(--line)}@media (max-width:900px){.cdsheet:not(.big) .brprev{display:none}}
+.cdsteps{display:none}
