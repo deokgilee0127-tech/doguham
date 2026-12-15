@@ -558,7 +558,7 @@ function arrange(p,cf){cf=cf||cfg;const a=pages[p];if(!a)return;const sl=a.filte
   /* 고른 틀에 빈 칸이 있으면 '사진 넣기' 자리 */
   if((cf.cl||{})[p]){for(let i=sl.length;i<cells.length;i++){const [cx_,cy_,cw,ch]=cells[i];const o={k:'img',src:'',slot:i,x:d.x+(cx_+cw/2)*d.w,y:d.y+(cy_+ch/2)*d.h,w:cw*d.w-gp*2,h:ch*d.h-gp*2,r:0,back:1,sh:'rr',fr:''};o.n=seq++;a.push(o)}}}
 let slotTarget=null;
-async function addPhotos(files){files=[...files].filter(f=>/^image\//.test(f.type));if(!files.length)return;S.toast('사진을 넣는 중이에요');const tgt=slotTarget;slotTarget=null;let last=null;
+async function addPhotos(files){files=[...files].filter(f=>/^image\//.test(f.type));if(!files.length)return;setTimeout(()=>pdflib().catch(()=>{}),1500);S.toast('사진을 넣는 중이에요');const tgt=slotTarget;slotTarget=null;let last=null;
   let lowRes=false;for(const f of files){try{const {id,im}=await prepPhoto(f);if(Math.max(im.width,im.height)<900)lowRes=true;act(()=>{const a=cur(),L=lay(pg);const ph=(tgt&&a.includes(tgt)&&!tgt.src)?tgt:a.find(o=>o.k==='img'&&!o.src&&o.slot!=null);
         if(ph){ph.src=id;last=ph}
         else{const n=a.filter(o=>o.k==='img'&&o.slot!=null&&o.src).length;const cap=(cfg.cl||{})[pg]?CL[cfg.cl[pg]].c.length:4;if(L.deco&&n<cap){last=addObj({k:'img',src:id,slot:n,x:0,y:0,w:10,h:10,r:0,sh:'rr',fr:'',back:1})}
@@ -570,7 +570,7 @@ async function addYear(files){files=[...files].filter(f=>/^image\//.test(f.type)
   try{const ims=[];for(const f of files){try{ims.push(await prepPhoto(f))}catch{ims.push(null)}}
     actAll(()=>{if(cfg.lay==='full'){const o=clone(cfg);cfg.lay='deco';relocate(o,cfg)}ims.forEach((r,i)=>{if(!r)return;const p=i+1,a=pages[p]||(pages[p]=[]);for(let j=a.length-1;j>=0;j--)if(a[j].k==='img'&&a[j].slot===0)a.splice(j,1);const o={k:'img',src:r.id,slot:0,x:0,y:0,w:10,h:10,r:0,sh:'rr',fr:'',back:1,n:seq++};a.unshift(o);arrange(p)})});
     setUI();saveSoon();marks();goto(1);lastSz='';sizeStage();showStage();const low=ims.filter(r=>r&&Math.max(r.im.width,r.im.height)<900).length;S.toast(`${files.length}달에 사진을 넣었어요. `+(files.length<12?`${files.length+1}월부터는 꾸미기 칸을 눌러 사진을 넣거나 아래 디자인 세트로 채워요`:'인쇄나 PDF 저장을 누르면 끝이에요')+(low?` (${low}장은 작은 사진이라 인쇄하면 흐릴 수 있어요)`:''))}finally{busy(false)}}
-$('cdYear').onchange=e=>{addYear(e.target.files);e.target.value=''};
+$('cdYear').onchange=e=>{setTimeout(()=>pdflib().catch(()=>{}),1500);addYear(e.target.files);e.target.value=''};
 $('cdFile').onchange=e=>{addPhotos(e.target.files);e.target.value=''};
 $('cdFile').addEventListener('cancel',()=>{slotTarget=null});
 stage.addEventListener('dragover',e=>{e.preventDefault()});stage.addEventListener('drop',e=>{e.preventDefault();addPhotos(e.dataTransfer.files)});
@@ -726,6 +726,14 @@ $('cdEvDel').onclick=()=>{if(evSel==null)return;actAll(()=>{cfg.ev.splice(evSel,
 $('cdEvT').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('cdEvAdd').click()}});
 $('cdEvL').onclick=e=>{const x=e.target.closest('[data-x]');if(x){actAll(()=>{cfg.ev.splice(+x.dataset.x,1)});evSel=null;evList();return}const b=e.target.closest('[data-e]');if(b){const i=+b.dataset.e;if(tool!=='ev')setTool('ev');evPick(cfg.ev[i].m,cfg.ev[i].d,i)}};
 $('cdEvBig').onchange=e=>{actAll(()=>{cfg.evbig=e.target.checked?1:0})};
+/* 작업 파일: 폰에서 하다가 PC로 옮기기 (사진 포함, 서버 없이 파일로) */
+const b2d=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
+$('cdSaveF').onclick=async()=>{busy(true,'작업 파일을 만드는 중이에요');try{const ids=new Set();for(const k in pages)for(const o of pages[k])if(o.k==='img'&&o.src)ids.add(o.src);const im={};
+  for(const id of ids){let b=await get('img:'+id);if(!b){const c=IM.get(id);if(c){const cv=document.createElement('canvas');cv.width=c.width;cv.height=c.height;cv.getContext('2d').drawImage(c,0,0);b=await toBlob(cv,'image/jpeg',.92)}}if(b)im[id]=await b2d(b)}
+  const f={app:'tteokdogu-calendar',v:2,year:2027,cfg,pages,seq,gseq,im};await S.save(new Blob([JSON.stringify(f)],{type:'application/json'}),'my-calendar-2027.tteokcal');S.toast('작업 파일을 저장했어요. 다른 기기에서 \'작업 파일 열기\'로 이어서 꾸미세요')}catch(e){S.toast('작업 파일을 만들지 못했어요')}finally{busy(false)}};
+$('cdOpenF').onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;busy(true,'작업 파일을 여는 중이에요');try{const f=JSON.parse(await fl.text());if(f.app!=='tteokdogu-calendar'||!f.pages)throw 0;
+  for(const id in f.im||{}){const b=await (await fetch(f.im[id])).blob();await put('img:'+id,b);IM.set(id,await blobToImg(b))}
+  actAll(()=>{pages=f.pages;cfg=Object.assign(cfg,f.cfg||{});cfg.cl=cfg.cl||{};cfg.ev=cfg.ev||[]});seq=Math.max(seq,f.seq||1);gseq=Math.max(gseq,f.gseq||1);SL=[];setUI();lastSz='';sizeStage();loadFonts();goto(1);saveSoon();S.toast('작업 파일을 열었어요. 되돌리기로 전 상태로 돌아갈 수 있어요')}catch(e){S.toast('찰떡도구 달력 작업 파일이 아니에요')}finally{busy(false)}};
 /* 이 달 지우기, 전체 처음부터 */
 let wipeArm=0;
 $('cdClear').onclick=()=>{if(!cur().length)return;act(()=>{pages[pg]=[]});SL=[];ui();S.toast('이 쪽을 비웠어요. 되돌리기로 살릴 수 있어요')};
@@ -859,7 +867,7 @@ $('cdSheetT').onclick=()=>{const s=$('cdSheet');if(s.classList.contains('peek'))
 $('cdZin').onclick=()=>setZoom(V.z*1.5);$('cdZout').onclick=()=>setZoom(V.z/1.5);$('cdZv').onclick=()=>setZoom(1);
 
 /* ---------- 시작 ---------- */
-async function boot(){document.body.appendChild($('cdPlayBar'));placeSheet();swatches();tabs();
+async function boot(){setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>pdflib().catch(()=>{})),4000);const sf=document.querySelector('details.cdsafe');if(sf)sf.addEventListener('toggle',()=>{if(sf.open)pdflib().catch(()=>{})});document.body.appendChild($('cdPlayBar'));placeSheet();swatches();tabs();
   const st=await get('state');if(st&&st.cfg){cfg=Object.assign(cfg,st.cfg);cfg.cl=cfg.cl||{};cfg.ev=cfg.ev||[];pages=st.pages||{};seq=st.seq||1;gseq=st.gseq||1;if(st.pg>=1&&st.pg<=13)pg=st.pg;try{const h=await get('hist');if(h&&h.HU){HU.push(...h.HU);HR.push(...(h.HR||[]))}}catch{}
     for(const k in pages)for(const o of pages[k])if(o.k==='img'&&o.fill){delete o.fill;o.slot=0;o.sh='rr'}
     const ids=new Set();for(const k in pages)for(const o of pages[k])if(o.k==='img'&&o.src)ids.add(o.src);for(const e of HU.concat(HR))for(const m of String(e.s).matchAll(/"src":"([^"]+)"/g))ids.add(m[1]);

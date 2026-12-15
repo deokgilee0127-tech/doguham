@@ -2,7 +2,7 @@
 .band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}
 .pbtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 18px;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
 .pbtn svg.i{width:18px;height:18px}
-.cdsafe{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--mute);margin:12px 0 0;max-width:60ch}.cdsafe svg.i{width:17px;height:17px;flex:none;margin-top:3px;color:var(--acc)}
+.cdtime{font-size:13.5px;color:var(--mute);margin:10px 0 0}.cdsafe{font-size:13.5px;color:var(--mute);margin:8px 0 0;max-width:64ch}.cdsafe summary{font-size:14px;font-weight:500;padding:0;display:flex;gap:8px;align-items:flex-start;cursor:pointer;list-style:none}.cdsafe summary::-webkit-details-marker{display:none}.cdsafe summary u{text-underline-offset:3px;color:var(--ink)}.cdsafe svg.i{width:17px;height:17px;flex:none;margin-top:3px;color:var(--acc)}.cdsafe ul{margin:8px 0 0 25px;padding:0;line-height:1.65}.cdsafe li{margin:4px 0}
 /* 편집기 */
 .calc .cd{grid-column:1/-1}
 .calc .result{grid-column:1/-1}

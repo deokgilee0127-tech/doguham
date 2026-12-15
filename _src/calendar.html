@@ -42,7 +42,15 @@
     <h1>2027년 달력 인쇄 · DIY 꾸미기</h1>
     <p class="lead">공휴일이 표시된 2027년 달력이에요. 그대로 인쇄해도 되고, 사진을 여러 장 고르면 1월부터 한 달에 한 장씩 알아서 들어가요. 붓, 스티커, 글자로 더 꾸며도 돼요.</p>
     <div class="cdquick"><button type="button" class="pbtn" id="pr"><svg class="i"><use href="{R}assets/icons.svg#i-printer"/></svg>달력 인쇄하기 (13쪽)</button><label class="pbtn alt" for="cdYear"><svg class="i"><use href="{R}assets/icons.svg#i-images"/></svg>사진 12장으로 5분 달력</label><input type="file" id="cdYear" accept="image/*" multiple hidden></div>
-    <p class="cdsafe"><svg class="i"><use href="{R}assets/icons.svg#i-shield-check"/></svg><span>사진과 꾸민 내용은 서버로 가지 않고 이 기기 브라우저에만 저장돼요. 같은 브라우저로 오면 이어서 꾸밀 수 있어요.</span></p>
+    <p class="cdtime">걸리는 시간: 꾸미기 없이 인쇄 1분 · 사진 12장 넣기 5분 · 직접 꾸미기는 원하는 만큼</p>
+    <details class="cdsafe"><summary><svg class="i"><use href="{R}assets/icons.svg#i-shield-check"/></svg><span>사진은 서버로 가지 않아요. 가입도 없어요. <u>직접 확인하는 법</u></span></summary>
+      <ul>
+        <li>이 페이지가 다 열린 뒤 <b>와이파이와 데이터를 끄고</b> 사진을 넣어 보세요. 인터넷이 끊겨도 사진 넣기, 꾸미기, PDF 저장이 그대로 돼요. 사진이 이 기기 안에서만 처리된다는 뜻이에요.</li>
+        <li>꾸민 내용은 이 기기 브라우저 저장소에만 남아요. '처음부터 다시'를 누르거나 브라우저 기록을 지우면 사라져요.</li>
+        <li>인쇄물, PDF, 그림 파일에는 광고가 들어가지 않아요. 광고는 이 페이지 화면에만 나와요.</li>
+        <li>아이 사진이 망설여지면 아래 '손그림 예시'나 '디자인 세트'로 먼저 해 보세요. 사진 없이도 달력이 완성돼요.</li>
+        <li>운영: 주은컴퍼니(<a href="{L:about}">사이트 소개</a>, <a href="{L:contact}">문의</a>)</li>
+      </ul></details>
   </div>
 
   <div class="inputs rise cd" style="--d:1" id="cd" data-base="{R}assets/" data-ex="{R}assets/caldiy-ex.js?v={V:caldiy-ex.js}">
@@ -136,6 +144,8 @@
           <div class="cdbtns"><button type="button" class="btn" id="cdPrint1">이 쪽만 인쇄</button><button type="button" class="btn" id="cdPdf"><svg class="i"><use href="{R}assets/icons.svg#i-file-pdf"/></svg>PDF 저장</button><button type="button" class="btn" id="cdWall"><svg class="i"><use href="{R}assets/icons.svg#i-image-square"/></svg>폰 배경화면</button><button type="button" class="btn" id="cdPng"><svg class="i"><use href="{R}assets/icons.svg#i-download-simple"/></svg>이 쪽 그림 저장</button></div>
           <div class="cdbtns"><button type="button" class="btn" id="cdReplay"><svg class="i"><use href="{R}assets/icons.svg#i-play"/></svg>그리는 과정 보기</button><button type="button" class="btn" id="cdVideo"><svg class="i"><use href="{R}assets/icons.svg#i-film-strip"/></svg>과정 영상 저장</button></div>
           <p class="hint">꾸미지 않은 달은 날짜 칸이 큰 달력으로 인쇄돼요.</p>
+          <div class="cdbtns"><button type="button" class="btn" id="cdSaveF"><svg class="i"><use href="{R}assets/icons.svg#i-download-simple"/></svg>작업 파일 저장</button><label class="btn" for="cdOpenF"><svg class="i"><use href="{R}assets/icons.svg#i-upload-simple"/></svg>작업 파일 열기</label><input type="file" id="cdOpenF" accept=".tteokcal,application/json" hidden></div>
+          <p class="hint">폰에서 시작해 PC에서 마저 꾸미고 싶으면 작업 파일을 저장해 옮기세요. 사진도 함께 들어가요.</p>
           <div class="cdbtns"><button type="button" class="btn" id="cdClear">이 쪽 비우기</button><button type="button" class="btn" id="cdWipe">처음부터 다시</button></div>
         </div>
       </div>
@@ -169,6 +179,14 @@
     <h2>달력 쓰는 요령</h2>
     <p><b>한 달씩</b> 인쇄해 냉장고나 책상 앞에 붙이고 날짜 칸에 일정을 적어 보세요. 칸이 커서 손글씨로 쓰기 좋아요. <b>1년 한 장</b>은 다이어리 첫 장이나 벽에 붙여 연휴와 휴가 계획을 세울 때 좋아요.</p>
     <p>연휴와 연차를 붙여 길게 쉬는 방법은 <a href="{L:holidays}">2027년 공휴일 달력</a>에, 남은 날 세기는 <a href="{L:dday}">D-day 계산기</a>에, 2027년 띠는 <a href="{L:tti}">띠 계산기</a>에 정리했어요. 이 달력은 개인 용도로 자유롭게 인쇄해서 쓰세요.</p>
+    <h2>어디서, 어떻게 뽑을까요</h2>
+    <ul>
+      <li><b>집·회사 프린터</b>: '달력 인쇄하기'를 누르면 바로 인쇄 창이 떠요. 종이는 A4, 여백은 '기본'이나 '없음', 배율은 100%로 두세요.</li>
+      <li><b>프린터가 없으면</b>: 'PDF 저장'으로 파일을 받아 편의점 무인 출력기나 동네 인쇄소에 가져가세요. 폰에 받은 PDF도 그대로 쓸 수 있어요. 컬러 출력 값은 매장마다 달라서, 13쪽 전부가 부담되면 꾸민 달만 뽑아도 돼요.</li>
+      <li><b>잉크 아끼기</b>: 색 테마에서 '잉크 절약'을 고르고, 꾸미지 않은 달은 날짜 칸만 크게 나와요. 인쇄 창에서 '한 장에 2쪽'을 고르면 종이도 반으로 줄어요.</li>
+      <li><b>사진을 선명하게</b>: 휴대폰 원본 사진을 넣으세요. 메신저로 받은 작은 사진은 인쇄하면 흐릴 수 있어서 넣을 때 알려 드려요. 집 잉크젯은 '고품질'이나 '사진' 인쇄 설정이 더 선명해요.</li>
+      <li><b>제본 없이 걸기</b>: 13장을 순서대로 겹쳐 위쪽 가운데를 집게나 바인더 클립으로 물리고 압정에 걸면 돼요. 벽걸이처럼 쓰려면 위쪽에 구멍 두 개를 뚫어 링이나 끈으로 묶으세요. 다 쓴 달은 뒤로 넘기거나 떼어 내요.</li>
+    </ul>
     <h2>2027년 월별 달력 한눈에</h2>
     <p>달마다 1일이 무슨 요일인지, 공휴일이 언제인지, 평일 근무일이 며칠인지 정리했어요. 평일 근무일은 월요일부터 금요일 가운데 공휴일과 대체공휴일을 뺀 날이에요. 회사 창립기념일이나 근로자 휴가는 넣지 않았어요.</p>
     <div class="tblwrap"><table class="mtbl"><thead><tr><th>2027년</th><th>1일</th><th>날 수</th><th>평일 근무일</th><th>공휴일</th></tr></thead><tbody><tr id="m1"><td>1월</td><td>금요일</td><td>31일</td><td>20일</td><td>1일(금) 신정</td></tr><tr id="m2"><td>2월</td><td>월요일</td><td>28일</td><td>18일</td><td>6일(토) 설날 연휴<br>7일(일) 설날<br>8일(월) 설날 연휴<br>9일(화) 대체공휴일</td></tr><tr id="m3"><td>3월</td><td>월요일</td><td>31일</td><td>22일</td><td>1일(월) 삼일절</td></tr><tr id="m4"><td>4월</td><td>목요일</td><td>30일</td><td>22일</td><td>없음</td></tr><tr id="m5"><td>5월</td><td>토요일</td><td>31일</td><td>18일</td><td>1일(토) 노동절<br>3일(월) 대체공휴일<br>5일(수) 어린이날<br>13일(목) 부처님오신날</td></tr><tr id="m6"><td>6월</td><td>화요일</td><td>30일</td><td>22일</td><td>6일(일) 현충일</td></tr><tr id="m7"><td>7월</td><td>목요일</td><td>31일</td><td>21일</td><td>17일(토) 제헌절<br>19일(월) 대체공휴일</td></tr><tr id="m8"><td>8월</td><td>일요일</td><td>31일</td><td>21일</td><td>15일(일) 광복절<br>16일(월) 대체공휴일</td></tr><tr id="m9"><td>9월</td><td>수요일</td><td>30일</td><td>19일</td><td>14일(화) 추석 연휴<br>15일(수) 추석<br>16일(목) 추석 연휴</td></tr><tr id="m10"><td>10월</td><td>금요일</td><td>31일</td><td>19일</td><td>3일(일) 개천절<br>4일(월) 대체공휴일<br>9일(토) 한글날<br>11일(월) 대체공휴일</td></tr><tr id="m11"><td>11월</td><td>월요일</td><td>30일</td><td>22일</td><td>없음</td></tr><tr id="m12"><td>12월</td><td>수요일</td><td>31일</td><td>22일</td><td>25일(토) 기독탄신일<br>27일(월) 대체공휴일</td></tr></tbody></table></div>
