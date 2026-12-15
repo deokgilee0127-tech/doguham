@@ -1,27 +1,117 @@
 <!--META{
-"title":"2027년 달력 인쇄 | 1월~12월 월별 달력 A4 무료, 공휴일 표시",
-"desc":"2027년 1월부터 12월까지 월별 달력을 무료로 인쇄하세요. 달마다 공휴일과 평일 근무일 수도 정리했어요. 한 달씩 A4 한 장 크게, 1년을 한 장에, 일요일 시작과 월요일 시작을 고를 수 있어요. 공휴일과 대체공휴일, 메모 칸까지 들어 있어요.",
-"css":".mtbl{width:100%;border-collapse:collapse;font-size:14.5px}.mtbl th,.mtbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.mtbl thead th{border-top:0;color:var(--mute);font-size:13px;font-weight:600}.mtbl td:nth-child(2),.mtbl td:nth-child(3),.mtbl td:nth-child(4){white-space:nowrap}.tblwrap{overflow-x:auto;background:var(--surface);border-radius:14px;padding:0 8px}.tossbox{background:var(--acc-soft);border-radius:12px;padding:14px 16px}.opt{display:grid;gap:10px}.mcal{background:var(--surface);border-radius:14px;padding:16px;margin-bottom:16px}.mcal h2{margin:0 0 10px;font-size:22px;display:flex;justify-content:space-between;align-items:baseline}.mcal h2 small{font-size:13px;color:var(--mute);font-weight:500}.mcal table{width:100%;border-collapse:collapse;table-layout:fixed}.mcal th{font-size:12px;color:var(--mute);font-weight:600;padding:4px 0;text-align:left;padding-left:6px}.mcal td{vertical-align:top;height:64px;border-top:1px solid var(--line);padding:4px 6px;font-family:'IBM Plex Mono',monospace;font-size:15px}.mcal td i{display:block;font-style:normal;font-family:'IBM Plex Sans KR',sans-serif;font-size:10.5px;line-height:1.25;color:#d0402b;margin-top:2px;word-break:keep-all}.mcal .su,.mcal .ho{color:#d0402b}.mcal .sa{color:#3a66c4}.mcal .ho{font-weight:700}.yr{display:none}.yr.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.yr .mcal{margin:0;padding:10px}.yr .mcal h2{font-size:16px;margin-bottom:4px}.yr .mcal td{height:auto;border:0;padding:3px 0;text-align:center;font-size:12.5px}.yr .mcal th{text-align:center;padding-left:0}.yr .mcal td i{display:none}.mo.off{display:none}.pbtn{display:inline-block;margin-top:10px;padding:12px 16px;border-radius:10px;background:var(--acc);color:#fff;font-weight:700;border:0;font:inherit;cursor:pointer}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}@media print{@page{size:A4 landscape;margin:10mm}header,footer,.head,.opt,.result,.band,nav,#faq,.faq{display:none!important}.inputs{display:block;max-width:none;padding:0;background:none;box-shadow:none;opacity:1;transform:none}.wrap.calc{display:block;max-width:none;padding:0}body{background:#fff;color:#000}.mcal{background:#fff;break-after:page;padding:0;margin:0}.mo .mcal td{height:25mm;font-size:16pt}.mo .mcal h2{font-size:24pt}.mcal td i{font-size:9pt}.yr.on{grid-template-columns:repeat(4,1fr);gap:6mm}.yr .mcal{break-after:auto;break-inside:avoid}.yr .mcal td{font-size:9pt}.yr .mcal h2{font-size:12pt}#cals{display:block}}",
-"faq":[
-["2027년 달력을 어떻게 인쇄하나요?","원하는 모양(한 달씩, 1년 한 장)과 시작 요일을 고른 뒤 인쇄 버튼을 누르세요. 한 달씩은 A4 가로 12장, 1년 한 장은 A4 가로 1장으로 나와요. 인쇄 창에서 PDF로 저장을 고르면 파일로 받을 수도 있어요."],
-["특정 달만 인쇄할 수 있나요?","돼요. 인쇄 창의 페이지 칸에 원하는 쪽 번호를 넣으세요. 1월은 1쪽, 12월은 12쪽이에요. 예를 들어 3월부터 5월까지는 3-5를 넣으면 돼요."],
-["공휴일은 어떻게 표시되나요?","공휴일과 대체공휴일 날짜가 빨간색으로 표시되고 날짜 아래에 이름이 적혀요. 2026년부터 공휴일이 된 노동절(5월 1일)과 제헌절(7월 17일)도 들어 있어요."],
-["월요일 시작 달력도 있나요?","있어요. 시작 요일에서 월요일을 고르면 월요일부터 일요일 순서로 바뀌어요. 회사 일정이나 주간 계획에는 월요일 시작이 편해요."],
-["인쇄하면 여백이나 메뉴가 같이 나오나요?","아니요. 인쇄할 때는 사이트 메뉴와 설명을 빼고 달력만 나오게 만들었어요. 그래도 잘리면 인쇄 창에서 배율을 '페이지에 맞춤'으로 바꿔 보세요."]
-]}-->
+"title": "2027년 달력 인쇄 · DIY 꾸미기 | 사진 넣고 그리는 무료 A4 달력, 공휴일 표시",
+"desc": "2027년 1월부터 12월까지 공휴일이 표시된 달력을 무료로 인쇄하세요. 그대로 인쇄해도 되고, 달마다 사진을 넣고 붓으로 그리고 스티커와 손글씨 글자로 꾸며 나만의 달력을 만들 수 있어요. 생일과 기념일 표시, A4 세로·가로, PDF와 그림 파일 저장까지 가입 없이 돼요.",
+"css_file": "calendar.css",
+"faq": [
+[
+"2027년 달력을 어떻게 인쇄하나요?",
+"맨 위 '달력 인쇄하기'를 누르면 1월부터 12월까지 한 달에 한 장, 마지막에 1년을 한 장에 담은 쪽까지 13쪽이 A4로 나와요. 꾸미지 않은 달은 날짜 칸이 큰 달력으로 나와요. 인쇄 창에서 'PDF로 저장'을 고르거나 'PDF 저장' 버튼을 누르면 파일로도 받을 수 있어요."
+],
+[
+"특정 달만 인쇄할 수 있나요?",
+"돼요. 위의 달 탭에서 원하는 달을 고르고 '이 쪽만 인쇄'를 누르세요. 여러 달을 고르려면 전체 인쇄 창의 페이지 칸에 쪽 번호를 넣으면 돼요. 1월은 1쪽, 12월은 12쪽, 1년 한 장은 13쪽이에요."
+],
+[
+"달력을 직접 꾸밀 수 있나요?",
+"네. 달마다 사진을 넣고 붓과 형광펜으로 그리고, 스티커 35가지와 손글씨 글꼴 글자를 붙일 수 있어요. 넣은 것은 눌러서 옮기고, 모서리를 끌어 크기를 바꾸고, 위쪽 점으로 돌릴 수 있어요. 잘못하면 되돌리기를 누르세요."
+],
+[
+"넣은 사진은 어디에 저장되나요?",
+"사진과 꾸민 내용은 서버로 보내지 않고 지금 쓰는 기기의 브라우저 안에만 저장돼요. 같은 브라우저로 다시 오면 이어서 꾸밀 수 있어요. 브라우저 기록을 지우거나 오래 방문하지 않으면 지워질 수 있으니, 다 만들면 PDF로 저장해 두세요."
+],
+[
+"공휴일과 내 기념일은 어떻게 표시되나요?",
+"공휴일과 대체공휴일은 빨간 날짜에 이름이 적혀요. 2026년부터 공휴일이 된 노동절(5월 1일)과 제헌절(7월 17일)도 들어 있어요. '달력 모양'의 내 기념일에 날짜와 이름을 넣으면 그 날짜 칸에 표시돼요."
+],
+[
+"월요일 시작 달력이나 가로 달력도 있나요?",
+"있어요. '달력 모양'에서 시작 요일을 월요일로, 종이를 A4 가로로 바꿀 수 있어요. 꾸미기 칸 없이 날짜 칸만 크게 쓰려면 '달력만 크게'를 고르세요. 잉크를 아끼려면 색 테마에서 '잉크 절약'을 고르세요."
+],
+[
+"그리는 과정 영상은 무엇인가요?",
+"꾸민 순서대로 다시 그려 보여 주는 기능이에요. '과정 영상 저장'을 누르면 그 과정을 영상 파일로 받아 SNS에 올릴 수 있어요. 크롬, 엣지, 최신 사파리에서 돼요."
+]
+]
+}-->
 <main class="wrap calc">
   <div class="head rise">
-    <h1>2027년 달력 인쇄</h1>
-    <p class="lead">공휴일과 대체공휴일이 표시된 2027년 달력이에요. 모양과 시작 요일을 고르고 인쇄하거나 PDF로 저장하세요.</p>
-    <button type="button" class="pbtn" id="pr">달력 인쇄하기</button>
+    <h1>2027년 달력 인쇄 · DIY 꾸미기</h1>
+    <p class="lead">공휴일이 표시된 2027년 달력이에요. 그대로 인쇄해도 되고, 달마다 사진을 넣고 붓으로 그리고 스티커와 글자를 붙여 나만의 달력으로 꾸며도 돼요.</p>
+    <button type="button" class="pbtn" id="pr"><svg class="i"><use href="{R}assets/icons.svg#i-printer"/></svg>달력 인쇄하기 (13쪽)</button>
+    <p class="cdsafe"><svg class="i"><use href="{R}assets/icons.svg#i-shield-check"/></svg><span>사진과 꾸민 내용은 서버로 가지 않고 이 기기 브라우저에만 저장돼요. 같은 브라우저로 오면 이어서 꾸밀 수 있어요.</span></p>
   </div>
 
-  <div class="inputs rise" style="--d:1">
-    <div class="opt">
-      <div class="field"><label>모양</label><div class="seg" id="vSeg"><button type="button" data-v="m" aria-pressed="true">한 달씩 (A4 12장)</button><button type="button" data-v="y" aria-pressed="false">1년 한 장</button></div></div>
-      <div class="field"><label>시작 요일</label><div class="seg" id="sSeg"><button type="button" data-s="0" aria-pressed="true">일요일</button><button type="button" data-s="1" aria-pressed="false">월요일</button></div></div>
+  <div class="inputs rise cd" style="--d:1" id="cd" data-base="{R}assets/" data-ex="{R}assets/caldiy-ex.js?v={V:caldiy-ex.js}">
+    <div class="cdtabs" id="cdTabs" role="tablist" aria-label="꾸밀 쪽 고르기"></div>
+    <div class="cdbody">
+      <div class="cdtools" id="cdTools" role="toolbar" aria-label="꾸미기 도구">
+        <button type="button" data-t="sel" title="옮기기·크기"><svg class="i"><use href="{R}assets/icons.svg#i-cursor"/></svg>선택</button>
+        <button type="button" data-t="pen" title="붓"><svg class="i"><use href="{R}assets/icons.svg#i-pencil-simple"/></svg>붓</button>
+        <button type="button" data-t="hl" title="형광펜"><svg class="i"><use href="{R}assets/icons.svg#i-highlighter"/></svg>형광펜</button>
+        <button type="button" data-t="era" title="그린 선 지우기"><svg class="i"><use href="{R}assets/icons.svg#i-eraser"/></svg>지우개</button>
+        <button type="button" data-t="img" title="사진 넣기"><svg class="i"><use href="{R}assets/icons.svg#i-image-square"/></svg>사진</button>
+        <button type="button" data-t="stk" title="스티커"><svg class="i"><use href="{R}assets/icons.svg#i-sticker"/></svg>스티커</button>
+        <button type="button" data-t="txt" title="글자"><svg class="i"><use href="{R}assets/icons.svg#i-text-t"/></svg>글자</button>
+        <hr>
+        <button type="button" data-a="undo" title="되돌리기 (Ctrl+Z)"><svg class="i"><use href="{R}assets/icons.svg#i-arrow-counter-clockwise"/></svg>되돌리기</button>
+        <button type="button" data-a="redo" title="다시 하기 (Ctrl+Y)"><svg class="i"><use href="{R}assets/icons.svg#i-arrow-clockwise"/></svg>다시</button>
+      </div>
+      <div class="cdstage" id="cdStage">
+        <canvas id="cdCv" role="img" aria-label="꾸미는 달력 미리보기"></canvas>
+        <div class="cdplay" id="cdPlayBar" hidden><span id="cdPlayMsg">그리는 과정을 다시 보는 중이에요</span><button type="button" class="btn pri" id="cdTake" hidden>내 달력에 가져오기</button><button type="button" class="btn" id="cdStop">닫기</button></div>
+      </div>
+      <div class="cdpanel" id="cdPanel">
+        <section data-for="pen hl txt stk">
+          <h3>색</h3>
+          <div class="sws" id="cdCols"></div>
+        </section>
+        <section data-for="pen"><div class="cdrow"><label for="cdPen">붓 굵기</label><input type="range" id="cdPen" min="3" max="80" step="1"><span class="val" id="cdPenV"></span></div><p class="hint">종이 위에 손가락이나 마우스로 그리세요. 꾸미기 칸 밖, 날짜 칸에도 그릴 수 있어요.</p></section>
+        <section data-for="hl"><div class="cdrow"><label for="cdHl">형광펜 굵기</label><input type="range" id="cdHl" min="12" max="140" step="2"><span class="val" id="cdHlV"></span></div><p class="hint">반투명하게 칠해져서 날짜 위에 밑줄 긋기 좋아요.</p></section>
+        <section data-for="era"><div class="cdrow"><label for="cdEra">지우개 크기</label><input type="range" id="cdEra" min="10" max="200" step="5"><span class="val" id="cdEraV"></span></div><p class="hint">지우개로 문지른 선은 한 획씩 지워져요. 사진, 스티커, 글자는 눌러서 고른 뒤 X 표시로 지우세요.</p></section>
+        <section data-for="img"><button type="button" class="btn pri" onclick="document.getElementById('cdFile').click()"><svg class="i"><use href="{R}assets/icons.svg#i-upload-simple"/></svg>사진 고르기</button><input type="file" id="cdFile" accept="image/*" multiple hidden><p class="hint">첫 사진은 꾸미기 칸에 꽉 차게 들어가요. 더 넣으면 흰 테두리 사진으로 올라가요. 사진을 끌어다 놓거나 Ctrl+V로 붙여넣어도 돼요.</p></section>
+        <section data-for="stk"><h3>스티커</h3><div class="stks" id="cdStk"></div><p class="hint">스티커를 누르면 종이에 붙어요. 스티커를 고른 채로 종이를 누르면 그 자리에 붙어요.</p></section>
+        <section data-for="txt"><h3>글자</h3><textarea id="cdTxt" placeholder="예) 엄마 생신, 우리 가족 여행"></textarea>
+          <select id="cdTf" aria-label="글꼴"></select>
+          <div class="cdrow"><label for="cdTs">크기</label><input type="range" id="cdTs" min="40" max="400" step="5"><span class="val" id="cdTsV"></span></div>
+          <button type="button" class="btn" id="cdTadd"><svg class="i"><use href="{R}assets/icons.svg#i-text-t"/></svg>글자 넣기</button><p class="hint">종이 빈 곳을 눌러도 그 자리에 들어가요. 넣은 글자를 고르면 위 칸에서 바로 고칠 수 있어요.</p></section>
+        <section id="cdSel" hidden>
+          <h3 id="cdSelT">고른 것</h3>
+          <div class="cdbtns" data-only="img"><button type="button" class="btn" data-sh="rect">네모</button><button type="button" class="btn" data-sh="round">둥근 네모</button><button type="button" class="btn" data-sh="circle">동그라미</button></div>
+          <div class="cdbtns" data-only="img"><button type="button" class="btn" data-fr="">테두리 없음</button><button type="button" class="btn" data-fr="white">흰 테두리</button><button type="button" class="btn" data-fr="pol">폴라로이드</button></div>
+          <div class="cdbtns" data-only="img"><button type="button" class="btn" data-k="pan"><svg class="i"><use href="{R}assets/icons.svg#i-arrows-out-cardinal"/></svg>사진 위치 맞추기</button><button type="button" class="btn" data-k="fill">꾸미기 칸 채우기</button><button type="button" class="btn" data-k="ratio">원래 비율</button></div>
+          <div class="cdrow" data-only="img"><label for="cdZ">확대</label><input type="range" id="cdZ" min="1" max="3" step=".05"></div>
+          <div class="cdbtns" data-only="txt"><button type="button" class="btn" data-k="b">굵게</button><button type="button" class="btn" data-k="ol">테두리</button></div>
+          <div class="cdbtns" data-only="stk"><button type="button" class="btn" data-k="ol">흰 테두리</button></div>
+          <div class="cdbtns"><button type="button" class="btn" data-k="front">맨 앞으로</button><button type="button" class="btn" data-k="back">달력 뒤로</button><button type="button" class="btn" data-k="dup"><svg class="i"><use href="{R}assets/icons.svg#i-copy-simple"/></svg>복제</button><button type="button" class="btn" data-k="rot0">똑바로</button><button type="button" class="btn" data-k="del"><svg class="i"><use href="{R}assets/icons.svg#i-trash"/></svg>지우기</button></div>
+          <p class="hint">모서리 점을 끌면 크기, 위쪽 점은 돌리기, 검은 X는 지우기예요.</p>
+        </section>
+        <details class="cdbox cdset">
+          <summary><b>달력 모양</b> <span>색 테마, 가로·세로, 내 기념일</span></summary>
+          <h3>색 테마</h3><div class="thm" id="cdThemes"></div>
+          <div class="cdrow"><label for="cdAcc">강조색</label><input type="color" id="cdAcc"><button type="button" class="btn" id="cdAccReset">테마 색으로</button></div>
+          <h3>종이</h3><div class="seg" id="cdOr"><button type="button" data-o="p">A4 세로</button><button type="button" data-o="l">A4 가로</button></div>
+          <div class="seg" id="cdLay"><button type="button" data-l="deco">꾸미기 칸 + 달력</button><button type="button" data-l="full">달력만 크게</button></div>
+          <h3>시작 요일</h3><div class="seg" id="cdSt"><button type="button" data-s="0">일요일</button><button type="button" data-s="1">월요일</button></div>
+          <h3>달력 글꼴</h3><select id="cdFont" aria-label="달력 글꼴"></select>
+          <h3>내 기념일</h3>
+          <div class="cdrow"><input type="date" id="cdEvD" min="2027-01-01" max="2027-12-31" value="2027-01-01" aria-label="날짜"><input type="text" id="cdEvT" maxlength="20" placeholder="예) 엄마 생신" aria-label="기념일 이름"><button type="button" class="btn" id="cdEvAdd">넣기</button></div>
+          <ul class="evl" id="cdEvL"></ul>
+        </details>
+        <div class="cdbox cdout">
+          <button type="button" class="btn pri" id="cdPrint"><svg class="i"><use href="{R}assets/icons.svg#i-printer"/></svg>전체 인쇄 (12달 + 1년)</button>
+          <div class="cdbtns"><button type="button" class="btn" id="cdPrint1">이 쪽만 인쇄</button><button type="button" class="btn" id="cdPdf"><svg class="i"><use href="{R}assets/icons.svg#i-file-pdf"/></svg>PDF 저장</button><button type="button" class="btn" id="cdPng"><svg class="i"><use href="{R}assets/icons.svg#i-download-simple"/></svg>이 쪽 그림 저장</button></div>
+          <div class="cdbtns"><button type="button" class="btn" id="cdReplay"><svg class="i"><use href="{R}assets/icons.svg#i-play"/></svg>그리는 과정 보기</button><button type="button" class="btn" id="cdVideo"><svg class="i"><use href="{R}assets/icons.svg#i-film-strip"/></svg>과정 영상 저장</button></div>
+          <p class="hint">꾸미지 않은 달은 날짜 칸이 큰 달력으로 인쇄돼요.</p>
+          <div class="cdbtns"><button type="button" class="btn" id="cdClear">이 쪽 비우기</button><button type="button" class="btn" id="cdWipe">처음부터 다시</button></div>
+        </div>
+      </div>
     </div>
-    <div id="cals"></div>
+    <p class="cdhint">꾸민 것은 이 브라우저에 자동 저장돼요. 브라우저 기록을 지우면 사라질 수 있으니 다 만들면 PDF로 저장해 두세요.</p>
+    <div class="cdex">
+      <h2>예시 달력 구경하기</h2>
+      <p class="hint">찰떡도구가 직접 그린 예시예요. 그리는 과정을 처음부터 다시 볼 수 있고, 마음에 들면 내 달력에 가져와 고쳐 써도 돼요.</p>
+      <div class="exs" id="cdEx"></div>
+    </div>
   </div>
 
   <aside class="result rise" style="--d:2">
@@ -59,26 +149,7 @@
   </div>
 </section>
 {FAQ}
-<script>
-addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
-  const Y=2027,W='일월화수목금토';
-  const H={'01-01':'신정','02-06':'설날 연휴','02-07':'설날','02-08':'설날 연휴','02-09':'대체공휴일','03-01':'삼일절','05-01':'노동절','05-03':'대체공휴일','05-05':'어린이날','05-13':'부처님오신날','06-06':'현충일','07-17':'제헌절','07-19':'대체공휴일','08-15':'광복절','08-16':'대체공휴일','09-14':'추석 연휴','09-15':'추석','09-16':'추석 연휴','10-03':'개천절','10-04':'대체공휴일','10-09':'한글날','10-11':'대체공휴일','12-25':'기독탄신일','12-27':'대체공휴일'};
-  const EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  let v=S.store.get('cl_v','m'),s=+S.store.get('cl_s','0');
-  const p2=n=>String(n).padStart(2,'0');
-  function month(m){const first=(new Date(Y,m-1,1).getDay()-s+7)%7,nd=new Date(Y,m,0).getDate();
-    const hd=[...Array(7)].map((_,i)=>{const w=(i+s)%7;return `<th class="${w===0?'su':w===6?'sa':''}">${W[w]}</th>`}).join('');
-    let r='<tr>'+'<td></td>'.repeat(first),c=first;
-    for(let d=1;d<=nd;d++){const k=p2(m)+'-'+p2(d),h=H[k],w=new Date(Y,m-1,d).getDay();
-      r+=`<td class="${h?'ho':w===0?'su':w===6?'sa':''}">${d}${h?`<i>${h}</i>`:''}</td>`;c++;if(c%7===0&&d<nd)r+='</tr><tr>'}
-    r+='<td></td>'.repeat((7-c%7)%7)+'</tr>';
-    return `<div class="mcal"><h2>${Y}년 ${m}월<small>${EN[m-1]}</small></h2><table><thead><tr>${hd}</tr></thead><tbody>${r}</tbody></table></div>`}
-  function draw(){S.seg('vSeg','v',v);S.seg('sSeg','s',String(s));S.store.set('cl_v',v);S.store.set('cl_s',String(s));
-    const all=[...Array(12)].map((_,i)=>month(i+1)).join('');
-    $('cals').innerHTML=v==='m'?`<div class="mo">${all}</div>`:`<div class="yr on">${all}</div>`}
-  $('vSeg').onclick=e=>{const b=e.target.closest('button');if(b){v=b.dataset.v;draw()}};
-  $('sSeg').onclick=e=>{const b=e.target.closest('button');if(b){s=+b.dataset.s;draw()}};
-  $('pr').onclick=()=>print();
-  draw();
-});
-</script>
+<style id="prtPage"></style>
+<div id="prt"></div>
+<script defer src="{R}assets/caldiy.js?v={V:caldiy.js}"></script>
+

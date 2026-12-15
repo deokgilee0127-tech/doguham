@@ -1,0 +1,94 @@
+.mtbl{width:100%;border-collapse:collapse;font-size:14.5px}.mtbl th,.mtbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.mtbl thead th{border-top:0;color:var(--mute);font-size:13px;font-weight:600}.mtbl td:nth-child(2),.mtbl td:nth-child(3),.mtbl td:nth-child(4){white-space:nowrap}.tblwrap{overflow-x:auto;background:var(--surface);border-radius:14px;padding:0 8px}
+.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}
+.pbtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 18px;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.pbtn svg.i{width:18px;height:18px}
+.cdsafe{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--mute);margin:12px 0 0;max-width:60ch}.cdsafe svg.i{width:17px;height:17px;flex:none;margin-top:3px;color:var(--acc)}
+/* 편집기 */
+.calc .cd{grid-column:1/-1}
+.calc .result{grid-column:1/-1}
+.cd{position:relative}
+.cdtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:3px;background:var(--sunk);border-radius:12px}
+.cdtabs::-webkit-scrollbar{display:none}
+.cdtabs button{flex:none;border:0;background:transparent;border-radius:9px;min-height:40px;padding:0 13px;cursor:pointer;font:500 14.5px "IBM Plex Sans KR",sans-serif;color:var(--mute);position:relative}
+.cdtabs button[aria-selected=true]{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 2px var(--shadow)}
+.cdtabs button.has::after{content:"";position:absolute;top:7px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.cdbody{display:grid;grid-template-columns:64px minmax(0,1fr) 300px;gap:16px;align-items:start;margin-top:14px}
+.cdtools{display:flex;flex-direction:column;gap:4px;background:var(--surface);border-radius:14px;padding:6px;position:sticky;top:12px}
+.cdtools button{border:0;background:transparent;border-radius:10px;min-height:52px;cursor:pointer;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 11px "IBM Plex Sans KR",sans-serif;padding:4px 2px}
+.cdtools button svg.i{width:22px;height:22px}
+.cdtools button:hover{background:var(--sunk);color:var(--ink)}
+.cdtools button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.cdtools button:disabled{opacity:.35;cursor:default;background:transparent}
+.cdtools hr{border:0;border-top:1px solid var(--line);margin:4px 6px;width:auto}
+.cdstage{position:relative;display:flex;justify-content:center;min-width:0}
+.cdstage canvas{display:block;border-radius:6px;box-shadow:0 2px 4px rgba(0,0,0,.25),0 18px 50px -12px rgba(0,0,0,.45);touch-action:none;background:#fff;cursor:crosshair}
+.cdstage canvas[data-tool=sel],.cdstage canvas[data-tool=img]{cursor:default}
+.cdplay{position:fixed;z-index:50;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(20,21,24,.92);color:#fff;border-radius:12px;padding:8px 8px 8px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100% - 20px);flex-wrap:wrap;justify-content:center}
+.cdplay[hidden]{display:none}
+.cdplay .btn{min-height:36px;padding:0 12px;font-size:14px;color:var(--ink)}
+.cdpanel{display:grid;gap:14px;align-content:start}
+.cdpanel section,.cdbox{background:var(--surface);border-radius:14px;padding:14px;display:grid;gap:10px}
+.cdpanel section[hidden]{display:none}
+.cdpanel h3{margin:0;font-size:14px;font-weight:700}
+.cdpanel .hint{font-size:13px}
+.sws{display:flex;flex-wrap:wrap;gap:6px}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--c);cursor:pointer;padding:0;position:relative;flex:none}
+.sw[aria-pressed=true]{outline:2px solid var(--acc);outline-offset:2px}
+.sw.cust{background:conic-gradient(#e0453a,#f5c518,#3aa564,#3a78d8,#8a5cd6,#e0453a);overflow:hidden}
+.sw.cust input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.stks{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.stks button{border:0;background:var(--sunk);border-radius:8px;aspect-ratio:1;cursor:pointer;color:var(--ink);padding:6px;display:flex;align-items:center;justify-content:center}
+.stks button svg{width:100%;height:100%;fill:currentColor}
+.stks button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.cdpanel textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);font:16px/1.4 "IBM Plex Sans KR",sans-serif;resize:vertical}
+.cdpanel select,.cdpanel input[type=text],.cdpanel input[type=date]{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);font-size:15px}
+.cdrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cdrow label{font-size:13.5px;color:var(--mute);white-space:nowrap}
+.cdrow input[type=range]{flex:1;min-width:80px}
+.cdbtns{display:flex;flex-wrap:wrap;gap:6px}
+.cdbtns .btn,.cdpanel .btn{min-height:38px;padding:0 12px;font-size:14px}
+.cdbtns .btn[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+.cdbtns .btn svg.i,.cdpanel .btn svg.i{width:17px;height:17px}
+#cdSel [data-only]{display:none}
+#cdSel[data-k=img] [data-only~=img],#cdSel[data-k=txt] [data-only~=txt],#cdSel[data-k=stk] [data-only~=stk]{display:flex}
+.thm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.thm button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 4px;cursor:pointer;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.thm button i{width:28px;height:20px;border-radius:5px;background:linear-gradient(135deg,var(--s) 50%,var(--b) 50%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),inset 0 -5px 0 var(--a)}
+.thm button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+/**/.cdset{display:block}.cdset>*+*{margin-top:10px}.cdset summary{cursor:pointer;font-size:14.5px;display:list-item}.cdset summary span{color:var(--mute);font-size:13px;font-weight:400}.cdset .seg button{min-height:36px;font-size:13.5px}
+.evl{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:180px;overflow:auto}
+.evl li{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0;border-top:1px solid var(--line)}
+.evl li:first-child{border-top:0}
+.evl li span{color:var(--mute);font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap}
+.evl li b{font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evl li.none{color:var(--mute);font-size:13px}
+.evl .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:12.5px;text-decoration:underline}
+.cdout .btn.pri{width:100%}
+.cd.busy{cursor:progress}.cd.busy .cdout button{pointer-events:none;opacity:.6}
+.cd.playing .cdtools,.cd.playing .cdpanel{opacity:.45;pointer-events:none}
+.cdhint{font-size:12.5px;color:var(--mute);margin:8px 0 0;text-align:center}
+/* 예시 */
+.cdex{margin-top:28px}
+.cdex h2{font-size:20px;margin:0 0 4px}
+.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
+.exc{margin:0;background:var(--surface);border-radius:14px;padding:10px;display:grid;gap:8px}
+.exc canvas{width:100%;height:auto;border-radius:4px;display:block;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.exc figcaption{display:flex;justify-content:space-between;font-size:14px}.exc figcaption span{color:var(--mute)}
+.exb{display:grid;gap:6px}.exb .btn{min-height:38px;font-size:13.5px;padding:0 10px}.exb .btn svg.i{width:16px;height:16px}
+#prt{display:none}
+@media (max-width:859px){
+  .cdbody{grid-template-columns:minmax(0,1fr);gap:10px}
+  .cdtools{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;padding:4px;position:sticky;top:0;z-index:5;order:0}
+  .cdtools button{min-height:50px;font-size:10.5px;padding:4px 0;letter-spacing:-.02em}
+  .cdtools button[data-a]{font-size:0;gap:0}
+  .cdtools hr{display:none}
+  .cdstage{order:1}.cdpanel{order:2}
+  .cdplay{bottom:10px;font-size:13px}
+}
+@media print{
+  body>*:not(#prt){display:none!important}
+  #prt{display:block!important}
+  #prt img{display:block;break-after:page;page-break-after:always;margin:0}
+  #prt img:last-child{break-after:auto;page-break-after:auto}
+  html,body{margin:0!important;padding:0!important;background:#fff!important}
+}
