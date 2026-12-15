@@ -111,6 +111,7 @@ Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인
 
 - 글꼴: IBM Plex Sans KR, 숫자는 IBM Plex Mono
 - 강조색 하나: 번트 오렌지 #c4401a (다크 #ff6b3d). `light-dark()`로 라이트/다크
+- 2026-12-15 DG 결정: 기본 화면은 은은한 검정(site.css `color-scheme:dark`, 은하수가 잘 보이게). 인쇄만 밝게(`@media print`). 휴대폰 상단은 이름 + 메뉴 4개 한 줄
 - 모서리 14 / 10 / 8px. 아이콘은 Phosphor만 (`assets/icons.svg`에 심볼 추가해서 사용, 직접 그리지 않음)
 - 이모지 금지, 긴 줄표 금지, `word-break: keep-all`
 - "AI가 만든 티" 나는 기본값(보라 그라데이션, 가운데 정렬 히어로, 똑같은 카드 3개) 피하기
