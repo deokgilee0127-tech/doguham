@@ -767,6 +767,10 @@ function pageCanvasSync(p,px){const {W,H}=dim(),c=document.createElement('canvas
 async function pageCanvas(p,px){return pageCanvasSync(p,px)}
 const pxW=(lo)=>Math.round((cfg.orient==="p"?210:297)/25.4*(lo&&MOB()?240:300));
 const toBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+/* JPEG 굽기를 작업자(worker) 여러 개로 나눠서 PDF를 빨리 만듦. 안 되면 보통 방식 */
+let encW=null,encQ=[],encId=0;const encCb=new Map();
+function encPool(){if(encW!==null)return encW;try{if(typeof OffscreenCanvas==='undefined'||!window.Worker||!window.createImageBitmap)return encW=[];const src="onmessage=async e=>{const {id,bm,q,t}=e.data;try{const c=new OffscreenCanvas(bm.width,bm.height);c.getContext('2d').drawImage(bm,0,0);bm.close();const b=await c.convertToBlob({type:t||'image/jpeg',quality:q});postMessage({id,b})}catch(err){postMessage({id,err:1})}}";const u=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));const n=Math.max(1,Math.min(4,(navigator.hardwareConcurrency||2)-1));encW=[];for(let i=0;i<n;i++){const w=new Worker(u);w.busy=0;w.onmessage=e=>{w.busy--;const f=encCb.get(e.data.id);encCb.delete(e.data.id);if(f)f(e.data)};encW.push(w)}}catch{encW=[]}return encW}
+async function jpgEnc(c,q,t){const P=encPool();if(P.length){try{const bm=await createImageBitmap(c);const w=P.reduce((a,b)=>a.busy<=b.busy?a:b);w.busy++;const id=++encId;const r=await new Promise(ok=>{encCb.set(id,ok);w.postMessage({id,bm,q,t},[bm])});if(r.b)return r.b}catch{}}return toBlob(c,t||'image/jpeg',q)}
 /* PNG에 인쇄 해상도(pHYs) 넣기: 뷰어에서 A4 크기로 인쇄되게 */
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 async function pngDpi(blob,dpi){try{const u=new Uint8Array(await blob.arrayBuffer());const ppm=Math.round(dpi/.0254),ch=new Uint8Array(21),dv=new DataView(ch.buffer);dv.setUint32(0,9);ch.set([112,72,89,115],4);dv.setUint32(8,ppm);dv.setUint32(12,ppm);ch[16]=1;let c=0xffffffff;for(let i=4;i<17;i++)c=CRC[(c^ch[i])&255]^(c>>>8);dv.setUint32(17,(c^0xffffffff)>>>0);const at=33;return new Blob([u.slice(0,at),ch,u.slice(at)],{type:'image/png'})}catch{return blob}}
@@ -777,7 +781,7 @@ async function ready(){try{await bucketP}catch{}await loadFonts();if(document.fo
 const order=()=>[1,2,3,4,5,6,7,8,9,10,11,12,13];
 const fname=(p,s)=>`calendar-2027-${p===13?'year':p2(p)}${s||''}`;
 document.querySelector('.cdout')?.addEventListener('click',e=>{if(play&&e.target.closest('button')&&!e.target.closest('#cdReplay,#cdVideo')){$('cdStop')?.click()}},true);
-$('cdPng').onclick=async()=>{busy(true);prog(1,3,'그림 파일을 만드는 중이에요');try{await ready();const c=await pageCanvas(pg,pxW());savedMsg(await S.save(await pngDpi(await toBlob(c,'image/png'),Math.round(c.width/((cfg.orient==='p'?210:297)/25.4))),fname(pg,'.png')))}finally{busy(false)}};
+$('cdPng').onclick=async()=>{busy(true);prog(1,3,'그림 파일을 만드는 중이에요');try{await ready();const c=await pageCanvas(pg,pxW());savedMsg(await S.save(await pngDpi(await jpgEnc(c,1,'image/png'),Math.round(c.width/((cfg.orient==='p'?210:297)/25.4))),fname(pg,'.png')))}finally{busy(false)}};
 /* 휴대폰 배경화면: 세로 화면 전용 배치(위쪽 시계 자리 비움, 꾸미기 칸, 큰 날짜) */
 function renderWall(x,p){const Wd=1080,Hd=2340,T=th(),cf=Object.assign({},cfg),F=ff(cf.font);x.fillStyle=T.bg;x.fillRect(0,0,Wd,Hd);
   if(p===13){const pc=pageCanvasSync(13,1000);const k=Math.min(1000/pc.width,(Hd-700)/pc.height);x.drawImage(pc,(Wd-pc.width*k)/2,620,pc.width*k,pc.height*k);return}
@@ -791,11 +795,13 @@ function renderWall(x,p){const Wd=1080,Hd=2340,T=th(),cf=Object.assign({},cfg),F
   const gH=Hd-(y0+180)-140,gc=Object.assign({},cf,{orient:has?'l':'p',lay:'full'}),G=lay(p,gc).grid;x.save();const s=Math.min(960/G.w,gH/G.h);x.translate(60+(960-G.w*s)/2,y0+180);x.scale(s,s);x.translate(-G.x,-G.y);monthGrid(x,p,gc,T,F,{part:'grid'});
     {const G0=lay(p).grid,d=L.deco,k=Math.min(G.w/G0.w,G.h/G0.h);for(const o of(pages[p]||[])){if(o.hid||o.back||(o.k==='img'&&!o.src))continue;const b=bboxOf(o),cx0=(b.x1+b.x2)/2,cy0=(b.y1+b.y2)/2;if(d&&cx0>=d.x&&cx0<=d.x+d.w&&cy0>=d.y&&cy0<=d.y+d.h)continue;if(!(cx0>=G0.x-40&&cx0<=G0.x+G0.w+40&&cy0>=G0.y-40&&cy0<=G0.y+G0.h+40))continue;x.save();x.translate(G.x+(cx0-G0.x)/G0.w*G.w,G.y+(cy0-G0.y)/G0.h*G.h);x.scale(k,k);x.translate(-cx0,-cy0);drawObj(x,o,null,cf,1);x.restore()}}
     monthGrid(x,p,gc,T,F,{part:'nums'});x.restore()}
-$('cdWall').onclick=async()=>{busy(true,'배경화면을 만드는 중이에요');try{await ready();const c=document.createElement('canvas');c.width=1080;c.height=2340;renderWall(c.getContext('2d'),pg);savedMsg(await S.save(await toBlob(c,'image/png'),fname(pg,'-wallpaper.png')),1)}finally{busy(false)}};
+$('cdWall').onclick=async()=>{busy(true,'배경화면을 만드는 중이에요');try{await ready();const c=document.createElement('canvas');c.width=1080;c.height=2340;renderWall(c.getContext('2d'),pg);savedMsg(await S.save(await jpgEnc(c,1,'image/png'),fname(pg,'-wallpaper.png')),1)}finally{busy(false)}};
 let bucketP=Promise.resolve();let pdfP=null;const pdflib=()=>pdfP||(pdfP=new Promise((ok,no)=>{if(window.PDFLib)return ok(window.PDFLib);const s=document.createElement('script');s.src=BASE+'pdf-lib.min.js';s.onload=()=>ok(window.PDFLib);s.onerror=()=>{pdfP=null;no()};document.head.appendChild(s)}));
 {const q=$('qPdf');if(q){q.addEventListener('pointerdown',()=>pdflib().catch(()=>{}));q.addEventListener('click',()=>$('cdPdf')?.click())}}
 $('cdPdf').onclick=async()=>{busy(true);prog(0,13,'PDF 준비 중');try{await ready();const L=await pdflib(),doc=await L.PDFDocument.create();const pw=cfg.orient==='p'?595.28:841.89,ph=cfg.orient==='p'?841.89:595.28;
-    const ord=order();let pi=0;for(const p of ord){++pi;prog(pi-1,ord.length,`PDF 만드는 중 ${pi}/${ord.length}쪽 · 사진이 많으면 30초쯤 걸려요`);const c=await pageCanvas(p,pxW());const j=await doc.embedJpg(await (await toBlob(c,'image/jpeg',.92)).arrayBuffer());const pa=doc.addPage([pw,ph]);pa.drawImage(j,{x:0,y:0,width:pw,height:ph});await new Promise(r=>setTimeout(r))}
+    const ord=order(),N=ord.length,K=MOB()?2:Math.max(2,Math.min(4,(navigator.hardwareConcurrency||4)-1)),bl=new Array(N);let done=0,next=0;prog(0,N,`PDF 만드는 중 0/${N}쪽`);
+    const work=async()=>{while(next<N){const i=next++;const c=await pageCanvas(ord[i],pxW());await new Promise(r=>setTimeout(r));bl[i]=await jpgEnc(c,.92);c.width=c.height=1;done++;prog(done,N,`PDF 만드는 중 ${done}/${N}쪽 · 사진이 많으면 조금 걸려요`)}};await Promise.all(Array.from({length:K},work));
+    for(const b of bl){const j=await doc.embedJpg(await b.arrayBuffer());const pa=doc.addPage([pw,ph]);pa.drawImage(j,{x:0,y:0,width:pw,height:ph})}
     doc.setTitle('2027년 달력');doc.setCreator('찰떡도구 tteokdogu.com');savedMsg(await S.save(new Blob([await doc.save()],{type:'application/pdf'}),'calendar-2027-diy.pdf'))}catch(e){S.toast(navigator.onLine===false?'PDF 도구를 아직 못 받았어요. 인터넷을 잠깐 켜고 다시 누르세요(사진은 보내지 않아요)':'PDF를 만들지 못했어요. 인쇄 창에서 PDF로 저장해 보세요')}finally{busy(false)}};
 let prtUrls=[],prtReady=false;
 function prtStyle(){$('prtPage').textContent=`@page{size:A4 ${cfg.orient==='p'?'portrait':'landscape'};margin:0}#prt img{width:${cfg.orient==='p'?'209.5mm':'296.5mm'};height:${cfg.orient==='p'?'296.5mm':'209.5mm'}}`}
