@@ -74,7 +74,7 @@ const ART={
  rose:{n:'꽃다발',c:'d',L:()=>[[PP.g([[96,150],[160,150],[146,236],[110,236]]),'#9ed0f0',KL],[PP.t(PP.e(72,120,14,34),-40,72,120),'#3aa564',KL,5],[PP.t(PP.e(184,120,14,34),40,184,120),'#3aa564',KL,5],[PP.c(98,96,30),'#f07aa8',KL],[PP.c(158,96,30),'#e0453a',KL],[PP.c(128,62,30),'#f5c518',KL],[PP.c(128,118,26),'#ffc1d3',KL],[PP.s('M90 96Q98 84 106 96M150 96Q158 84 166 96M120 62Q128 50 136 62'),null,KL,4],[PP.r(102,170,52,16,6),'#e0453a',KL,4]]}
 };
 const ARTC={w:'겨울',s:'봄',u:'여름',f:'가을',d:'축하',a:'동물',l:'생활'};
-const ARTCAT=[['all','전체'],['w','겨울'],['s','봄'],['u','여름'],['f','가을'],['d','축하'],['a','동물'],['l','생활'],['ic','한 색'],['tape','테이프'],['line','색칠 도안']];
+const ARTCAT=[['all','전체'],['line','색칠 도안'],['w','겨울'],['s','봄'],['u','여름'],['f','가을'],['d','축하'],['a','동물'],['l','생활'],['ic','한 색'],['tape','테이프']];
 const LINEART=['cat','dog','bear','chick','house','tree','tulip','daisy','sunflower','butterfly','blossom','sun','heart','star','cake','gift','crown','strawberry','cherry','donut','coffee','leaf','bus','plane','camera','book','smile','melon'];
 const artCache={};const artL=k=>artCache[k]||(artCache[k]=(ART[k]||ART.heart).L());
 function drawArt(c,k,ol){const L=artL(k);c.lineJoin='round';c.lineCap='round';
@@ -90,13 +90,13 @@ const TAPES=[{pat:'stripe',c:'#ffc1d3',c2:'#ffffff'},{pat:'dot',c:'#bfe9d4',c2:'
 const Y=2027,WK='일월화수목금토',EN=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
 const HOL={'01-01':'신정','02-06':'설날 연휴','02-07':'설날','02-08':'설날 연휴','02-09':'대체공휴일','03-01':'삼일절','05-01':'노동절','05-03':'대체공휴일','05-05':'어린이날','05-13':'부처님오신날','06-06':'현충일','07-17':'제헌절','07-19':'대체공휴일','08-15':'광복절','08-16':'대체공휴일','09-14':'추석 연휴','09-15':'추석','09-16':'추석 연휴','10-03':'개천절','10-04':'대체공휴일','10-09':'한글날','10-11':'대체공휴일','12-25':'기독탄신일','12-27':'대체공휴일'};
 const THEMES={
-  white:{n:'기본',bg:'#ffffff',ink:'#222326',mute:'#8b8e94',soft:'#f3f1ec',acc:'#c4401a',sun:'#d0402b',sat:'#3a66c4',line:'#dedbd4'},
-  cream:{n:'크림',bg:'#fbf6ec',ink:'#3b302a',mute:'#9a8b7c',soft:'#f1e4cc',acc:'#b5673c',sun:'#c9503c',sat:'#4a6fa5',line:'#e5d8c2'},
-  pink:{n:'벚꽃',bg:'#fff6f7',ink:'#4a2f36',mute:'#a8868d',soft:'#ffe1e7',acc:'#e0688a',sun:'#d9485f',sat:'#5b7bc9',line:'#f3d3d9'},
-  mint:{n:'민트',bg:'#f3faf6',ink:'#24403a',mute:'#7f9a92',soft:'#d6efe3',acc:'#2f9e78',sun:'#d0503b',sat:'#3a72c4',line:'#cfe5da'},
-  sky:{n:'하늘',bg:'#f4f8fe',ink:'#24324a',mute:'#8292ab',soft:'#dceafb',acc:'#3f7cc8',sun:'#d0503b',sat:'#3f7cc8',line:'#d3e0f2'},
-  lav:{n:'라벤더',bg:'#f8f5fd',ink:'#352c4a',mute:'#958aa8',soft:'#e8defa',acc:'#7c5cc4',sun:'#d04b5b',sat:'#4f6fc8',line:'#e1d8f0'},
-  mono:{n:'잉크 절약',bg:'#ffffff',ink:'#111111',mute:'#777777',soft:'#ffffff',acc:'#111111',sun:'#111111',sat:'#555555',line:'#bbbbbb',outline:1},
+  white:{n:'기본',bg:'#ffffff',ink:'#222326',mute:'#8b8e94',soft:'#f3f1ec',acc:'#c4401a',sun:'#d0402b',sat:'#3a66c4',line:'#cdc9c0'},
+  cream:{n:'크림',bg:'#fbf6ec',ink:'#3b302a',mute:'#9a8b7c',soft:'#f1e4cc',acc:'#b5673c',sun:'#c9503c',sat:'#4a6fa5',line:'#d4c3a6'},
+  pink:{n:'벚꽃',bg:'#fff6f7',ink:'#4a2f36',mute:'#a8868d',soft:'#ffe1e7',acc:'#e0688a',sun:'#d9485f',sat:'#5b7bc9',line:'#e5b9c3'},
+  mint:{n:'민트',bg:'#f3faf6',ink:'#24403a',mute:'#7f9a92',soft:'#d6efe3',acc:'#2f9e78',sun:'#d0503b',sat:'#3a72c4',line:'#b3d4c4'},
+  sky:{n:'하늘',bg:'#f4f8fe',ink:'#24324a',mute:'#8292ab',soft:'#dceafb',acc:'#3f7cc8',sun:'#d0503b',sat:'#3f7cc8',line:'#b9cce8'},
+  lav:{n:'라벤더',bg:'#f8f5fd',ink:'#352c4a',mute:'#958aa8',soft:'#e8defa',acc:'#7c5cc4',sun:'#d04b5b',sat:'#4f6fc8',line:'#cbbde4'},
+  mono:{n:'잉크 절약',bg:'#ffffff',ink:'#111111',mute:'#777777',soft:'#ffffff',acc:'#111111',sun:'#111111',sat:'#555555',line:'#a6a6a6',outline:1},
   night:{n:'밤하늘',bg:'#15171e',ink:'#ecebf3',mute:'#9a9cb0',soft:'#23263a',acc:'#f2c14e',sun:'#ff7b72',sat:'#79a8ff',line:'#33374a',dark:1}};
 const FONTS={plex:{n:'기본',f:'"IBM Plex Sans KR"'},gowun:{n:'고운돋움',f:'"Gowun Dodum"',g:'Gowun+Dodum'},batang:{n:'고운바탕',f:'"Gowun Batang"',g:'Gowun+Batang:wght@400;700'},jua:{n:'주아',f:'"Jua"',g:'Jua'},dohyeon:{n:'도현',f:'"Do Hyeon"',g:'Do+Hyeon'},gaegu:{n:'개구',f:'"Gaegu"',g:'Gaegu:wght@400;700'},pen:{n:'나눔펜',f:'"Nanum Pen Script"',g:'Nanum+Pen+Script'},gamja:{n:'감자꽃',f:'"Gamja Flower"',g:'Gamja+Flower'},melody:{n:'하이멜로디',f:'"Hi Melody"',g:'Hi+Melody'},cute:{n:'귀여운',f:'"Cute Font"',g:'Cute+Font'},yeon:{n:'연성',f:'"Yeon Sung"',g:'Yeon+Sung'},single:{n:'싱글데이',f:'"Single Day"',g:'Single+Day'}};
 const SW=['#222326','#ffffff','#d8342c','#f08a24','#f5c518','#3aa564','#36b9a8','#3a78d8','#24356b','#8a5cd6','#f07aa8','#8a5a3c','#9a9a9a','#ffb3c7','#ffd59e','#fff1a8','#bfe9c9','#b9dcff','#d9c8ff','#f2d6b3'];
@@ -159,7 +159,7 @@ function rectOf(rg,p,cf){const {W,H}=dim(cf),L=lay(p,cf);if(rg.t==='cell')return
   if(rg.t==='deco'){if(L.deco)return L.deco;const h=L.head;return{x:h.x+h.w*.52,y:h.y,w:h.w*.48,h:h.h}}return{x:0,y:0,w:W,h:H}}
 function evs(cf,m,d){const k=m*100+d;return(cf.ev||[]).filter(e=>{const a=e.m*100+e.d,b=e.em?e.em*100+e.ed:a;return k>=a&&k<=b})}
 function rr(c,x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-function fitF(c,s,w,wt,sz,F){c.font=`${wt} ${sz}px ${F}`;const m=c.measureText(s).width;if(m>w){c.font=`${wt} ${Math.max(sz*.66,sz*w/m)}px ${F}`}return fit(c,s,w)}
+function fitF(c,s,w,wt,sz,F){c.font=`${wt} ${sz}px ${F}`;const m=c.measureText(s).width;if(m>w){c.font=`${wt} ${Math.max(sz*.8,sz*w/m)}px ${F}`}return fit(c,s,w)}
 function fit(c,s,w){if(c.measureText(s).width<=w)return s;while(s.length>1&&c.measureText(s+'…').width>w)s=s.slice(0,-1);return s+'…'}
 
 /* ---------- 달력 그리기 ---------- */
@@ -183,7 +183,7 @@ function monthGrid(c,p,cf,T,F,o){const G=geo(p,cf),{g,s,first,nd,rows,hh,cw,rh,n
   for(let i=0;i<7;i++){const w=(i+s)%7;c.fillStyle=w===0?T.sun:w===6?T.sat:T.mute;c.fillText(WK[w],g.x+i*cw+pad,g.y+hh/2)}
   if(o&&o.selDay){const r=cellRect(p,o.selDay,cf);c.save();c.fillStyle=T.acc;c.globalAlpha=.12;c.fillRect(r.x,r.y,r.w,r.h);c.restore()}
   c.strokeStyle=T.line;c.lineWidth=4;c.beginPath();for(let r=0;r<=rows;r++){const y=g.y+hh+r*rh;c.moveTo(g.x,y);c.lineTo(g.x+g.w,y)}c.stroke();
-  c.lineWidth=2;c.beginPath();for(let i=1;i<7;i++){const x=g.x+i*cw;c.moveTo(x,g.y+hh);c.lineTo(x,g.y+g.h)}c.stroke()}
+  c.lineWidth=3;c.beginPath();for(let i=1;i<7;i++){const x=g.x+i*cw;c.moveTo(x,g.y+hh);c.lineTo(x,g.y+g.h)}c.stroke()}
   if(part==='grid')return;const halo=part==='labels';if(halo){c.save();c.strokeStyle=T.bg;c.lineJoin='round'}
   c.textBaseline='top';const es=ns*(cf.evbig?.9:.72),bh=es*1.45,top0=pad*.8+ns*1.12;
   const holH=es*1.25;
@@ -595,7 +595,7 @@ function relocate(oc0,nc0){for(const k in pages){const p=+k,a=pages[k];const see
   arrange(p,nc0)}}
 
 /* ---------- 도구·패널 ---------- */
-function setTool(t){tool=t;document.getElementById('toast')?.classList.remove('on');$('cdSheet')?.classList.remove('peek','big');if(t!=='sel'&&t!=='img')panMode=false;const L=selNow();if(L.length&&t!=='sel'&&!L.every(o=>o.k===t||(t==='stk'&&/stk|art|tape/.test(o.k))||(t==='img'&&o.k==='img')))SL=[];
+function setTool(t){tool=t;if(MOB()&&/^(pen|hl|era)$/.test(t)&&!window._swTip&&document.readyState==='complete'&&window._booted){window._swTip=1;setTimeout(()=>S.toast('그리는 동안 화면 넘기기는 두 손가락으로 해요'),120)}document.getElementById('toast')?.classList.remove('on');$('cdSheet')?.classList.remove('peek','big');if(t!=='sel'&&t!=='img')panMode=false;const L=selNow();if(L.length&&t!=='sel'&&!L.every(o=>o.k===t||(t==='stk'&&/stk|art|tape/.test(o.k))||(t==='img'&&o.k==='img')))SL=[];
   for(const b of $('cdTools').querySelectorAll('[data-t]'))b.setAttribute('aria-pressed',String(b.dataset.t===t));cv.dataset.tool=t;if(t==='txt')fontPreview();if(t==='ev'&&!evDay)evPick(pg===13?1:pg,null);touchMode();ui();draw();if(t==='ev'&&MOB())setTimeout(()=>{const r=cv.getBoundingClientRect(),sh=$('cdSheet').offsetHeight||200,gap=innerHeight-sh-8-r.bottom;if(gap<0)scrollBy({top:-gap,behavior:'smooth'})},250)}
 /* 휴대폰: '선택'에서 아무것도 안 골랐고 확대 안 했을 땐 종이 위를 쓸어도 화면이 내려가게 */
 function touchMode(){cv.style.touchAction=(tool==='sel'||tool==='img'||tool==='ev')&&!SL.length&&V.z<=1.01?'pan-y':'none'}
@@ -629,7 +629,7 @@ function stkThumbs(){const box=$('cdStk');const L=stkList();box.innerHTML=L.map(
   [...box.querySelectorAll('canvas')].forEach((c,i)=>{const x=c.getContext('2d'),s=L[i];x.clearRect(0,0,96,96);if(s.k==='art'&&s.line){x.fillStyle='#fff';rr(x,6,6,84,84,12);x.fill();x.setTransform(96/320,0,0,96/320,96*32/320,96*32/320);drawArtLine(x,s.a)}else if(s.k==='art'){x.setTransform(96/300,0,0,96/300,96*22/300,96*22/300);drawArt(x,s.a,false)}else if(s.k==='stk'){x.setTransform(96/320,0,0,96/320,96*32/320,96*32/320);x.fillStyle=colT.stk||STKC[s.ic]||'#222';x.fill(path(s.ic))}else{x.setTransform(1,0,0,1,48,48);x.rotate(-.35);drawTape(x,{w:110,h:30,c:s.c,c2:s.c2,pat:s.pat})}})}
 $('cdSc').innerHTML=ARTCAT.map(([k,n])=>`<button type="button" class="chip" data-v="${k}">${n}</button>`).join('');
 $('cdSc').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;stkCat=b.dataset.v;for(const x of $('cdSc').children)x.setAttribute('aria-pressed',String(x===b));stkThumbs()};$('cdSc').children[0].setAttribute('aria-pressed','true');
-$('cdStk').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const s=$('cdStk')._L[+b.dataset.i];addSticker(s)};
+$('cdStk').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const s=$('cdStk')._L[+b.dataset.i];addSticker(s);if(s.k==='art'&&s.line){setTool('pen');const fb=document.querySelector('#cdBr [data-v=fill]');if(fb)fb.click();setTimeout(()=>S.toast('칠하기로 바꿨어요. 색을 고르고 도안 안을 누르세요'),300)}};
 /* 글자 */
 $('cdTf').innerHTML=Object.entries(FONTS).map(([k,v])=>`<button type="button" class="fbtn" data-f="${k}" style="font-family:${ff(k)}">${v.n}</button>`).join('');
 function markFont(f){for(const b of $('cdTf').children)b.setAttribute('aria-pressed',String(b.dataset.f===f))}markFont(tfont);
@@ -776,7 +776,7 @@ $('cdWall').onclick=async()=>{busy(true,'배경화면을 만드는 중이에요'
 let pdfP=null;const pdflib=()=>pdfP||(pdfP=new Promise((ok,no)=>{if(window.PDFLib)return ok(window.PDFLib);const s=document.createElement('script');s.src=BASE+'pdf-lib.min.js';s.onload=()=>ok(window.PDFLib);s.onerror=()=>{pdfP=null;no()};document.head.appendChild(s)}));
 $('cdPdf').onclick=async()=>{busy(true,'PDF를 만드는 중이에요. 13쪽이라 조금 걸려요');try{await ready();const L=await pdflib(),doc=await L.PDFDocument.create();const pw=cfg.orient==='p'?595.28:841.89,ph=cfg.orient==='p'?841.89:595.28;
     const ord=order();let pi=0;for(const p of ord){S.toast(`PDF 만드는 중 ${++pi}/${ord.length}쪽`);const c=await pageCanvas(p,pxW());const j=await doc.embedJpg(await (await toBlob(c,'image/jpeg',.92)).arrayBuffer());const pa=doc.addPage([pw,ph]);pa.drawImage(j,{x:0,y:0,width:pw,height:ph});await new Promise(r=>setTimeout(r))}
-    doc.setTitle('2027년 달력');doc.setCreator('찰떡도구 tteokdogu.com');savedMsg(await S.save(new Blob([await doc.save()],{type:'application/pdf'}),'calendar-2027-diy.pdf'))}catch(e){S.toast('PDF를 만들지 못했어요. 인쇄 창에서 PDF로 저장해 보세요')}finally{busy(false)}};
+    doc.setTitle('2027년 달력');doc.setCreator('찰떡도구 tteokdogu.com');savedMsg(await S.save(new Blob([await doc.save()],{type:'application/pdf'}),'calendar-2027-diy.pdf'))}catch(e){S.toast(navigator.onLine===false?'PDF 도구를 아직 못 받았어요. 인터넷을 잠깐 켜고 다시 누르세요(사진은 보내지 않아요)':'PDF를 만들지 못했어요. 인쇄 창에서 PDF로 저장해 보세요')}finally{busy(false)}};
 let prtUrls=[],prtReady=false;
 function prtStyle(){$('prtPage').textContent=`@page{size:A4 ${cfg.orient==='p'?'portrait':'landscape'};margin:0}#prt img{width:${cfg.orient==='p'?'209.5mm':'296.5mm'};height:${cfg.orient==='p'?'296.5mm':'209.5mm'}}`}
 function prtClear(){const box=$('prt');if(box)box.innerHTML='';prtUrls.forEach(u=>URL.revokeObjectURL(u));prtUrls=[];prtReady=false}
@@ -870,7 +870,7 @@ $('cdSheetT').onclick=()=>{const s=$('cdSheet');if(s.classList.contains('peek'))
 $('cdZin').onclick=()=>setZoom(V.z*1.5);$('cdZout').onclick=()=>setZoom(V.z/1.5);$('cdZv').onclick=()=>setZoom(1);
 
 /* ---------- 시작 ---------- */
-async function boot(){setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>pdflib().catch(()=>{})),4000);const sf=document.querySelector('details.cdsafe');if(sf)sf.addEventListener('toggle',()=>{if(sf.open)pdflib().catch(()=>{})});document.body.appendChild($('cdPlayBar'));placeSheet();swatches();tabs();
+async function boot(){setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>pdflib().catch(()=>{})),1200);for(const id of['cdYear','cdFile'])document.querySelectorAll(`label[for=${id}],#${id}`).forEach(el=>el.addEventListener('pointerdown',()=>pdflib().catch(()=>{}),{once:true}));const sf=document.querySelector('details.cdsafe');if(sf)sf.addEventListener('toggle',()=>{if(sf.open)pdflib().catch(()=>{})});document.body.appendChild($('cdPlayBar'));placeSheet();swatches();tabs();
   const st=await get('state');if(st&&st.cfg){cfg=Object.assign(cfg,st.cfg);cfg.cl=cfg.cl||{};cfg.ev=cfg.ev||[];pages=st.pages||{};seq=st.seq||1;gseq=st.gseq||1;if(st.pg>=1&&st.pg<=13)pg=st.pg;try{const h=await get('hist');if(h&&h.HU){HU.push(...h.HU);HR.push(...(h.HR||[]))}}catch{}
     for(const k in pages)for(const o of pages[k])if(o.k==='img'&&o.fill){delete o.fill;o.slot=0;o.sh='rr'}
     const ids=new Set();for(const k in pages)for(const o of pages[k])if(o.k==='img'&&o.src)ids.add(o.src);for(const e of HU.concat(HR))for(const m of String(e.s).matchAll(/"src":"([^"]+)"/g))ids.add(m[1]);
@@ -879,7 +879,7 @@ async function boot(){setTimeout(()=>(window.requestIdleCallback||setTimeout)(()
   else{cfg.start=+((window.Site&&Site.store.get('cl_s','0'))||0)}
 
   setUI();swatches();stkThumbs();setTool(matchMedia('(pointer:coarse)').matches?'sel':'pen');goto(pg);sizeStage();loadFonts();
-  new ResizeObserver(()=>sizeStage()).observe(stage);addEventListener('resize',()=>{lastSz='';sizeStage();sheetVis(sheetOn)});
+  new ResizeObserver(()=>sizeStage()).observe(stage);window._booted=1;addEventListener('resize',()=>{lastSz='';sizeStage();sheetVis(sheetOn)});
   new IntersectionObserver(es=>{for(const x of es)sheetVis(x.isIntersecting)},{rootMargin:'-80px 0px -40% 0px'}).observe(stage);
   const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();gallery();setGallery()}},{rootMargin:'400px'});if($('cdEx'))io.observe($('cdEx'))}
 boot();
