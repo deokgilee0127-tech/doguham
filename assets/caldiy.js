@@ -189,7 +189,7 @@ function monthGrid(c,p,cf,T,F,o){const G=geo(p,cf),{g,s,first,nd,rows,hh,cw,rh,n
   const holH=es*1.25;
   for(let d=1;d<=nd;d++){const k=first+d-1,cx=g.x+(k%7)*cw,cy=g.y+hh+Math.floor(k/7)*rh,w=new Date(Y,p-1,d).getDay(),ho=HOL[p2(p)+'-'+p2(d)];
     c.fillStyle=ho||w===0?T.sun:w===6?T.sat:T.ink;c.font=`${ho?800:600} ${ns}px ${F}`;if(halo){c.lineWidth=ns*.16;c.strokeText(String(d),cx+pad,cy+pad*.8)}c.fillText(String(d),cx+pad,cy+pad*.8);
-    if(ho){c.fillStyle=T.sun;c.fillText(fitF(c,ho,cw-pad*2,600,es*.92,F),cx+pad,cy+top0)}}
+    if(ho){c.fillStyle=T.sun;c.fillText(fitF(c,ho==='대체공휴일'?'대체휴일':ho,cw-pad*2,600,es*.92,F),cx+pad,cy+top0)}}
   /* 일정: 같은 줄(레인)에 이어지는 막대 */
   const L=evLanes(cf,p),cnt={},shown={};const y0=d=>{const k=first+d-1;return g.y+hh+Math.floor(k/7)*rh+top0+(HOL[p2(p)+'-'+p2(d)]?holH:0)};
   const maxL=d=>{const k=first+d-1,cy=g.y+hh+Math.floor(k/7)*rh;return Math.max(1,Math.floor((cy+rh-pad*.4-y0(d))/(bh+es*.2)))};
@@ -323,7 +323,7 @@ if(document.fonts)document.fonts.addEventListener?.('loadingdone',()=>draw());
 /* ---------- 화면 (확대·이동 포함) ---------- */
 const cv=$('cdCv'),cx=cv.getContext('2d'),stage=$('cdStage');let K=1;const V={z:1,x:0,y:0};
 let lastSz='';function sizeStage(){const {W,H}=dim();const bw=stage.clientWidth||600,mob=MOB();const vh=window.visualViewport?visualViewport.height:innerHeight;
-  const fo=root.classList.contains('focus');const maxH=mob?Math.max(300,vh-(($('cdTools')?.offsetHeight)||56)-48-(fo?40:160)):Math.max(440,innerHeight-(fo?70:140));let w=mob?Math.min(bw,560,Math.max(bw*.88,maxH*W/H)):Math.min(bw,maxH*W/H);w=Math.floor(Math.max(mob?240:300,w));const h=Math.round(w*H/W);
+  const fo=root.classList.contains('focus');const maxH=mob?Math.max(300,vh-(($('cdTools')?.offsetHeight)||56)-48-(fo?40:160)):Math.max(440,innerHeight-(fo?70:140));let w=mob?Math.min(bw,fo?900:560,Math.max(bw*.88,maxH*W/H)):fo?Math.min(bw,Math.max(maxH*W/H,Math.min(980,bw))):Math.min(bw,maxH*W/H);w=Math.floor(Math.max(mob?240:300,w));const h=Math.round(w*H/W);
   const dpr=Math.min(2.5,devicePixelRatio||1),key=w+'x'+h+'x'+dpr+cfg.orient;if(key===lastSz){draw();return}lastSz=key;cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);K=cv.width/W;clampV();draw()}
 let rq=0;function draw(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;paint()})}
 function clampV(){const {W,H}=dim();V.z=Math.max(1,Math.min(6,V.z));V.x=Math.max(0,Math.min(W-W/V.z,V.x));V.y=Math.max(0,Math.min(H-H/V.z,V.y));const zv=$('cdZv');if(zv)zv.textContent=Math.round(V.z*100)+'%';stage.classList.toggle('zoomed',V.z>1.01)}
@@ -422,7 +422,7 @@ function tbgCol(){return{pill:'#ffe1e7',box:'#dceafb',note:'#fff1a8',tape:'#bfe9
 function stkSize(){return Math.max(Math.round(dim().W*.11),Math.round(64*U()))}
 function addSticker(spec,p){if(spec.line&&!window.__lt){window.__lt=1;setTimeout(()=>S.toast('도안을 붙였어요. 붓에서 칠하기를 고르고 칸 안을 톡 누르면 색칠돼요'),300)}$('cdSheet')?.classList.remove('big');const s=spec.k==='tape'?null:stkSize();let o;
   if(spec.k==='tape'){const w=Math.round(dim().W*.26),h=Math.round(w*.2);p=p||freeSpot(w,h);o={k:'tape',pat:spec.pat,c:colT.stk||spec.c,c2:spec.c2,x:p.x,y:p.y,w,h,r:-.06+Math.random()*.12}}
-  else if(spec.k==='art'&&spec.line){const D_=lay(pg).deco;const z=Math.round(D_?Math.min(s*3.4,Math.min(D_.w,D_.h)*.82):s*3.4);p=p||freeSpot(z,z);o={k:'art',a:spec.a,x:p.x,y:p.y,w:z,h:z,r:0,ol:0,line:1}}
+  else if(spec.k==='art'&&spec.line){const D_=lay(pg).deco;const z=Math.round(D_?Math.min(D_.w,D_.h)*.9:s*3.4);p=p||freeSpot(z,z);o={k:'art',a:spec.a,x:p.x,y:p.y,w:z,h:z,r:0,ol:0,line:1}}
   else if(spec.k==='art'){p=p||freeSpot(s*1.3,s*1.3);o={k:'art',a:spec.a,x:p.x,y:p.y,w:Math.round(s*1.3),h:Math.round(s*1.3),r:0,ol:1}}
   else{p=p||freeSpot(s,s);o={k:'stk',ic:spec.ic,c:colT.stk||null,x:p.x,y:p.y,w:s,h:s,r:0,ol:1}}
   act(()=>{addObj(o);keepIn(o)});select(o);showStage();return o}
@@ -528,6 +528,7 @@ addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='INPUT'||tg==='
   else if(e.key==='Tab'&&document.activeElement===cv){const A=cur().filter(o=>!o.hid&&!(o.k==='img'&&!o.src));if(A.length){const i=L.length?A.indexOf(L[L.length-1]):-1,j=i+(e.shiftKey?-1:1);if(j>=0&&j<A.length){e.preventDefault();select(A[j]);S.toast(({pen:'그림',img:'사진',stk:'스티커',art:'도안',txt:'글자',shp:'도형',tape:'테이프'}[A[j].k]||'물건')+` ${j+1}/${A.length} 골랐어요`)}else select(null)}}
   else if((k==='+'||k==='='||k==='-')&&L.length&&!mod){e.preventDefault();const f=k==='-'?1/1.1:1.1;act(()=>{for(const o of L){if(o.k==='txt'&&o.fs){o.fs*=f;tmeasure(cx,o)}else if(o.w&&o.h){o.w*=f;o.h*=f}keepIn(o)}})}
   else if(e.key==='Enter'&&L.length===1&&L[0].k==='txt'){e.preventDefault();inlineEdit(L[0])}
+  else if(k==='i'&&!mod){$('cdPick')?.click()}
   else if(k==='escape'){select(null)}
   else if((e.key==='Delete'||e.key==='Backspace')&&L.length){e.preventDefault();act(()=>{for(const o of L)cur().splice(cur().indexOf(o),1)});select(null)}
   else if(e.key.startsWith('Arrow')&&L.length){e.preventDefault();const st=e.shiftKey?50:6,dx=k==='arrowleft'?-st:k==='arrowright'?st:0,dy=k==='arrowup'?-st:k==='arrowdown'?st:0;act(()=>{for(const o of L)moveBy(o,clone(o),dx,dy)})}});
@@ -570,10 +571,10 @@ async function addPhotos(files){files=[...files].filter(f=>/^image\//.test(f.typ
         arrange(pg)})}catch(err){S.toast('이 사진은 열지 못했어요')}}
   if(last)select(last);touchMode();ui();draw();showStage();S.toast(lowRes?'사진이 작아서 인쇄하면 흐릴 수 있어요. 더 큰 사진을 쓰면 좋아요':'사진을 넣었어요. 사진을 두 번 누르면 보이는 부분을 옮길 수 있어요')}
 /* 5분 달력: 사진 여러 장을 고르면 1월부터 한 달에 한 장씩 꾸미기 칸에 넣음 */
-async function addYear(files){files=[...files].filter(f=>/^image\//.test(f.type)).slice(0,12);if(!files.length)return;S.toast(`사진 ${files.length}장을 1월부터 넣는 중이에요`);busy(true);
+async function addYear(files){files=[...files].filter(f=>/^image\//.test(f.type)).sort((a,b)=>(a.lastModified||0)-(b.lastModified||0)||a.name.localeCompare(b.name,'ko',{numeric:true})).slice(0,12);if(!files.length)return;S.toast(`사진 ${files.length}장을 1월부터 넣는 중이에요`);busy(true);
   try{const ims=[];for(const f of files){try{ims.push(await prepPhoto(f))}catch{ims.push(null)}}
     actAll(()=>{if(cfg.lay==='full'){const o=clone(cfg);cfg.lay='deco';relocate(o,cfg)}ims.forEach((r,i)=>{if(!r)return;const p=i+1,a=pages[p]||(pages[p]=[]);for(let j=a.length-1;j>=0;j--)if(a[j].k==='img'&&a[j].slot===0)a.splice(j,1);const o={k:'img',src:r.id,slot:0,x:0,y:0,w:10,h:10,r:0,sh:'rr',fr:'',back:1,n:seq++};a.unshift(o);arrange(p)})});
-    setUI();saveSoon();marks();goto(1);lastSz='';sizeStage();showStage();const low=ims.filter(r=>r&&Math.max(r.im.width,r.im.height)<900).length;S.toast(`${files.length}달에 사진을 넣었어요. `+(files.length<12?`${files.length+1}월부터는 꾸미기 칸을 눌러 사진을 넣거나 아래 디자인 세트로 채워요`:'인쇄나 PDF 저장을 누르면 끝이에요')+(low?` (${low}장은 작은 사진이라 인쇄하면 흐릴 수 있어요)`:''))}finally{busy(false)}}
+    setUI();saveSoon();marks();goto(1);lastSz='';sizeStage();showStage();const low=ims.filter(r=>r&&Math.max(r.im.width,r.im.height)<900).length;S.toast(`${files.length}달에 사진을 찍은 날짜 순서로 넣었어요. 다른 사진으로 바꾸려면 그 달에서 사진을 다시 넣으면 돼요. `+(files.length<12?`${files.length+1}월부터는 꾸미기 칸을 눌러 사진을 넣거나 아래 디자인 세트로 채워요`:'인쇄나 PDF 저장을 누르면 끝이에요')+(low?` (${low}장은 작은 사진이라 인쇄하면 흐릴 수 있어요)`:''))}finally{busy(false)}}
 $('cdYear').onchange=e=>{setTimeout(()=>pdflib().catch(()=>{}),1500);addYear(e.target.files);e.target.value=''};
 $('cdFile').onchange=e=>{addPhotos(e.target.files);e.target.value=''};
 $('cdFile').addEventListener('cancel',()=>{slotTarget=null});
@@ -725,10 +726,10 @@ $('cdEvI').innerHTML=EVI.map(k=>`<button type="button" data-i="${k}" aria-label=
 function evMark(){for(const b of $('cdEvC').children)b.setAttribute('aria-pressed',String(b.dataset.c===evC));for(const b of $('cdEvI').children)b.setAttribute('aria-pressed',String(b.dataset.i===evI))}
 $('cdEvC').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;evC=b.dataset.c;evMark();if(evSel!=null)actAll(()=>{cfg.ev[evSel].c=evC})};
 $('cdEvI').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;evI=b.dataset.i;evMark();if(evSel!=null)actAll(()=>{cfg.ev[evSel].ic=evI})};
-function evList(){const m=pg===13?0:pg;const a=(cfg.ev||[]).map((e,i)=>({e,i})).filter(x=>!m||x.e.m===m||(x.e.em&&x.e.m<=m&&x.e.em>=m)).sort((x,y)=>x.e.m-y.e.m||x.e.d-y.e.d);
+function evList(){const m=pg===13?0:pg;if(m&&evSel==null&&!evTyped&&(!evDay||!evDay.d||evDay.p!==m)){const el=$('cdEvD');if(el&&+el.value.slice(5,7)!==m)el.value=`${Y}-${p2(m)}-01`}const a=(cfg.ev||[]).map((e,i)=>({e,i})).filter(x=>!m||x.e.m===m||(x.e.em&&x.e.m<=m&&x.e.em>=m)).sort((x,y)=>x.e.m-y.e.m||x.e.d-y.e.d);
   $('cdEvL').innerHTML=a.length?a.map(({e,i})=>`<li><button type="button" class="evi" data-e="${i}"><span>${e.m}/${e.d}${e.em?' ~ '+e.em+'/'+e.ed:''}</span><b style="--c:${e.c||th().acc}"></b></button><button type="button" class="x" data-x="${i}" aria-label="지우기">지우기</button></li>`).join(''):`<li class="none">${m?m+'월에는':'아직'} 일정이 없어요. 생일, 시험, 여행 같은 날을 넣어 보세요.</li>`;
   [...$('cdEvL').querySelectorAll('li b')].forEach((el,i)=>el.textContent=a[i].e.t);$('cdEvN').textContent=(cfg.ev||[]).length?(m?`이 달 ${a.length}개 · 1년 ${(cfg.ev||[]).length}개`:`1년 ${(cfg.ev||[]).length}개`):''}
-function evRead(){if(!evDay||(!evDay.d&&evSel==null&&!evTyped)){S.toast('먼저 날짜 칸을 누르거나 날짜를 고르세요');return null}const dv=$('cdEvD').value,t=$('cdEvT').value.trim();if(!dv||!t){S.toast('날짜와 이름을 넣어 주세요');return null}const [,m,d]=dv.split('-').map(Number);const r={m,d,t:t.slice(0,30),c:evC,ic:evI};
+function evRead(){const dv=$('cdEvD').value,t=$('cdEvT').value.trim();if(!dv||!t){S.toast('날짜와 이름을 넣어 주세요');return null}const [,m,d]=dv.split('-').map(Number);const r={m,d,t:t.slice(0,30),c:evC,ic:evI};
   const ev=$('cdEvE').value;if(ev){const [,em,ed]=ev.split('-').map(Number);if(em*100+ed>m*100+d){r.em=em;r.ed=ed}}return r}
 $('cdEvD').addEventListener('change',()=>{evTyped=1});
 $('cdEvAdd').onclick=()=>{const r=evRead();if(!r)return;actAll(()=>{if(evSel!=null)cfg.ev[evSel]=r;else cfg.ev.push(r)});const nd=r.em?` ~ ${r.em}월 ${r.ed}일`:'';
