@@ -139,7 +139,7 @@ footer .langs a:hover{color:var(--ink)}footer .langs a[aria-current]{color:var(-
   .result{position:static}
   .faq{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:640px){.top .mark span{display:none}}
+@media (max-width:640px){.top{height:auto;flex-wrap:wrap;gap:6px;padding:12px 0 6px}.top nav{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible}.top nav a{text-align:center;padding:8px 2px;font-size:13.5px;background:var(--sunk)}.top nav a[aria-current=page]{background:var(--surface)}}  /* 휴대폰: 이름 보이고 메뉴 4개 한 줄 */
 @media (max-width:480px){#fee-ss,#fee-cp,#fee-etc{grid-template-columns:minmax(0,1fr)}}
 .stack{display:grid;gap:18px;align-content:start}
 
