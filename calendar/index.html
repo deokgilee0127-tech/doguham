@@ -85,7 +85,7 @@
 .thm button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 4px;cursor:pointer;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .thm button i{width:28px;height:20px;border-radius:5px;background:linear-gradient(135deg,var(--s) 50%,var(--b) 50%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),inset 0 -5px 0 var(--a)}
 .thm button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
-/**/.cdset{display:block}.cdset>*+*{margin-top:10px}.cdset summary{cursor:pointer;font-size:14.5px;display:list-item}.cdset summary span{color:var(--mute);font-size:13px;font-weight:400}.cdset .seg button{min-height:36px;font-size:13.5px}
+/**/.cdset{display:block}.cdset>*+*{margin-top:10px}.cdset summary{cursor:pointer;font-size:14.5px;display:list-item;padding:2px 0!important;min-height:0;line-height:1.5;border:0}.cdset summary span{color:var(--mute);font-size:13px;font-weight:400}.cdset .seg button{min-height:36px;font-size:13.5px}
 .evl{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:180px;overflow:auto}
 .evl li{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0;border-top:1px solid var(--line)}
 .evl li:first-child{border-top:0}
@@ -122,6 +122,9 @@
   #prt img:last-child{break-after:auto;page-break-after:auto}
   html,body{margin:0!important;padding:0!important;background:#fff!important}
 }
+.cdset summary{position:relative;padding-right:24px!important}
+.cdset summary::after{content:"";position:absolute;right:6px;top:9px;width:8px;height:8px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+.cdset[open] summary::after{transform:rotate(-135deg);top:13px}
 </style>
 </head>
 <body><div class="wrap"><header class="top">
