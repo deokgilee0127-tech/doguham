@@ -227,3 +227,4 @@ html.cdfocus main.wrap{z-index:50}html.cdfocus main.wrap>:not(#cd),html.cdfocus 
 .cd.focus .cdzoom{position:sticky;bottom:8px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .brprev{display:block;width:100%;height:auto;aspect-ratio:560/84;border-radius:10px;margin:8px 0 4px;border:1px solid var(--line)}@media (max-width:900px){.cdsheet:not(.big) .brprev{display:none}}
 .cdsteps{display:none}
+.cd.focus .cdzoom{top:8px;bottom:auto;order:-1;margin:0 0 8px}

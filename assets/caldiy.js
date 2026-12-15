@@ -131,7 +131,7 @@ const put=(k,v)=>idb('readwrite',s=>s.put(v,k)).catch(()=>{});
 const get=k=>idb('readonly',s=>s.get(k)).catch(()=>undefined);
 const del=k=>idb('readwrite',s=>s.delete(k)).catch(()=>{});
 const keys=()=>idb('readonly',s=>s.getAllKeys()).catch(()=>[]);
-let svT=0;function saveSoon(){clearTimeout(svT);svT=setTimeout(()=>{put('state',{v:2,cfg,pages,seq,gseq,pg});put('hist',{HU:HU.slice(-40),HR:HR.slice(-40)});try{if(window._booted&&!localStorage.getItem('cd-svtip')&&Object.values(pages).some(a=>a&&a.length)){localStorage.setItem('cd-svtip','1');setTimeout(()=>S.toast('꾸민 건 이 기기 브라우저에 자동 저장돼요. 다른 기기로 옮기려면 아래 작업 파일 저장을 쓰세요'),2500)}}catch{}},400);marks()}
+let svT=0;function saveSoon(){clearTimeout(svT);svT=setTimeout(()=>{put('state',{v:2,cfg,pages,seq,gseq,pg});put('hist',{HU:HU.slice(-40),HR:HR.slice(-40)});try{if(window._booted&&!localStorage.getItem('cd-svtip')&&Object.values(pages).some(a=>a&&a.length)){localStorage.setItem('cd-svtip','1');setTimeout(()=>S.toast('자동 저장돼요 (이 기기 브라우저)'),2500)}}catch{}},400);marks()}
 
 /* ---------- 모양 계산 ---------- */
 const dim=cf=>(cf||cfg).orient==='p'?{W:2100,H:2970}:{W:2970,H:2100};
@@ -189,9 +189,9 @@ function monthGrid(c,p,cf,T,F,o){const G=geo(p,cf),{g,s,first,nd,rows,hh,cw,rh,n
   const holH=es*1.25;
   for(let d=1;d<=nd;d++){const k=first+d-1,cx=g.x+(k%7)*cw,cy=g.y+hh+Math.floor(k/7)*rh,w=new Date(Y,p-1,d).getDay(),ho=HOL[p2(p)+'-'+p2(d)];
     c.fillStyle=ho||w===0?T.sun:w===6?T.sat:T.ink;c.font=`${ho?800:600} ${ns}px ${F}`;if(halo){c.lineWidth=ns*.16;c.strokeText(String(d),cx+pad,cy+pad*.8)}c.fillText(String(d),cx+pad,cy+pad*.8);
-    if(ho){c.fillStyle=T.sun;c.fillText(fitF(c,ho==='대체공휴일'?'대체휴일':ho,cw-pad*2,600,es*.92,F),cx+pad,cy+top0)}}
+    if(ho){c.fillStyle=T.sun;const hn=ho==='대체공휴일'?'대체휴일':ho;if(hn.length>4){const sp_=hn.indexOf(' '),k_=sp_>0?sp_:Math.ceil(hn.length/2),s1=hn.slice(0,k_),s2=hn.slice(k_).trim();c.fillText(fitF(c,s1,cw-pad*2,600,es*.86,F),cx+pad,cy+top0);c.fillText(fitF(c,s2,cw-pad*2,600,es*.86,F),cx+pad,cy+top0+es*.98)}else c.fillText(fitF(c,hn,cw-pad*2,600,es*.92,F),cx+pad,cy+top0)}}
   /* 일정: 같은 줄(레인)에 이어지는 막대 */
-  const L=evLanes(cf,p),cnt={},shown={};const y0=d=>{const k=first+d-1;return g.y+hh+Math.floor(k/7)*rh+top0+(HOL[p2(p)+'-'+p2(d)]?holH:0)};
+  const L=evLanes(cf,p),cnt={},shown={};const y0=d=>{const k=first+d-1;return g.y+hh+Math.floor(k/7)*rh+top0+(HOL[p2(p)+'-'+p2(d)]?holH*((HOL[p2(p)+'-'+p2(d)]==='대체공휴일'?4:HOL[p2(p)+'-'+p2(d)].length)>4?1.8:1):0)};
   const maxL=d=>{const k=first+d-1,cy=g.y+hh+Math.floor(k/7)*rh;return Math.max(1,Math.floor((cy+rh-pad*.4-y0(d))/(bh+es*.2)))};
   for(const x of L)for(let d=x.s;d<=x.t;d++)cnt[d]=(cnt[d]||0)+1;
   for(const x of L){const e=x.e,col=e.c||T.acc;let d=x.s;
@@ -487,7 +487,7 @@ cv.addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointe
   if(drag.m==='view'){const r=cv.getBoundingClientRect(),{W}=dim(),k=W/r.width/V.z;V.x=drag.v0.x-(e.clientX-drag.c0.x)*k;V.y=drag.v0.y-(e.clientY-drag.c0.y)*k;clampV();draw();return}
   const evs_=e.getCoalescedEvents?e.getCoalescedEvents():[e];
   for(const ev of (evs_.length?evs_:[e])){let p=pt(ev);const m=drag.m;if(m==='pen')drag.raw=p;
-    if(m==='pen'){const P=drag.o.pts;if(drag.line||ev.shiftKey){drag.line=true;delete drag.o.wf;P.length=2;P.push(Math.round(p.x),Math.round(p.y))}else{const lx=P[P.length-2],ly=P[P.length-1];if(stab>0&&tool==='pen'){const k=Math.min(.82,stab*.082);p={x:lx+(p.x-lx)*(1-k),y:ly+(p.y-ly)*(1-k)}}const dd=Math.hypot(p.x-lx,p.y-ly);if(dd>=2.5){P.push(Math.round(p.x),Math.round(p.y));const F=drag.o.wf;if(F){let w;if(drag.pt==='pen'&&ev.pressure>0&&ev.pressure!==.5)w=20+ev.pressure*160;else{const t=ev.timeStamp||performance.now(),dt=Math.max(1,t-(drag.lt||t-16));drag.lt=t;const sp=dd/dt/(dim().W/1000);w=Math.max(62,Math.min(130,136-sp*45))}const pv=F[F.length-1];F.push(Math.round(pv*.6+w*.4))}}}}
+    if(m==='pen'){const P=drag.o.pts;if(drag.line||ev.shiftKey){drag.line=true;delete drag.o.wf;P.length=2;P.push(Math.round(p.x),Math.round(p.y))}else{const lx=P[P.length-2],ly=P[P.length-1];if(stab>0&&tool==='pen'){const k=Math.min(.82,stab*.082);p={x:lx+(p.x-lx)*(1-k),y:ly+(p.y-ly)*(1-k)}}const dd=Math.hypot(p.x-lx,p.y-ly);if(dd>=2.5){P.push(Math.round(p.x),Math.round(p.y));const F=drag.o.wf;if(F){let w;if(drag.pt==='pen'&&ev.pressure>0&&ev.pressure!==.5)w=20+ev.pressure*160;else{const t=ev.timeStamp||performance.now(),dt=Math.max(1,t-(drag.lt||t-16));drag.lt=t;const sp=dd/dt/(dim().W/1000);w=Math.max(drag.pt==='mouse'?90:62,Math.min(130,136-sp*45))}const pv=F[F.length-1];F.push(Math.round(pv*.6+w*.4))}}}}
     else if(m==='era'){const lp=drag.lp||p,dd=Math.hypot(p.x-lp.x,p.y-lp.y),st=Math.max(4,size.era/3),n=Math.min(40,Math.ceil(dd/st));for(let i=1;i<=n;i++)erase({x:lp.x+(p.x-lp.x)*i/n,y:lp.y+(p.y-lp.y)*i/n});drag.lp=p}
     else if(m==='shape'){const o=drag.o,a=drag.p0;if(/line|arrow/.test(o.sh)){o.x=(a.x+p.x)/2;o.y=(a.y+p.y)/2;o.w=Math.max(1,Math.hypot(p.x-a.x,p.y-a.y));o.h=Math.max(20,o.s*2);o.r=Math.atan2(p.y-a.y,p.x-a.x)}else{let w=Math.abs(p.x-a.x),h=Math.abs(p.y-a.y);if(ev.shiftKey||o.sh==='heart'||o.sh==='star'){w=h=Math.max(w,h)}o.w=Math.max(1,w);o.h=Math.max(1,h);o.x=a.x+(p.x<a.x?-w/2:w/2);o.y=a.y+(p.y<a.y?-h/2:h/2)}}
     else if(m==='mq'){mq.b=p}
