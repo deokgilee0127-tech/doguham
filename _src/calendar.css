@@ -237,3 +237,4 @@ html.cdfocus main.wrap{z-index:50}html.cdfocus main.wrap>:not(#cd),html.cdfocus 
 .dsel{display:flex;gap:6px}.dsel select{flex:1;min-width:0;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:0 8px}.dsel select:disabled{opacity:.45}
 @media (hover:hover){.cd.stamping canvas{cursor:copy}}
 @media (min-width:860px){#toast{top:auto;bottom:20px;transform:translate(-50%,20px)}#toast.on{transform:translate(-50%,0)}}
+#cdSets canvas[data-s]{cursor:pointer}
