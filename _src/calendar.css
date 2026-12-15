@@ -71,7 +71,7 @@
 /* 예시 */
 .cdex{margin-top:28px}
 .cdex h2{font-size:20px;margin:0 0 4px}
-.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
 .exc{margin:0;background:var(--surface);border-radius:14px;padding:10px;display:grid;gap:8px}
 .exc canvas{width:100%;height:auto;border-radius:4px;display:block;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .exc figcaption{display:flex;justify-content:space-between;font-size:14px}.exc figcaption span{color:var(--mute)}
@@ -197,3 +197,13 @@
 .tips{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:3px}.tips b{color:var(--ink);font-weight:600;margin-right:6px}
 @media (max-width:859px){.tips .pc{display:none}
   .cdsheet:not(.big) section[data-for=pen]{display:flex;flex-wrap:wrap;column-gap:14px;row-gap:6px}.cdsheet:not(.big) section[data-for=pen]>.chips{flex-basis:100%}.cdsheet:not(.big) section[data-for=pen] .cdrow{flex:1 1 40%;flex-wrap:nowrap}.cdsheet:not(.big) section[data-for=pen] .cdrow input[type=range]{min-width:50px}}
+@media (max-width:370px){
+  .cdtools button{font-size:9.5px;letter-spacing:-.05em}.cdtools button svg.i{width:19px;height:19px}
+  .cdzoom{gap:2px;padding:3px}.cdzoom button{min-width:30px!important}.cdzoom #cdZv{display:none}
+  .cdzoom #cdZu small,.cdzoom #cdZr small{display:none}.cdzoom #cdZu,.cdzoom #cdZr{min-width:32px!important}
+  .cdmo b{min-width:34px;font-size:13px;white-space:nowrap}
+}
+.cd.playing .cdsheet{display:none}
+@media (max-width:859px){.cdplay{top:auto;bottom:calc(10px + env(safe-area-inset-bottom))}
+  #toast{top:auto;bottom:calc(var(--sh,0px) + 12px);transform:translate(-50%,20px)}#toast.on{transform:translate(-50%,0)}}
+@media (max-width:859px){.hint .pc{display:none}}

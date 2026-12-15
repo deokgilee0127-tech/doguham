@@ -84,9 +84,9 @@
           <ul class="hint tips"><li><b>펜</b> 빨리 그으면 가늘게, 천천히 그으면 굵게</li><li><b>칠하기</b> 선으로 둘러싼 곳을 톡</li><li><b>두 손가락</b> 벌리면 확대, 쓸면 화면 이동</li><li class="pc"><b>Shift</b> 누르고 그으면 곧은 선</li></ul></section>
         <section data-for="hl"><div class="cdrow"><label for="cdHl">형광펜 굵기</label><input type="range" id="cdHl" min="12" max="140" step="2"><span class="val" id="cdHlV"></span></div><p class="hint">날짜 위에 칠하면 밑줄처럼 보여요. 기본은 노랑이에요.</p></section>
         <section data-for="era"><h3>지우는 방법</h3><div class="chips" id="cdEm"></div><div class="cdrow"><label for="cdEra">크기</label><input type="range" id="cdEra" min="10" max="200" step="5"><span class="val" id="cdEraV"></span></div><p class="hint">그린 선만 지워져요. 사진, 스티커, 글자는 눌러서 고른 뒤 X로 지우세요.</p></section>
-        <section data-for="img"><button type="button" class="btn pri" onclick="document.getElementById('cdFile').click()"><svg class="i"><use href="{R}assets/icons.svg#i-upload-simple"/></svg>사진 고르기 (여러 장 가능)</button><input type="file" id="cdFile" accept="image/*" multiple hidden>
+        <section data-for="img"><button type="button" class="btn pri" onclick="document.getElementById('cdFile').click()"><svg class="i"><use href="{R}assets/icons.svg#i-upload-simple"/></svg>이 달에 사진 넣기</button><input type="file" id="cdFile" accept="image/*" multiple hidden>
           <h3>사진 배치 틀</h3><div class="chips cltray" id="cdCl"></div>
-          <p class="hint">사진을 여러 장 고르면 꾸미기 칸에 나눠 들어가요. 사진을 두 번 누르면 보이는 부분을 옮길 수 있어요.</p></section>
+          <p class="hint">여러 장 고르면 이 달 꾸미기 칸에 콜라주로 들어가요. 1월부터 한 달에 한 장씩 넣으려면 맨 위 '사진 12장으로 5분 달력'을 누르세요. 사진을 두 번 누르면 보이는 부분을 옮길 수 있어요.</p></section>
         <section data-for="stk"><div class="chips scroll" id="cdSc"></div><div class="stks" id="cdStk"></div><p class="hint">누르면 빈 자리에 붙어요. 모서리 점으로 크기를 바꾸고, 위쪽 점으로 돌려요.</p></section>
         <section data-for="txt"><h3>새 글자</h3><textarea id="cdTxt" placeholder="적고 아래 글자 넣기를 누르세요. 예) 엄마 생신"></textarea>
           <button type="button" class="btn pri" id="cdTadd"><svg class="i"><use href="{R}assets/icons.svg#i-text-t"/></svg>글자 넣기</button>
@@ -118,7 +118,7 @@
           <div class="cdbtns"><button type="button" class="btn" data-k="up"><svg class="i"><use href="{R}assets/icons.svg#i-arrow-up"/></svg>앞으로</button><button type="button" class="btn" data-k="down"><svg class="i"><use href="{R}assets/icons.svg#i-arrow-down"/></svg>뒤로</button><button type="button" class="btn" data-k="front">맨 앞</button><button type="button" class="btn" data-k="back">날짜 밑으로</button></div>
           <div class="cdbtns"><button type="button" class="btn" data-k="dup"><svg class="i"><use href="{R}assets/icons.svg#i-copy-simple"/></svg>복제</button><button type="button" class="btn" data-k="grp" hidden>하나로 묶기</button><button type="button" class="btn" data-k="rot0">바로 세우기</button><button type="button" class="btn" data-k="del"><svg class="i"><use href="{R}assets/icons.svg#i-trash"/></svg>지우기</button></div>
           <div class="cdrow"><label for="cdCopyTo">다른 달에도</label><select id="cdCopyTo"><option value="">붙일 달 고르기</option><option value="all">모든 달에</option><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option></select></div>
-          <p class="hint">모서리 점은 크기, 따로 떨어진 점은 돌리기, 검은 X는 지우기. PC 단축키: 화살표 조금씩 옮기기, Ctrl+C·V 복사, Ctrl+D 복제, Ctrl+G 묶기, Delete 지우기, Ctrl+Z 되돌리기.</p>
+          <p class="hint">모서리 점은 크기, 따로 떨어진 점은 돌리기, 검은 X는 지우기.<span class="pc"> 단축키: 화살표 조금씩 옮기기, Ctrl+C·V 복사, Ctrl+D 복제, Ctrl+G 묶기, Delete 지우기, Ctrl+Z 되돌리기.</span></p>
         </section>
         </div>
         <details class="cdbox cdset" id="cdSetBox">
