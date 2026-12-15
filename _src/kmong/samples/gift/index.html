@@ -46,4 +46,12 @@ h4{font-size:21px;font-weight:800;margin-top:6px;letter-spacing:-.6px;line-heigh
 <div class="f"><label>받는 분</label><div>김서윤</div></div><div class="f"><label>휴대폰</label><div>010-****-1234</div></div><div class="f"><label>주소</label><div>서울시 마포구 ○○로 12, 301호</div></div>
 <div class="ok">신청이 끝났어요. 배송이 시작되면 송장 번호를 알려 드려요</div></div><div class="btn">신청 완료</div></div>
 <div class="cap">홈페이지 제작 예시 · 가상의 회사이며 AI를 활용해 만들었어요 · 사진 Unsplash</div>
+<script>
+(function(){var q=new URLSearchParams(location.search),co=q.get('co');
+if(co){co=co.slice(0,30);document.querySelectorAll('.t').forEach(function(e){e.textContent=e.textContent.replace('가온전자',co)});document.title=co+' 임직원 선물 신청 (예시)';
+var c=document.querySelector('.cap');if(c)c.textContent=co+' 맞춤 예시 화면 · 실제 신청은 받지 않아요 · 사진 Unsplash';}
+var its=document.querySelectorAll('.g .it');for(var i=0;i<its.length;i++){var g=q.get('g'+(i+1));if(!g)continue;g=g.split('|');its[i].querySelector('p').textContent=g[0].slice(0,20);its[i].querySelector('span').textContent=(g[1]||'').slice(0,20);
+if(i===0){var b=document.querySelector('.pick b');if(b)b.textContent=g[0].slice(0,20);}}
+})();
+</script>
 </body></html>
