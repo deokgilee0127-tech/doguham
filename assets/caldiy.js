@@ -179,8 +179,8 @@ function drawCal(c,p,cf,o){const T=th(cf),L=lay(p,cf),F=ff(cf.font);c.textAlign=
 function evLanes(cf,p){const nd=new Date(Y,p,0).getDate(),list=(cf.ev||[]).map((e,i)=>{const a=e.m*100+e.d,b=e.em?e.em*100+e.ed:a;const s=Math.max(a,p*100+1),t=Math.min(b,p*100+nd);return{e,i,s:s-p*100,t:t-p*100,ok:s<=t}}).filter(x=>x.ok).sort((x,y)=>x.s-y.s||(y.t-y.s)-(x.t-x.s));
   const used={};for(const x of list){let ln=0;for(;;ln++){let f=true;for(let d=x.s;d<=x.t;d++)if(used[d+'_'+ln]){f=false;break}if(f)break}x.ln=ln;for(let d=x.s;d<=x.t;d++)used[d+'_'+ln]=1}return list}
 function monthGrid(c,p,cf,T,F,o){const G=geo(p,cf),{g,s,first,nd,rows,hh,cw,rh,ns,pad}=G,part=o&&o.part;
-  if(!part||part==='grid'){c.textBaseline='middle';c.font=`600 ${hh*.48}px ${F}`;
-  for(let i=0;i<7;i++){const w=(i+s)%7;c.fillStyle=w===0?T.sun:w===6?T.sat:T.mute;c.fillText(WK[w],g.x+i*cw+pad,g.y+hh/2)}
+  if(!part||part==='grid'){c.textBaseline='middle';c.font=`700 ${hh*.54}px ${F}`;
+  for(let i=0;i<7;i++){const w=(i+s)%7;c.fillStyle=w===0?T.sun:w===6?T.sat:T.ink;c.fillText(WK[w],g.x+i*cw+pad,g.y+hh/2)}
   if(o&&o.selDay){const r=cellRect(p,o.selDay,cf);c.save();c.fillStyle=T.acc;c.globalAlpha=.12;c.fillRect(r.x,r.y,r.w,r.h);c.restore()}
   c.strokeStyle=T.line;c.lineWidth=4;c.beginPath();for(let r=0;r<=rows;r++){const y=g.y+hh+r*rh;c.moveTo(g.x,y);c.lineTo(g.x+g.w,y)}c.stroke();
   c.lineWidth=3;c.beginPath();for(let i=1;i<7;i++){const x=g.x+i*cw;c.moveTo(x,g.y+hh);c.lineTo(x,g.y+g.h)}c.stroke()}
