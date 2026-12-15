@@ -228,3 +228,11 @@ html.cdfocus main.wrap{z-index:50}html.cdfocus main.wrap>:not(#cd),html.cdfocus 
 .brprev{display:block;width:100%;height:auto;aspect-ratio:560/84;border-radius:10px;margin:8px 0 4px;border:1px solid var(--line)}@media (max-width:900px){.cdsheet:not(.big) .brprev{display:none}}
 .cdsteps{display:none}
 .cd.focus .cdzoom{top:8px;bottom:auto;order:-1;margin:0 0 8px}
+@media (max-width:859px){
+  .cdsheet:not(.big){max-height:168px}
+  .cdsheet:not(.big) .cdstabr,.cdsheet:not(.big) .cdrow2{display:none}
+}
+@media (min-width:860px){html.cdfocus #toast{top:auto;bottom:20px;transform:translate(-50%,20px)}html.cdfocus #toast.on{transform:translate(-50%,0)}}
+.evf .dfl{font-size:12.5px;color:var(--mute);display:grid;gap:4px}
+.dsel{display:flex;gap:6px}.dsel select{flex:1;min-width:0;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:0 8px}.dsel select:disabled{opacity:.45}
+@media (hover:hover){.cd.stamping canvas{cursor:copy}}
