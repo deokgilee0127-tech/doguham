@@ -177,6 +177,8 @@
 }
 
 #toast{bottom:auto;top:76px}
+@media (min-width:860px){#toast{top:auto;bottom:24px;left:auto;right:24px;transform:translateY(20px);max-width:400px;z-index:60}#toast.on{transform:none}}
+.playing .cdzoom{visibility:hidden}
 @media (max-width:859px){
   .cdsheet.on.peek{transform:translateY(calc(100% - 40px))}
   .cdsheet.on.peek .cdsheett{flex-direction:column;align-items:center;gap:3px}.cdsheet.on.peek .cdpk{display:block;font:600 12px "IBM Plex Sans KR",sans-serif;color:var(--mute)}
@@ -187,3 +189,11 @@
   .cdsheet:not(.big) section[data-for=ev] .cdbtns{display:flex}
 }
 @media (max-width:859px){.cdsheet:not(.big) section[data-for=ev] .cdbtns{-webkit-mask-image:none;mask-image:none}}
+
+.selhint .mo2{display:none}
+@media (max-width:859px){.selhint .pc{display:none}.selhint .mo2{display:inline}
+  .cdzoom #cdZu,.cdzoom #cdZr{flex-direction:column;gap:0;min-width:44px;line-height:1}.cdzoom #cdZu small,.cdzoom #cdZr small{font:600 9.5px "IBM Plex Sans KR",sans-serif;margin-top:1px}.cdzoom #cdZu svg.i,.cdzoom #cdZr svg.i{width:16px;height:16px}}
+@media (min-width:860px){#cdSc{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}}
+.tips{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:3px}.tips b{color:var(--ink);font-weight:600;margin-right:6px}
+@media (max-width:859px){.tips .pc{display:none}
+  .cdsheet:not(.big) section[data-for=pen]{display:flex;flex-wrap:wrap;column-gap:14px;row-gap:6px}.cdsheet:not(.big) section[data-for=pen]>.chips{flex-basis:100%}.cdsheet:not(.big) section[data-for=pen] .cdrow{flex:1 1 40%;flex-wrap:nowrap}.cdsheet:not(.big) section[data-for=pen] .cdrow input[type=range]{min-width:50px}}
