@@ -166,7 +166,8 @@ def more(r, cur):
 import datetime as _dt
 def age_vals():
     Y = _dt.date.today().year
-    return {'{YEAR}': str(Y), '{YEAR1}': str(Y + 1), '{Y19}': str(Y - 19), '{YS1}': str(Y - 7), '{YS2}': str(Y - 6), '{EX1}': str(Y - 1990 - 1), '{EX2}': str(Y - 1990)}
+    return {'{YEAR}': str(Y), '{YEAR1}': str(Y + 1), '{Y19}': str(Y - 19), '{YS1}': str(Y - 7), '{YS2}': str(Y - 6), '{EX1}': str(Y - 1990 - 1), '{EX2}': str(Y - 1990),
+            '{B29}': str(Y - 29), '{B29b}': str(Y - 30), '{B29k}': str(Y - 28), '{A12}': str(Y - 2012), '{A12b}': str(Y - 2013), '{A12k}': str(Y - 2011)}
 
 def age_fill(text):
     for k, v in age_vals().items():
@@ -177,6 +178,10 @@ def age_fill(text):
         rows = ''.join(f'<tr data-y="{y}"><td>{y}년생</td><td class="z">{Z[y % 12]}띠</td><td>{max(0, Y - y)}세</td><td>{max(0, Y - y - 1) if y < Y else "-"}{"세" if y < Y else ""}</td><td>{Y - y}세</td><td>{Y - y + 1}세</td></tr>' for y in range(Y, 1939, -1))
         tbl = (f'<div class="tblwrap"><table class="agetbl" id="ageTbl" data-year="{Y}"><thead><tr><th>출생연도</th><th>띠</th><th>만 나이<br>생일 후</th><th>만 나이<br>생일 전</th><th>연 나이</th><th>세는 나이</th></tr></thead><tbody>{rows}</tbody></table></div>')
         text = text.replace('{AGETABLE}', tbl)
+    if '{AGE2YEAR}' in text:
+        Y = _dt.date.today().year
+        rows = ''.join(f'<tr id="n{n}"><td>{n}살</td><td>{Y - n}년생</td><td>{Y - n - 1}년생</td><td>{Y - n + 1}년생</td></tr>' for n in range(1, 81))
+        text = text.replace('{AGE2YEAR}', f'<div class="tblwrap"><table class="agetbl"><thead><tr><th>나이</th><th>만 나이<br>생일 지남</th><th>만 나이<br>생일 전</th><th>세는 나이</th></tr></thead><tbody>{rows}</tbody></table></div>')
     if '{GRADETABLE}' in text:
         Y = _dt.date.today().year
         Z = ['원숭이','닭','개','돼지','쥐','소','호랑이','토끼','용','뱀','말','양']
@@ -229,7 +234,7 @@ import longtail
 
 def render(name, r, cur):
     src = open(os.path.join(SRC, name), encoding='utf-8').read()
-    if '{YEAR}' in src or '{AGETABLE}' in src or '{GRADETABLE}' in src:
+    if '{YEAR}' in src or '{AGETABLE}' in src or '{AGE2YEAR}' in src or '{GRADETABLE}' in src:
         src = age_fill(src)
     meta = json.loads(re.search(r'<!--META(.*?)-->', src, re.S).group(1))
     body = re.sub(r'<!--META.*?-->', '', src, flags=re.S)
