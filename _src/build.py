@@ -257,6 +257,7 @@ for name, r, cur, out in pages:
     if not os.path.exists(os.path.join(SRC, name)):
         print('skip', name); continue
     html = render(name, r, cur)
+    html = html.replace('icons.svg#', 'icons.svg?v=' + AV('icons.svg') + '#')  # 아이콘 파일이 바뀌면 옛 캐시 대신 새로 받게
     for ch in '—–':
         if ch in html: print('DASH in', name)
     p = os.path.join(OUT, out); os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -264,6 +265,7 @@ for name, r, cur, out in pages:
     print('built', out, len(html))
 
 def _write(out, html):
+    html = html.replace('icons.svg#', 'icons.svg?v=' + AV('icons.svg') + '#')
     for ch in '—–':
         if ch in html: print('DASH in', out)
     p = os.path.join(OUT, out); os.makedirs(os.path.dirname(p), exist_ok=True)

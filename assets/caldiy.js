@@ -110,7 +110,7 @@ const TBG={'':'없음',pill:'둥근 띠',box:'네모 띠',note:'메모지',tape:
 const $=id=>document.getElementById(id);
 const S=window.Site||{toast:t=>console.log(t),save:async()=>true};
 const root=document.getElementById('cd');if(!root)return;
-const BASE=root.dataset.base||'/assets/';
+const BASE=root.dataset.base||'/assets/';const IV=((document.querySelector('use[href*="icons.svg?v="]')||{getAttribute:()=>''}).getAttribute('href').match(/\?v=\w+/)||[''])[0];
 const MOB=()=>innerWidth<860;
 
 /* ---------- 상태 ---------- */
@@ -871,7 +871,7 @@ const exCf=e=>Object.assign({},cfg,{theme:e.theme,acc:'',orient:'p',lay:'deco',f
 function fitEx(e){const src={x:110,y:110,w:1880,h:1188},L=lay(e.m),{W,H}=dim(),d=L.deco||{x:110,y:110,w:W-220,h:Math.round((H-220)*.4)};const s=Math.min(d.w/src.w,d.h/src.h),ox=d.x+(d.w-src.w*s)/2,oy=d.y+(d.h-src.h*s)/2;
   return JSON.parse(JSON.stringify(e.objs)).map(o=>{if(o.k==='pen'){o.pts=o.pts.map((v,i)=>Math.round(i%2?oy+(v-src.y)*s:ox+(v-src.x)*s));o.s*=s}else{o.x=ox+(o.x-src.x)*s;o.y=oy+(o.y-src.y)*s;if(o.w)o.w*=s;if(o.h)o.h*=s;if(o.fs)o.fs*=s}return o})}
 async function gallery(){const box=$('cdEx');if(!box)return;let ex;try{ex=await exP()}catch{box.innerHTML='';return}
-  box.innerHTML=ex.map((e,i)=>`<figure class="exc"><canvas data-i="${i}" width="630" height="891" aria-label="${e.title} 예시"></canvas><figcaption><b>${e.title}</b><span>${e.m}월</span></figcaption><div class="exb"><button type="button" class="btn" data-play="${i}"><svg class="i"><use href="${BASE}icons.svg#i-play"/></svg>그리는 과정 보기</button><button type="button" class="btn" data-take="${i}">내 달력에 가져오기</button></div></figure>`).join('');
+  box.innerHTML=ex.map((e,i)=>`<figure class="exc"><canvas data-i="${i}" width="630" height="891" aria-label="${e.title} 예시"></canvas><figcaption><b>${e.title}</b><span>${e.m}월</span></figcaption><div class="exb"><button type="button" class="btn" data-play="${i}"><svg class="i"><use href="${BASE}icons.svg${IV}#i-play"/></svg>그리는 과정 보기</button><button type="button" class="btn" data-take="${i}">내 달력에 가져오기</button></div></figure>`).join('');
   await loadFonts([...new Set(ex.flatMap(e=>e.objs.filter(o=>o.k==='txt').map(o=>o.f)))]);
   for(const c of box.querySelectorAll('canvas')){const e=ex[+c.dataset.i],x=c.getContext('2d'),cf=exCf(e);x.setTransform(c.width/2100,0,0,c.width/2100,0,0);render(x,e.m,{cf,objs:e.objs})}}
 let thChanged=false;async function takeEx(i,mode){const e=(await exP())[i];const keep=pg;pg=e.m;const g=gseq++;
