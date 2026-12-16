@@ -13,7 +13,8 @@
   const OK_SRC = 'https://raw.githubusercontent.com/deokgilee0127-tech/';
   const TO = ['https://kr.pinterest.com','https://www.pinterest.com','https://www.tiktok.com','https://www.threads.com',
               'https://www.threads.net','https://studio.youtube.com','https://www.etsy.com','https://itch.io','https://bsky.app','https://x.com'];
-  if (!window.opener || !srcs.length || srcs.some(u => !u.startsWith(OK_SRC))) { s.textContent = '전달할 파일이 없어요.'; return; }
+  const T = window.opener || (window.parent !== window ? window.parent : null);
+  if (!T || !srcs.length || srcs.some(u => !u.startsWith(OK_SRC))) { s.textContent = '전달할 파일이 없어요.'; return; }
   try {
     const files = [];
     for (const u of srcs) {
@@ -21,9 +22,9 @@
       const b = await r.blob();
       files.push({ name: decodeURIComponent(u.split('/').pop()), type: b.type || 'application/octet-stream', buf: await b.arrayBuffer() });
     }
-    for (const o of TO) { try { window.opener.postMessage({ __sns: 1, files }, o); } catch (e) {} }
+    for (const o of TO) { try { T.postMessage({ __sns: 1, files }, o); } catch (e) {} }
     s.textContent = '전달했어요.';
-    setTimeout(() => window.close(), 800);
+    if (window.opener) setTimeout(() => window.close(), 800);
   } catch (e) { s.textContent = '실패: ' + e.message; }
 })();
 </script></body></html>
