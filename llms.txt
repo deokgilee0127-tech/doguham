@@ -1,0 +1,75 @@
+# 찰떡도구 (tteokdogu.com)
+
+> 설치와 가입 없이 브라우저에서 바로 쓰는 한국어 무료 도구 모음이에요. 이미지와 PDF는 서버로 올라가지 않고 내 기기 안에서 처리돼요. 운영 주은컴퍼니, 문의 contact@tteokdogu.com
+
+## 셀러 도구
+- [누끼 따기](https://tteokdogu.com/nukki/): 캡처를 붙여넣으면 배경을 지워 투명 PNG로
+- [썸네일 크기 수정](https://tteokdogu.com/thumb/): 대표이미지를 판매처 규격이나 원하는 가로세로로
+- [상세페이지 크기 조절](https://tteokdogu.com/detail/): 상세 이미지를 판매처 가로폭에 한 번에 맞추기
+- [사인 누끼 따기](https://tteokdogu.com/sign/): 서명 사진 배경을 지워 투명 PNG로, 직접 그리기
+- [QR코드 만들기](https://tteokdogu.com/qr/): 링크, 와이파이, 연락처 QR을 PNG, SVG로
+- [이미지 변환](https://tteokdogu.com/convert/): JPG PNG WEBP 서로 바꾸기, 여러 장 ZIP
+- [이미지 용량 줄이기](https://tteokdogu.com/compress/): 500KB, 1MB처럼 원하는 용량 이하로 맞추기
+- [부가세 계산기](https://tteokdogu.com/vat/): 공급가와 부가세 나누기, 한글 금액까지
+
+## PDF 도구
+- [PDF 편집](https://tteokdogu.com/pdf-edit/): PDF에 글자, 서명, 날짜, 체크 넣기
+- [PDF 합치기](https://tteokdogu.com/pdf-merge/): 여러 PDF와 사진을 하나로
+- [PDF 나누기](https://tteokdogu.com/pdf-split/): 필요한 쪽만 뽑기, 쪽별로 나누기
+- [PDF 페이지 정리](https://tteokdogu.com/pdf-pages/): 쪽 삭제, 순서 바꾸기, 회전
+- [PDF 개인정보 가리기](https://tteokdogu.com/pdf-mask/): 계약서, 등본의 주민번호와 주소를 가리고 PDF로
+- [JPG PDF 변환](https://tteokdogu.com/jpg-to-pdf/): 사진 여러 장을 PDF 하나로
+- [PDF JPG 변환](https://tteokdogu.com/pdf-to-jpg/): PDF 쪽을 JPG, PNG 이미지로
+
+## 생활 계산기
+- [연말정산 환급금 계산기](https://tteokdogu.com/yearend/): 13월의 월급, 돌려받을 돈 미리 계산
+- [자동차세 계산기](https://tteokdogu.com/cartax/): 배기량별 1년 세금과 연납 할인
+- [육아휴직 급여 계산기](https://tteokdogu.com/parental/): 월별 육아휴직 급여와 6+6 부모육아휴직 총액
+- [성과급 세금 계산기](https://tteokdogu.com/bonus/): 성과급, 상여금에서 떼는 세금과 실수령액
+- [가계부 엑셀 양식 2027](https://tteokdogu.com/gagyebu/): 무료 다운로드, 월별 예산과 연간 요약 자동
+- [연봉 실수령액 계산기](https://tteokdogu.com/salary/): 연봉에서 4대보험과 세금 빼고 매달 받는 돈
+- [4대보험 계산기](https://tteokdogu.com/insurance/): 월급별 근로자, 회사 부담 보험료
+- [만나이 계산기](https://tteokdogu.com/age/): 생년월일로 만 나이, 띠, 다음 생일까지
+- [출생연도별 나이표](https://tteokdogu.com/age-table/): 연도별 만 나이, 띠, 학년 한눈에
+- [퍼센트 계산기](https://tteokdogu.com/percent/): 몇 %인지, 몇 % 올랐는지, 할인가까지
+- [대출 이자 계산기](https://tteokdogu.com/loan/): 상환 방식별 월 상환액과 총 이자
+- [시급, 주휴수당 계산기](https://tteokdogu.com/wage/): 시급으로 주휴수당, 월급, 최저임금 확인
+- [퇴직금 계산기](https://tteokdogu.com/severance/): 입사일, 퇴사일, 월급으로 예상 퇴직금
+- [물타기 계산기](https://tteokdogu.com/avgprice/): 주식 평단가, 추가 매수, 목표 평단가 수량
+- [예금, 적금 이자 계산기](https://tteokdogu.com/interest/): 세후 이자와 만기에 받는 돈
+- [유튜브 쇼츠 차단 방법](https://tteokdogu.com/shorts/): 앱 설정 0분, PC 쇼츠 숨기기, 아이 기기까지
+- [글자수 세기](https://tteokdogu.com/count/): 공백 포함, 제외, 바이트까지
+- [전역일 계산기](https://tteokdogu.com/discharge/): 입대일로 전역일, 남은 날, 복무율까지
+- [출산예정일 계산기](https://tteokdogu.com/duedate/): 마지막 생리일로 예정일, 임신 주수, 검사 시기
+- [학점 계산기](https://tteokdogu.com/gpa/): 평점 평균 4.5, 4.3 만점, 전공 평점
+- [반응속도 테스트](https://tteokdogu.com/reaction/): 초록색이 되면 누르기, ms 측정과 평균 비교
+- [2027년 공휴일 달력](https://tteokdogu.com/holidays/): 대체공휴일, 연휴 10번, 인쇄용 달력
+- [스도쿠](https://tteokdogu.com/sudoku/): 무료 스도쿠 게임, 4단계 난이도, 메모와 힌트
+- [지뢰찾기](https://tteokdogu.com/mines/): 무료 지뢰찾기, 초급·중급·고급, 깃발 모드
+- [띠 계산기](https://tteokdogu.com/tti/): 띠와 간지, 2027 정미년, 띠별 나이표
+- [청약 가점 계산기](https://tteokdogu.com/cheongyak/): 무주택기간, 부양가족, 통장 기간 84점 만점
+- [타자 연습](https://tteokdogu.com/typing/): 한글 타수, 영어 WPM, 정확도
+- [2027년 달력 인쇄·꾸미기](https://tteokdogu.com/calendar/): 사진·그림으로 꾸미는 A4 달력, 공휴일 표시
+- [사다리타기](https://tteokdogu.com/ladder/): 온라인 사다리 게임, 이름과 결과 직접 입력
+- [룰렛 돌리기](https://tteokdogu.com/roulette/): 온라인 돌림판, 메뉴 정하기와 당첨자 뽑기
+- [전기요금 계산기](https://tteokdogu.com/elec/): 누진 구간별 주택용 전기세, 겨울·여름 요금
+- [단위 변환기](https://tteokdogu.com/unit/): 인치 cm, 파운드 kg, 화씨 섭씨, 갤런 리터
+- [팀 나누기](https://tteokdogu.com/team/): 이름 넣고 무작위 팀 편성, 떼어 놓기, 팀장 뽑기
+- [D-day 계산기](https://tteokdogu.com/dday/): 며칠 남았는지, 며칠 뒤, 100일 기념일
+- [실업급여 계산기](https://tteokdogu.com/unemployment/): 퇴사 전 월급으로 하루 금액, 받는 기간, 총액
+- [연차 계산기](https://tteokdogu.com/leave/): 입사일로 연차 개수, 1년 미만 월차, 연차수당
+- [주택 취득세 계산기](https://tteokdogu.com/acqtax/): 아파트 취득세율, 다주택 중과, 생애최초 감면
+- [전월세 전환 계산기](https://tteokdogu.com/rentconv/): 전세를 월세로, 월세를 전세로, 법정 전환율 5.25%
+- [부동산 중개수수료 계산기](https://tteokdogu.com/brokerage/): 복비 매매, 전세, 월세 요율과 부가세까지
+- [평수 계산기](https://tteokdogu.com/pyeong/): 평과 제곱미터 바로 바꾸기, 아파트 평형까지
+- [BMI 계산기](https://tteokdogu.com/bmi/): 키와 몸무게로 비만도, 정상 체중 범위
+
+## AI 도구
+- [AI 프롬프트 생성기](https://tteokdogu.com/prompt/): 용도별로 ChatGPT, Claude에 넣을 프롬프트 만들기
+- [AI 말투 점검기](https://tteokdogu.com/aitone/): AI가 쓴 티 나는 표현 찾고 고치기
+- [AI 상품 사진 프롬프트](https://tteokdogu.com/aiphoto/): 이미지 생성 AI용 상품 사진 프롬프트
+
+## 사이트 안내
+- [사이트 소개](https://tteokdogu.com/about/)
+- [개인정보처리방침](https://tteokdogu.com/privacy/)
+- [문의하기](https://tteokdogu.com/contact/)

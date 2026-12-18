@@ -161,7 +161,14 @@ def more(r, cur):
         f'<a href="{link(r, s)}"><svg class="i"><use href="{r}assets/icons.svg#i-arrow-right"/></svg>{n}</a>'
         for s, n, _, sh, gg in same)
     items += f'<a href="{link(r, "")}"><svg class="i"><use href="{r}assets/icons.svg#i-arrow-right"/></svg>도구 전체 보기</a>'
+    # 다른 묶음 인기 도구: 셀러·PDF·AI 도구는 들어오는 링크가 3~12개뿐이라(생활 41개) 묶음을 건너 잇는다 (2026-12-18 internal-linking 점검)
+    pop = [t for s in POPULAR for t in TOOLS if t[0] == s and t[4] != g and s != cur]
+    if pop:
+        items += '<span style="flex-basis:100%;margin-top:8px;color:var(--mute);font-size:14px">다른 묶음 도구</span>' + ''.join(
+            f'<a href="{link(r, s)}"><svg class="i"><use href="{r}assets/icons.svg#i-arrow-right"/></svg>{n}</a>' for s, n, _, sh, gg in pop)
     return f'<div class="more">{items}</div>'
+
+POPULAR = ['nukki', 'sign', 'pdf-mask', 'pdf-edit', 'qr', 'compress', 'age', 'salary', 'calendar', 'prompt']
 
 import datetime as _dt
 def age_vals():
@@ -199,6 +206,21 @@ def age_fill(text):
         rows = ''.join(f'<tr data-y="{y}"><td>{y}년생</td><td class="z">{Z[y % 12]}띠</td><td>{max(0, Y - y)}세</td><td>{(str(Y - y - 1) + "세") if y < Y else "-"}</td><td class="z">{grade(y)}</td><td class="z">{note(y)}</td></tr>' for y in range(Y, 1929, -1))
         tbl = (f'<div class="tblwrap"><table class="agetbl" id="ageTbl" data-year="{Y}"><thead><tr><th>출생연도</th><th>띠</th><th>만 나이<br>생일 후</th><th>만 나이<br>생일 전</th><th>{Y}년 학년</th><th>올해 생기는 일</th></tr></thead><tbody>{rows}</tbody></table></div>')
         text = text.replace('{GRADETABLE}', tbl)
+    return text
+
+def pyeong_fill(text):
+    """평수 숫자표: 내린 /pyeong/<㎡>/ 페이지들이 잡던 'N제곱미터', 'N평' 검색어를 허브 한 쪽의 표로 받음 (2026-12-18, keyword-clustering 점검)"""
+    from decimal import Decimal, ROUND_HALF_UP
+    f = lambda x: str(x.quantize(Decimal('0.01'), ROUND_HALF_UP))
+    def grid(items):
+        return '<ul class="pgrid" style="list-style:none;padding:0;margin:12px 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px">' + ''.join(
+            f'<li id="{i}" style="background:var(--surface);border-radius:10px;padding:8px 10px;font-family:\'IBM Plex Mono\',monospace;font-size:14px"><b>{k}</b><br>{v}</li>' for i, k, v in items) + '</ul>'
+    if '{PY_M2TABLE}' in text:
+        ms = list(range(10, 101)) + list(range(105, 171, 5))
+        text = text.replace('{PY_M2TABLE}', grid([(f'm{m}', f'{m}㎡', f'{f(Decimal(m) * 121 / 400)}평') for m in ms]))
+    if '{PY_PTABLE}' in text:
+        ps = list(range(1, 61)) + list(range(65, 101, 5))
+        text = text.replace('{PY_PTABLE}', grid([(f'p{p}', f'{p}평', f'{f(Decimal(p) * 400 / 121)}㎡') for p in ps]))
     return text
 
 def docnav(r, cur):
@@ -240,13 +262,21 @@ def tool_ld(cur, meta):
         "applicationCategory": cat, "operatingSystem": "Any (웹 브라우저)",
         "inLanguage": "ko", "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
-        "publisher": {"@type": "Organization", "name": "주은컴퍼니", "url": SITE + "/"}
+        "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "주은컴퍼니", "url": SITE + "/"}
     }, {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": BRAND, "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": t[1], "item": url}]
     }]
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+
+def site_ld():
+    """홈 구조화 데이터: 사이트 이름과 운영 주체 (2026-12-18 ai-visibility 점검)"""
+    data = [{"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "alternateName": ["떡도구", "Tteokdogu"],
+             "url": SITE + "/", "inLanguage": "ko", "publisher": {"@id": SITE + "/#org"}, "description": "설치와 가입 없이 브라우저에서 바로 쓰는 무료 도구 모음. 누끼 따기, PDF 도구, 생활 계산기"},
+            {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "주은컴퍼니", "alternateName": "Jueun Company",
+             "url": SITE + "/", "logo": SITE + "/assets/pwa/icon-512.png", "email": "contact@tteokdogu.com"}]
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
 
 def faq_html(r, qa, title='자주 묻는 질문'):
@@ -259,6 +289,8 @@ def render(name, r, cur):
     src = open(os.path.join(SRC, name), encoding='utf-8').read()
     if '{YEAR}' in src or '{AGETABLE}' in src or '{AGE2YEAR}' in src or '{GRADETABLE}' in src:
         src = age_fill(src)
+    if '{PY_' in src:
+        src = pyeong_fill(src)
     meta = json.loads(re.search(r'<!--META(.*?)-->', src, re.S).group(1))
     body = re.sub(r'<!--META.*?-->', '', src, flags=re.S)
     qa = meta.get('faq', [])
@@ -277,7 +309,7 @@ def render(name, r, cur):
         _n, _u, _d = TOSS[cur]
         body = body.replace('<div class="wrap prose reveal">', f'<div class="wrap prose reveal">\n    <p class="tossln" style="background:var(--acc-soft);border-radius:12px;padding:12px 16px;margin:0 0 28px">토스에서도 바로 열기: <a href="{_u}" rel="noopener">{_n}</a>. {_d}</p>', 1)
     body = body.replace('{LT_PYEONG}', longtail.hub_links('pyeong', r) if LT_ON else '').replace('{LT_AGE}', longtail.hub_links('age', r) if LT_ON else '')
-    page += body + tool_ld(cur, meta) + foot(r) + tail + '\n</body>\n</html>\n'
+    page += body + (site_ld() if cur == '' else tool_ld(cur, meta)) + foot(r) + tail + '\n</body>\n</html>\n'
     return page
 
 pages = [('index.html', '', '', 'index.html')] + [(f'{t[0]}.html', '../', t[0], f'{t[0]}/index.html') for t in TOOLS] + [(f'{d[0]}.html', '../', d[0], f'{d[0]}/index.html') for d in DOCS]
@@ -356,3 +388,11 @@ if CLEAN:
     rss += '</channel>\n</rss>\n'
     open(os.path.join(OUT, 'rss.xml'), 'w', encoding='utf-8').write(rss)
     print('built rss.xml', len(items))
+    # llms.txt: AI 도구가 사이트를 정확히 읽도록 쓴 소개 (llmstxt.org 형식, 2026-12-18 seo-ai-visibility 점검)
+    L = [f'# {BRAND} (tteokdogu.com)', '', '> 설치와 가입 없이 브라우저에서 바로 쓰는 한국어 무료 도구 모음이에요. 이미지와 PDF는 서버로 올라가지 않고 내 기기 안에서 처리돼요. 운영 주은컴퍼니, 문의 contact@tteokdogu.com', '']
+    for k, gname in GROUPS:
+        L.append(f'## {gname}')
+        L += [f'- [{n}]({SITE}/{s_}/): {d}' for s_, n, d, sh, g in TOOLS if g == k]
+        L.append('')
+    L += ['## 사이트 안내'] + [f'- [{n}]({SITE}/{s_}/)' for s_, n in DOCS]
+    open(os.path.join(OUT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
