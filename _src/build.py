@@ -168,7 +168,7 @@ def more(r, cur):
             f'<a href="{link(r, s)}"><svg class="i"><use href="{r}assets/icons.svg#i-arrow-right"/></svg>{n}</a>' for s, n, _, sh, gg in pop)
     return f'<div class="more">{items}</div>'
 
-POPULAR = ['nukki', 'sign', 'pdf-mask', 'pdf-edit', 'qr', 'compress', 'age', 'salary', 'calendar', 'prompt']
+POPULAR = ['nukki', 'sign', 'pdf-mask', 'qr', 'age']
 
 import datetime as _dt
 def age_vals():
