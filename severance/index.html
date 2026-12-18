@@ -98,7 +98,7 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
     const days=Math.round((e-s)/DAY);
     const ed=new Date(e),st3=Date.UTC(ed.getUTCFullYear(),ed.getUTCMonth()-3,ed.getUTCDate()),d3=Math.round((e-st3)/DAY);
     const M=S.num($('m')),B=S.num($('b')),V=S.num($('v')),w3=M*3+B*3/12+V*3/12,avg=w3/d3,sev=avg*30*days/365;
-    const ok=days>=365,yrs=Math.floor(days/365),rem=days-yrs*365;
+    const ok=days>=365,sd=new Date(s),ann=n=>Date.UTC(sd.getUTCFullYear()+n,sd.getUTCMonth(),sd.getUTCDate());let yrs=0;while(ann(yrs+1)<=e)yrs++;const rem=Math.round((e-ann(yrs))/DAY);
     const pv=$('rS');pv.innerHTML=(ok?S.won(sev):'0')+'<small>원</small>';S.bump(pv);
     $('rLines').innerHTML=[['재직 기간',`${yrs}년 ${rem}일 (${S.won(days)}일)`],['퇴직 전 3개월 날짜 수',`${d3}일`],['3개월 임금 총액',S.won(w3)+'원'],['1일 평균임금',S.won(avg)+'원']].map(([k,v])=>`<li><span>${k}</span><span>${v}</span></li>`).join('')+`<li class="sum"><span>퇴직금</span><span>${ok?S.won(sev):0}원</span></li>`;
     $('rNote').textContent=ok?'퇴직소득세를 떼기 전 금액이에요. 퇴직연금 가입 형태에 따라 실제 금액은 달라질 수 있어요.':`재직 기간이 1년이 안 돼서 퇴직금 대상이 아니에요. 1년까지 ${S.won(365-days)}일 남았어요.`;
