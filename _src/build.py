@@ -226,6 +226,29 @@ def faq_ld(qa):
         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in qa]
     }, ensure_ascii=False) + '</script>'
 
+GAME_SLUGS = {'sudoku', 'mines', 'reaction', 'typing', 'ladder', 'roulette'}
+
+def tool_ld(cur, meta):
+    """도구 페이지 구조화 데이터: 무료 웹앱 + 이동 경로(홈 > 도구). 2026-12-18 seo-schema 스킬 점검으로 추가"""
+    t = next((t for t in TOOLS if t[0] == cur), None)
+    if not t: return ''
+    url = f'{SITE}/{cur}/'
+    cat = 'GameApplication' if cur in GAME_SLUGS else 'UtilitiesApplication'
+    data = [{
+        "@context": "https://schema.org", "@type": "WebApplication",
+        "name": t[1], "url": url, "description": re.sub('<[^>]+>', '', meta['desc']),
+        "applicationCategory": cat, "operatingSystem": "Any (웹 브라우저)",
+        "inLanguage": "ko", "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+        "publisher": {"@type": "Organization", "name": "주은컴퍼니", "url": SITE + "/"}
+    }, {
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": BRAND, "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": t[1], "item": url}]
+    }]
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+
 def faq_html(r, qa, title='자주 묻는 질문'):
     items = ''.join(f'<details><summary>{q}<svg class="i"><use href="{r}assets/icons.svg#i-caret-down"/></svg></summary><p>{a}</p></details>' for q, a in qa)
     return f'<section class="band" id="faq"><div class="wrap faq reveal"><h2>{title}</h2><div>{items}</div></div></section>'
@@ -254,7 +277,7 @@ def render(name, r, cur):
         _n, _u, _d = TOSS[cur]
         body = body.replace('<div class="wrap prose reveal">', f'<div class="wrap prose reveal">\n    <p class="tossln" style="background:var(--acc-soft);border-radius:12px;padding:12px 16px;margin:0 0 28px">토스에서도 바로 열기: <a href="{_u}" rel="noopener">{_n}</a>. {_d}</p>', 1)
     body = body.replace('{LT_PYEONG}', longtail.hub_links('pyeong', r) if LT_ON else '').replace('{LT_AGE}', longtail.hub_links('age', r) if LT_ON else '')
-    page += body + foot(r) + tail + '\n</body>\n</html>\n'
+    page += body + tool_ld(cur, meta) + foot(r) + tail + '\n</body>\n</html>\n'
     return page
 
 pages = [('index.html', '', '', 'index.html')] + [(f'{t[0]}.html', '../', t[0], f'{t[0]}/index.html') for t in TOOLS] + [(f'{d[0]}.html', '../', d[0], f'{d[0]}/index.html') for d in DOCS]
