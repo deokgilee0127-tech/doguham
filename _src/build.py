@@ -108,6 +108,11 @@ def link(r, slug):
         return (r or './') if CLEAN else r + 'index.html'
     return f'{r}{slug}/' if CLEAN else f'{r}{slug}/index.html'
 
+def og_image(cur):
+    """도구마다 공유 이미지(assets/og/<slug>.png, 생성기는 프로젝트 파일 tteokdogu/og-gen). 없으면 사이트 공통 이미지"""
+    f = os.path.join(_ROOT, 'assets', 'og', cur + '.png') if cur else ''
+    return f'{SITE}/assets/og/{cur}.png?v={AV("og/" + cur + ".png")}' if f and os.path.exists(f) else f'{SITE}/assets/og.png'
+
 def head(title, desc, r, extra_css='', cur=''):
     url = SITE + '/' + (cur + '/' if cur else '')
     return f'''<!DOCTYPE html>
@@ -124,7 +129,8 @@ def head(title, desc, r, extra_css='', cur=''):
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="{BRAND}">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="{SITE}/assets/og.png">
+<meta property="og:image" content="{og_image(cur)}">
+<meta property="og:image:alt" content="{title}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -136,7 +142,8 @@ def head(title, desc, r, extra_css='', cur=''):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#111214">
-<link rel="apple-touch-icon" href="/assets/pwa/icon-192.png">
+<link rel="icon" href="/assets/pwa/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/site.css?v={AV('site.css')}">
