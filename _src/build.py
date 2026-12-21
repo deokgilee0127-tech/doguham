@@ -20,7 +20,7 @@ VERIFY = [
 ]
 SITE = os.environ.get('SITE', 'https://tteokdogu.com').rstrip('/')
 ADSENSE = 'pub-2538261500485459'  # 애드센스 게시자 ID (공개 정보)
-NO_ADS = {'pdf-mask', 'about', 'privacy', 'contact'}  # 민감한 파일을 다루는 페이지와 안내 페이지(소개·방침·문의)는 광고 스크립트를 넣지 않는다
+NO_ADS = {'pdf-mask', 'about', 'privacy', 'contact', 'terms'}  # 민감한 파일을 다루는 페이지와 안내 페이지(소개·방침·문의)는 광고 스크립트를 넣지 않는다
 sys.path.insert(0, os.path.join(SRC, 'intl'))
 import build_intl  # 다국어판 (intl/), 한국어 페이지 hreflang 연결도 여기서
 sys.path.insert(0, os.path.join(SRC, 'minecraft'))
@@ -101,9 +101,21 @@ TOOLS = [
 ]
 GROUPS = [('seller', '셀러 도구'), ('pdf', 'PDF 도구'), ('life', '생활 계산기'), ('ai', 'AI 도구')]
 GROUP_OF = {t[0]: t[4] for t in TOOLS}
-DOCS = [('about', '사이트 소개'), ('privacy', '개인정보처리방침'), ('contact', '문의하기')]
+DOCS = [('about', '사이트 소개'), ('privacy', '개인정보처리방침'), ('terms', '이용약관'), ('contact', '문의하기')]
+# 가이드 글 (2026-12-21 추가, 애드센스 재검토 대비 정보성 글). 원본 _src/guide/<slug>.html, 주소 /guide/<slug>/
+# (slug, 제목, 한 줄 설명, 관련 도구 slug 목록, 작성일)
+GUIDES = [
+    ('nukki-photo', '누끼가 깔끔하게 따지는 상품 사진 찍는 법', '배경, 조명, 구도만 바꿔도 누끼 품질이 달라져요. 촬영 전 준비부터 누끼 뒤 정리까지', ['nukki', 'thumb', 'compress'], '2026-12-21'),
+    ('vat-schedule-2027', '2027 개인사업자 부가세 신고 일정과 준비 순서', '일반과세자와 간이과세자의 2027년 신고 기한, 예정고지, 신고 전에 챙길 자료', ['vat', 'percent'], '2026-12-21'),
+    ('image-format', '상품 이미지 JPG, PNG, WEBP 언제 쓰나요', '쇼핑몰에 올릴 이미지 형식 고르는 법과 화질은 지키고 용량만 줄이는 순서', ['convert', 'compress', 'thumb', 'detail'], '2026-12-21'),
+]
+GUIDE_FOR = {}
+for _g in GUIDES:
+    for _t in _g[3]: GUIDE_FOR.setdefault(_t, []).append(_g)
 
 def link(r, slug):
+    if slug == 'guide' or slug.startswith('guide/'):
+        return f'{r}{slug}/' if CLEAN else f'{r}{slug}/index.html'
     if slug == '':
         return (r or './') if CLEAN else r + 'index.html'
     return f'{r}{slug}/' if CLEAN else f'{r}{slug}/index.html'
@@ -173,6 +185,10 @@ def more(r, cur):
     if pop:
         items += '<span style="flex-basis:100%;margin-top:8px;color:var(--mute);font-size:14px">다른 묶음 도구</span>' + ''.join(
             f'<a href="{link(r, s)}"><svg class="i"><use href="{r}assets/icons.svg#i-arrow-right"/></svg>{n}</a>' for s, n, _, sh, gg in pop)
+    gl = GUIDE_FOR.get(cur, [])
+    if gl:
+        items += '<span style="flex-basis:100%;margin-top:8px;color:var(--mute);font-size:14px">함께 읽으면 좋은 가이드</span>' + ''.join(
+            f'<a href="{link(r, "guide/" + g[0])}"><svg class="i"><use href="{r}assets/icons.svg#i-arrow-right"/></svg>{g[1]}</a>' for g in gl)
     return f'<div class="more">{items}</div>'
 
 POPULAR = ['nukki', 'sign', 'pdf-mask', 'qr', 'age']
@@ -234,6 +250,22 @@ def docnav(r, cur):
     items = ''.join(f'<a href="{link(r, s)}"{" aria-current=page" if s == cur else ""}>{n}</a>' for s, n in DOCS)
     return f'<nav class="side" aria-label="사이트 안내"><b>사이트 안내</b>{items}</nav>'
 
+def guidenav(r, cur):
+    items = f'<a href="{link(r, "guide")}"{" aria-current=page" if cur == "guide" else ""}>가이드 전체</a>' + ''.join(
+        f'<a href="{link(r, "guide/" + g[0])}"{" aria-current=page" if cur == "guide/" + g[0] else ""}>{g[1]}</a>' for g in GUIDES)
+    return f'<nav class="side" aria-label="가이드"><b>가이드</b>{items}</nav>'
+
+def guidelist(r):
+    lis = ''.join(f'<li><a href="{link(r, "guide/" + g[0])}"><b>{g[1]}</b></a><br><span style="color:var(--mute);font-size:15px">{g[2]}</span></li>' for g in GUIDES)
+    return f'<ul class="guidelist" style="list-style:none;padding:0;display:grid;gap:18px">{lis}</ul>'
+
+def guide_tools(r, cur):
+    g = next((g for g in GUIDES if 'guide/' + g[0] == cur), None)
+    if not g: return ''
+    names = {t[0]: t[1] for t in TOOLS}
+    lis = ''.join(f'<li><a href="{link(r, s)}">{names[s]}</a></li>' for s in g[3] if s in names)
+    return f'<h2>이 글과 함께 쓰는 도구</h2><ul>{lis}</ul>'
+
 def toollist(r):
     out = ''
     for k, gname in GROUPS:
@@ -242,7 +274,7 @@ def toollist(r):
     return out
 
 def foot(r):
-    docs = ' '.join(f'<a href="{link(r, s)}">{n}</a>' for s, n in DOCS)
+    docs = f'<a href="{link(r, "guide")}">가이드</a> ' + ' '.join(f'<a href="{link(r, s)}">{n}</a>' for s, n in DOCS)
     return f'''<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내">{docs}</nav><span>{BRAND}. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
 <script src="{r}assets/site.js?v={AV('site.js')}"></script>
 <script src="{r}assets/stars.js?v={AV('stars.js')}" defer></script>'''
@@ -278,6 +310,20 @@ def tool_ld(cur, meta):
     }]
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
 
+def guide_ld(cur, meta):
+    g = next((g for g in GUIDES if 'guide/' + g[0] == cur), None)
+    if not g: return ''
+    url = f'{SITE}/{cur}/'
+    data = [{"@context": "https://schema.org", "@type": "Article", "headline": g[1], "description": re.sub('<[^>]+>', '', meta['desc']),
+             "url": url, "mainEntityOfPage": url, "inLanguage": "ko", "datePublished": g[4], "dateModified": meta.get('updated', g[4]),
+             "author": {"@id": SITE + "/#org"}, "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "주은컴퍼니", "url": SITE + "/"},
+             "image": og_image('')},
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": BRAND, "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "가이드", "item": SITE + "/guide/"},
+                {"@type": "ListItem", "position": 3, "name": g[1], "item": url}]}]
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
+
 def site_ld():
     """홈 구조화 데이터: 사이트 이름과 운영 주체 (2026-12-18 ai-visibility 점검)"""
     data = [{"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "alternateName": ["떡도구", "Tteokdogu"],
@@ -310,16 +356,21 @@ def render(name, r, cur):
     body = re.sub(r'\{V:([\w./-]+)\}', lambda m: AV(m.group(1)), body)  # {V:qrcode.js} -> 내용 해시
     body = body.replace('{FAQ}', faq_html(r, qa) + faq_ld(qa) if qa else '')
     body = body.replace('{DOCNAV}', docnav(r, cur)).replace('{TOOLLIST}', toollist(r))
+    body = body.replace('{GUIDENAV}', guidenav(r, cur)).replace('{GUIDELIST}', guidelist(r)).replace('{GUIDETOOLS}', guide_tools(r, cur))
+    for g in GUIDES:
+        body = body.replace('{G:' + g[0] + '}', link(r, 'guide/' + g[0]))
+    body = body.replace('{G:}', link(r, 'guide'))
     for s in [t[0] for t in TOOLS] + [d[0] for d in DOCS]:
         body = body.replace('{L:' + s + '}', link(r, s))
     if cur in TOSS:
         _n, _u, _d = TOSS[cur]
         body = body.replace('<div class="wrap prose reveal">', f'<div class="wrap prose reveal">\n    <p class="tossln" style="background:var(--acc-soft);border-radius:12px;padding:12px 16px;margin:0 0 28px">토스에서도 바로 열기: <a href="{_u}" rel="noopener">{_n}</a>. {_d}</p>', 1)
     body = body.replace('{LT_PYEONG}', longtail.hub_links('pyeong', r) if LT_ON else '').replace('{LT_AGE}', longtail.hub_links('age', r) if LT_ON else '')
-    page += body + (site_ld() if cur == '' else tool_ld(cur, meta)) + foot(r) + tail + '\n</body>\n</html>\n'
+    page += body + (site_ld() if cur == '' else (guide_ld(cur, meta) if cur.startswith('guide/') else tool_ld(cur, meta))) + foot(r) + tail + '\n</body>\n</html>\n'
     return page
 
 pages = [('index.html', '', '', 'index.html')] + [(f'{t[0]}.html', '../', t[0], f'{t[0]}/index.html') for t in TOOLS] + [(f'{d[0]}.html', '../', d[0], f'{d[0]}/index.html') for d in DOCS]
+pages += [('guide/index.html', '../', 'guide', 'guide/index.html')] + [(f'guide/{g[0]}.html', '../../', 'guide/' + g[0], f'guide/{g[0]}/index.html') for g in GUIDES]
 for name, r, cur, out in pages:
     if not os.path.exists(os.path.join(SRC, name)):
         print('skip', name); continue
@@ -343,7 +394,7 @@ print('built longtail', len(EXTRA))
 if CLEAN:
     import datetime
     today = datetime.date.today().isoformat()
-    urls = [SITE + '/'] + [f'{SITE}/{t[0]}/' for t in TOOLS if os.path.exists(os.path.join(SRC, t[0] + '.html'))] + [f'{SITE}/{d[0]}/' for d in DOCS] + [f'{SITE}/{u}' for u in EXTRA]
+    urls = [SITE + '/'] + [f'{SITE}/{t[0]}/' for t in TOOLS if os.path.exists(os.path.join(SRC, t[0] + '.html'))] + [f'{SITE}/{d[0]}/' for d in DOCS] + [f'{SITE}/guide/'] + [f'{SITE}/guide/{g[0]}/' for g in GUIDES] + [f'{SITE}/{u}' for u in EXTRA]
     if INTL_ON: urls += build_intl.run(OUT, SITE, ADSENSE, CLEAN)
     if MC_ON: urls += build_mc.run(OUT, SITE, ADSENSE)
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -359,6 +410,8 @@ if CLEAN:
         p = u[len(SITE):].strip('/')
         if p == '': return _gdate('index.html')
         if '/' not in p and os.path.exists(os.path.join(SRC, p + '.html')): return _gdate(p + '.html')
+        if p == 'guide': return _gdate('guide')
+        if p.startswith('guide/') and os.path.exists(os.path.join(SRC, p + '.html')): return _gdate(p + '.html')
         if p.startswith(('age/', 'pyeong/')): return _lt
         return None
     def _row(u):
@@ -386,6 +439,10 @@ if CLEAN:
         t = m['title'].replace('{YEAR}', str(datetime.date.today().year))
         ds = m['desc'].replace('{YEAR}', str(datetime.date.today().year))
         items.append((_date(fn), t, f'{SITE}/{s_}/', ds))
+    for g in GUIDES:
+        fn = f'guide/{g[0]}.html'
+        if os.path.exists(os.path.join(SRC, fn)):
+            items.append((_date(fn), g[1], f'{SITE}/guide/{g[0]}/', g[2]))
     items.sort(key=lambda x: x[0], reverse=True)
     rss = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n'
     rss += f'<title>{BRAND}</title>\n<link>{SITE}/</link>\n<description>찰떡같이 필요한 무료 도구 모음. 셀러 이미지 도구와 생활 계산기</description>\n<language>ko</language>\n'
@@ -401,5 +458,6 @@ if CLEAN:
         L.append(f'## {gname}')
         L += [f'- [{n}]({SITE}/{s_}/): {d}' for s_, n, d, sh, g in TOOLS if g == k]
         L.append('')
+    L += ['## 가이드'] + [f'- [{g[1]}]({SITE}/guide/{g[0]}/): {g[2]}' for g in GUIDES] + ['']
     L += ['## 사이트 안내'] + [f'- [{n}]({SITE}/{s_}/)' for s_, n in DOCS]
     open(os.path.join(OUT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')

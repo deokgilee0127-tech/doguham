@@ -69,7 +69,13 @@
 - [AI 말투 점검기](https://tteokdogu.com/aitone/): AI가 쓴 티 나는 표현 찾고 고치기
 - [AI 상품 사진 프롬프트](https://tteokdogu.com/aiphoto/): 이미지 생성 AI용 상품 사진 프롬프트
 
+## 가이드
+- [누끼가 깔끔하게 따지는 상품 사진 찍는 법](https://tteokdogu.com/guide/nukki-photo/): 배경, 조명, 구도만 바꿔도 누끼 품질이 달라져요. 촬영 전 준비부터 누끼 뒤 정리까지
+- [2027 개인사업자 부가세 신고 일정과 준비 순서](https://tteokdogu.com/guide/vat-schedule-2027/): 일반과세자와 간이과세자의 2027년 신고 기한, 예정고지, 신고 전에 챙길 자료
+- [상품 이미지 JPG, PNG, WEBP 언제 쓰나요](https://tteokdogu.com/guide/image-format/): 쇼핑몰에 올릴 이미지 형식 고르는 법과 화질은 지키고 용량만 줄이는 순서
+
 ## 사이트 안내
 - [사이트 소개](https://tteokdogu.com/about/)
 - [개인정보처리방침](https://tteokdogu.com/privacy/)
+- [이용약관](https://tteokdogu.com/terms/)
 - [문의하기](https://tteokdogu.com/contact/)
