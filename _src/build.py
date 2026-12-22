@@ -118,6 +118,7 @@ GUIDES = [
     ('before-resign', '퇴사 전에 챙길 돈과 서류, 순서대로 정리', '퇴직금, 연차수당, 실업급여, 건강보험 전환, 연말정산을 퇴사 일정 순서대로', ['severance', 'leave', 'unemployment', 'insurance', 'yearend'], '2026-12-22'),
     ('pdf-privacy', '계약서, 등본 PDF 보내기 전에 개인정보 가리는 법', '검은 네모만 올리면 안 되는 이유와 서류별로 가릴 것, 저장 후 확인하는 법', ['pdf-mask', 'pdf-edit', 'pdf-split', 'pdf-merge'], '2026-12-22'),
     ('apartment-area', '아파트 평형 읽는 법: 전용면적, 공급면적, 59형과 84형', '전용, 공급, 계약면적 차이와 59형·84형 뜻, 세금과 수수료 면적 기준', ['pyeong', 'acqtax', 'brokerage', 'cheongyak'], '2026-12-22'),
+    ('why-tteokdogu', '찰떡도구를 만든 이유: 누끼 하나에 일주일을 기다리던 판매 현장', '운영사와 입점사 양쪽에서 겪은 누끼·규격·계약서 문제와 앞으로 지킬 원칙', ['nukki', 'thumb', 'detail', 'pdf-mask'], '2026-12-22'),
     ('jeonse-to-wolse', '전세를 월세로 바꿀 때 계산 순서', '법정 전환율로 월세 계산, 갱신과 새 계약 차이, 손익, 수수료, 신고', ['rentconv', 'brokerage', 'loan', 'interest'], '2026-12-22'),
 ]
 GUIDE_FOR = {}
