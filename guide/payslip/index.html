@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>월급 명세서 읽는 법: 세전에서 실수령액까지 | 찰떡도구 가이드</title>
+<meta name="description" content="급여명세서의 기본급, 비과세 식대, 4대보험, 근로소득세, 지방소득세가 각각 어떻게 계산되는지 한 줄씩 풀었어요. 월급 300만 원 예시로 세전에서 실수령액까지 따라가고, 상여금 달과 연말정산까지 정리했어요.">
+<meta property="og:title" content="월급 명세서 읽는 법: 세전에서 실수령액까지 | 찰떡도구 가이드">
+<meta property="og:description" content="급여명세서의 기본급, 비과세 식대, 4대보험, 근로소득세, 지방소득세가 각각 어떻게 계산되는지 한 줄씩 풀었어요. 월급 300만 원 예시로 세전에서 실수령액까지 따라가고, 상여금 달과 연말정산까지 정리했어요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/guide/payslip/">
+<meta property="og:site_name" content="찰떡도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://tteokdogu.com/assets/og.png">
+<meta property="og:image:alt" content="월급 명세서 읽는 법: 세전에서 실수령액까지 | 찰떡도구 가이드">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tteokdogu.com/guide/payslip/">
+<link rel="alternate" type="application/rss+xml" title="찰떡도구" href="https://tteokdogu.com/rss.xml">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="/assets/pwa/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=83b1507c">
+<style>.doc{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding-top:clamp(20px,4vw,48px);padding-bottom:80px;align-items:start}
+.doc .side{position:sticky;top:24px;display:grid;gap:6px}
+.doc .side b{font-size:13px;color:var(--mute);font-weight:500;margin-bottom:4px}
+.doc .side a{color:var(--mute);text-decoration:none;font-size:15px;padding:4px 0}
+.doc .side a:hover,.doc .side a[aria-current]{color:var(--ink)}
+.doc .side a[aria-current]{font-weight:600}
+.doc article{max-width:68ch}
+.doc article .lead{max-width:none}
+.doc article h2{font-size:clamp(20px,2vw,24px);margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+.doc article h3{font-size:17px;margin:24px 0 8px}
+.doc article p,.doc article li{font-size:16px;line-height:1.8;color:var(--ink)}
+.doc article p{margin:0 0 12px}
+.doc article ul{margin:0 0 12px;padding-left:20px;display:grid;gap:4px}
+.doc article a{color:var(--acc);text-underline-offset:3px}
+.doc .meta{font-size:14px;color:var(--mute);margin-top:16px}
+.doc .note{background:var(--surface);border-radius:14px;padding:18px 20px;margin:20px 0}
+.doc .note p:last-child{margin:0}
+.doc table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px}
+.doc th,.doc td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;line-height:1.6}
+.doc th{font-weight:600;white-space:nowrap;width:30%}
+.mailbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--surface);border-radius:14px;padding:20px 22px;margin:20px 0 8px}
+.mailbox .addr{font:600 clamp(18px,2.2vw,22px)/1.3 'IBM Plex Mono',monospace;letter-spacing:-.01em;margin-right:auto;word-break:break-all}
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:4px 24px;margin:8px 0 16px;padding:0;list-style:none}
+.toolgrid li{font-size:15px}
+.toolgrid a{color:var(--ink)!important;text-decoration:none}
+.toolgrid a:hover{color:var(--acc)!important}
+@media(max-width:820px){.doc{grid-template-columns:minmax(0,1fr)}.doc .side{position:static;display:flex;flex-wrap:wrap;gap:4px 16px}.doc .side b{width:100%}}
+</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../../"><i></i><span>찰떡도구</span></a>
+  <nav aria-label="도구 묶음"><a href="../../#seller">셀러 도구</a><a href="../../#pdf">PDF 도구</a><a href="../../#life">생활 계산기</a><a href="../../#ai">AI 도구</a><a href="../../guide/" aria-current=page>가이드</a></nav>
+</header></div>
+<main class="wrap doc">
+  <nav class="side" aria-label="가이드"><b>가이드</b><a href="../../guide/">가이드 전체</a><a href="../../guide/nukki-photo/">누끼가 깔끔하게 따지는 상품 사진 찍는 법</a><a href="../../guide/vat-schedule-2027/">2027 개인사업자 부가세 신고 일정과 준비 순서</a><a href="../../guide/image-format/">상품 이미지 JPG, PNG, WEBP 언제 쓰나요</a><a href="../../guide/detail-page-images/">상세페이지 이미지 만드는 순서: 크기, 나누기, 용량</a><a href="../../guide/parttime-boss/">알바 쓰는 사장님이 알아야 할 시급, 주휴수당, 4대보험, 3.3%</a><a href="../../guide/payslip/" aria-current=page>월급 명세서 읽는 법: 세전에서 실수령액까지</a><a href="../../guide/before-resign/">퇴사 전에 챙길 돈과 서류, 순서대로 정리</a><a href="../../guide/pdf-privacy/">계약서, 등본 PDF 보내기 전에 개인정보 가리는 법</a><a href="../../guide/apartment-area/">아파트 평형 읽는 법: 전용면적, 공급면적, 59형과 84형</a><a href="../../guide/jeonse-to-wolse/">전세를 월세로 바꿀 때 계산 순서</a></nav>
+  <article>
+    <h1 class="rise">월급 명세서 읽는 법: 세전에서 실수령액까지</h1>
+    <p class="lead rise" style="--d:1">계약서에 적힌 월급과 통장에 들어온 돈이 수십만 원 차이 나면, 그 차이는 전부 명세서 안에 있어요. 지급 항목과 공제 항목을 한 줄씩 읽는 법과, 월급 300만 원이 실수령액이 되기까지의 계산을 따라가 볼게요.</p>
+    <p class="meta">2026년 12월 22일 작성 · 찰떡도구</p>
+
+    <h2>명세서는 위아래 두 칸으로 나뉘어요</h2>
+    <p>급여명세서는 회사마다 모양이 달라도 구조는 같아요. 위쪽은 <b>지급 항목</b>, 즉 회사가 주는 돈이고, 아래쪽은 <b>공제 항목</b>, 즉 그중에서 빠지는 돈이에요. 지급 합계에서 공제 합계를 뺀 금액이 실수령액이에요.</p>
+    <p>읽을 때 가장 중요한 건 지급 항목을 <b>과세</b>와 <b>비과세</b>로 나누는 거예요. 4대보험과 소득세는 모두 비과세 항목을 뺀 금액을 기준으로 계산하기 때문이에요.</p>
+
+    <h2>지급 항목 읽기</h2>
+    <h3>기본급과 고정 수당</h3>
+    <p>기본급은 정해진 근무시간에 대한 기본 임금이에요. 직책수당, 자격수당처럼 매달 같은 금액이 나오는 고정 수당이 붙기도 해요. 이 둘은 모두 과세 대상이고, 통상임금에 들어가는 경우가 많아서 연차수당이나 연장근로수당 계산의 기준이 돼요.</p>
+    <h3>연장, 야간, 휴일 근로수당</h3>
+    <p>정해진 시간보다 더 일했거나 밤, 휴일에 일한 몫이에요. 상시 5인 이상 사업장이면 통상임금의 50%를 더 줘야 해요. 매달 금액이 달라서 실수령액이 달마다 바뀌는 가장 흔한 이유예요. 포괄임금으로 월급에 미리 넣어 두는 회사도 있으니 근로계약서와 같이 보세요.</p>
+    <h3>비과세 항목: 식대가 대표적이에요</h3>
+    <p>식대는 <b>월 20만 원까지 비과세</b>예요. 이 금액에는 소득세도 4대보험도 붙지 않아요. 그 밖에 자가운전보조금(본인 차량을 업무에 쓰는 경우 월 20만 원까지), 6세 이하 자녀 보육수당 같은 비과세 항목이 있을 수 있어요. 2026년부터 보육수당 비과세는 자녀 1명당 월 20만 원으로 바뀌었어요.</p>
+    <p>같은 월급 300만 원이라도 식대 20만 원이 비과세로 들어가 있으면 세금과 보험료는 280만 원을 기준으로 계산돼서, 실수령액이 한 달에 3만 원 넘게 차이 나요.</p>
+
+    <h2>공제 항목 읽기: 4대보험</h2>
+    <p>4대보험 중 근로자가 월급에서 내는 건 국민연금, 건강보험, 장기요양보험, 고용보험 네 가지예요. 산재보험은 회사만 내서 명세서 공제 칸에 나오지 않아요. 2026년 근로자 부담 요율은 아래와 같아요.</p>
+    <table>
+      <tr><th>항목</th><td>2026년 근로자 부담</td></tr>
+      <tr><th>국민연금</th><td>기준소득월액 × 4.75%. 상한 659만 원, 하한 41만 원(2026년 7월부터 2027년 6월까지)</td></tr>
+      <tr><th>건강보험</th><td>보수월액 × 3.595%</td></tr>
+      <tr><th>장기요양보험</th><td>건강보험료 × 13.14%</td></tr>
+      <tr><th>고용보험</th><td>보수월액 × 0.9%</td></tr>
+    </table>
+    <p>회사도 같은 금액의 국민연금, 건강보험, 장기요양보험료를 따로 내요. 회사 쪽 부담까지 보고 싶다면 <a href="../../insurance/">4대보험 계산기</a>에서 근로자와 회사 금액을 나눠 볼 수 있어요.</p>
+    <p>명세서를 읽을 때 알아 둘 점이 두 가지 있어요. 첫째, <b>국민연금은 그달 월급이 아니라 기준소득월액</b>으로 떼요. 연봉이 올라도 다시 정해지기 전까지는 예전 금액으로 떼일 수 있어요. 둘째, <b>건강보험은 다음 해 4월에 정산</b>해요. 지난해 실제 보수가 신고한 보수보다 많았다면 4월 급여에서 차액을 더 떼고, 적었다면 돌려줘요.</p>
+
+    <h2>공제 항목 읽기: 근로소득세와 지방소득세</h2>
+    <p>매달 떼는 근로소득세는 국세청 <b>근로소득 간이세액표</b>로 정해요. 과세 대상 월급과 공제 대상 가족 수(본인 포함), 그중 자녀 수를 표에서 찾아 나온 금액을 떼요. 부양가족이 많을수록 같은 월급이라도 소득세가 적어요.</p>
+    <p>근로자는 이 간이세액표 금액의 <b>80%, 100%, 120%</b> 중 하나를 골라 뗄 수 있어요. 회사에 원천징수 비율 신청서를 내면 되고, 따로 신청하지 않으면 100%예요. 80%를 고르면 매달 실수령액이 늘지만 1년 세금 총액은 같아서, 그만큼 연말정산 환급이 줄거나 추가 납부가 생겨요.</p>
+    <p><b>지방소득세</b>는 근로소득세의 10%예요. 명세서에 주민세나 지방세로 적힌 회사도 있어요. 근로소득세 1만 원이면 지방소득세 1천 원이 함께 빠져요.</p>
+
+    <h2>예시: 월급 300만 원은 얼마가 들어올까</h2>
+    <p>기본급 280만 원에 비과세 식대 20만 원, 지급 합계 300만 원인 경우를 따라가 볼게요. 공제 대상 가족은 본인 1명, 원천징수 비율 100%, 국민연금 기준소득월액이 280만 원이라고 가정해요. 보험료는 10원 미만을 버렸어요.</p>
+    <table>
+      <tr><th>지급 합계</th><td>3,000,000원 (기본급 2,800,000원 + 식대 200,000원)</td></tr>
+      <tr><th>과세 대상 급여</th><td>2,800,000원 (식대 20만 원 제외)</td></tr>
+      <tr><th>국민연금</th><td>2,800,000원 × 4.75% = 133,000원</td></tr>
+      <tr><th>건강보험</th><td>2,800,000원 × 3.595% = 100,660원</td></tr>
+      <tr><th>장기요양보험</th><td>100,660원 × 13.14% = 13,220원</td></tr>
+      <tr><th>고용보험</th><td>2,800,000원 × 0.9% = 25,200원</td></tr>
+      <tr><th>4대보험 합계</th><td>272,080원</td></tr>
+      <tr><th>근로소득세</th><td>약 42,000원대 (간이세액표 구간에 따라 조금 달라요)</td></tr>
+      <tr><th>지방소득세</th><td>약 4,200원대 (근로소득세의 10%)</td></tr>
+      <tr><th>공제 합계</th><td>약 318,000원대</td></tr>
+      <tr><th>실수령액</th><td>약 268만 원</td></tr>
+    </table>
+    <p>4대보험은 요율을 그대로 곱하면 되지만, 소득세는 간이세액표의 구간과 가족 수에 따라 정해져서 여기서는 대략적인 값으로 적었어요. <a href="../../salary/">연봉 실수령액 계산기</a>에 연봉 3,600만 원, 비과세 20만 원, 부양가족 1명을 넣으면 소득세 42,460원, 지방소득세 4,240원, 실수령액 2,681,220원으로 나와요. 같은 조건에서 원천징수를 80%로 고르면 소득세가 약 3만 4천 원, 120%면 약 5만 1천 원으로 바뀌어요.</p>
+    <p>식대가 비과세로 잡혀 있지 않고 300만 원 전부가 과세라면 4대보험만 291,520원으로 늘고 소득세도 올라가요. 내 명세서에 식대가 따로 적혀 있는지 꼭 확인해 보세요. 식대 항목이 없다면 연봉 계약서에 식대가 포함돼 있는지 회사에 물어보는 것도 방법이에요.</p>
+
+    <h2>상여금이 나온 달은 왜 세금이 많을까</h2>
+    <p>상여금이나 성과급이 붙은 달에는 소득세가 확 늘어요. 회사는 상여를 지급대상기간의 월급과 합쳐 한 달 평균을 내고, 그 평균 월급에 맞는 간이세액을 적용해서 세금을 떼요. 평균이 높아지면 높은 구간 세액이 적용돼서 평소보다 훨씬 많이 떼이는 것처럼 보여요.</p>
+    <p>고용보험료 0.9%는 상여를 받을 때 바로 떼지만, 건강보험료는 받을 때 떼지 않고 다음 해 4월 정산 때 반영돼요. 성과급을 받은 다음 해 4월 급여가 적은 이유가 이거예요. 상여에서 떼는 금액과 실수령액은 <a href="../../bonus/">성과급 세금 계산기</a>로 미리 볼 수 있어요.</p>
+
+    <h2>매달 뗀 세금은 연말정산에서 다시 계산돼요</h2>
+    <p>명세서의 소득세는 확정된 세금이 아니라 <b>미리 내는 세금</b>이에요. 다음 해 1~2월 연말정산에서 1년 총급여와 카드 사용액, 보험료, 의료비, 연금저축 같은 공제를 넣어 실제 세금을 다시 계산하고, 1년 동안 뗀 소득세가 더 많으면 돌려받고 적으면 더 내요.</p>
+    <p>그래서 명세서의 소득세 12달 치를 더한 금액이 연말정산의 기납부세액이 돼요. 올해 얼마를 돌려받을지는 <a href="../../yearend/">연말정산 환급금 계산기</a>에 이 금액을 넣으면 더 정확하게 나와요. 퇴사한 해라면 퇴직 정산과 5월 신고가 따로 있어서, <a href="../../guide/before-resign/">퇴사 전에 챙길 돈과 서류</a>에 순서를 정리해 두었어요.</p>
+
+    <h2>월급이 달마다 달라지는 이유, 달력으로 보기</h2>
+    <p>계약 연봉은 그대로인데 실수령액이 달마다 다르면, 대부분 아래 중 하나예요. 지난달과 이번 달 명세서를 나란히 놓고 어느 줄이 바뀌었는지부터 찾아보세요.</p>
+    <ul>
+      <li><b>1월</b>: 새해 보험료율이 바뀌는 달이에요. 2026년 1월에도 국민연금과 건강보험 요율이 올라 같은 월급인데 공제가 늘었어요.</li>
+      <li><b>2월(또는 3월 초)</b>: 연말정산 결과가 반영돼요. 환급이면 실수령액이 늘고, 추가 납부면 줄어요. 추가 납부액이 10만 원을 넘으면 몇 달에 나눠 낼 수 있어요.</li>
+      <li><b>4월</b>: 건강보험 연말정산이에요. 지난해 보수가 늘었다면 이 달에 차액을 더 떼요.</li>
+      <li><b>7월</b>: 국민연금 기준소득월액이 새로 정해지는 달이에요. 지난해 소득이 올랐다면 이때부터 국민연금이 늘어요.</li>
+      <li><b>입사하거나 퇴사한 달</b>: 일한 날짜만큼 일할 계산하고, 퇴사 달에는 건강보험 퇴직정산과 연말정산이 함께 들어가요.</li>
+      <li><b>야근이나 휴일 근무가 많았던 달</b>: 수당이 늘면 과세 급여가 늘어 소득세도 한 구간 올라갈 수 있어요.</li>
+    </ul>
+    <p>명세서는 버리지 말고 최소 몇 년 치를 모아 두세요. 퇴직금은 퇴직 전 3개월 임금으로, 실업급여는 퇴사 전 3개월 평균임금으로 계산하기 때문에, 금액이 맞는지 확인할 때 명세서가 가장 확실한 근거예요. 대출이나 전세자금을 알아볼 때 소득 증빙으로 요구받기도 해요.</p>
+
+    <h2>자주 하는 실수</h2>
+    <ul>
+      <li><b>세전 월급에 요율을 바로 곱하기</b>: 4대보험은 비과세를 뺀 금액으로 계산해요. 식대 20만 원을 빼지 않으면 공제액을 크게 잡게 돼요.</li>
+      <li><b>국민연금이 맞지 않는다고 회사에 따지기</b>: 국민연금은 기준소득월액으로 떼서 연봉 인상 직후에는 예전 금액이 정상이에요. 보통 7월에 다시 정해져요.</li>
+      <li><b>4월 건강보험료를 오류로 생각하기</b>: 전년도 보수 정산분이에요. 명세서에 건강보험 정산이나 연말정산분이 따로 적혀 있는지 보세요.</li>
+      <li><b>80%로 바꾸고 잊어버리기</b>: 2월에 추가 납부가 나와 당황하는 경우가 많아요. 바꾼 사실을 기억해 두세요.</li>
+      <li><b>상여 달 실수령액으로 연봉 계산하기</b>: 상여 달은 세금이 평소보다 많이 떼여서, 그달 기준으로 1년을 계산하면 실수령액을 너무 적게 잡아요.</li>
+      <li><b>부양가족 신고를 안 하기</b>: 회사에 부양가족을 알리지 않으면 1명 기준으로 떼서 매달 소득세를 더 내요. 연말정산에서 돌려받긴 하지만 그동안 돈이 묶여요.</li>
+    </ul>
+
+    <div class="note">
+      <p>명세서에서 모르는 항목이 있으면 회사에 물어볼 권리가 있어요. 회사는 임금을 줄 때 임금의 구성 항목과 계산 방법, 공제 내역을 적은 임금명세서를 근로자에게 줘야 해요. 이 글은 2026년 12월 기준이에요. 요율과 세액표는 해마다 바뀔 수 있으니 국세청과 국민건강보험공단 안내도 함께 확인하세요.</p>
+    </div>
+
+    <h2>이 글과 함께 쓰는 도구</h2><ul><li><a href="../../salary/">연봉 실수령액 계산기</a></li><li><a href="../../insurance/">4대보험 계산기</a></li><li><a href="../../bonus/">성과급 세금 계산기</a></li><li><a href="../../yearend/">연말정산 환급금 계산기</a></li></ul>
+  </article>
+</main>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>명세서의 소득세가 지난달과 달라요. 잘못 뗀 건가요?<svg class="i"><use href="../../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>소득세는 그달 과세 대상 급여로 간이세액표를 찾아 떼서, 수당이나 상여가 붙은 달에는 달라지는 게 정상이에요. 부양가족 신고를 바꿨거나 원천징수 비율을 80%, 120%로 바꿔도 달라져요. 1년 동안 뗀 소득세는 연말정산에서 다시 계산하니, 한 달 차이보다는 1년 합계를 보는 게 맞아요.</p></details><details><summary>국민연금이 월급에 비해 적게 떼이는 것 같아요<svg class="i"><use href="../../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>국민연금은 그달 월급이 아니라 회사가 신고한 기준소득월액으로 떼요. 입사할 때 신고한 금액이나 전년도 보수로 정하고, 보통 매년 7월에 다시 정해요. 그래서 연봉이 올라도 몇 달 동안은 예전 기준으로 떼일 수 있어요. 상한은 월 659만 원이에요(2026년 7월부터 2027년 6월까지).</p></details><details><summary>식대가 20만 원보다 많으면 어떻게 되나요?<svg class="i"><use href="../../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>월 20만 원까지만 비과세이고, 넘는 금액은 일반 급여처럼 소득세와 4대보험이 붙어요. 식대가 30만 원이면 20만 원은 비과세, 10만 원은 과세예요. 회사가 식사를 따로 제공하면서 식대도 주면 식대는 비과세가 안 될 수 있어요.</p></details><details><summary>실수령액을 늘리려면 원천징수를 80%로 하는 게 낫나요?<svg class="i"><use href="../../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>매달 통장에 들어오는 돈은 조금 늘지만, 1년 세금 총액은 같아요. 덜 뗀 만큼 연말정산에서 환급이 줄거나 더 내게 돼요. 매달 쓸 돈이 빠듯하면 80%, 2월에 한 번에 돌려받는 게 좋다면 100%나 120%를 고르면 돼요.</p></details><details><summary>건강보험료가 4월에 갑자기 많이 빠졌어요<svg class="i"><use href="../../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>건강보험 연말정산 때문이에요. 지난해 실제 받은 보수로 보험료를 다시 계산해서, 연봉이 오르거나 성과급을 받았다면 4월 급여에서 차액을 더 떼요. 반대로 보수가 줄었다면 돌려받아요. 금액이 크면 나눠 낼 수 있는지 회사에 물어보세요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "명세서의 소득세가 지난달과 달라요. 잘못 뗀 건가요?", "acceptedAnswer": {"@type": "Answer", "text": "소득세는 그달 과세 대상 급여로 간이세액표를 찾아 떼서, 수당이나 상여가 붙은 달에는 달라지는 게 정상이에요. 부양가족 신고를 바꿨거나 원천징수 비율을 80%, 120%로 바꿔도 달라져요. 1년 동안 뗀 소득세는 연말정산에서 다시 계산하니, 한 달 차이보다는 1년 합계를 보는 게 맞아요."}}, {"@type": "Question", "name": "국민연금이 월급에 비해 적게 떼이는 것 같아요", "acceptedAnswer": {"@type": "Answer", "text": "국민연금은 그달 월급이 아니라 회사가 신고한 기준소득월액으로 떼요. 입사할 때 신고한 금액이나 전년도 보수로 정하고, 보통 매년 7월에 다시 정해요. 그래서 연봉이 올라도 몇 달 동안은 예전 기준으로 떼일 수 있어요. 상한은 월 659만 원이에요(2026년 7월부터 2027년 6월까지)."}}, {"@type": "Question", "name": "식대가 20만 원보다 많으면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "월 20만 원까지만 비과세이고, 넘는 금액은 일반 급여처럼 소득세와 4대보험이 붙어요. 식대가 30만 원이면 20만 원은 비과세, 10만 원은 과세예요. 회사가 식사를 따로 제공하면서 식대도 주면 식대는 비과세가 안 될 수 있어요."}}, {"@type": "Question", "name": "실수령액을 늘리려면 원천징수를 80%로 하는 게 낫나요?", "acceptedAnswer": {"@type": "Answer", "text": "매달 통장에 들어오는 돈은 조금 늘지만, 1년 세금 총액은 같아요. 덜 뗀 만큼 연말정산에서 환급이 줄거나 더 내게 돼요. 매달 쓸 돈이 빠듯하면 80%, 2월에 한 번에 돌려받는 게 좋다면 100%나 120%를 고르면 돼요."}}, {"@type": "Question", "name": "건강보험료가 4월에 갑자기 많이 빠졌어요", "acceptedAnswer": {"@type": "Answer", "text": "건강보험 연말정산 때문이에요. 지난해 실제 받은 보수로 보험료를 다시 계산해서, 연봉이 오르거나 성과급을 받았다면 4월 급여에서 차액을 더 떼요. 반대로 보수가 줄었다면 돌려받아요. 금액이 크면 나눠 낼 수 있는지 회사에 물어보세요."}}]}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "월급 명세서 읽는 법: 세전에서 실수령액까지", "description": "급여명세서의 기본급, 비과세 식대, 4대보험, 근로소득세, 지방소득세가 각각 어떻게 계산되는지 한 줄씩 풀었어요. 월급 300만 원 예시로 세전에서 실수령액까지 따라가고, 상여금 달과 연말정산까지 정리했어요.", "url": "https://tteokdogu.com/guide/payslip/", "mainEntityOfPage": "https://tteokdogu.com/guide/payslip/", "inLanguage": "ko", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@id": "https://tteokdogu.com/#org"}, "publisher": {"@type": "Organization", "@id": "https://tteokdogu.com/#org", "name": "주은컴퍼니", "url": "https://tteokdogu.com/"}, "image": "https://tteokdogu.com/assets/og.png"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "찰떡도구", "item": "https://tteokdogu.com/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://tteokdogu.com/guide/"}, {"@type": "ListItem", "position": 3, "name": "월급 명세서 읽는 법: 세전에서 실수령액까지", "item": "https://tteokdogu.com/guide/payslip/"}]}]</script><footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../../guide/">가이드</a> <a href="../../about/">사이트 소개</a> <a href="../../privacy/">개인정보처리방침</a> <a href="../../terms/">이용약관</a> <a href="../../contact/">문의하기</a></nav><span>찰떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js?v=2334a3a6"></script>
+<script src="../../assets/stars.js?v=9f233e60" defer></script>
+</body>
+</html>

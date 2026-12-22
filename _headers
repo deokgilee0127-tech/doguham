@@ -12,6 +12,14 @@
 
 /CLAUDE.md
   X-Robots-Tag: noindex
+/README.md
+  X-Robots-Tag: noindex
+
+# 앱 개인정보·약관(영문)과 Etsy용 무료 자료는 검색에 안 잡히게 (2026-12-22)
+/apps/*
+  X-Robots-Tag: noindex
+/free/*
+  X-Robots-Tag: noindex
 
 /sw.js
   Cache-Control: no-cache

@@ -20,7 +20,8 @@ VERIFY = [
 ]
 SITE = os.environ.get('SITE', 'https://tteokdogu.com').rstrip('/')
 ADSENSE = 'pub-2538261500485459'  # 애드센스 게시자 ID (공개 정보)
-NO_ADS = {'pdf-mask', 'about', 'privacy', 'contact', 'terms'}  # 민감한 파일을 다루는 페이지와 안내 페이지(소개·방침·문의)는 광고 스크립트를 넣지 않는다
+NO_ADS = {'pdf-mask', 'about', 'privacy', 'contact', 'terms',
+          'reaction', 'sudoku', 'mines', 'ladder', 'roulette', 'team', 'guide'}  # 2026-12-22: 글이 짧은 게임·재미 6개도 승인 전까지 광고 스크립트 뺌  # 민감한 파일을 다루는 페이지와 안내 페이지(소개·방침·문의)는 광고 스크립트를 넣지 않는다
 sys.path.insert(0, os.path.join(SRC, 'intl'))
 import build_intl  # 다국어판 (intl/), 한국어 페이지 hreflang 연결도 여기서
 sys.path.insert(0, os.path.join(SRC, 'minecraft'))
@@ -110,6 +111,14 @@ GUIDES = [
     ('nukki-photo', '누끼가 깔끔하게 따지는 상품 사진 찍는 법', '배경, 조명, 구도만 바꿔도 누끼 품질이 달라져요. 촬영 전 준비부터 누끼 뒤 정리까지', ['nukki', 'thumb', 'compress'], '2026-12-21'),
     ('vat-schedule-2027', '2027 개인사업자 부가세 신고 일정과 준비 순서', '일반과세자와 간이과세자의 2027년 신고 기한, 예정고지, 신고 전에 챙길 자료', ['vat', 'percent'], '2026-12-21'),
     ('image-format', '상품 이미지 JPG, PNG, WEBP 언제 쓰나요', '쇼핑몰에 올릴 이미지 형식 고르는 법과 화질은 지키고 용량만 줄이는 순서', ['convert', 'compress', 'thumb', 'detail'], '2026-12-21'),
+    # 2026-12-22 애드센스 2차 거절('가치가 별로 없는 콘텐츠') 뒤 추가 7편
+    ('detail-page-images', '상세페이지 이미지 만드는 순서: 크기, 나누기, 용량', '가로폭 정하기부터 글자 크기, 긴 이미지 나누기, 용량 맞추기까지 순서대로', ['detail', 'thumb', 'compress', 'convert'], '2026-12-22'),
+    ('parttime-boss', '알바 쓰는 사장님이 알아야 할 시급, 주휴수당, 4대보험, 3.3%', '최저임금, 주휴수당, 4대보험, 3.3%, 퇴직금까지 알바 고용 전 사장님 체크리스트', ['wage', 'insurance', 'severance', 'leave'], '2026-12-22'),
+    ('payslip', '월급 명세서 읽는 법: 세전에서 실수령액까지', '기본급, 비과세 식대, 4대보험, 소득세까지 월급 명세서 한 줄씩 읽기', ['salary', 'insurance', 'bonus', 'yearend'], '2026-12-22'),
+    ('before-resign', '퇴사 전에 챙길 돈과 서류, 순서대로 정리', '퇴직금, 연차수당, 실업급여, 건강보험 전환, 연말정산을 퇴사 일정 순서대로', ['severance', 'leave', 'unemployment', 'insurance', 'yearend'], '2026-12-22'),
+    ('pdf-privacy', '계약서, 등본 PDF 보내기 전에 개인정보 가리는 법', '검은 네모만 올리면 안 되는 이유와 서류별로 가릴 것, 저장 후 확인하는 법', ['pdf-mask', 'pdf-edit', 'pdf-split', 'pdf-merge'], '2026-12-22'),
+    ('apartment-area', '아파트 평형 읽는 법: 전용면적, 공급면적, 59형과 84형', '전용, 공급, 계약면적 차이와 59형·84형 뜻, 세금과 수수료 면적 기준', ['pyeong', 'acqtax', 'brokerage', 'cheongyak'], '2026-12-22'),
+    ('jeonse-to-wolse', '전세를 월세로 바꿀 때 계산 순서', '법정 전환율로 월세 계산, 갱신과 새 계약 차이, 손익, 수수료, 신고', ['rentconv', 'brokerage', 'loan', 'interest'], '2026-12-22'),
 ]
 GUIDE_FOR = {}
 for _g in GUIDES:
@@ -170,6 +179,7 @@ def top(r, cur):
     hub = link(r, '')
     items = ''.join(
         f'<a href="{hub}#{k}"{" aria-current=page" if k == g else ""}>{n}</a>' for k, n in GROUPS)
+    items += f'<a href="{link(r, "guide")}"{" aria-current=page" if cur == "guide" or cur.startswith("guide/") else ""}>가이드</a>'  # 2026-12-22 가이드를 맨 위 메뉴에
     return f'''<div class="wrap"><header class="top">
   <a class="mark" href="{hub}"><i></i><span>{BRAND}</span></a>
   <nav aria-label="도구 묶음">{items}</nav>
@@ -177,7 +187,13 @@ def top(r, cur):
 
 def more(r, cur):
     g = GROUP_OF.get(cur)
-    same = [t for t in TOOLS if t[4] == g and t[0] != cur]
+    grp = [t for t in TOOLS if t[4] == g]
+    # 2026-12-22: 같은 묶음 전체(생활 41개)를 다 걸면 본문보다 링크 목록이 길어져서, TOOLS 순서상 가까운 6개만 보여 준다
+    if len(grp) > 7 and cur in [t[0] for t in grp]:
+        i = [t[0] for t in grp].index(cur)
+        same = [grp[(i + k) % len(grp)] for k in (-3, -2, -1, 1, 2, 3)]
+    else:
+        same = [t for t in grp if t[0] != cur]
     items = ''.join(
         f'<a href="{link(r, s)}"><svg class="i"><use href="{r}assets/icons.svg#i-arrow-right"/></svg>{n}</a>'
         for s, n, _, sh, gg in same)

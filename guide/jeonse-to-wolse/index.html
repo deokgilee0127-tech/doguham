@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전세를 월세로 바꿀 때 계산 순서 | 찰떡도구 가이드</title>
+<meta name="description" content="전세 보증금 일부를 월세로 바꿀 때 법정 전환율 상한으로 월세를 계산하는 법, 갱신과 새 계약의 차이, 돌려받은 보증금으로 대출을 갚을 때의 손익, 중개수수료와 월세 세액공제, 확정일자와 신고까지 예시로 정리했어요.">
+<meta property="og:title" content="전세를 월세로 바꿀 때 계산 순서 | 찰떡도구 가이드">
+<meta property="og:description" content="전세 보증금 일부를 월세로 바꿀 때 법정 전환율 상한으로 월세를 계산하는 법, 갱신과 새 계약의 차이, 돌려받은 보증금으로 대출을 갚을 때의 손익, 중개수수료와 월세 세액공제, 확정일자와 신고까지 예시로 정리했어요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tteokdogu.com/guide/jeonse-to-wolse/">
+<meta property="og:site_name" content="찰떡도구">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://tteokdogu.com/assets/og.png">
+<meta property="og:image:alt" content="전세를 월세로 바꿀 때 계산 순서 | 찰떡도구 가이드">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tteokdogu.com/guide/jeonse-to-wolse/">
+<link rel="alternate" type="application/rss+xml" title="찰떡도구" href="https://tteokdogu.com/rss.xml">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538261500485459" crossorigin="anonymous"></script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="/assets/pwa/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=83b1507c">
+<style>.doc{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(24px,5vw,72px);padding-top:clamp(20px,4vw,48px);padding-bottom:80px;align-items:start}
+.doc .side{position:sticky;top:24px;display:grid;gap:6px}
+.doc .side b{font-size:13px;color:var(--mute);font-weight:500;margin-bottom:4px}
+.doc .side a{color:var(--mute);text-decoration:none;font-size:15px;padding:4px 0}
+.doc .side a:hover,.doc .side a[aria-current]{color:var(--ink)}
+.doc .side a[aria-current]{font-weight:600}
+.doc article{max-width:68ch}
+.doc article .lead{max-width:none}
+.doc article h2{font-size:clamp(20px,2vw,24px);margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+.doc article h3{font-size:17px;margin:24px 0 8px}
+.doc article p,.doc article li{font-size:16px;line-height:1.8;color:var(--ink)}
+.doc article p{margin:0 0 12px}
+.doc article ul{margin:0 0 12px;padding-left:20px;display:grid;gap:4px}
+.doc article a{color:var(--acc);text-underline-offset:3px}
+.doc .meta{font-size:14px;color:var(--mute);margin-top:16px}
+.doc .note{background:var(--surface);border-radius:14px;padding:18px 20px;margin:20px 0}
+.doc .note p:last-child{margin:0}
+.doc table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px}
+.doc th,.doc td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;line-height:1.6}
+.doc th{font-weight:600;white-space:nowrap;width:30%}
+.mailbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--surface);border-radius:14px;padding:20px 22px;margin:20px 0 8px}
+.mailbox .addr{font:600 clamp(18px,2.2vw,22px)/1.3 'IBM Plex Mono',monospace;letter-spacing:-.01em;margin-right:auto;word-break:break-all}
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:4px 24px;margin:8px 0 16px;padding:0;list-style:none}
+.toolgrid li{font-size:15px}
+.toolgrid a{color:var(--ink)!important;text-decoration:none}
+.toolgrid a:hover{color:var(--acc)!important}
+@media(max-width:820px){.doc{grid-template-columns:minmax(0,1fr)}.doc .side{position:static;display:flex;flex-wrap:wrap;gap:4px 16px}.doc .side b{width:100%}}
+</style>
+</head>
+<body><div class="wrap"><header class="top">
+  <a class="mark" href="../../"><i></i><span>찰떡도구</span></a>
+  <nav aria-label="도구 묶음"><a href="../../#seller">셀러 도구</a><a href="../../#pdf">PDF 도구</a><a href="../../#life">생활 계산기</a><a href="../../#ai">AI 도구</a><a href="../../guide/" aria-current=page>가이드</a></nav>
+</header></div>
+<main class="wrap doc">
+  <nav class="side" aria-label="가이드"><b>가이드</b><a href="../../guide/">가이드 전체</a><a href="../../guide/nukki-photo/">누끼가 깔끔하게 따지는 상품 사진 찍는 법</a><a href="../../guide/vat-schedule-2027/">2027 개인사업자 부가세 신고 일정과 준비 순서</a><a href="../../guide/image-format/">상품 이미지 JPG, PNG, WEBP 언제 쓰나요</a><a href="../../guide/detail-page-images/">상세페이지 이미지 만드는 순서: 크기, 나누기, 용량</a><a href="../../guide/parttime-boss/">알바 쓰는 사장님이 알아야 할 시급, 주휴수당, 4대보험, 3.3%</a><a href="../../guide/payslip/">월급 명세서 읽는 법: 세전에서 실수령액까지</a><a href="../../guide/before-resign/">퇴사 전에 챙길 돈과 서류, 순서대로 정리</a><a href="../../guide/pdf-privacy/">계약서, 등본 PDF 보내기 전에 개인정보 가리는 법</a><a href="../../guide/apartment-area/">아파트 평형 읽는 법: 전용면적, 공급면적, 59형과 84형</a><a href="../../guide/jeonse-to-wolse/" aria-current=page>전세를 월세로 바꿀 때 계산 순서</a></nav>
+  <article>
+    <h1 class="rise">전세를 월세로 바꿀 때 계산 순서</h1>
+    <p class="lead rise" style="--d:1">금리가 오르내리면 계약 갱신 때 집주인이 보증금 일부를 월세로 바꾸자고 하거나, 세입자가 먼저 보증금을 줄이고 싶을 때가 있어요. 이때 월세를 얼마로 정해야 하는지, 바꾸는 게 나한테 이득인지, 서류는 무엇을 챙겨야 하는지를 계산 순서대로 정리했어요.</p>
+    <p class="meta">2026년 12월 22일 작성 · 찰떡도구</p>
+
+    <h2>계산 순서 한눈에 보기</h2>
+    <ol>
+      <li><b>갱신인지 새 계약인지 정하기</b>: 법정 전환율 상한이 적용되는지가 여기서 갈려요.</li>
+      <li><b>바꿀 보증금 정하기</b>: 지금 보증금에서 얼마를 돌려받을지 정해요.</li>
+      <li><b>월세 계산하기</b>: 돌려받는 금액 × 전환율 ÷ 12로 한 달 월세를 구하고, 집주인이 제시한 금액과 비교해요.</li>
+      <li><b>손익 따져 보기</b>: 돌려받은 돈으로 대출을 갚을지 예금에 넣을지에 따라 실제 부담이 달라져요. 월세 세액공제를 받을 수 있는지도 함께 봐요.</li>
+      <li><b>부대 비용 확인하기</b>: 새 계약이면 중개수수료를 계산해요.</li>
+      <li><b>서류 마무리하기</b>: 보증금 반환일과 월세 시작일을 계약서에 적고, 전입신고 유지, 임대차 신고와 확정일자를 챙겨요.</li>
+    </ol>
+    <p>아래에서 한 단계씩 예시 숫자로 따라가 볼게요.</p>
+
+    <h2>먼저 공식 하나만 기억하세요</h2>
+    <p>보증금을 월세로 바꿀 때는 <b>전환율</b>이라는 연 이자율을 써요. 월세로 바뀌는 보증금에 전환율을 곱해서 1년치 월세를 구하고, 12로 나누면 한 달 월세가 나와요.</p>
+    <ul>
+      <li>한 달 월세 = (지금 보증금 - 바꾼 뒤 보증금) × 전환율 ÷ 12</li>
+    </ul>
+    <p>여기서 가장 많이 하는 실수가 12로 나누는 걸 빼먹는 거예요. 1억 원을 5% 전환율로 바꾸면 월세 500만 원이 아니라 1억 × 5% ÷ 12 = 약 41만 7천 원이에요.</p>
+
+    <h2>법정 전환율 상한은 5.25%</h2>
+    <p>주택임대차보호법 시행령은 보증금을 월세로 바꿀 때 <b>연 10%</b>와 <b>한국은행 기준금리 + 2%</b> 가운데 낮은 비율을 넘지 못하게 정해 두었어요. 기준금리가 2026년 11월 26일 3.25%가 되어서 지금 상한은 3.25% + 2% = 5.25%예요. 기준금리가 바뀌면 상한도 따라 바뀌니, 계약하는 날의 기준금리로 다시 계산해야 해요.</p>
+    <p>중요한 건 이 상한이 <b>언제 적용되는지</b>예요. 계약 기간 중에 바꾸거나 계약을 갱신하면서 바꿀 때 적용되고, 새 세입자와 처음 맺는 계약에는 적용되지 않아요. 새 계약은 당사자끼리 정하는 시장 가격이라, 이때는 한국부동산원이 매달 발표하는 지역별 전월세 전환율과 비교해 보는 게 좋아요.</p>
+
+    <h2>예시: 전세 3억 원, 보증금을 얼마나 낮추면 월세가 얼마일까</h2>
+    <p>지금 전세 3억 원에 살고 있고, 갱신하면서 보증금 일부를 월세로 바꾸는 상황이에요. 갱신이니 상한 5.25%가 적용돼요.</p>
+    <table>
+      <tr><th>바꾼 뒤 보증금</th><td>월세로 바뀌는 금액과 상한 5.25%일 때 한 달 월세</td></tr>
+      <tr><th>2억 5,000만 원</th><td>5,000만 원, 월 218,750원</td></tr>
+      <tr><th>2억 원</th><td>1억 원, 월 437,500원</td></tr>
+      <tr><th>1억 5,000만 원</th><td>1억 5,000만 원, 월 656,250원</td></tr>
+      <tr><th>1억 원</th><td>2억 원, 월 875,000원</td></tr>
+    </table>
+    <p>보증금을 2억 원으로 낮추면 1억 × 5.25% ÷ 12 = 437,500원이 갱신 때 받을 수 있는 최대 월세예요. 집주인이 50만 원을 제시했다면 전환율로 바꿔 보면 50만 × 12 ÷ 1억 = 6%라서 상한을 넘어요. 갱신이라면 상한을 넘는 부분은 효력이 없어요. 같은 집을 새 세입자에게 내놓는다면 6%도 가능한 가격이에요. 이런 비교는 <a href="../../rentconv/">전월세 전환 계산기</a>에 집주인이 제시한 월세를 넣으면 상한을 넘는지 바로 보여 줘요.</p>
+
+    <h2>바꾸는 게 나한테 이득일까</h2>
+    <p>월세로 바꾸면 매달 돈이 나가는 대신 보증금 일부를 돌려받아요. 그래서 이득인지는 <b>돌려받은 돈으로 무엇을 하느냐</b>에 달려 있어요. 위 예시처럼 1억 원을 돌려받고 월 437,500원을 내는 경우로 계산해 볼게요.</p>
+    <ol>
+      <li><b>전세대출을 갚는다면</b>: 전세대출 금리가 연 4.5%라면 1억 원을 갚을 때 줄어드는 이자는 1억 × 4.5% ÷ 12 = 월 375,000원이에요. 월세 437,500원과 비교하면 매달 62,500원을 더 내는 셈이에요. 대출 금리가 5.25%보다 높다면 반대로 월세 쪽이 유리해져요. 이자 계산은 <a href="../../loan/">대출 이자 계산기</a>의 만기일시 방식으로 확인할 수 있어요.</li>
+      <li><b>예금에 넣는다면</b>: 연 3% 예금에 1년 맡기면 세전 이자는 300만 원, 이자소득세 15.4%를 빼면 2,538,000원이에요. 한 달로 치면 211,500원이라 월세 437,500원보다 226,000원 적어요. 예금 이자로는 월세를 메우기 어려워요. 세후 이자는 <a href="../../interest/">예적금 이자 계산기</a>로 금리를 바꿔 가며 볼 수 있어요.</li>
+      <li><b>월세 세액공제까지 넣으면</b>: 총급여 5,500만 원 이하이고 공제 요건을 갖췄다면 낸 월세의 17%를 세금에서 빼 줘요. 1년 월세 525만 원의 17%는 892,500원, 한 달로 치면 약 74,375원이에요. 대출을 갚는 경우와 합쳐 보면 매달 62,500원 손해였던 것이 거의 비슷해져요. 다만 연말정산에서 낼 세금이 그보다 적으면 그만큼만 줄어요.</li>
+    </ol>
+    <p>정리하면 전환율이 내 대출 금리보다 높을수록 전세가 유리하고, 낮을수록 월세가 유리해요. 보증금을 크게 두는 게 불안하다면 금액 차이가 조금 나더라도 보증금을 줄이는 쪽을 고르는 사람도 있어요. 돈만이 아니라 보증금을 떼일 걱정까지 함께 따져 보세요.</p>
+
+    <h3>거꾸로, 월세를 줄이고 보증금을 늘린다면</h3>
+    <p>목돈이 생겨서 월세를 줄이고 싶을 때는 전환율을 거꾸로 써요. 다만 법으로 정한 상한은 보증금을 월세로 바꿀 때에만 있어서, 이 방향은 집주인과 정한 전환율로 계산해요. 보증금 1억 원에 월세 80만 원인 집에서 월세를 30만 원으로 줄이기로 하고 전환율을 5.25%로 정했다면, 줄이는 월세 50만 원 × 12 ÷ 5.25% = 약 1억 1,429만 원을 보증금으로 더 넣으면 돼요. 전환율이 낮을수록 같은 월세를 줄이는 데 더 많은 보증금이 들어서, 이 방향에서는 세입자에게 높은 전환율이 유리해요. 이때는 보증금이 늘어나는 만큼 집값과 대출 등 등기부등본을 다시 확인하고, 늘어난 보증금을 지킬 수 있게 확정일자를 새로 받아야 해요.</p>
+
+    <h2>갱신할 때와 새로 계약할 때의 차이</h2>
+    <table>
+      <tr><th>전환율</th><td>갱신이나 계약 중 전환은 법정 상한(지금 5.25%) 안에서만 돼요. 새 계약은 상한이 없고 시장 가격으로 정해요.</td></tr>
+      <tr><th>금액 인상</th><td>계약갱신요구권으로 갱신하면 보증금이나 월세를 올려도 5% 안에서만 올릴 수 있어요. 새 계약은 제한이 없어요.</td></tr>
+      <tr><th>기간</th><td>계약갱신요구권은 계약이 끝나기 6개월 전부터 2개월 전까지 쓸 수 있고, 한 번 쓰면 2년이 늘어나요.</td></tr>
+      <tr><th>중개수수료</th><td>새 계약을 중개사를 통해 맺으면 수수료가 나와요. 집주인과 직접 갱신하면 보통 나오지 않아요.</td></tr>
+    </table>
+
+    <h2>새 월세 계약이라면 중개수수료는 이렇게</h2>
+    <p>월세 계약의 중개수수료는 보증금에 월세 × 100을 더한 금액을 거래 금액으로 봐요. 이 금액이 5천만 원 미만이면 월세 × 70으로 다시 계산해요. 보증금 2억 원, 월세 437,500원이라면 2억 + 437,500 × 100 = 2억 4,375만 원이에요. 주택 임대차에서 1억~6억 원 구간 상한요율은 0.3%라서 2억 4,375만 × 0.3% = 731,250원이 상한이에요. 일반과세자 중개사무소라면 부가세 10%가 더해져 804,375원까지 낼 수 있어요. 같은 집을 전세 3억 원으로 계약하면 3억 × 0.3% = 90만 원이니, 월세로 바꾸면 거래 금액이 줄어 수수료도 조금 낮아져요. 상한일 뿐이라 협의해서 낮출 수 있어요. 금액별 요율은 <a href="../../brokerage/">부동산 중개수수료 계산기</a>에서 확인하세요.</p>
+
+    <h2>월세 세액공제 조건</h2>
+    <p>국세청 안내 기준으로 아래 조건을 갖추면 연말정산에서 월세를 공제받을 수 있어요.</p>
+    <ul>
+      <li>총급여 8,000만 원(종합소득금액 7,000만 원) 이하 근로자</li>
+      <li>무주택 세대주, 또는 세대주가 주택 관련 공제를 받지 않은 세대원</li>
+      <li>국민주택규모(전용 85㎡) 이하이거나 기준시가 4억 원 이하 주택. 주거용 오피스텔과 고시원도 돼요.</li>
+      <li>임대차계약서의 주소로 전입해서 주민등록 주소와 계약서 주소가 같을 것</li>
+      <li>공제율은 총급여 5,500만 원 이하 17%, 그 위로 8,000만 원 이하 15%, 월세액 연 1,000만 원까지</li>
+    </ul>
+
+    <h2>확정일자, 전입신고, 임대차 신고</h2>
+    <p>월세로 바꾸면 보증금이 줄어 위험도 줄지만, 남은 보증금을 지키는 절차는 그대로 챙겨야 해요.</p>
+    <ul>
+      <li><b>전입신고</b>: 집에 살면서 전입신고를 마치면 그 다음 날 0시부터 집이 팔리거나 경매에 넘어가도 계속 살 수 있는 힘(대항력)이 생겨요. 계약 중에 주민등록을 다른 곳으로 옮기면 이 힘이 끊길 수 있어요.</li>
+      <li><b>확정일자</b>: 대항력에 계약서 확정일자까지 갖춰야 경매 때 보증금을 순서대로 돌려받을 수 있어요. 주민센터에서 받을 수 있어요.</li>
+      <li><b>임대차 신고</b>: 보증금 6천만 원 초과 또는 월세 30만 원 초과 계약은 수도권, 광역시, 세종시, 제주시, 도의 시 지역에서 계약일부터 30일 안에 신고해야 해요. 금액이 바뀐 갱신 계약도 대상이고, 기간만 늘린 갱신은 빠져요. 신고할 때 계약서를 내면 확정일자가 부여된 것으로 봐요.</li>
+    </ul>
+
+    <h2>자주 하는 실수</h2>
+    <ul>
+      <li><b>12로 나누지 않기</b>: 전환율은 연 비율이에요. 한 달 월세는 꼭 12로 나눠요.</li>
+      <li><b>새 계약에서 상한을 주장하기</b>: 5.25% 상한은 갱신과 계약 중 전환에만 적용돼요. 새 세입자로 들어가는 계약에는 적용되지 않아요.</li>
+      <li><b>보증금 반환일을 안 적기</b>: 줄어든 보증금을 언제 돌려받고 월세는 언제부터 내는지 계약서에 함께 적으세요.</li>
+      <li><b>월세를 현금으로 내기</b>: 세액공제 증빙이 남지 않아요. 계좌이체로 내고 받는 사람 이름이 계약서의 집주인과 같은지 확인하세요.</li>
+      <li><b>보증금을 늘리면서 등기부등본을 안 보기</b>: 월세를 줄이려고 보증금을 올릴 때는 그 사이 집에 대출이 더 잡히지 않았는지 등기부등본을 새로 떼어 확인하세요.</li>
+      <li><b>바뀐 계약을 신고하지 않기</b>: 금액이 바뀐 갱신 계약은 신고 대상이에요. 신고하면 확정일자도 함께 해결돼요.</li>
+    </ul>
+
+    <div class="note">
+      <p>전환율 상한 5.25%는 2026년 11월 26일 기준금리 3.25%에 2%를 더한 값이고, 세액공제 조건과 신고 기준은 2026년 12월 기준이에요. 기준금리와 세법은 바뀔 수 있으니 계약 전에 다시 확인하세요. 상한을 넘는 월세 문제로 다툼이 생기면 주택임대차분쟁조정위원회에 조정을 신청할 수 있어요.</p>
+    </div>
+
+    <h2>이 글과 함께 쓰는 도구</h2><ul><li><a href="../../rentconv/">전월세 전환 계산기</a></li><li><a href="../../brokerage/">부동산 중개수수료 계산기</a></li><li><a href="../../loan/">대출 이자 계산기</a></li><li><a href="../../interest/">예금, 적금 이자 계산기</a></li></ul>
+  </article>
+</main>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>집주인이 갱신하면서 전부 월세로 바꾸자고 하면 따라야 하나요?<svg class="i"><use href="../../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>전환은 서로 합의해야 하는 일이라 세입자가 꼭 받아들여야 하는 건 아니에요. 합의해서 바꾸더라도 계약 기간 중이나 갱신 때라면 법정 전환율 상한을 넘는 월세는 효력이 없어요. 계약갱신요구권을 쓸 수 있는 상황인지도 함께 확인해 보세요.</p></details><details><summary>보증금을 돌려받기 전에 월세부터 내야 하나요?<svg class="i"><use href="../../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>정하기 나름이지만 보통은 줄어든 보증금을 돌려받는 날부터 월세를 내기 시작해요. 이 날짜를 계약서에 함께 적어 두지 않으면 돈은 아직 안 받았는데 월세가 시작되는 일이 생길 수 있어요.</p></details><details><summary>월세를 전세로 바꾸는 것도 같은 공식인가요?<svg class="i"><use href="../../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>공식을 거꾸로 써요. 월세 × 12 ÷ 전환율만큼 보증금을 올리면 돼요. 이 방향에는 법정 상한이 없어서 전환율은 집주인과 정해요. 월세 50만 원을 전환율 5.25%로 바꾸면 50만 × 12 ÷ 0.0525 = 약 1억 1,429만 원이에요. 전월세 전환 계산기에서 월세를 전세로 탭을 고르면 바로 나와요.</p></details><details><summary>월세 세액공제를 받으려면 집주인 동의가 필요한가요?<svg class="i"><use href="../../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>필요 없어요. 국세청 안내 기준으로 주민등록등본, 임대차계약서 사본, 계좌이체 영수증처럼 월세를 낸 증빙을 연말정산 때 회사에 내면 돼요. 그래서 월세는 계좌이체로 내고 기록을 남겨 두는 게 좋아요.</p></details><details><summary>월세로 바꿔도 확정일자를 다시 받아야 하나요?<svg class="i"><use href="../../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>보증금을 올리는 계약이라면 늘어난 부분은 새 확정일자를 받은 날부터 순위가 생기니 꼭 다시 받아야 해요. 보증금을 낮추는 경우에도 바뀐 계약이 임대차 신고 대상이면 신고할 때 계약서를 내면 확정일자가 함께 붙어서 기록이 깔끔해져요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "집주인이 갱신하면서 전부 월세로 바꾸자고 하면 따라야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "전환은 서로 합의해야 하는 일이라 세입자가 꼭 받아들여야 하는 건 아니에요. 합의해서 바꾸더라도 계약 기간 중이나 갱신 때라면 법정 전환율 상한을 넘는 월세는 효력이 없어요. 계약갱신요구권을 쓸 수 있는 상황인지도 함께 확인해 보세요."}}, {"@type": "Question", "name": "보증금을 돌려받기 전에 월세부터 내야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "정하기 나름이지만 보통은 줄어든 보증금을 돌려받는 날부터 월세를 내기 시작해요. 이 날짜를 계약서에 함께 적어 두지 않으면 돈은 아직 안 받았는데 월세가 시작되는 일이 생길 수 있어요."}}, {"@type": "Question", "name": "월세를 전세로 바꾸는 것도 같은 공식인가요?", "acceptedAnswer": {"@type": "Answer", "text": "공식을 거꾸로 써요. 월세 × 12 ÷ 전환율만큼 보증금을 올리면 돼요. 이 방향에는 법정 상한이 없어서 전환율은 집주인과 정해요. 월세 50만 원을 전환율 5.25%로 바꾸면 50만 × 12 ÷ 0.0525 = 약 1억 1,429만 원이에요. 전월세 전환 계산기에서 월세를 전세로 탭을 고르면 바로 나와요."}}, {"@type": "Question", "name": "월세 세액공제를 받으려면 집주인 동의가 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "필요 없어요. 국세청 안내 기준으로 주민등록등본, 임대차계약서 사본, 계좌이체 영수증처럼 월세를 낸 증빙을 연말정산 때 회사에 내면 돼요. 그래서 월세는 계좌이체로 내고 기록을 남겨 두는 게 좋아요."}}, {"@type": "Question", "name": "월세로 바꿔도 확정일자를 다시 받아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "보증금을 올리는 계약이라면 늘어난 부분은 새 확정일자를 받은 날부터 순위가 생기니 꼭 다시 받아야 해요. 보증금을 낮추는 경우에도 바뀐 계약이 임대차 신고 대상이면 신고할 때 계약서를 내면 확정일자가 함께 붙어서 기록이 깔끔해져요."}}]}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "전세를 월세로 바꿀 때 계산 순서", "description": "전세 보증금 일부를 월세로 바꿀 때 법정 전환율 상한으로 월세를 계산하는 법, 갱신과 새 계약의 차이, 돌려받은 보증금으로 대출을 갚을 때의 손익, 중개수수료와 월세 세액공제, 확정일자와 신고까지 예시로 정리했어요.", "url": "https://tteokdogu.com/guide/jeonse-to-wolse/", "mainEntityOfPage": "https://tteokdogu.com/guide/jeonse-to-wolse/", "inLanguage": "ko", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@id": "https://tteokdogu.com/#org"}, "publisher": {"@type": "Organization", "@id": "https://tteokdogu.com/#org", "name": "주은컴퍼니", "url": "https://tteokdogu.com/"}, "image": "https://tteokdogu.com/assets/og.png"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "찰떡도구", "item": "https://tteokdogu.com/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://tteokdogu.com/guide/"}, {"@type": "ListItem", "position": 3, "name": "전세를 월세로 바꿀 때 계산 순서", "item": "https://tteokdogu.com/guide/jeonse-to-wolse/"}]}]</script><footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../../guide/">가이드</a> <a href="../../about/">사이트 소개</a> <a href="../../privacy/">개인정보처리방침</a> <a href="../../terms/">이용약관</a> <a href="../../contact/">문의하기</a></nav><span>찰떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
+<script src="../../assets/site.js?v=2334a3a6"></script>
+<script src="../../assets/stars.js?v=9f233e60" defer></script>
+</body>
+</html>
