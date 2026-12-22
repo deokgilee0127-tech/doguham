@@ -35,8 +35,10 @@ _T_HOL = ('2027 공휴일 달력', 'https://minion.toss.im/5u0jJyt1', '연휴와
 _T_AGE = ('만나이 계산기', 'https://minion.toss.im/111KOYac', '만 나이와 띠, 다음 생일을 토스에서도 바로 확인할 수 있어요.')
 _T_SAL = ('연봉 실수령액 계산기', 'https://minion.toss.im/3l3MT1An', '내 연봉 실수령액을 토스에서도 바로 계산할 수 있어요.')
 _T_JOB = ('실업급여 계산기', 'https://minion.toss.im/HEyloPVw', '받을 수 있는 실업급여를 토스에서도 바로 계산할 수 있어요.')
+_T_LOT = ('로또 행운번호 뽑기', 'https://minion.toss.im/5B7dLSvs', '로또 번호 뽑기와 이번 주 당첨번호 확인은 토스에서 바로 할 수 있어요.')
 TOSS = {'holidays': _T_HOL, 'calendar': _T_HOL, 'age': _T_AGE, 'age-table': _T_AGE,
-        'salary': _T_SAL, 'insurance': _T_SAL, 'bonus': _T_SAL, 'unemployment': _T_JOB, 'severance': _T_JOB}  # 애드센스 승인 전에는 도감(약 1만1천 쪽)을 배포하지 않음. 승인 후 True로 바꾸고 빌드
+        'salary': _T_SAL, 'insurance': _T_SAL, 'bonus': _T_SAL, 'unemployment': _T_JOB, 'severance': _T_JOB,
+        'roulette': _T_LOT, 'ladder': _T_LOT}  # 애드센스 승인 전에는 도감(약 1만1천 쪽)을 배포하지 않음. 승인 후 True로 바꾸고 빌드
 
 TOOLS = [
     ('nukki',     '누끼 따기',          '캡처를 붙여넣으면 배경을 지워 투명 PNG로',      '누끼',     'seller'),
