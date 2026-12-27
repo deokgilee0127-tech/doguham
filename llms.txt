@@ -81,6 +81,8 @@
 - [아파트 평형 읽는 법: 전용면적, 공급면적, 59형과 84형](https://tteokdogu.com/guide/apartment-area/): 전용, 공급, 계약면적 차이와 59형·84형 뜻, 세금과 수수료 면적 기준
 - [찰떡도구를 만든 이유: 누끼 하나에 일주일을 기다리던 판매 현장](https://tteokdogu.com/guide/why-tteokdogu/): 운영사와 입점사 양쪽에서 겪은 누끼·규격·계약서 문제와 앞으로 지킬 원칙
 - [전세를 월세로 바꿀 때 계산 순서](https://tteokdogu.com/guide/jeonse-to-wolse/): 법정 전환율로 월세 계산, 갱신과 새 계약 차이, 손익, 수수료, 신고
+- [2027 연말정산 준비 순서: 12월 31일 전에 할 일과 1월 일정](https://tteokdogu.com/guide/yearend-checklist-2027/): 12월에 챙길 공제, 1월 간소화 자료 확인, 부양가족에서 자주 틀리는 기준까지 날짜순으로
+- [세금계산서 발급 순서: 공급가액, 발급 기한, 반품 때 수정하는 법](https://tteokdogu.com/guide/tax-invoice/): 부가세 나누기, 전자 발급 의무, 다음 달 10일 기한, 가산세, 수정세금계산서 예시
 
 ## 사이트 안내
 - [사이트 소개](https://tteokdogu.com/about/)
