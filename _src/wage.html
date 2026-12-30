@@ -4,7 +4,7 @@
 "css":".wtbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.wtbl th,.wtbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;font-family:'IBM Plex Mono',monospace}.wtbl th:first-child,.wtbl td:first-child{text-align:left}.wtbl thead th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}",
 "faq":[
 ["주휴수당은 누가 받나요?","1주에 정해진 근무시간이 15시간 이상이고, 그 주에 정해진 날을 모두 출근했다면 아르바이트도 받을 수 있어요. 주 40시간이면 8시간분, 그보다 적으면 근무시간에 비례해서 받아요."],
-["주휴수당은 어떻게 계산하나요?","1주 근무시간을 40으로 나누고 8을 곱한 시간에 시급을 곱해요. 주 20시간이면 20 ÷ 40 × 8 = 4시간분, 시급 10,320원이면 41,280원이에요. 40시간을 넘게 일해도 8시간분이 최대예요."],
+["주휴수당은 어떻게 계산하나요?","1주 근무시간을 40으로 나누고 8을 곱한 시간에 시급을 곱해요. 주 20시간이면 20 ÷ 40 × 8 = 4시간분, 2027년 최저시급 10,700원이면 42,800원이에요. 40시간을 넘게 일해도 8시간분이 최대예요."],
 ["월급 환산에 209시간을 쓰는 이유는?","주 40시간에 주휴 8시간을 더한 48시간을 한 달 평균 주 수(365 ÷ 7 ÷ 12, 약 4.345주)로 곱하면 약 209시간이에요. 최저임금 월 환산액도 이 기준으로 계산해요."],
 ["3.3% 공제는 무엇인가요?","아르바이트나 프리랜서로 사업소득을 받을 때 떼는 세금이에요. 소득세 3%와 지방소득세 0.3%를 합친 것으로, 다음 해 5월 종합소득세 신고 때 정산돼요."],
 ["2027년 최저임금은 얼마인가요?","2027년 1월 1일부터 시간급 10,700원, 주 40시간 기준 월 2,236,300원이 적용돼요. 위에서 2027년을 고르면 이 기준으로 계산해요."]
@@ -44,7 +44,7 @@
 주휴시간   = 주 근무시간 ÷ 40 × 8   (최대 8시간, 15시간 미만은 0)
 주급       = 시급 × (주 근무시간 + 주휴시간)
 월급       = 시급 × (주 근무시간 + 주휴시간) × 365 ÷ 7 ÷ 12</div>
-    <p>월 환산 시간은 소수점을 반올림해서 정수로 계산해요. 주 40시간이면 209시간이에요. 이 페이지는 2026년 11월 기준으로 작성했어요.</p>
+    <p>월 환산 시간은 소수점을 반올림해서 정수로 계산해요. 주 40시간이면 209시간이에요. 이 페이지는 2026년 12월 기준으로 작성했어요.</p>
     <h2>2027 최저임금 월급표</h2>
     <p>2027년 최저시급은 <b>10,700원</b>으로 2026년 10,320원보다 380원(3.7%) 올라요. 주휴수당을 포함한 월 환산 금액이에요(월 시간 = (주 근무시간 + 주휴시간) × 365 ÷ 12 ÷ 7, 반올림).</p>
     <div class="tblwrap"><table class="wtbl"><thead><tr><th>근무시간</th><th>월 환산 시간</th><th>2026년 월급</th><th>2027년 월급</th></tr></thead><tbody><tr><td>주 15시간</td><td>78시간</td><td>804,960원</td><td>834,600원</td></tr><tr><td>주 20시간</td><td>104시간</td><td>1,073,280원</td><td>1,112,800원</td></tr><tr><td>주 25시간</td><td>130시간</td><td>1,341,600원</td><td>1,391,000원</td></tr><tr><td>주 30시간</td><td>156시간</td><td>1,609,920원</td><td>1,669,200원</td></tr><tr><td>주 35시간</td><td>182시간</td><td>1,878,240원</td><td>1,947,400원</td></tr><tr><td>주 40시간</td><td>209시간</td><td>2,156,880원</td><td>2,236,300원</td></tr></tbody></table></div>
@@ -55,10 +55,12 @@
 {FAQ}
 <script>
 addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
-  const MIN={2026:10320,2027:10700};let Y=S.store.get('w_y','2026');
+  const MIN={2026:10320,2027:10700};let Y=S.payYear();
   for(const id of['w','h','d']){const v=S.store.get('w_'+id,null);if(v!==null)$(id).value=v}$('ju').checked=S.store.get('w_ju',true);
+  /* 최저시급 그대로 쓰던 값이면 고른 해의 최저시급으로 바꾼다 */
+  const sync=()=>{if(Object.values(MIN).includes(S.num($('w'))))$('w').value=MIN[Y].toLocaleString('ko-KR')};sync();
   function calc(){
-    for(const id of['w','h','d'])S.store.set('w_'+id,$(id).value);S.store.set('w_ju',$('ju').checked);S.store.set('w_y',Y);S.seg('ySeg','y',Y);
+    for(const id of['w','h','d'])S.store.set('w_'+id,$(id).value);S.store.set('w_ju',$('ju').checked);S.seg('ySeg','y',Y);
     const w=S.num($('w')),h=S.num($('h')),d=Math.min(7,S.num($('d'))),wk=h*d;
     const jh=$('ju').checked&&wk>=15?Math.min(8,wk/40*8):0,mh=Math.round((wk+jh)*365/7/12);
     const weekly=w*(wk+jh),monthly=w*mh;
@@ -72,7 +74,7 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
     if(wk<15)el.textContent+=' 주 15시간 미만은 주휴수당과 퇴직금 대상이 아니에요.';
   }
   S.money($('w'),calc);for(const id of['h','d'])$(id).addEventListener('input',calc);$('ju').onchange=calc;
-  $('ySeg').onclick=e=>{const b=e.target.closest('button');if(b){Y=b.dataset.y;calc()}};
+  $('ySeg').onclick=e=>{const b=e.target.closest('button');if(b){Y=b.dataset.y;sync();calc()}};
   $('setMin').onclick=()=>{$('w').value=MIN[Y].toLocaleString('ko-KR');calc()};
   calc();
 });

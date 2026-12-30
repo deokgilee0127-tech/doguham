@@ -1,9 +1,9 @@
 <!--META{
-"title":"연봉 실수령액 계산기 2026 | 세후 월급, 연봉 실수령액표, 4대보험",
-"desc":"연봉을 넣으면 2026년 4대보험 요율(국민연금 4.75%, 건강보험 3.595%)과 소득세를 빼고 매달 통장에 들어오는 실수령액을 계산합니다. 비과세, 부양가족, 퇴직금 포함 연봉까지.",
+"title":"연봉 실수령액 계산기 2027 | 세후 월급, 연봉 실수령액표, 4대보험",
+"desc":"연봉을 넣으면 2027년 4대보험 요율(국민연금 5%, 건강보험 3.595%)과 소득세를 빼고 매달 통장에 들어오는 실수령액을 계산합니다. 비과세, 부양가족, 퇴직금 포함 연봉까지.",
 "css":".stbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 4px}.stbl th,.stbl td{padding:7px 10px;border-top:1px solid var(--line);text-align:right;font-family:'IBM Plex Mono',monospace}.stbl th:first-child,.stbl td:first-child{text-align:left}.stbl thead th{font-family:inherit;font-weight:600;color:var(--mute);font-size:13px;border-top:0}.stbl tr.me td{background:color-mix(in srgb,var(--acc) 12%,transparent);font-weight:700}.tblwrap{overflow-x:auto;border-radius:14px;background:var(--surface);padding:0 8px}",
 "faq":[
-["2026년에 실수령액이 줄어든 이유는?","2026년부터 국민연금 요율이 9%에서 9.5%로(근로자 4.5%에서 4.75%로), 건강보험이 7.09%에서 7.19%로 올랐기 때문이에요. 같은 연봉이라도 작년보다 매달 수만 원 적게 들어와요."],
+["2027년에 실수령액이 줄어드는 이유는?","2027년 1월부터 근로자가 내는 국민연금이 4.75%에서 5%로, 고용보험이 0.9%에서 1.0%로, 장기요양보험이 건강보험료의 13.14%에서 13.90%로 오르기 때문이에요. 건강보험 요율은 그대로예요. 월 비과세 20만 원, 본인 1명 기준으로 연봉 4,000만 원이면 매달 약 1만 500원, 1억 원이면 약 2만 2,500원 적게 들어와요."],
 ["계산 결과가 실제 월급과 조금 달라요","회사는 국세청 근로소득 간이세액표로 소득세를 떼는데, 이 표는 월급을 구간으로 나눠 정해져 있어요. 이 계산기는 같은 공식을 연봉에 그대로 적용해서 월 1만 원 안팎 차이가 날 수 있어요. 또 회사가 소득세를 80%나 120%로 떼도록 선택한 경우에도 달라져요."],
 ["비과세 식대는 꼭 넣어야 하나요?","식대가 비과세 수당으로 지급되면 월 20만 원까지는 세금과 4대보험이 붙지 않아요. 급여명세서에 식대가 따로 있으면 그 금액을 넣으세요. 없으면 0으로 두면 돼요."],
 ["퇴직금 포함 연봉은 어떻게 계산하나요?","퇴직금 포함 연봉은 연봉을 13으로 나눈 금액이 매달 급여예요. 나머지 13분의 1은 퇴직금으로 쌓여요. 퇴직금 포함을 켜면 이렇게 계산해요."],
@@ -12,10 +12,14 @@
 <main class="wrap calc">
   <div class="head rise">
     <h1>연봉 실수령액 계산기</h1>
-    <p class="lead">2026년 4대보험 요율과 소득세를 빼고, 매달 통장에 들어오는 돈을 계산해요.</p>
+    <p class="lead">2026년, 2027년 4대보험 요율과 소득세를 빼고, 매달 통장에 들어오는 돈을 계산해요.</p>
   </div>
 
   <div class="inputs rise" style="--d:1">
+    <div class="field">
+      <label>급여를 받는 해</label>
+      <div class="seg" id="ySeg"><button type="button" data-y="2026" aria-pressed="false">2026년</button><button type="button" data-y="2027" aria-pressed="true">2027년</button></div>
+    </div>
     <div class="field"><label for="a">연봉</label><div class="inp"><input id="a" inputmode="numeric" value="40000000" style="font-size:22px;min-height:58px"><span class="u">원</span></div></div>
     <div class="chips" id="quick"><button type="button" data-v="30000000">3000만</button><button type="button" data-v="40000000">4000만</button><button type="button" data-v="50000000">5000만</button><button type="button" data-v="60000000">6000만</button><button type="button" data-v="80000000">8000만</button><button type="button" data-v="100000000">1억</button></div>
     <div class="two">
@@ -23,7 +27,7 @@
       <div class="field"><label for="fam">부양가족 (본인 포함)</label><div class="inp"><input id="fam" inputmode="numeric" value="1"><span class="u">명</span></div></div>
     </div>
     <label class="chk"><input type="checkbox" id="sev"> 퇴직금 포함 연봉 (13개월로 나누기)</label>
-    <p class="hint">2026년 7월부터 적용되는 국민연금 상한 659만 원, 하한 41만 원을 반영했어요.</p>
+    <p class="hint">국민연금 상한 659만 원, 하한 41만 원(2026년 7월부터 2027년 6월까지)을 반영했어요.</p>
   </div>
 
   <aside class="result rise" style="--d:2" aria-live="polite">
@@ -45,16 +49,16 @@
   <div class="wrap prose reveal">
     <h2>월급에서 빠지는 여섯 가지</h2>
     <p>세전 월급에서 국민연금, 건강보험, 장기요양보험, 고용보험의 4대보험과 소득세, 지방소득세가 빠지고 남은 돈이 실수령액이에요. 4대보험은 비과세 수당을 뺀 월급에 요율을 곱해서 계산해요.</p>
-    <div class="formula">국민연금   = 월급 × 4.75%  (상한 659만 원, 하한 41만 원)
+    <div class="formula">국민연금   = 월급 × 5%  (2026년 4.75%, 상한 659만 원, 하한 41만 원)
 건강보험   = 월급 × 3.595%
-장기요양   = 건강보험료 × 13.14%
-고용보험   = 월급 × 0.9%
+장기요양   = 건강보험료 × 13.90%  (2026년 13.14%)
+고용보험   = 월급 × 1.0%  (2026년 0.9%)
 소득세     = 간이세액표 방식 연간 세액 ÷ 12
 지방소득세 = 소득세 × 10%</div>
-    <p>매달 떼는 소득세는 미리 내는 세금이라, 다음 해 연말정산에서 카드 사용액, 보험료, 의료비 등을 반영해 돌려받거나 더 내요. 이 페이지는 2026년 11월 기준으로 작성했어요.</p>
-    <h2>2026 연봉 실수령액표</h2>
+    <p>매달 떼는 소득세는 미리 내는 세금이라, 다음 해 연말정산에서 카드 사용액, 보험료, 의료비 등을 반영해 돌려받거나 더 내요. 2027년 고용보험 요율은 2026년 12월 29일 국무회의에서 의결된 시행령 개정안 기준이에요. 소득세는 2026년 간이세액표 공식으로 계산했고, 2027년 표가 새로 나오면 조금 달라질 수 있어요. 이 페이지는 2026년 12월 30일 기준으로 작성했어요.</p>
+    <h2><span id="tY">2027</span> 연봉 실수령액표</h2>
     <p>비과세 식대 월 20만 원, 부양가족 1명(본인), 퇴직금 별도 기준이에요. 내 연봉에 가까운 줄은 색으로 표시돼요. 부양가족이나 비과세가 다르면 위 계산기에 직접 넣어 보세요.</p>
-    <div class="tblwrap"><table class="stbl"><thead><tr><th>연봉</th><th>월 실수령액</th><th>월 공제 합계</th><th>실수령 비율</th></tr></thead><tbody id="stbl"><tr><td>2,400만 원</td><td>1,808,720원</td><td>191,280원</td><td>90.4%</td></tr><tr><td>2,600만 원</td><td>1,955,427원</td><td>211,240원</td><td>90.3%</td></tr><tr><td>2,800만 원</td><td>2,102,123원</td><td>231,210원</td><td>90.1%</td></tr><tr><td>3,000만 원</td><td>2,248,820원</td><td>251,180원</td><td>90.0%</td></tr><tr><td>3,200만 원</td><td>2,395,507원</td><td>271,160원</td><td>89.8%</td></tr><tr><td>3,400만 원</td><td>2,540,813원</td><td>292,520원</td><td>89.7%</td></tr><tr><td>3,600만 원</td><td>2,681,220원</td><td>318,780원</td><td>89.4%</td></tr><tr><td>3,800만 원</td><td>2,818,177원</td><td>348,490원</td><td>89.0%</td></tr><tr><td>4,000만 원</td><td>2,944,823원</td><td>388,510원</td><td>88.3%</td></tr><tr><td>4,200만 원</td><td>3,071,500원</td><td>428,500원</td><td>87.8%</td></tr><tr><td>4,400만 원</td><td>3,198,167원</td><td>468,500원</td><td>87.2%</td></tr><tr><td>4,600만 원</td><td>3,325,263원</td><td>508,070원</td><td>86.7%</td></tr><tr><td>4,800만 원</td><td>3,447,590원</td><td>552,410원</td><td>86.2%</td></tr><tr><td>5,000만 원</td><td>3,573,687원</td><td>592,980원</td><td>85.8%</td></tr><tr><td>5,200만 원</td><td>3,699,743원</td><td>633,590원</td><td>85.4%</td></tr><tr><td>5,400만 원</td><td>3,825,800원</td><td>674,200원</td><td>85.0%</td></tr><tr><td>5,600만 원</td><td>3,951,877원</td><td>714,790원</td><td>84.7%</td></tr><tr><td>5,800만 원</td><td>4,077,943원</td><td>755,390원</td><td>84.4%</td></tr><tr><td>6,000만 원</td><td>4,203,990원</td><td>796,010원</td><td>84.1%</td></tr><tr><td>6,200만 원</td><td>4,330,057원</td><td>836,610원</td><td>83.8%</td></tr><tr><td>6,400만 원</td><td>4,456,123원</td><td>877,210원</td><td>83.6%</td></tr><tr><td>6,600만 원</td><td>4,582,200원</td><td>917,800원</td><td>83.3%</td></tr><tr><td>6,800만 원</td><td>4,708,267원</td><td>958,400원</td><td>83.1%</td></tr><tr><td>7,000만 원</td><td>4,834,333원</td><td>999,000원</td><td>82.9%</td></tr><tr><td>7,200만 원</td><td>4,960,380원</td><td>1,039,620원</td><td>82.7%</td></tr><tr><td>7,400만 원</td><td>5,061,937원</td><td>1,104,730원</td><td>82.1%</td></tr><tr><td>7,600만 원</td><td>5,173,653원</td><td>1,159,680원</td><td>81.7%</td></tr><tr><td>7,800만 원</td><td>5,284,640원</td><td>1,215,360원</td><td>81.3%</td></tr><tr><td>8,000만 원</td><td>5,395,627원</td><td>1,271,040원</td><td>80.9%</td></tr><tr><td>8,200만 원</td><td>5,508,123원</td><td>1,325,210원</td><td>80.6%</td></tr><tr><td>8,400만 원</td><td>5,624,920원</td><td>1,375,080원</td><td>80.4%</td></tr><tr><td>8,600만 원</td><td>5,741,737원</td><td>1,424,930원</td><td>80.1%</td></tr><tr><td>8,800만 원</td><td>5,858,543원</td><td>1,474,790원</td><td>79.9%</td></tr><tr><td>9,000만 원</td><td>5,975,350원</td><td>1,524,650원</td><td>79.7%</td></tr><tr><td>9,200만 원</td><td>6,092,157원</td><td>1,574,510원</td><td>79.5%</td></tr><tr><td>9,400만 원</td><td>6,208,973원</td><td>1,624,360원</td><td>79.3%</td></tr><tr><td>9,600만 원</td><td>6,325,770원</td><td>1,674,230원</td><td>79.1%</td></tr><tr><td>9,800만 원</td><td>6,442,577원</td><td>1,724,090원</td><td>78.9%</td></tr><tr><td>10,000만 원</td><td>6,559,383원</td><td>1,773,950원</td><td>78.7%</td></tr><tr><td>11,000만 원</td><td>7,138,407원</td><td>2,028,260원</td><td>77.9%</td></tr><tr><td>12,000만 원</td><td>7,659,840원</td><td>2,340,160원</td><td>76.6%</td></tr><tr><td>13,000만 원</td><td>8,111,483원</td><td>2,721,850원</td><td>74.9%</td></tr><tr><td>15,000만 원</td><td>9,069,720원</td><td>3,430,280원</td><td>72.6%</td></tr></tbody></table></div>
+    <div class="tblwrap"><table class="stbl"><thead><tr><th>연봉</th><th>월 실수령액</th><th>월 공제 합계</th><th>실수령 비율</th></tr></thead><tbody id="stbl"><tr><td>2,400만 원</td><td>1,802,060원</td><td>197,940원</td><td>90.1%</td></tr><tr><td>2,600만 원</td><td>1,948,157원</td><td>218,510원</td><td>89.9%</td></tr><tr><td>2,800만 원</td><td>2,094,233원</td><td>239,100원</td><td>89.8%</td></tr><tr><td>3,000만 원</td><td>2,240,300원</td><td>259,700원</td><td>89.6%</td></tr><tr><td>3,200만 원</td><td>2,386,397원</td><td>280,270원</td><td>89.5%</td></tr><tr><td>3,400만 원</td><td>2,531,373원</td><td>301,960원</td><td>89.3%</td></tr><tr><td>3,600만 원</td><td>2,671,170원</td><td>328,830원</td><td>89.0%</td></tr><tr><td>3,800만 원</td><td>2,808,207원</td><td>358,460원</td><td>88.7%</td></tr><tr><td>4,000만 원</td><td>2,934,313원</td><td>399,020원</td><td>88.0%</td></tr><tr><td>4,200만 원</td><td>3,060,410원</td><td>439,590원</td><td>87.4%</td></tr><tr><td>4,400만 원</td><td>3,186,517원</td><td>480,150원</td><td>86.9%</td></tr><tr><td>4,600만 원</td><td>3,313,063원</td><td>520,270원</td><td>86.4%</td></tr><tr><td>4,800만 원</td><td>3,434,840원</td><td>565,160원</td><td>85.9%</td></tr><tr><td>5,000만 원</td><td>3,560,337원</td><td>606,330원</td><td>85.4%</td></tr><tr><td>5,200만 원</td><td>3,685,853원</td><td>647,480원</td><td>85.1%</td></tr><tr><td>5,400만 원</td><td>3,811,350원</td><td>688,650원</td><td>84.7%</td></tr><tr><td>5,600만 원</td><td>3,936,877원</td><td>729,790원</td><td>84.4%</td></tr><tr><td>5,800만 원</td><td>4,062,363원</td><td>770,970원</td><td>84.0%</td></tr><tr><td>6,000만 원</td><td>4,187,860원</td><td>812,140원</td><td>83.8%</td></tr><tr><td>6,200만 원</td><td>4,313,377원</td><td>853,290원</td><td>83.5%</td></tr><tr><td>6,400만 원</td><td>4,438,883원</td><td>894,450원</td><td>83.2%</td></tr><tr><td>6,600만 원</td><td>4,564,370원</td><td>935,630원</td><td>83.0%</td></tr><tr><td>6,800만 원</td><td>4,689,897원</td><td>976,770원</td><td>82.8%</td></tr><tr><td>7,000만 원</td><td>4,815,403원</td><td>1,017,930원</td><td>82.5%</td></tr><tr><td>7,200만 원</td><td>4,940,890원</td><td>1,059,110원</td><td>82.3%</td></tr><tr><td>7,400만 원</td><td>5,041,897원</td><td>1,124,770원</td><td>81.8%</td></tr><tr><td>7,600만 원</td><td>5,154,573원</td><td>1,178,760원</td><td>81.4%</td></tr><tr><td>7,800만 원</td><td>5,265,020원</td><td>1,234,980원</td><td>81.0%</td></tr><tr><td>8,000만 원</td><td>5,375,497원</td><td>1,291,170원</td><td>80.6%</td></tr><tr><td>8,200만 원</td><td>5,487,553원</td><td>1,345,780원</td><td>80.3%</td></tr><tr><td>8,400만 원</td><td>5,604,140원</td><td>1,395,860원</td><td>80.1%</td></tr><tr><td>8,600만 원</td><td>5,720,737원</td><td>1,445,930원</td><td>79.8%</td></tr><tr><td>8,800만 원</td><td>5,837,333원</td><td>1,496,000원</td><td>79.6%</td></tr><tr><td>9,000만 원</td><td>5,953,930원</td><td>1,546,070원</td><td>79.4%</td></tr><tr><td>9,200만 원</td><td>6,070,527원</td><td>1,596,140원</td><td>79.2%</td></tr><tr><td>9,400만 원</td><td>6,187,123원</td><td>1,646,210원</td><td>79.0%</td></tr><tr><td>9,600만 원</td><td>6,303,710원</td><td>1,696,290원</td><td>78.8%</td></tr><tr><td>9,800만 원</td><td>6,420,317원</td><td>1,746,350원</td><td>78.6%</td></tr><tr><td>10,000만 원</td><td>6,536,903원</td><td>1,796,430원</td><td>78.4%</td></tr><tr><td>11,000만 원</td><td>7,114,867원</td><td>2,051,800원</td><td>77.6%</td></tr><tr><td>12,000만 원</td><td>7,637,220원</td><td>2,362,780원</td><td>76.4%</td></tr><tr><td>13,000만 원</td><td>8,087,803원</td><td>2,745,530원</td><td>74.7%</td></tr><tr><td>15,000만 원</td><td>9,043,930원</td><td>3,456,070원</td><td>72.4%</td></tr></tbody></table></div>
     {MORE}
   </div>
 </section>
@@ -62,9 +66,10 @@
 <script>
 addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
   for(const id of['a','nt','fam']){const v=S.store.get('s_'+id,null);if(v!==null)$(id).value=v}$('sev').checked=S.store.get('s_sev',false);
-  function net(annual,nt,fam,sev){const m=annual/(sev?13:12),tx=Math.max(0,m-nt),I=S.ins(tx),T=S.incomeTax(tx,fam,I.np);const ded=I.sum+T.it+T.lit;return{m,tx,I,T,ded,net:m-ded}}
+  let Y=S.payYear();
+  function net(annual,nt,fam,sev){const m=annual/(sev?13:12),tx=Math.max(0,m-nt),I=S.ins(tx,Y),T=S.incomeTax(tx,fam,I.np);const ded=I.sum+T.it+T.lit;return{m,tx,I,T,ded,net:m-ded}}
   function calc(){
-    const A=S.num($('a')),nt=S.num($('nt')),fam=Math.max(1,Math.round(S.num($('fam')))),sev=$('sev').checked;
+    S.seg('ySeg','y',Y);const A=S.num($('a')),nt=S.num($('nt')),fam=Math.max(1,Math.round(S.num($('fam')))),sev=$('sev').checked;
     for(const id of['a','nt','fam'])S.store.set('s_'+id,$(id).value);S.store.set('s_sev',sev);
     const r=net(A,nt,fam,sev),pv=$('rNet');
     pv.innerHTML=S.won(r.net)+'<small>원</small>';S.bump(pv);
@@ -76,10 +81,11 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
     $('copyR').onclick=()=>S.copy(`연봉 ${S.won(A)}원 / 월 실수령액 ${S.won(r.net)}원 (공제 ${S.won(r.ded)}원)`);
   }
   for(const id of['a','nt'])S.money($(id),calc);
+  $('ySeg').onclick=e=>{const b=e.target.closest('button');if(b){Y=b.dataset.y;calc();table()}};
   $('fam').addEventListener('input',calc);$('sev').onchange=calc;
   $('quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('a').value=(+b.dataset.v).toLocaleString('ko-KR');calc()};
   const rows=[];for(let a=24e6;a<=1e8;a+=2e6)rows.push(a);rows.push(11e7,12e7,13e7,15e7);
-  function table(){const A=S.num($('a'));let best=-1,bd=1e18;rows.forEach((a,i)=>{const d=Math.abs(a-A);if(d<bd){bd=d;best=i}});
+  function table(){$('tY').textContent=Y;const A=S.num($('a'));let best=-1,bd=1e18;rows.forEach((a,i)=>{const d=Math.abs(a-A);if(d<bd){bd=d;best=i}});
     $('stbl').innerHTML=rows.map((a,i)=>{const r=net(a,2e5,1,false);return `<tr class="${i===best?'me':''}"><td>${(a/1e4).toLocaleString('ko-KR')}만 원</td><td>${S.won(r.net)}원</td><td>${S.won(r.ded)}원</td><td>${(r.net/r.m*100).toFixed(1)}%</td></tr>`}).join('')}
   $('a').addEventListener('input',table);$('quick').addEventListener('click',()=>setTimeout(table,0));
   calc();table();
