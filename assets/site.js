@@ -36,11 +36,12 @@ window.Site=(()=>{
   const root=(document.currentScript?.src||'').replace(/assets\/site\.js.*$/,'');
   const loadZip=()=>zipLib||(zipLib=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=root+'assets/jszip.min.js';sc.onload=()=>res(window.JSZip);sc.onerror=()=>{zipLib=null;rej()};document.head.appendChild(sc)}));
   async function zip(parts,name){try{const JSZip=await loadZip();const z=new JSZip();for(const p of parts)z.file(p.name,p.blob);const b=await z.generateAsync({type:'blob'});return save(b,`${name}.zip`)}catch{toast(L.zipFail||'ZIP을 만들지 못했어요. 한 장씩 저장해 주세요');return false}}
-  /* 급여 계산 공용 (2026년 기준). 근로자 부담분 기준, 보험료는 10원 미만 버림 */
+  /* 급여 계산 공용. 연말정산(2026년 귀속)처럼 연도를 안 넣으면 2026년 요율. 2027 고용보험 1.0%는 2026-12-29 국무회의 의결분. 근로자 부담분 기준, 보험료는 10원 미만 버림 */
   const R26={np:.0475,npMin:410000,npMax:6590000,hi:.03595,lt:.1314,ei:.009};
+  const R27={...R26,np:.05,lt:.139,ei:.01},RATE={2026:R26,2027:R27},payYear=()=>new Date().getFullYear()>=2027?'2027':'2026';
   const f10=x=>Math.floor(x/10+1e-7)*10;
-  function ins(taxable){const base=Math.min(Math.max(taxable,R26.npMin),R26.npMax);
-    const np=taxable>0?f10(base*R26.np):0,hi=f10(taxable*R26.hi),lt=f10(hi*R26.lt),ei=f10(taxable*R26.ei);return{np,hi,lt,ei,sum:np+hi+lt+ei}}
+  function ins(taxable,y){const R=RATE[y]||R26,base=Math.min(Math.max(taxable,R.npMin),R.npMax);
+    const np=taxable>0?f10(base*R.np):0,hi=f10(taxable*R.hi),lt=f10(hi*R.lt),ei=f10(taxable*R.ei);return{np,hi,lt,ei,sum:np+hi+lt+ei}}
   function incomeTax(monthTaxable,fam,npMonth){
     const g=monthTaxable*12;if(g<=0)return{it:0,lit:0};
     const ed=g<=5e6?g*.7:g<=15e6?3.5e6+(g-5e6)*.4:g<=45e6?7.5e6+(g-15e6)*.15:g<=1e8?12e6+(g-45e6)*.05:Math.min(2e7,14.75e6+(g-1e8)*.02);
@@ -58,6 +59,6 @@ window.Site=(()=>{
     else if(d&&/^-?\d{1,3}\.\d{3}$/.test(s)&&/,/.test(new Intl.NumberFormat(document.documentElement.lang||'en').format(1.5)))s=s.replace('.','');
     const n=parseFloat(s.replace(/[^\d.-]/g,''));return isFinite(n)?n:NaN}
   const fmt=(n,d=2,min=0)=>new Intl.NumberFormat(document.documentElement.lang||'en',{maximumFractionDigits:d,minimumFractionDigits:min}).format(n);
-  return {pnum,fmt,$,won,num,money,toast,copy,save,store,seg,bump,shrink,zip,R26,ins,incomeTax};
+  return {pnum,fmt,$,won,num,money,toast,copy,save,store,seg,bump,shrink,zip,R26,RATE,payYear,ins,incomeTax};
 })();
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
