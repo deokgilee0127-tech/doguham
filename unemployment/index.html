@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <script>(function(h){if(/^doguham\.pages\.dev$|^www\./.test(h))location.replace("https://tteokdogu.com"+location.pathname+location.search+location.hash)})(location.hostname)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>실업급여 계산기 2026 | 하루 금액, 받는 기간, 총액 한 번에</title>
-<meta name="description" content="퇴사 전 월급, 나이, 고용보험 가입 기간을 넣으면 2026년 기준 실업급여(구직급여) 하루 금액과 받는 날수, 총 예상 수령액을 계산해요. 상한액 68,100원, 하한액 66,048원 반영.">
-<meta property="og:title" content="실업급여 계산기 2026 | 하루 금액, 받는 기간, 총액 한 번에">
-<meta property="og:description" content="퇴사 전 월급, 나이, 고용보험 가입 기간을 넣으면 2026년 기준 실업급여(구직급여) 하루 금액과 받는 날수, 총 예상 수령액을 계산해요. 상한액 68,100원, 하한액 66,048원 반영.">
+<title>실업급여 계산기 2027 | 퇴사일별 하루 금액, 받는 기간, 총액</title>
+<meta name="description" content="퇴사 전 월급, 나이, 고용보험 가입 기간을 넣으면 실업급여(구직급여) 하루 금액과 받는 날수, 총액을 계산해요. 2027년 1월 1일 이후 퇴사는 하한액 68,480원, 2026년 퇴사는 하한액 66,048원으로 나눠 계산해요.">
+<meta property="og:title" content="실업급여 계산기 2027 | 퇴사일별 하루 금액, 받는 기간, 총액">
+<meta property="og:description" content="퇴사 전 월급, 나이, 고용보험 가입 기간을 넣으면 실업급여(구직급여) 하루 금액과 받는 날수, 총액을 계산해요. 2027년 1월 1일 이후 퇴사는 하한액 68,480원, 2026년 퇴사는 하한액 66,048원으로 나눠 계산해요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tteokdogu.com/unemployment/">
 <meta property="og:site_name" content="찰떡도구">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://tteokdogu.com/assets/og/unemployment.png?v=177ad075">
-<meta property="og:image:alt" content="실업급여 계산기 2026 | 하루 금액, 받는 기간, 총액 한 번에">
+<meta property="og:image:alt" content="실업급여 계산기 2027 | 퇴사일별 하루 금액, 받는 기간, 총액">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,10 +39,14 @@
 <main class="wrap calc">
   <div class="head rise">
     <h1>실업급여 계산기</h1>
-    <p class="lead">퇴사 전 월급, 나이, 고용보험 가입 기간을 넣으면 2026년 기준 예상 실업급여를 계산해요.</p>
+    <p class="lead">퇴사 전 월급, 나이, 고용보험 가입 기간을 넣으면 예상 실업급여를 계산해요. 2026년과 2027년 퇴사 기준을 나눠서 반영했어요.</p>
   </div>
 
   <div class="inputs rise" style="--d:1">
+    <div class="field">
+      <label>퇴사일 (마지막으로 고용된 날)</label>
+      <div class="seg" id="tSeg"><button type="button" data-t="2026" aria-pressed="false">2026년 12월 31일까지</button><button type="button" data-t="2027" aria-pressed="true">2027년 1월 1일부터</button></div>
+    </div>
     <div class="field"><label for="m">퇴사 전 3개월 월 평균 급여 (세전, 수당 포함)</label><div class="inp"><input id="m" inputmode="numeric" value="2800000" style="font-size:22px;min-height:58px"><span class="u">원</span></div></div>
     <div class="two">
       <div class="field"><label for="a">퇴사할 때 나이 (만)</label><div class="inp"><input id="a" inputmode="numeric" value="35"><span class="u">세</span></div></div>
@@ -69,10 +73,15 @@
     <p>정식 이름은 구직급여예요. 퇴사 전 평균임금의 60%를 하루 금액으로 주되, 상한액과 하한액 사이로 맞춰요.</p>
     <div class="formula">1일 평균임금 = 퇴사 전 3개월 임금 총액 ÷ 그 기간 날짜 수
 하루 금액 = 1일 평균임금 × 60%
-상한액 68,100원 (2026년 1월 1일 이후 퇴사)
-하한액 = 최저임금 10,320원 × 80% × 하루 소정근로시간
+하한액 = 최저임금 × 80% × 하루 소정근로시간
 총액 = 하루 금액 × 소정급여일수</div>
-    <p>하루 8시간 근무라면 하한액은 66,048원이에요. 월급이 대략 345만 원을 넘으면 상한액 68,100원을 받고, 그보다 적으면 대부분 하한액에 가까운 금액을 받아요. 그래서 실제로는 상한액과 하한액 차이가 크지 않아요.</p>
+    <div class="tblwrap"><table class="utbl"><thead><tr><th>하루 8시간 근무</th><th>2026년 퇴사</th><th>2027년 퇴사</th></tr></thead><tbody>
+      <tr><td>최저임금</td><td>10,320원</td><td>10,700원</td></tr>
+      <tr><td>하한액</td><td>66,048원</td><td>68,480원</td></tr>
+      <tr><td>상한액</td><td>68,100원</td><td>약 70,568원</td></tr>
+    </tbody></table></div>
+    <p>2027년 하한액이 2026년 상한액보다 높아져서, 정부가 상한액을 하한액의 103%로 정하는 방식으로 바꿨어요. 2026년 12월 29일 국무회의에서 의결됐어요. 70,568원은 입법예고된 계산식(최저임금 × 8시간 × 1.374 × 60%)으로 구한 값이라, 공포된 시행령의 최종 금액과 조금 다를 수 있어요. 하한액 68,480원은 이미 정해진 최저임금으로 계산한 값이에요.</p>
+    <p>2027년 퇴사 기준으로 월급이 대략 346만 원보다 적으면 하한액을, 357만 원을 넘으면 상한액을 받아요. 그래서 실제로는 월급이 달라도 하루 금액 차이가 크지 않아요.</p>
 
     <h2>받는 날수 (소정급여일수)</h2>
     <p>퇴사할 때 나이와 고용보험에 가입한 기간을 합쳐서 정해요. 내 조건에 맞는 칸을 표시했어요.</p>
@@ -91,34 +100,35 @@
 
     <h2>신청 순서</h2>
     <p>회사가 이직확인서를 근로복지공단에 내면, 고용24(work24.go.kr)에서 구직 등록을 하고 온라인 수급자격 신청 교육을 들은 뒤 가까운 고용센터에 수급자격을 신청해요. 신청 후 7일은 대기 기간이고, 그 뒤로 보통 4주마다 실업 인정을 받아요. 퇴사 다음 날부터 12개월 안에 다 받아야 하니 미루지 마세요.</p>
-    <p>이 계산기는 2026년 12월 기준 고용보험법과 공개된 상한액, 하한액으로 계산한 참고용이에요. 실제 금액과 수급 여부는 고용센터 심사로 정해져요.</p>
+    <p>이 계산기는 2026년 12월 30일 기준 고용보험법 제46조, 시행령 개정안과 최저임금 고시로 계산한 참고용이에요. 실제 금액과 수급 여부는 고용센터 심사로 정해져요.</p>
     <div class="more"><a href="../unit/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>단위 변환기</a><a href="../team/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>팀 나누기</a><a href="../dday/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>D-day 계산기</a><a href="../leave/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>연차 계산기</a><a href="../acqtax/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>주택 취득세 계산기</a><a href="../rentconv/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>전월세 전환 계산기</a><a href="../"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>도구 전체 보기</a><span style="flex-basis:100%;margin-top:8px;color:var(--mute);font-size:14px">다른 묶음 도구</span><a href="../nukki/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>누끼 따기</a><a href="../sign/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>사인 누끼 따기</a><a href="../pdf-mask/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>PDF 개인정보 가리기</a><a href="../qr/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>QR코드 만들기</a><span style="flex-basis:100%;margin-top:8px;color:var(--mute);font-size:14px">함께 읽으면 좋은 가이드</span><a href="../guide/before-resign/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>퇴사 전에 챙길 돈과 서류, 순서대로 정리</a></div>
   </div>
 </section>
-<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>2026년 실업급여 하루 최대 금액은 얼마인가요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>2026년 1월 1일 이후 퇴사한 사람은 하루 상한액이 68,100원이에요. 월급이 아무리 많아도 하루 68,100원을 넘지 않고, 30일 기준으로 약 204만 원이에요.</p></details><details><summary>최소 금액은 얼마인가요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>하한액은 최저임금의 80%에 하루 소정근로시간을 곱한 값이에요. 2026년 최저임금 10,320원, 하루 8시간 기준이면 66,048원이에요. 하루 4시간 근무였다면 그 절반인 33,024원이 하한이에요.</p></details><details><summary>실업급여는 며칠 동안 받나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>나이와 고용보험 가입 기간에 따라 120일에서 270일까지예요. 50세 이상이거나 장애인이면 같은 가입 기간이라도 30일 더 받아요. 아래 표에서 확인할 수 있어요.</p></details><details><summary>자진 퇴사도 받을 수 있나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>원칙적으로 자진 퇴사는 받을 수 없어요. 다만 임금 체불, 최저임금 미달, 직장 내 괴롭힘, 통근 시간 왕복 3시간 이상이 되는 사업장 이전, 질병 등 정해진 사유가 있으면 자진 퇴사라도 받을 수 있어요.</p></details><details><summary>언제부터 돈이 들어오나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>퇴사 후 고용24에서 구직 신청과 수급자격 신청을 하면, 신청일부터 7일은 대기 기간이라 지급되지 않아요. 그 뒤 보통 4주마다 실업 인정을 받으면 그 기간만큼 들어와요. 퇴사 다음 날부터 12개월이 지나면 남은 날수가 있어도 못 받으니 빨리 신청하세요.</p></details><details><summary>실업급여 받는 중에 알바를 해도 되나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>일을 하면 반드시 실업 인정 때 신고해야 해요. 일한 날은 지급되지 않거나 줄어들고, 신고하지 않으면 부정수급으로 받은 돈을 돌려주고 추가 징수까지 될 수 있어요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026년 실업급여 하루 최대 금액은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 1월 1일 이후 퇴사한 사람은 하루 상한액이 68,100원이에요. 월급이 아무리 많아도 하루 68,100원을 넘지 않고, 30일 기준으로 약 204만 원이에요."}}, {"@type": "Question", "name": "최소 금액은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "하한액은 최저임금의 80%에 하루 소정근로시간을 곱한 값이에요. 2026년 최저임금 10,320원, 하루 8시간 기준이면 66,048원이에요. 하루 4시간 근무였다면 그 절반인 33,024원이 하한이에요."}}, {"@type": "Question", "name": "실업급여는 며칠 동안 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "나이와 고용보험 가입 기간에 따라 120일에서 270일까지예요. 50세 이상이거나 장애인이면 같은 가입 기간이라도 30일 더 받아요. 아래 표에서 확인할 수 있어요."}}, {"@type": "Question", "name": "자진 퇴사도 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "원칙적으로 자진 퇴사는 받을 수 없어요. 다만 임금 체불, 최저임금 미달, 직장 내 괴롭힘, 통근 시간 왕복 3시간 이상이 되는 사업장 이전, 질병 등 정해진 사유가 있으면 자진 퇴사라도 받을 수 있어요."}}, {"@type": "Question", "name": "언제부터 돈이 들어오나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴사 후 고용24에서 구직 신청과 수급자격 신청을 하면, 신청일부터 7일은 대기 기간이라 지급되지 않아요. 그 뒤 보통 4주마다 실업 인정을 받으면 그 기간만큼 들어와요. 퇴사 다음 날부터 12개월이 지나면 남은 날수가 있어도 못 받으니 빨리 신청하세요."}}, {"@type": "Question", "name": "실업급여 받는 중에 알바를 해도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "일을 하면 반드시 실업 인정 때 신고해야 해요. 일한 날은 지급되지 않거나 줄어들고, 신고하지 않으면 부정수급으로 받은 돈을 돌려주고 추가 징수까지 될 수 있어요."}}]}</script>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>실업급여 하루 최대 금액은 얼마인가요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>2026년에 퇴사했다면 68,100원이에요. 2027년 1월 1일 이후 퇴사는 상한액을 하한액의 103%로 정하는 시행령 개정안이 2026년 12월 29일 국무회의에서 의결됐고, 입법예고된 계산식으로는 약 70,568원이에요. 원 단위 금액은 공포된 시행령이나 고용센터에서 확인하세요.</p></details><details><summary>2026년 12월 말과 2027년 1월, 퇴사일에 따라 금액이 달라지나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>달라질 수 있어요. 금액은 신청한 날이 아니라 퇴사한 날을 기준으로 정해요. 하루 8시간 근무로 하한액을 받는다면 2026년 퇴사는 66,048원, 2027년 퇴사는 68,480원이라 하루 2,432원, 150일이면 364,800원 차이가 나요.</p></details><details><summary>최소 금액은 얼마인가요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>하한액은 최저임금의 80%에 하루 소정근로시간을 곱한 값이에요. 하루 8시간 기준으로 2026년 퇴사는 66,048원(최저임금 10,320원), 2027년 퇴사는 68,480원(최저임금 10,700원)이에요. 하루 4시간 근무였다면 그 절반이에요.</p></details><details><summary>실업급여는 며칠 동안 받나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>나이와 고용보험 가입 기간에 따라 120일에서 270일까지예요. 50세 이상이거나 장애인이면 같은 가입 기간이라도 30일 더 받아요. 아래 표에서 확인할 수 있어요.</p></details><details><summary>자진 퇴사도 받을 수 있나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>원칙적으로 자진 퇴사는 받을 수 없어요. 다만 임금 체불, 최저임금 미달, 직장 내 괴롭힘, 통근 시간 왕복 3시간 이상이 되는 사업장 이전, 질병 등 정해진 사유가 있으면 자진 퇴사라도 받을 수 있어요.</p></details><details><summary>언제부터 돈이 들어오나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>퇴사 후 고용24에서 구직 신청과 수급자격 신청을 하면, 신청일부터 7일은 대기 기간이라 지급되지 않아요. 그 뒤 보통 4주마다 실업 인정을 받으면 그 기간만큼 들어와요. 퇴사 다음 날부터 12개월이 지나면 남은 날수가 있어도 못 받으니 빨리 신청하세요.</p></details><details><summary>실업급여 받는 중에 알바를 해도 되나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>일을 하면 반드시 실업 인정 때 신고해야 해요. 일한 날은 지급되지 않거나 줄어들고, 신고하지 않으면 부정수급으로 받은 돈을 돌려주고 추가 징수까지 될 수 있어요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "실업급여 하루 최대 금액은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년에 퇴사했다면 68,100원이에요. 2027년 1월 1일 이후 퇴사는 상한액을 하한액의 103%로 정하는 시행령 개정안이 2026년 12월 29일 국무회의에서 의결됐고, 입법예고된 계산식으로는 약 70,568원이에요. 원 단위 금액은 공포된 시행령이나 고용센터에서 확인하세요."}}, {"@type": "Question", "name": "2026년 12월 말과 2027년 1월, 퇴사일에 따라 금액이 달라지나요?", "acceptedAnswer": {"@type": "Answer", "text": "달라질 수 있어요. 금액은 신청한 날이 아니라 퇴사한 날을 기준으로 정해요. 하루 8시간 근무로 하한액을 받는다면 2026년 퇴사는 66,048원, 2027년 퇴사는 68,480원이라 하루 2,432원, 150일이면 364,800원 차이가 나요."}}, {"@type": "Question", "name": "최소 금액은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "하한액은 최저임금의 80%에 하루 소정근로시간을 곱한 값이에요. 하루 8시간 기준으로 2026년 퇴사는 66,048원(최저임금 10,320원), 2027년 퇴사는 68,480원(최저임금 10,700원)이에요. 하루 4시간 근무였다면 그 절반이에요."}}, {"@type": "Question", "name": "실업급여는 며칠 동안 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "나이와 고용보험 가입 기간에 따라 120일에서 270일까지예요. 50세 이상이거나 장애인이면 같은 가입 기간이라도 30일 더 받아요. 아래 표에서 확인할 수 있어요."}}, {"@type": "Question", "name": "자진 퇴사도 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "원칙적으로 자진 퇴사는 받을 수 없어요. 다만 임금 체불, 최저임금 미달, 직장 내 괴롭힘, 통근 시간 왕복 3시간 이상이 되는 사업장 이전, 질병 등 정해진 사유가 있으면 자진 퇴사라도 받을 수 있어요."}}, {"@type": "Question", "name": "언제부터 돈이 들어오나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴사 후 고용24에서 구직 신청과 수급자격 신청을 하면, 신청일부터 7일은 대기 기간이라 지급되지 않아요. 그 뒤 보통 4주마다 실업 인정을 받으면 그 기간만큼 들어와요. 퇴사 다음 날부터 12개월이 지나면 남은 날수가 있어도 못 받으니 빨리 신청하세요."}}, {"@type": "Question", "name": "실업급여 받는 중에 알바를 해도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "일을 하면 반드시 실업 인정 때 신고해야 해요. 일한 날은 지급되지 않거나 줄어들고, 신고하지 않으면 부정수급으로 받은 돈을 돌려주고 추가 징수까지 될 수 있어요."}}]}</script>
 <script>
 addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
-  const MAX=68100,MW=10320,DAYS={0:[120,120],1:[150,180],3:[180,210],5:[210,240],10:[240,270]},ROW={0:0,1:1,3:2,5:3,10:4};
-  let Y=S.store.get('ue_y','1');
+  const YR={2026:{max:68100,mw:10320},2027:{max:70568,mw:10700}},DAYS={0:[120,120],1:[150,180],3:[180,210],5:[210,240],10:[240,270]},ROW={0:0,1:1,3:2,5:3,10:4};
+  let Y=S.store.get('ue_y','1'),T=new Date().getFullYear()>=2027?'2027':'2026';
   for(const id of['m','a','h']){const x=S.store.get('ue_'+id,null);if(x!==null)$(id).value=x}
   $('dis').checked=S.store.get('ue_dis',false)===true;
   function calc(){
-    S.seg('ySeg','y',Y);S.store.set('ue_y',Y);for(const id of['m','a','h'])S.store.set('ue_'+id,$(id).value);S.store.set('ue_dis',$('dis').checked);
+    S.seg('ySeg','y',Y);S.seg('tSeg','t',T);const{max:MAX,mw:MW}=YR[T];S.store.set('ue_y',Y);for(const id of['m','a','h'])S.store.set('ue_'+id,$(id).value);S.store.set('ue_dis',$('dis').checked);
     const M=S.num($('m')),A=S.num($('a')),H=Math.min(8,Math.max(1,S.num($('h'))||8));
     const avg=M*3/91,raw=avg*.6,MIN=Math.floor(MW*.8*H),day=Math.floor(Math.min(MAX,Math.max(MIN,raw)));
     const old=A>=50||$('dis').checked,d=DAYS[Y][old?1:0],tot=day*d;
     const v=$('rV');v.innerHTML=S.won(tot)+'<small>원</small>';S.bump(v);
-    const cap=raw>=MAX?'상한액 적용':raw<=MIN?'하한액 적용':'평균임금의 60%';
+    const cap=raw>=MAX?(T==='2027'?'상한액 적용, 개정안 기준':'상한액 적용'):raw<=MIN?'하한액 적용':'평균임금의 60%';
     $('rLines').innerHTML=[['1일 평균임금 (약)',S.won(avg)+'원'],['평균임금의 60%',S.won(raw)+'원'],['하루 실업급여',`${S.won(day)}원 (${cap})`],['받는 날수',d+'일'],['한 달(30일) 기준',S.won(day*30)+'원']].map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('')+`<li class="sum"><span>총 예상 수령액</span><span>${S.won(tot)}원</span></li>`;
-    $('rNote').textContent=`하한액 ${S.won(MIN)}원은 하루 ${H}시간 근무 기준이에요. 퇴사 전 18개월 중 가입 일수 180일 이상, 회사 사정으로 퇴사한 경우에 받을 수 있어요.`;
+    $('rNote').textContent=`${T}년 퇴사, 하루 ${H}시간 근무의 하한액은 ${S.won(MIN)}원이에요. 퇴사 전 18개월 중 가입 일수 180일 이상, 회사 사정으로 퇴사한 경우에 받을 수 있어요.`;
     const tb=$('utbl').tBodies[0].rows;for(const r of tb)for(const c of r.cells)c.classList.remove('now');tb[ROW[Y]].cells[old?2:1].classList.add('now');
   }
   S.money($('m'),calc);for(const id of['a','h'])$(id).addEventListener('input',calc);$('dis').addEventListener('change',calc);
+  $('tSeg').onclick=e=>{const b=e.target.closest('button');if(b){T=b.dataset.t;calc()}};
   $('ySeg').onclick=e=>{const b=e.target.closest('button');if(b){Y=b.dataset.y;calc()}};
   calc();
 });
 </script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "실업급여 계산기", "url": "https://tteokdogu.com/unemployment/", "description": "퇴사 전 월급, 나이, 고용보험 가입 기간을 넣으면 2026년 기준 실업급여(구직급여) 하루 금액과 받는 날수, 총 예상 수령액을 계산해요. 상한액 68,100원, 하한액 66,048원 반영.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (웹 브라우저)", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "@id": "https://tteokdogu.com/#org", "name": "주은컴퍼니", "url": "https://tteokdogu.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "찰떡도구", "item": "https://tteokdogu.com/"}, {"@type": "ListItem", "position": 2, "name": "실업급여 계산기", "item": "https://tteokdogu.com/unemployment/"}]}]</script><footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../guide/">가이드</a> <a href="../about/">사이트 소개</a> <a href="../privacy/">개인정보처리방침</a> <a href="../terms/">이용약관</a> <a href="../contact/">문의하기</a></nav><span>찰떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "실업급여 계산기", "url": "https://tteokdogu.com/unemployment/", "description": "퇴사 전 월급, 나이, 고용보험 가입 기간을 넣으면 실업급여(구직급여) 하루 금액과 받는 날수, 총액을 계산해요. 2027년 1월 1일 이후 퇴사는 하한액 68,480원, 2026년 퇴사는 하한액 66,048원으로 나눠 계산해요.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (웹 브라우저)", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "@id": "https://tteokdogu.com/#org", "name": "주은컴퍼니", "url": "https://tteokdogu.com/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "찰떡도구", "item": "https://tteokdogu.com/"}, {"@type": "ListItem", "position": 2, "name": "실업급여 계산기", "item": "https://tteokdogu.com/unemployment/"}]}]</script><footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내"><a href="../guide/">가이드</a> <a href="../about/">사이트 소개</a> <a href="../privacy/">개인정보처리방침</a> <a href="../terms/">이용약관</a> <a href="../contact/">문의하기</a></nav><span>찰떡도구. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
 <script src="../assets/site.js?v=2334a3a6"></script>
 <script src="../assets/stars.js?v=9f233e60" defer></script>
 </body>
