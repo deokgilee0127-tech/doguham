@@ -45,7 +45,8 @@ window.Site=(()=>{
   function incomeTax(monthTaxable,fam,npMonth){
     const g=monthTaxable*12;if(g<=0)return{it:0,lit:0};
     const ed=g<=5e6?g*.7:g<=15e6?3.5e6+(g-5e6)*.4:g<=45e6?7.5e6+(g-15e6)*.15:g<=1e8?12e6+(g-45e6)*.05:Math.min(2e7,14.75e6+(g-1e8)*.02);
-    const sp=g<=3e7?3.1e6+g*.04:g<=4.5e7?3.1e6+g*.04-(g-3e7)*.05:g<=7e7?3.1e6+g*.015:3.1e6+g*.005;
+    const[sb,r1,r2,r3]=fam>=3?[5e6,.07,.05,.03]:fam>=2?[3.6e6,.04,.02,.01]:[3.1e6,.04,.015,.005];/* 간이세액표 특별소득공제: 가족 1명, 2명, 3명 이상 */
+    const sp=sb+(g<=3e7?g*r1:g<=4.5e7?g*r1-(g-3e7)*.05:g<=7e7?g*r2:g*r3)+(fam>=3?Math.max(0,g-4e7)*.04:0);
     const tb=Math.max(0,g-ed-1.5e6*Math.max(1,fam)-npMonth*12-sp);
     const B=[[14e6,.06],[5e7,.15],[8.8e7,.24],[1.5e8,.35],[3e8,.38],[5e8,.40],[1e9,.42],[1e18,.45]];let t=0,prev=0;for(const[cap,r]of B){if(tb>prev)t+=(Math.min(tb,cap)-prev)*r;prev=cap}
     const c=t<=1.3e6?t*.55:715000+(t-1.3e6)*.3;
