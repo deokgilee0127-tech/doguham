@@ -5,7 +5,7 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const mb=b=>b>=1e6?(b/1e6).toFixed(1)+'MB':Math.max(1,Math.round(b/1e3))+'KB';
   const use=n=>`<svg class="i"><use href="${document.querySelector('#pick use').getAttribute('href').replace(/#.*/,'')}#i-${n}"/></svg>`;
-  let code=S.store.get('iu_code',''),queue=[],images=[],now='',note='',busy=false;
+  let code=S.store.get('iu_code',''),queue=[],images=[],now='',note='',busy=false,typed=false;
 
   /* 연습용: 서버 대신 이 화면 안에서만 흉내 낸다 */
   const fake={images:[],async call(p,o){await new Promise(r=>setTimeout(r,250));
@@ -32,7 +32,12 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
   const bad=q=>q.err||(q.blob.size>MAX?`3MB보다 커요(${mb(q.blob.size)}).`:'');
   /* 뒤로 가거나 새로 고쳐도 안 사라지게 올리기 전 목록을 이 브라우저에 담아 둔다 */
   const keepQ=()=>DGOut.put(queue.map(q=>new File([q.blob],q.name,{type:q.blob.type}))).catch(()=>{});
-  function drawQ(){const ok=queue.filter(q=>!bad(q)).length;$('qBox').hidden=!queue.length;$('qCnt').textContent=`올릴 이미지 ${ok}장`;
+  /* 상품 이름은 첫 이미지의 파일 이름으로 채운다. 우리 도구가 붙인 크기·조각 번호는 떼고, 이미 있는 이름이면 섞이지 않게 (2)를 붙인다. 직접 고치면 그대로 둔다 */
+  function autoName(){if(typed||busy)return;const f=queue.find(q=>!bad(q));if(!f){$('grp').value='';return}
+    const raw=f.name.replace(/\.[^.]+$/,'').trim();let s=raw.replace(/_(\d{3,4}_\d{2}|640|750|780|860|1000|\d+x\d+|[\d.]+[KM]B)$/i,'');
+    if(queue.length>1)s=s.replace(/[\s_-]*(\(\d{1,3}\)|(?<!\d)\d{1,3})$/,'');
+    s=(s.trim()||raw||'이미지').slice(0,50);const has=new Set(images.map(m=>m.group));let v=s;for(let i=2;has.has(v);i++)v=`${s} (${i})`;$('grp').value=v}
+  function drawQ(){autoName();const ok=queue.filter(q=>!bad(q)).length;$('qBox').hidden=!queue.length;$('qCnt').textContent=`올릴 이미지 ${ok}장`;
     $('queue').innerHTML=queue.map((q,i)=>`<li><img src="${q.view}" alt=""><div><div class="nm">${esc(q.name)}</div><div class="meta${bad(q)?' bad':''}">${esc(bad(q)||mb(q.blob.size))}${!q.err&&bad(q)?` <a href="${root}">용량 줄이러 가기</a>`:''}</div></div><div class="acts"><button class="btn sm" type="button" data-mv="${i},-1" aria-label="위로"${i?'':' disabled'}>${use('arrow-up')}</button><button class="btn sm" type="button" data-mv="${i},1" aria-label="아래로"${i<queue.length-1?'':' disabled'}>${use('arrow-down')}</button><button class="btn sm" type="button" data-x="${i}" aria-label="빼기">${use('trash')}</button></div></li>`).join('');
     const why=!ok?'올릴 수 있는 이미지가 없어요':!TRIAL&&!code?'셀러 코드를 먼저 넣어 주세요':!$('grp').value.trim()?'상품 이름을 적어 주세요':!$('own').checked?'위 확인란을 눌러 주세요':'';
     $('go').disabled=busy||!!why;if(!busy&&!note)$('goMsg').textContent=why;else if(!busy)$('goMsg').textContent=note}
@@ -56,8 +61,8 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
   document.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag')});
   document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
   document.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');add(e.dataTransfer.files)});
-  $('own').onchange=drawQ;$('qClear').onclick=()=>{if(busy)return;queue.forEach(q=>URL.revokeObjectURL(q.view));queue=[];note='';drawQ();keepQ()};
-  $('grp').oninput=drawQ;$('find').oninput=()=>drawL();
+  $('own').onchange=drawQ;$('qClear').onclick=()=>{if(busy)return;queue.forEach(q=>URL.revokeObjectURL(q.view));queue=[];note='';typed=false;drawQ();keepQ()};
+  $('grp').oninput=()=>{typed=!!$('grp').value;if(typed)drawQ();else $('go').disabled=true};$('grp').onblur=drawQ;$('find').oninput=()=>drawL();
   $('queue').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;if(b.dataset.x)URL.revokeObjectURL(queue.splice(+b.dataset.x,1)[0].view);else{const [i,d]=b.dataset.mv.split(',').map(Number);[queue[i+d],queue[i]]=[queue[i],queue[i+d]]}drawQ();keepQ()};
 
   $('go').onclick=async()=>{if(busy)return;busy=true;note='';now=$('grp').value.trim();const todo=[...queue];let n=0,miss=0,stop='';drawQ();
@@ -67,7 +72,7 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
     busy=false;const left=todo.length-n;
     note=stop?`${stop}. 남은 ${left}장은 그대로 있으니 '올리고 URL 받기'를 다시 누르면 이어서 올라가요.`:'';
     $('fail').hidden=!left;$('fail').textContent=left?`${todo.length}장 중 ${left}장은 아직 안 올라갔어요. 지금 태그를 복사하면 그 이미지가 빠져요.${miss?' 못 올린 이미지를 고쳐 다시 올리면 맨 뒤에 붙으니 태그 순서를 확인하세요.':''}`:'';
-    if(!left){$('grp').value=''}drawQ();keepQ();try{await refresh();if(n)$('doneBox').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){S.toast(e.message)}};
+    typed=!!left;try{await refresh()}catch(e){S.toast(e.message)}drawQ();keepQ();try{if(n)$('doneBox').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){S.toast(e.message)}};
   $('tags').onclick=()=>S.copy($('code2').value);
   $('urls').onclick=()=>S.copy(inG(now).map(m=>m.url).join('\n'));
   $('code2').onfocus=e=>e.target.select();
