@@ -60,6 +60,6 @@ window.Site=(()=>{
     else if(d&&/^-?\d{1,3}\.\d{3}$/.test(s)&&/,/.test(new Intl.NumberFormat(document.documentElement.lang||'en').format(1.5)))s=s.replace('.','');
     const n=parseFloat(s.replace(/[^\d.-]/g,''));return isFinite(n)?n:NaN}
   const fmt=(n,d=2,min=0)=>new Intl.NumberFormat(document.documentElement.lang||'en',{maximumFractionDigits:d,minimumFractionDigits:min}).format(n);
-  return {pnum,fmt,$,won,num,money,toast,copy,save,store,seg,bump,shrink,zip,R26,RATE,payYear,ins,incomeTax};
+  return {pnum,fmt,$,won,num,money,toast,copy,save,store,seg,bump,shrink,zip,loadZip,R26,RATE,payYear,ins,incomeTax};
 })();
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));

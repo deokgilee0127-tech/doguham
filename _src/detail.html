@@ -50,6 +50,7 @@
     <div class="two" id="allActs" hidden>
       <button class="btn pri" id="zip" type="button"><svg class="i"><use href="{R}assets/icons.svg#i-download-simple"/></svg>모두 ZIP으로 저장</button>
       <button class="btn" id="clear" type="button"><svg class="i"><use href="{R}assets/icons.svg#i-trash"/></svg>비우기</button>
+      {URLBTN}
     </div>
   </aside>
 </main>
@@ -122,6 +123,7 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
   $('q').oninput=()=>{$('qV').textContent=$('q').value};$('q').onchange=()=>{S.store.set('d_q',+$('q').value);re()};
   $('split').onchange=()=>{S.store.set('d_split',$('split').checked);re()};$('h').addEventListener('change',()=>{S.store.set('d_h',$('h').value);re()});
   $('noUp').onchange=()=>{S.store.set('d_noUp',$('noUp').checked);re()};
+  window.DG_OUT=()=>items.flatMap(it=>it.out||[]);
   syncUI();draw();
 });
 </script>
