@@ -52,6 +52,7 @@
       <div class="field"><label for="b">1년 상여금 합계</label><div class="inp"><input id="b" inputmode="numeric" value="0"><span class="u">원</span></div></div>
       <div class="field"><label for="v">연차수당 (1년)</label><div class="inp"><input id="v" inputmode="numeric" value="0"><span class="u">원</span></div></div>
     </div>
+    <div class="field"><label for="o">월 통상임금 (기본급 + 매달 고정 수당, 비워 두면 월급과 같게 계산)</label><div class="inp"><input id="o" inputmode="numeric" value="" placeholder="연장·야간수당은 빼고 적어요"><span class="u">원</span></div></div>
     <p class="warn" id="err" hidden></p>
   </div>
 
@@ -69,44 +70,46 @@
     <p>근로자퇴직급여 보장법에 따라 1년 이상 일한 근로자는 계속근로기간 1년마다 30일분 이상의 평균임금을 퇴직금으로 받아요. 평균임금은 퇴직하기 전 3개월 동안의 임금으로 정해요.</p>
     <div class="formula">3개월 임금 = 월급 × 3 + 상여금 × 3/12 + 연차수당 × 3/12
 1일 평균임금 = 3개월 임금 ÷ 3개월 날짜 수 (89~92일)
-퇴직금 = 1일 평균임금 × 30 × 재직일수 ÷ 365</div>
+1일 통상임금 = 월 통상임금 ÷ 209 × 8 (주 40시간 근무)
+퇴직금 = 둘 중 큰 금액 × 30 × 재직일수 ÷ 365</div>
+    <p>근로기준법 제2조 2항은 평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 본다고 정해요. 매달 같은 월급만 받는 직장인은 보통 통상임금 쪽이 더 커요.</p>
 
     <h2>월급과 근무 기간별 퇴직금 예시</h2>
-    <p>상여금과 연차수당 없이, 3개월 날짜 수를 91일로 두고 계산한 대략적인 값이에요. 실제 금액은 위 계산기에 날짜를 넣어 확인하세요.</p>
-    <div class="formula">월급 250만 원  1년 약 247만 원   3년 약 742만 원   5년 약 1,237만 원
-월급 300만 원  1년 약 297만 원   3년 약 890만 원   5년 약 1,484만 원
-월급 400만 원  1년 약 396만 원   3년 약 1,187만 원  5년 약 1,979만 원</div>
+    <p>월급이 모두 통상임금이고(주 40시간), 상여금과 연차수당이 없을 때의 대략적인 값이에요. 월급에 연장·야간수당이 들어 있으면 이보다 적을 수 있어요. 실제 금액은 위 계산기에 날짜를 넣어 확인하세요.</p>
+    <div class="formula">월급 250만 원  1년 약 287만 원   3년 약 861만 원   5년 약 1,435만 원
+월급 300만 원  1년 약 344만 원   3년 약 1,033만 원   5년 약 1,722만 원
+월급 400만 원  1년 약 459만 원   3년 약 1,378만 원   5년 약 2,297만 원</div>
 
     <h2>퇴직금을 받을 때 알아 둘 것</h2>
     <p><b>지급 기한</b>: 회사는 퇴사한 날부터 14일 안에 퇴직금을 줘야 해요. 당사자끼리 합의하면 늦출 수 있지만, 합의 없이 늦어지면 고용노동부에 진정을 낼 수 있어요.</p>
     <p><b>퇴직연금</b>: 회사가 퇴직연금에 가입했다면 퇴직금은 내 IRP(개인형 퇴직연금) 계좌로 들어와요. 55세 전에 IRP를 해지하면 퇴직소득세를 떼고 받고, 연금으로 나눠 받으면 퇴직소득세를 30~40% 덜 내요.</p>
     <p><b>퇴직 직전 급여가 줄었다면</b>: 육아휴직, 병가처럼 법에서 정한 기간의 임금과 날짜는 평균임금 계산에서 빼요. 그래도 평균임금이 통상임금보다 적으면 통상임금으로 계산해요.</p>
     <p>남은 연차가 있다면 <a href="../leave/">연차 계산기</a>로 연차수당을, 퇴사 뒤 구직 중이라면 <a href="../unemployment/">실업급여 계산기</a>로 받을 수 있는 금액을 확인해 보세요.</p>
-    <p>퇴사일은 마지막으로 일한 날의 다음 날이에요. 예를 들어 3월 31일까지 근무했다면 퇴사일은 4월 1일이에요. 이 페이지는 2026년 11월 기준으로 작성했어요.</p>
+    <p>퇴사일은 마지막으로 일한 날의 다음 날이에요. 예를 들어 3월 31일까지 근무했다면 퇴사일은 4월 1일이에요. 이 페이지는 2026년 12월 기준으로 작성했어요.</p>
     <div class="more"><a href="../percent/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>퍼센트 계산기</a><a href="../loan/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>대출 이자 계산기</a><a href="../wage/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>시급, 주휴수당 계산기</a><a href="../avgprice/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>물타기 계산기</a><a href="../interest/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>예금, 적금 이자 계산기</a><a href="../shorts/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>유튜브 쇼츠 차단 방법</a><a href="../"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>도구 전체 보기</a><span style="flex-basis:100%;margin-top:8px;color:var(--mute);font-size:14px">다른 묶음 도구</span><a href="../nukki/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>누끼 따기</a><a href="../sign/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>사인 누끼 따기</a><a href="../pdf-mask/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>PDF 개인정보 가리기</a><a href="../qr/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>QR코드 만들기</a><span style="flex-basis:100%;margin-top:8px;color:var(--mute);font-size:14px">함께 읽으면 좋은 가이드</span><a href="../guide/parttime-boss/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>알바 쓰는 사장님이 알아야 할 시급, 주휴수당, 4대보험, 3.3%</a><a href="../guide/before-resign/"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-right"/></svg>퇴사 전에 챙길 돈과 서류, 순서대로 정리</a></div>
   </div>
 </section>
-<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>퇴직금은 누가 받을 수 있나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>같은 회사에서 1년 이상 일하고, 4주 평균 주 15시간 이상 근무한 근로자라면 정규직, 계약직, 아르바이트 구분 없이 받을 수 있어요.</p></details><details><summary>퇴직금은 어떻게 계산하나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>퇴직 전 3개월 동안 받은 임금 총액을 그 기간의 날짜 수로 나눈 1일 평균임금에 30일을 곱하고, 다시 재직일수를 365로 나눈 값을 곱해요. 쉽게 말해 1년에 한 달치 평균임금이에요.</p></details><details><summary>상여금과 연차수당도 들어가나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>네. 1년 동안 받은 상여금과 전년도 미사용 연차수당은 12분의 3만큼 퇴직 전 3개월 임금에 더해서 계산해요.</p></details><details><summary>계산된 금액을 그대로 받나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>이 금액은 세금을 떼기 전 퇴직금이에요. 실제로는 퇴직소득세와 지방소득세가 빠지고, 퇴직연금(DC형)에 가입했다면 운용 결과에 따라 금액이 달라져요.</p></details><details><summary>1일 평균임금이 통상임금보다 적으면요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 보고 계산해요. 이 계산기는 평균임금 기준이라, 휴직 등으로 최근 3개월 급여가 적었다면 실제 퇴직금이 더 많을 수 있어요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "퇴직금은 누가 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 회사에서 1년 이상 일하고, 4주 평균 주 15시간 이상 근무한 근로자라면 정규직, 계약직, 아르바이트 구분 없이 받을 수 있어요."}}, {"@type": "Question", "name": "퇴직금은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직 전 3개월 동안 받은 임금 총액을 그 기간의 날짜 수로 나눈 1일 평균임금에 30일을 곱하고, 다시 재직일수를 365로 나눈 값을 곱해요. 쉽게 말해 1년에 한 달치 평균임금이에요."}}, {"@type": "Question", "name": "상여금과 연차수당도 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 1년 동안 받은 상여금과 전년도 미사용 연차수당은 12분의 3만큼 퇴직 전 3개월 임금에 더해서 계산해요."}}, {"@type": "Question", "name": "계산된 금액을 그대로 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 금액은 세금을 떼기 전 퇴직금이에요. 실제로는 퇴직소득세와 지방소득세가 빠지고, 퇴직연금(DC형)에 가입했다면 운용 결과에 따라 금액이 달라져요."}}, {"@type": "Question", "name": "1일 평균임금이 통상임금보다 적으면요?", "acceptedAnswer": {"@type": "Answer", "text": "평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 보고 계산해요. 이 계산기는 평균임금 기준이라, 휴직 등으로 최근 3개월 급여가 적었다면 실제 퇴직금이 더 많을 수 있어요."}}]}</script>
+<section class="band" id="faq"><div class="wrap faq reveal"><h2>자주 묻는 질문</h2><div><details><summary>퇴직금은 누가 받을 수 있나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>같은 회사에서 1년 이상 일하고, 4주 평균 주 15시간 이상 근무한 근로자라면 정규직, 계약직, 아르바이트 구분 없이 받을 수 있어요.</p></details><details><summary>퇴직금은 어떻게 계산하나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>퇴직 전 3개월 동안 받은 임금 총액을 그 기간의 날짜 수로 나눈 1일 평균임금에 30일을 곱하고, 다시 재직일수를 365로 나눈 값을 곱해요. 1일 통상임금이 더 크면 평균임금 대신 통상임금을 써요. 쉽게 말해 1년에 한 달치 평균임금이에요.</p></details><details><summary>상여금과 연차수당도 들어가나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>네. 1년 동안 받은 상여금과 전년도 미사용 연차수당은 12분의 3만큼 퇴직 전 3개월 임금에 더해서 계산해요.</p></details><details><summary>계산된 금액을 그대로 받나요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>이 금액은 세금을 떼기 전 퇴직금이에요. 실제로는 퇴직소득세와 지방소득세가 빠지고, 퇴직연금(DC형)에 가입했다면 운용 결과에 따라 금액이 달라져요.</p></details><details><summary>1일 평균임금이 통상임금보다 적으면요?<svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-caret-down"/></svg></summary><p>평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 보고 계산해요. 월급이 거의 고정이고 상여금이 없으면 통상임금이 더 큰 경우가 많아요. 이 계산기는 둘을 비교해서 큰 쪽으로 계산해요.</p></details></div></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "퇴직금은 누가 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "같은 회사에서 1년 이상 일하고, 4주 평균 주 15시간 이상 근무한 근로자라면 정규직, 계약직, 아르바이트 구분 없이 받을 수 있어요."}}, {"@type": "Question", "name": "퇴직금은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "퇴직 전 3개월 동안 받은 임금 총액을 그 기간의 날짜 수로 나눈 1일 평균임금에 30일을 곱하고, 다시 재직일수를 365로 나눈 값을 곱해요. 1일 통상임금이 더 크면 평균임금 대신 통상임금을 써요. 쉽게 말해 1년에 한 달치 평균임금이에요."}}, {"@type": "Question", "name": "상여금과 연차수당도 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 1년 동안 받은 상여금과 전년도 미사용 연차수당은 12분의 3만큼 퇴직 전 3개월 임금에 더해서 계산해요."}}, {"@type": "Question", "name": "계산된 금액을 그대로 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 금액은 세금을 떼기 전 퇴직금이에요. 실제로는 퇴직소득세와 지방소득세가 빠지고, 퇴직연금(DC형)에 가입했다면 운용 결과에 따라 금액이 달라져요."}}, {"@type": "Question", "name": "1일 평균임금이 통상임금보다 적으면요?", "acceptedAnswer": {"@type": "Answer", "text": "평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 보고 계산해요. 월급이 거의 고정이고 상여금이 없으면 통상임금이 더 큰 경우가 많아요. 이 계산기는 둘을 비교해서 큰 쪽으로 계산해요."}}]}</script>
 <script>
 addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
   const today=new Date(),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   $('e').value=iso(today);
-  for(const id of['s','e','m','b','v']){const x=S.store.get('sv_'+id,null);if(x!==null)$(id).value=x}
+  for(const id of['s','e','m','b','v','o']){const x=S.store.get('sv_'+id,null);if(x!==null)$(id).value=x}
   const DAY=864e5,parse=v=>{const [y,m,d]=v.split('-').map(Number);return Date.UTC(y,m-1,d)};
   function calc(){
-    for(const id of['s','e','m','b','v'])S.store.set('sv_'+id,$(id).value);
+    for(const id of['s','e','m','b','v','o'])S.store.set('sv_'+id,$(id).value);
     const err=$('err');if(!$('s').value||!$('e').value){err.hidden=false;err.textContent='입사일과 퇴사일을 넣어 주세요.';return}
     const s=parse($('s').value),e=parse($('e').value);if(e<=s){err.hidden=false;err.textContent='퇴사일이 입사일보다 늦어야 해요.';return}err.hidden=true;
     const days=Math.round((e-s)/DAY);
     const ed=new Date(e),st3=Date.UTC(ed.getUTCFullYear(),ed.getUTCMonth()-3,ed.getUTCDate()),d3=Math.round((e-st3)/DAY);
-    const M=S.num($('m')),B=S.num($('b')),V=S.num($('v')),w3=M*3+B*3/12+V*3/12,avg=w3/d3,sev=avg*30*days/365;
+    const M=S.num($('m')),B=S.num($('b')),V=S.num($('v')),w3=M*3+B*3/12+V*3/12,avg=w3/d3,O=S.num($('o'))||M,ord=O/209*8,base=Math.max(avg,ord),sev=base*30*days/365;
     const ok=days>=365,sd=new Date(s),ann=n=>Date.UTC(sd.getUTCFullYear()+n,sd.getUTCMonth(),sd.getUTCDate());let yrs=0;while(ann(yrs+1)<=e)yrs++;const rem=Math.round((e-ann(yrs))/DAY);
     const pv=$('rS');pv.innerHTML=(ok?S.won(sev):'0')+'<small>원</small>';S.bump(pv);
-    $('rLines').innerHTML=[['재직 기간',`${yrs}년 ${rem}일 (${S.won(days)}일)`],['퇴직 전 3개월 날짜 수',`${d3}일`],['3개월 임금 총액',S.won(w3)+'원'],['1일 평균임금',S.won(avg)+'원']].map(([k,v])=>`<li><span>${k}</span><span>${v}</span></li>`).join('')+`<li class="sum"><span>퇴직금</span><span>${ok?S.won(sev):0}원</span></li>`;
+    $('rLines').innerHTML=[['재직 기간',`${yrs}년 ${rem}일 (${S.won(days)}일)`],['퇴직 전 3개월 날짜 수',`${d3}일`],['3개월 임금 총액',S.won(w3)+'원'],['1일 평균임금',S.won(avg)+'원'],['1일 통상임금',S.won(ord)+'원'],['계산에 쓴 금액',ord>avg?'통상임금(더 큼)':'평균임금(더 큼)']].map(([k,v])=>`<li><span>${k}</span><span>${v}</span></li>`).join('')+`<li class="sum"><span>퇴직금</span><span>${ok?S.won(sev):0}원</span></li>`;
     $('rNote').textContent=ok?'퇴직소득세를 떼기 전 금액이에요. 퇴직연금 가입 형태에 따라 실제 금액은 달라질 수 있어요.':`재직 기간이 1년이 안 돼서 퇴직금 대상이 아니에요. 1년까지 ${S.won(365-days)}일 남았어요.`;
   }
   for(const id of['s','e'])$(id).addEventListener('change',calc);
-  for(const id of['m','b','v'])S.money($(id),calc);
+  for(const id of['m','b','v','o'])S.money($(id),calc);
   calc();
 });
 </script>
