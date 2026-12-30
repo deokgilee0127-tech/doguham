@@ -21,7 +21,7 @@ VERIFY = [
 SITE = os.environ.get('SITE', 'https://tteokdogu.com').rstrip('/')
 ADSENSE = 'pub-2538261500485459'  # 애드센스 게시자 ID (공개 정보)
 NO_ADS = {'pdf-mask', 'about', 'privacy', 'contact', 'terms',
-          'reaction', 'sudoku', 'mines', 'ladder', 'roulette', 'team', 'guide'}  # 2026-12-22: 글이 짧은 게임·재미 6개도 승인 전까지 광고 스크립트 뺌  # 민감한 파일을 다루는 페이지와 안내 페이지(소개·방침·문의)는 광고 스크립트를 넣지 않는다
+          'imgurl', 'reaction', 'sudoku', 'mines', 'ladder', 'roulette', 'team', 'guide'}  # 2026-12-22: 글이 짧은 게임·재미 6개도 승인 전까지 광고 스크립트 뺌  # 민감한 파일을 다루는 페이지와 안내 페이지(소개·방침·문의)는 광고 스크립트를 넣지 않는다
 sys.path.insert(0, os.path.join(SRC, 'intl'))
 import build_intl  # 다국어판 (intl/), 한국어 페이지 hreflang 연결도 여기서
 sys.path.insert(0, os.path.join(SRC, 'minecraft'))
@@ -31,6 +31,12 @@ import build_mc  # 마인크래프트 도감 (minecraft/)
 INTL_ON = False  # 다국어판 7개 언어(/en/ 등). True 로 바꾸면 다시 생성
 LT_ON = False    # 숫자별 페이지 /age/<N>/, /pyeong/<㎡>/. True 로 바꾸면 다시 생성
 MC_ON = False
+# 이미지 URL 만들기(/imgurl/, 서버는 _src/imghost/). IMG_ON=False면 페이지와 버튼이 모두 사라진다.
+# IMG_API가 비어 있으면 연습용 화면만 만들고, tteokdogu.com에서는 '준비 중'으로만 보인다. 방침·약관 문구도 IMG_API가 있을 때만 바뀐다.
+IMG_ON = True
+IMG_FROM = '정해지면 적음'  # 이미지 서버를 여는 날(= 바뀐 방침·약관 시행일)
+IMG_API = os.environ.get('IMG_API', '')  # 열 때 이미지 서버 주소를 기본값으로 적는다. 예: https://img.example.workers.dev
+assert not IMG_API or 'localhost' in IMG_API or IMG_FROM[:2] == '20', '이미지 서버를 열기 전에 IMG_FROM(방침·약관 시행일)을 적어 주세요'
 # 토스 미니앱 링크(웹에서 열리는 minion 주소). 페이지 slug: (앱 이름, 주소, 한 줄 안내). 도구 바로 아래 설명 첫머리에 한 줄로 붙는다
 _T_HOL = ('2027 공휴일 달력', 'https://minion.toss.im/5u0jJyt1', '연휴와 연차 계획을 휴대폰 토스에서도 바로 볼 수 있어요.')
 _T_AGE = ('만나이 계산기', 'https://minion.toss.im/111KOYac', '만 나이와 띠, 다음 생일을 토스에서도 바로 확인할 수 있어요.')
@@ -129,6 +135,46 @@ GUIDES = [
     ('tax-invoice', '세금계산서 발급 순서: 공급가액, 발급 기한, 반품 때 수정하는 법', '부가세 나누기, 전자 발급 의무, 다음 달 10일 기한, 가산세, 수정세금계산서 예시', ['vat', 'percent'], '2026-12-24'),
 ]
 GUIDE_FOR = {}
+IMG_WORDS = {
+    # 방침은 바꾸기 30일 전(적어도 7일 전)에 알리기로 약속했다. 여는 날을 정하면 아래 시행일을 채운다
+    'privacy': [
+        ('시행일 2026년 11월 30일', '시행일 ' + IMG_FROM),
+        ('이름이나 연락처 같은 개인정보를 직접 수집하지 않습니다.</b>', '이름이나 연락처 같은 개인정보를 직접 수집하지 않습니다.</b> 다만 셀러 코드를 신청하면 연락처를 받습니다(2-1항).'),
+        ('이용자의 브라우저 안에서만 처리되며 사이트 서버로 전송되지 않습니다.', '이용자의 브라우저 안에서만 처리되며 사이트 서버로 전송되지 않습니다. 예외는 하나로, <a href="{LINK}">이미지 URL 만들기</a>에서 이용자가 직접 올린 이미지만 서버에 저장합니다.'),
+        ('    <h2>3. 자동으로 처리되는 정보</h2>', """    <h2>2-1. 이미지 URL 만들기</h2>
+    <ul>
+      <li>저장하는 것: 이용자가 '올리고 URL 받기'를 누른 이미지, 파일 이름, 상품 이름, 용량, 올린 시각, 셀러 코드(되돌릴 수 없게 바꾼 값). 사진 속 촬영 위치와 기기 정보는 저장 전에 지웁니다.</li>
+      <li>이미지 주소를 아는 사람은 누구나 그 이미지를 볼 수 있습니다. 개인정보가 있는 이미지는 올리지 말아 주세요.</li>
+      <li>보관 기간: 이용자가 지우거나 셀러 코드 이용을 끝낼 때까지 보관합니다. 서비스를 끝낼 때는 30일 전에 알리고 모두 지웁니다.</li>
+      <li>셀러 코드를 신청하면 연락처를 받아 코드 전달과 서비스 안내에만 쓰고, 이용이 끝나면 지웁니다.</li>
+      <li>신고로 내려간 이미지는 같은 파일이 다시 올라오지 않게 파일의 지문 값(이미지를 되살릴 수 없는 숫자)만 남겨 둡니다.</li>
+      <li>신고를 받으면 신고 내용과 답을 받을 이메일(적은 경우)을 처리에 쓰고, 처리가 끝난 뒤 1년 안에 지웁니다. 법령에 따른 신고나 수사기관의 적법한 요청이 있으면 관련 기록을 따로 보관할 수 있습니다.</li>
+      <li>이미지는 Cloudflare의 저장 공간에 보관하며, 전송을 빠르게 하기 위해 한국 밖의 서버에 저장되거나 전달될 수 있습니다.</li>
+    </ul>
+
+    <h2>3. 자동으로 처리되는 정보</h2>"""),
+    ],
+    'terms': [
+        ('시행일 2026년 12월 21일', '시행일 ' + IMG_FROM),
+        ('이용자의 브라우저 안에서만 처리돼요.</p>', '이용자의 브라우저 안에서만 처리돼요. 이미지 URL 만들기에서 직접 올린 이미지만 예외예요.</p>'),
+        ('사이트 서버로 보내지지 않아요. 자세한', '사이트 서버로 보내지지 않아요. <a href="{LINK}">이미지 URL 만들기</a>에서 직접 올린 이미지만 서버에 저장돼요. 자세한'),
+        ('운영자는 이 파일을 받지 않으므로 보관하거나 이용하지 않아요.</li>', '운영자는 이 파일을 받지 않으므로 보관하거나 이용하지 않아요. 이미지 URL 만들기에 올린 이미지는 주소로 보여 주는 데에만 써요.</li>'),
+        ('    <h2>제7조 (광고)</h2>', """    <h2>제6조의2 (이미지 URL 만들기)</h2>
+    <ul>
+      <li>셀러 코드를 받은 이용자만 올릴 수 있어요. 코드는 다른 사람에게 주지 말아 주세요.</li>
+      <li>본인이 권리를 가졌거나 사용 허락을 받은 상품 이미지만 올릴 수 있어요. 불법촬영물, 아동·청소년 성착취물, 사기나 피싱에 쓰는 이미지, 개인정보가 담긴 이미지는 올릴 수 없어요.</li>
+      <li>신고가 들어오거나 위 내용을 어긴 이미지는 운영자가 먼저 숨기거나 지울 수 있고, 되풀이하면 코드를 멈춰요. 잘못 내려간 이미지는 문의하면 확인해서 되살려요.</li>
+      <li>무료 시험 운영이라 저장 용량과 하루 올리는 장수에 한도가 있고, 일시적으로 이미지가 열리지 않을 수 있어요. 원본은 이용자가 따로 보관해 주세요.</li>
+      <li>서비스를 끝낼 때는 30일 전에 알리고, 그동안 올린 이미지를 한 번에 받을 수 있게 해요.</li>
+    </ul>
+
+    <h2>제7조 (광고)</h2>"""),
+    ],
+    '': [('이미지 변환과 계산은 모두 브라우저 안에서 끝나요.', "이미지 변환과 계산은 모두 브라우저 안에서 끝나요. '이미지 URL 만들기'에 직접 올린 이미지만 서버에 저장돼요.")],
+    'about': [('사진을 서버로 보내지 않아요.', '사진을 서버로 보내지 않아요. <a href="{LINK}">이미지 URL 만들기</a>에 직접 올린 이미지만 예외예요.')],
+    'guide/why-tteokdogu': [('서버로 보내지 않고 내 브라우저 안에서만 처리해요.', '서버로 보내지 않고 내 브라우저 안에서만 처리해요(주소를 받으려고 직접 올린 이미지는 예외예요).')],
+    'nukki': [('모든 처리가 이 브라우저 안에서 끝납니다.', '모든 누끼 처리가 이 브라우저 안에서 끝납니다.')],
+}
 for _g in GUIDES:
     for _t in _g[3]: GUIDE_FOR.setdefault(_t, []).append(_g)
 
@@ -167,7 +213,7 @@ def head(title, desc, r, extra_css='', cur=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="application/rss+xml" title="{BRAND}" href="{SITE}/rss.xml">
-{build_intl.ko_alternates(SITE, cur) if INTL_ON else ''}
+{'<meta name="robots" content="noindex">' if cur == 'imgurl' else ''}{build_intl.ko_alternates(SITE, cur) if INTL_ON else ''}
 {"" if cur in NO_ADS else f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{ADSENSE}" crossorigin="anonymous"></script>'}
 {"".join(v + chr(10) for v in VERIFY) if not cur else ""}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23c4401a%27/%3E%3Crect x=%2712%27 y=%2710%27 width=%2712%27 height=%2712%27 rx=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
@@ -300,8 +346,9 @@ def toollist(r):
     return out
 
 def foot(r):
+    note = " 이미지 URL 만들기에서 '올리고 URL 받기'를 누른 이미지만 서버에 저장돼요." if IMG_ON and IMG_API else ''
     docs = f'<a href="{link(r, "guide")}">가이드</a> ' + ' '.join(f'<a href="{link(r, s)}">{n}</a>' for s, n in DOCS)
-    return f'''<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내">{docs}</nav><span>{BRAND}. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
+    return f'''<footer><div class="wrap"><nav class="fnav" aria-label="사이트 안내">{docs}</nav><span>{BRAND}. 찰떡같이 필요한 도구를 모았어요. 모든 계산과 이미지 처리는 내 브라우저 안에서 끝나요.{note}</span><span>판매처 규격은 바뀔 수 있으니 등록 화면 안내도 함께 확인하세요.</span><span>운영 주은컴퍼니 (Jueun Company). 문의 contact@tteokdogu.com</span></div></footer>
 <script src="{r}assets/site.js?v={AV('site.js')}"></script>
 <script src="{r}assets/stars.js?v={AV('stars.js')}" defer></script>'''
 
@@ -364,6 +411,18 @@ def faq_html(r, qa, title='자주 묻는 질문'):
 
 import longtail
 
+def url_btn(r):
+    if not IMG_ON: return ''
+    live = ' data-live="1"' if IMG_API else ''
+    return f'<button class="btn" id="toUrl" type="button" style="grid-column:1/-1" data-to="{link(r, "imgurl")}"{live} hidden><svg class="i"><use href="{r}assets/icons.svg#i-upload-simple"/></svg>이미지 URL 만들기로 보내기</button><script src="{r}assets/imgurl-send.js?v={AV("imgurl-send.js")}"></script>'
+
+def img_words(cur, body, r):
+    """이미지 서버를 열면 '서버로 보내지 않는다'는 문구에 예외를 붙인다. 원본 문장이 바뀌면 빌드가 멈춰서 알려 준다"""
+    for a, b in IMG_WORDS.get(cur, []):
+        assert a in body, (cur, a)
+        body = body.replace(a, b.replace('{LINK}', link(r, 'imgurl')), 1)
+    return body
+
 def render(name, r, cur):
     src = open(os.path.join(SRC, name), encoding='utf-8').read()
     if '{YEAR}' in src or '{AGETABLE}' in src or '{AGE2YEAR}' in src or '{GRADETABLE}' in src:
@@ -386,6 +445,8 @@ def render(name, r, cur):
     for g in GUIDES:
         body = body.replace('{G:' + g[0] + '}', link(r, 'guide/' + g[0]))
     body = body.replace('{G:}', link(r, 'guide'))
+    body = body.replace('{URLBTN}', url_btn(r)).replace('{IMG_API}', IMG_API)
+    if IMG_ON and IMG_API: body = img_words(cur, body, r)
     for s in [t[0] for t in TOOLS] + [d[0] for d in DOCS]:
         body = body.replace('{L:' + s + '}', link(r, s))
     if cur in TOSS:
@@ -402,6 +463,7 @@ def render(name, r, cur):
 
 pages = [('index.html', '', '', 'index.html')] + [(f'{t[0]}.html', '../', t[0], f'{t[0]}/index.html') for t in TOOLS] + [(f'{d[0]}.html', '../', d[0], f'{d[0]}/index.html') for d in DOCS]
 pages += [('guide/index.html', '../', 'guide', 'guide/index.html')] + [(f'guide/{g[0]}.html', '../../', 'guide/' + g[0], f'guide/{g[0]}/index.html') for g in GUIDES]
+if IMG_ON: pages.append(('imgurl.html', '../', 'imgurl', 'imgurl/index.html'))
 for name, r, cur, out in pages:
     if not os.path.exists(os.path.join(SRC, name)):
         print('skip', name); continue

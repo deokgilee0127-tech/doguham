@@ -234,6 +234,7 @@ details p{margin:0 0 20px;color:var(--mute);max-width:62ch}
         <div class="two">
           <button class="btn pri" id="save" type="button" disabled><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-download-simple"/></svg>저장</button>
           <button class="btn" id="copy" type="button" disabled><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-copy-simple"/></svg>복사</button>
+          <button class="btn" id="toUrl" type="button" style="grid-column:1/-1" data-to="../imgurl/" hidden><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-upload-simple"/></svg>이미지 URL 만들기로 보내기</button><script src="../assets/imgurl-send.js?v=cbff45a9"></script>
         </div>
         <div id="fallback"><img id="fbImg" alt="저장할 이미지">이미지를 우클릭해서 다른 이름으로 저장하세요</div>
         <p id="status" role="status"></p>
@@ -615,6 +616,7 @@ async function copy(){
   try{const pending=toBlob(exportCanvas(),'image/png');await navigator.clipboard.write([new ClipboardItem({'image/png':pending})]);status('복사했어요. 카톡, 문서 등에 Ctrl+V 하세요.','ok')}
   catch{status('여기서는 복사가 막혀 있어요. 저장 버튼을 써 주세요.','err')}
 }
+window.DG_OUT=async()=>orig?[{blob:await toBlob(exportCanvas(),{png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[fmt],.95),name:($('fname').value.trim()||'누끼')+'.'+fmt}]:[];
 $('save').onclick=save;$('copy').onclick=copy;
 
 /* 단축키 */

@@ -73,6 +73,10 @@ Playwright로 데스크톱(1280)과 모바일(390) 스크린샷을 찍어 확인
 | 안내 | about, privacy, terms, contact | 사이트 소개, 개인정보처리방침, 이용약관, 문의하기 (애드센스 심사용) |
 | 가이드 | guide/, guide/<slug>/ | 정보성 글. build.py `GUIDES`, 원본 `_src/guide/`. 새 글은 표에 한 줄 + `_src/guide/<slug>.html` |
 
+## 이미지 URL 만들기 (공개 전)
+
+- /imgurl/ (`_src/imgurl.*`), 서버 `_src/imghost/`(README에 여는 순서), `build.py`의 `IMG_ON`, `IMG_API`, `IMG_FROM`. 도구 페이지는 `window.DG_OUT`과 `{URLBTN}`으로 결과를 넘긴다
+
 ## 마인크래프트 도감
 
 - 원본 `_src/minecraft/`, `build.py`의 `MC_ON = False`. 애드센스 승인 후 True로 바꾸고 빌드하면 약 1만1천 쪽 생성(8개 언어)

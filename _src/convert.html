@@ -27,6 +27,7 @@
     <div class="big"><span class="k">변환 결과</span><span class="v" id="rV" style="font-size:22px;white-space:normal">-</span></div>
     <ul class="list" id="list"></ul>
     <div class="dl2"><button type="button" id="zip" disabled>ZIP으로 모두 받기</button><button type="button" class="s" id="clear" disabled>모두 지우기</button></div>
+    {URLBTN}
     <p class="hint">사진은 이 기기 브라우저 안에서만 변환돼요.</p>
   </aside>
 </main>
@@ -85,6 +86,7 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
   $('file').onchange=e=>{add(e.target.files);e.target.value=''};
   addEventListener('paste',e=>{const fs=[...(e.clipboardData||{}).items||[]].filter(i=>i.type.startsWith('image/')).map(i=>{const f=i.getAsFile();return new File([f],'붙여넣기.png',{type:f.type})});if(fs.length)add(fs)});
   $('list').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const it=items[+b.dataset.i];if(it&&it.out)S.save(it.out,name(it))};
+  window.DG_OUT=()=>items.filter(it=>it.out).map(it=>({blob:it.out,name:name(it)}));
   $('zip').onclick=()=>S.zip(items.filter(it=>it.out).map(it=>({blob:it.out,name:name(it)})),'이미지변환_'+LBL[F]);
   $('clear').onclick=()=>{items.forEach(it=>URL.revokeObjectURL(it.url));items=[];render()};
   $('fSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.f;S.store.set('cv_f',F);opts();all()};

@@ -288,6 +288,7 @@ async function copy(){
   try{const pending=toBlob(exportCanvas(),'image/png');await navigator.clipboard.write([new ClipboardItem({'image/png':pending})]);status('복사했어요. 카톡, 문서 등에 Ctrl+V 하세요.','ok')}
   catch{status('여기서는 복사가 막혀 있어요. 저장 버튼을 써 주세요.','err')}
 }
+window.DG_OUT=async()=>orig?[{blob:await toBlob(exportCanvas(),{png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[fmt],.95),name:($('fname').value.trim()||'누끼')+'.'+fmt}]:[];
 $('save').onclick=save;$('copy').onclick=copy;
 
 /* 단축키 */
