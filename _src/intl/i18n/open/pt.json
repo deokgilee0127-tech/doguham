@@ -1,0 +1,315 @@
+{
+ "korean-age": {
+  "nav": "Idade coreana",
+  "srcH": "Fontes",
+  "extra": [
+   {
+    "h": "Exemplo: o bebê que faz 2 anos em dois dias",
+    "p": [
+     "Este é o caso mais extremo. Quem nasceu em 31 de dezembro de 2005 envelhece assim em cada contagem:"
+    ],
+    "head": [
+     "Data",
+     "Internacional",
+     "Coreana",
+     "Por ano"
+    ],
+    "rows": [
+     [
+      "31/12/2005 (nasce)",
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      "1/1/2006",
+      "0",
+      "2",
+      "1"
+     ],
+     [
+      "31/12/2006 (aniversário)",
+      "1",
+      "2",
+      "1"
+     ],
+     [
+      "1/1/2007",
+      "1",
+      "3",
+      "2"
+     ]
+    ]
+   },
+   {
+    "h": "Qual idade vale em cada situação na Coreia",
+    "txt": 1,
+    "head": [
+     "Situação",
+     "Idade",
+     "Detalhe"
+    ],
+    "rows": [
+     [
+      "Contratos, hospital, documentos",
+      "Internacional",
+      "Desde 28 de junho de 2023, salvo quando uma regra diz o contrário"
+     ],
+     [
+      "Comprar bebida ou cigarro",
+      "Por ano",
+      "A partir de 1º de janeiro do ano em que faz 19, sem esperar o aniversário"
+     ],
+     [
+      "Serviço militar",
+      "Por ano",
+      "Controlado por ano, com base em 1º de janeiro"
+     ],
+     [
+      "Entrar na escola",
+      "Ano de nascimento",
+      "Em 1º de março do ano seguinte ao que completa 6"
+     ],
+     [
+      "Amigos e fãs de K-pop",
+      "Coreana ou ano de nascimento",
+      "Dizer o ano, como \"de 97\", evita confusão"
+     ]
+    ]
+   }
+  ],
+  "faq_add": [
+   [
+    "Qual é a idade real dos idols de K-pop?",
+    "Desde 2023 a imprensa coreana costuma usar a idade internacional, mas matérias antigas e muitos fãs usam a coreana, que dá um ou dois anos a mais. \"97 line\" quer dizer nascidos em 1997: procure esse ano na tabela."
+   ],
+   [
+    "Com quantos anos se pode beber na Coreia?",
+    "A partir de 1º de janeiro do ano em que a pessoa faz 19. Quem nasceu em 2008, por exemplo, pode comprar bebida a partir de 1º de janeiro de 2027."
+   ],
+   [
+    "Por que os coreanos perguntam a idade logo de cara?",
+    "Porque o idioma muda conforme quem é mais velho. Saber o ano de nascimento ajuda a escolher o tratamento, não é falta de educação."
+   ]
+  ],
+  "src": [
+   [
+    "Governo da Coreia: início da idade internacional e exceções (em coreano)",
+    "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156577051"
+   ]
+  ],
+  "desc": "Digite sua data de nascimento e veja na hora sua idade coreana, a internacional e a idade por ano. Com a idade dos idols, a idade para beber na Coreia e tabela por ano.",
+  "foot2": "O resultado usa a data que você digitou e a do seu aparelho.",
+  "upd": "Última revisão: 30 de dezembro de 2026",
+  "js_add": {
+   "zn": "Se nasceu antes do Ano Novo lunar, é o animal do ano anterior",
+   "tmr": "amanhã"
+  }
+ },
+ "korean-size": {
+  "nav": "Tamanhos coreanos",
+  "srcH": "Fontes",
+  "title": "Tamanhos coreanos: tabela de roupa e calçado em numeração do Brasil",
+  "desc": "Que tamanho é 55, 66 ou 100 na Coreia? E o calçado 240? Tabelas coreanas de roupa feminina, masculina e calçado com a numeração brasileira ao lado.",
+  "extra": [
+   {
+    "h": "Tamanhos coreanos e numeração do Brasil",
+    "p": [
+     "Os números 85, 90, 95 ou 100 são o busto ou tórax em centímetros, então dá para comparar direto com uma tabela brasileira. Aqui usamos as medidas publicadas pela Nuvemshop. Cada marca tem a sua modelagem, use como ponto de partida."
+    ],
+    "head": [
+     "Coreia",
+     "cm",
+     "Feminino BR",
+     "Masculino BR"
+    ],
+    "rows": [
+     [
+      "85",
+      "85",
+      "36 (PP)",
+      "-"
+     ],
+     [
+      "90 (55)",
+      "90",
+      "40 (P)",
+      "38 (P)"
+     ],
+     [
+      "95 (66)",
+      "95",
+      "42 (M)",
+      "40 (M)"
+     ],
+     [
+      "100 (77)",
+      "100",
+      "44 (M)",
+      "42-44 (M-G)"
+     ],
+     [
+      "105 (88)",
+      "105",
+      "46 (G)",
+      "46 (G)"
+     ]
+    ],
+    "after": [
+     "Os números entre parênteses, 55 a 88, valem só para roupa feminina."
+    ]
+   },
+   {
+    "h": "De onde vêm o 44, o 55 e o 66",
+    "p": [
+     "De uma norma coreana de 1981. O tamanho central era para 155 cm de altura e 85 cm de busto, e pegaram o último algarismo de cada medida: 55. Cada tamanho soma 5 cm na altura e 3 cm no busto. A norma já não é a oficial, mas muitas lojas continuam usando."
+    ],
+    "head": [
+     "Coreia",
+     "Altura cm",
+     "Busto cm"
+    ],
+    "rows": [
+     [
+      "44",
+      "150",
+      "82"
+     ],
+     [
+      "55",
+      "155",
+      "85"
+     ],
+     [
+      "66",
+      "160",
+      "88"
+     ],
+     [
+      "77",
+      "165",
+      "91"
+     ],
+     [
+      "88",
+      "170",
+      "94"
+     ]
+    ],
+    "after": [
+     "Hoje as lojas costumam colocar o 55 junto do 90 e o 66 junto do 95, ou seja, um pouco mais folgados que em 1981. Por isso, confira sempre as medidas da peça."
+    ]
+   },
+   {
+    "h": "Como ler a tabela de medidas de uma loja coreana",
+    "p": [
+     "As medidas costumam ser tiradas com a peça estendida na mesa, só de um lado (\"단면\"). Meça assim uma peça sua que veste bem e compare."
+    ],
+    "txt": 1,
+    "head": [
+     "Coreano",
+     "Significa",
+     "Como medir"
+    ],
+    "rows": [
+     [
+      "어깨너비",
+      "Ombros",
+      "De costura a costura"
+     ],
+     [
+      "가슴단면",
+      "Busto, peça estendida",
+      "De axila a axila; vezes 2 dá a circunferência"
+     ],
+     [
+      "소매길이",
+      "Manga",
+      "Do ombro ao punho"
+     ],
+     [
+      "총장",
+      "Comprimento",
+      "Da gola, por trás, até a barra"
+     ],
+     [
+      "허리단면",
+      "Cintura, peça estendida",
+      "Vezes 2 dá a circunferência"
+     ],
+     [
+      "프리사이즈 / F",
+      "Tamanho único",
+      "Mais ou menos de 55 a 66"
+     ]
+    ]
+   }
+  ],
+  "js": {
+   "men": "Masculino",
+   "women": "Feminino",
+   "loc": {
+    "label": "BR",
+    "map": {
+     "225": "34",
+     "230": "35",
+     "235": "36",
+     "240": "37",
+     "245": "37-38",
+     "250": "38",
+     "255": "38-39",
+     "260": "39",
+     "265": "39-40",
+     "270": "40",
+     "275": "41",
+     "280": "41-42",
+     "285": "42",
+     "290": "42-43",
+     "295": "43",
+     "300": "44"
+    }
+   }
+  },
+  "faq_add": [
+   [
+    "Que número é o calçado coreano 240?",
+    "É para pé de 24 cm: cerca de 37 no Brasil e 38 europeu."
+   ]
+  ],
+  "wloc": {
+   "label": "BR",
+   "v": [
+    "36",
+    "40",
+    "42",
+    "44",
+    "46"
+   ]
+  },
+  "src": [
+   [
+    "Hani Seoul: conversão de calçados coreanos (em espanhol)",
+    "https://www.haniseoul.com/es/blogs/korean-shoe-size-conversion-guide"
+   ],
+   [
+    "Hani Seoul: 44-88, 85-110 (日本語)",
+    "https://www.haniseoul.com/ja/blogs/korean-clothing-size-conversion-guide"
+   ],
+   [
+    "Busan Ilbo: a origem dos tamanhos 44, 55 e 66 (em coreano)",
+    "https://www.busan.com/view/busan/view.php?code=20060622000090"
+   ],
+   [
+    "Nuvemshop: tabela de medidas de roupas",
+    "https://www.nuvemshop.com.br/blog/tabela-de-medidas"
+   ],
+   [
+    "Significados: tamanhos de sapato em centímetros",
+    "https://www.significados.com.br/tamanhos-de-sapato/"
+   ]
+  ],
+  "quick": "55 ≈ P (S), 66 ≈ M, 77 ≈ G (L). Masculino: 95 ≈ M, 100 ≈ M a G. Calçado 240 = 37.",
+  "foot2": "Antes de comprar, confira as medidas na página do produto.",
+  "upd": "Última revisão: 30 de dezembro de 2026"
+ }
+}
