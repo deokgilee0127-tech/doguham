@@ -41,6 +41,11 @@ TOSS = {'holidays': _T_HOL, 'calendar': _T_HOL, 'age': _T_AGE, 'age-table': _T_A
         'salary': _T_SAL, 'insurance': _T_SAL, 'bonus': _T_SAL, 'unemployment': _T_JOB, 'severance': _T_JOB,
         'roulette': _T_LOT, 'ladder': _T_LOT}  # 애드센스 승인 전에는 도감(약 1만1천 쪽)을 배포하지 않음. 승인 후 True로 바꾸고 빌드
 
+# 크몽 안내(우리 회사 유료 서비스). 셀러 도구 설명 첫머리에 한 줄. 유료라는 것과 운영자가 같다는 것을 꼭 밝힌다
+_K_PIC = ('사진 수백 장의 이름 바꾸기, 폴더 나누기, 중복 찾기까지 자동으로 하고 싶다면', 'https://kmong.com/gig/906693', '사진·파일 자동 정리 프로그램 맞춤 제작', '크몽, 3만 원부터')
+_K_MAR = ('수수료와 부가세를 빼고 남는 돈이 궁금하다면', 'https://kmong.com/gig/906547', '셀러 마진 계산 엑셀 파일', '크몽, 19,000원')
+KMONG = {'nukki': _K_PIC, 'thumb': _K_PIC, 'detail': _K_PIC, 'convert': _K_PIC, 'compress': _K_PIC, 'vat': _K_MAR}
+
 TOOLS = [
     ('nukki',     '누끼 따기',          '캡처를 붙여넣으면 배경을 지워 투명 PNG로',      '누끼',     'seller'),
     ('thumb',     '썸네일 크기 수정',    '대표이미지를 판매처 규격이나 원하는 가로세로로', '썸네일',   'seller'),
@@ -386,6 +391,11 @@ def render(name, r, cur):
     if cur in TOSS:
         _n, _u, _d = TOSS[cur]
         body = body.replace('<div class="wrap prose reveal">', f'<div class="wrap prose reveal">\n    <p class="tossln" style="background:var(--acc-soft);border-radius:12px;padding:12px 16px;margin:0 0 28px">토스에서도 바로 열기: <a href="{_u}" rel="noopener">{_n}</a>. {_d}</p>', 1)
+    if cur in KMONG:
+        _w, _u, _n, _p = KMONG[cur]
+        _k = f'<p class="tossln" style="background:var(--acc-soft);border-radius:12px;padding:12px 16px;margin:0 0 28px"><b>찰떡도구 운영사(주은컴퍼니)의 유료 상품 안내</b><br>{_w}: <a href="{_u}" target="_blank" rel="noopener nofollow">{_n}</a> ({_p}). 이 페이지의 도구는 계속 무료예요.</p>'
+        assert '<div class="wrap prose reveal">' in body, cur
+        body = body.replace('<div class="wrap prose reveal">', '<div class="wrap prose reveal">\n    ' + _k, 1)
     body = body.replace('{LT_PYEONG}', longtail.hub_links('pyeong', r) if LT_ON else '').replace('{LT_AGE}', longtail.hub_links('age', r) if LT_ON else '')
     page += body + (site_ld() if cur == '' else (guide_ld(cur, meta) if cur.startswith('guide/') else tool_ld(cur, meta))) + foot(r) + tail + '\n</body>\n</html>\n'
     return page
