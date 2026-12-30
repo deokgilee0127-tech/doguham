@@ -8,8 +8,8 @@
 ["이미지만 새것으로 바꿀 수 있나요?","네. 이미지를 눌러 '이미지 바꾸기'를 고르면 주소는 그대로 두고 그림만 바뀌어요. 여러 장은 같은 이름으로 다시 올리면서 '주소 그대로 바꾸기'를 고르면 돼요. 이미 본 손님의 휴대폰에는 예전 그림이 최대 1시간 남을 수 있어요."],
 ["이미지 주소는 언제까지 쓸 수 있나요?","코드를 쓰는 동안 계속 유지해요. 서비스를 끝내게 되면 30일 전에 이 페이지와 코드를 받은 연락처로 알리고, 원본을 ZIP으로 받을 수 있게 할게요. 시험 운영 중이니 원본 파일은 꼭 따로 보관해 주세요."],
 ["사진이 서버에 올라가나요?","이 페이지에서 '올리고 URL 받기'를 누른 이미지만 서버에 저장돼요. 주소를 아는 사람은 누구나 볼 수 있어요. 누끼 따기나 크기 조절 같은 다른 도구는 지금처럼 내 브라우저 안에서만 처리해요."],
-["잘못 지웠으면 어떻게 하나요?","지운 이미지는 휴지통에 60일 동안 남아 있고, 되살리면 예전 주소가 그대로 다시 열려요. 휴지통에 있는 동안에도 저장 공간은 차지해요."],
-["어떤 이미지를 올릴 수 있나요?","JPG, PNG, WEBP, GIF를 올릴 수 있어요. 한 장에 5MB가 넘으면 올리기 전에 자동으로 줄이고, 아주 긴 상세페이지는 여러 장으로 나눠서 순서대로 올려요. GIF는 10MB까지예요. 내가 찍었거나 써도 된다고 허락받은 상품 이미지만 올려 주세요."]
+["잘못 지웠으면 어떻게 하나요?","지운 이미지는 휴지통에 60일 동안 남아 있고, 되살리면 예전 주소가 그대로 다시 열려요. 휴지통에서도 상품 이름으로 찾을 수 있어요. '주소 그대로 바꾸기'로 바꾼 예전 그림은 되돌릴 수 없으니 원본을 따로 보관해 주세요. 휴지통에 있는 동안에도 저장 공간은 차지해요."],
+["어떤 이미지를 올릴 수 있나요?","JPG, PNG, WEBP, GIF를 올릴 수 있어요. 한 장에 5MB가 넘으면 올리기 전에 자동으로 줄여요. 5MB가 넘는 긴 상세페이지나 세로가 15,000픽셀이 넘는 이미지는 여러 장으로 나눠서 순서대로 올려요. GIF는 10MB까지예요. 내가 찍었거나 써도 된다고 허락받은 상품 이미지만 올려 주세요."]
 ]}-->
 <main class="wrap img" id="iu" data-api="{IMG_API}">
   <div class="head rise">
@@ -52,7 +52,7 @@
     <p class="hint" id="treeH" hidden></p>
     <div class="sum"><b id="qCnt"></b><span class="two"><button class="btn sm" id="more" type="button">더 고르기</button><button class="btn sm" id="moreD" type="button">폴더 더 넣기</button></span></div>
     <ol class="q" id="queue"></ol>
-    <fieldset class="same" id="same" hidden><legend id="sameT"></legend><label class="chk"><input type="radio" name="dup" value="add" checked> 따로 올리기 (새 주소)</label><label class="chk"><input type="radio" name="dup" value="rep"> 주소 그대로 바꾸기 (예전 그림은 없어져요)</label></fieldset>
+    <fieldset class="same" id="same" hidden><legend id="sameT"></legend><label class="chk"><input type="radio" name="dup" value="add"> 따로 올리기 (새 주소)</label><label class="chk"><input type="radio" name="dup" value="rep"> 주소 그대로 바꾸기 (예전 그림은 없어져요)</label></fieldset>
     <label class="chk"><input type="checkbox" id="own"> 내가 써도 되는 이미지이고, 주소를 아는 사람은 누구나 볼 수 있다는 것을 확인했어요</label>
     <button class="btn pri" id="go" type="button"><svg class="i"><use href="{R}assets/icons.svg#i-upload-simple"/></svg>올리고 URL 받기</button>
     <p class="hint" id="goMsg" role="status"></p>
@@ -66,7 +66,7 @@
     <ol>
       <li>상품마다 폴더 하나로 올려요. 폴더 여러 개를 한 번에 끌어다 놓아도 돼요.</li>
       <li>상세설명에 HTML을 넣는 곳이면 상품 폴더에서 'HTML 복사'를 눌러 붙여넣어요. 배송 안내처럼 늘 들어가는 이미지는 '공통 이미지'로 정해 두면 위나 아래에 저절로 들어가요.</li>
-      <li>엑셀로 한꺼번에 등록하는 곳이면 '상품별 엑셀'을 받아요. 상품마다 한 줄씩 대표 이미지 주소, 추가 이미지 주소, 상세 HTML이 들어 있어요.</li>
+      <li>엑셀로 한꺼번에 등록하는 곳이면 '상품별 엑셀'을 받아요. 상품마다 한 줄씩 대표 이미지 주소, 추가 이미지 주소, 상세 HTML이 들어 있어요. 파일 이름에 '대표'가 있으면 대표 이미지로, '추가'가 있으면 추가 이미지로 들어가요.</li>
       <li>저장하기 전에 미리보기로 PC와 휴대폰 화면을 꼭 확인하세요.</li>
     </ol>
     <h2>이런 때 쓰면 좋아요</h2>

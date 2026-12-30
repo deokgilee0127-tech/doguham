@@ -91,8 +91,8 @@ await t('폴더 10단계까지', async () => {
 await t('폴더 지우기: 이미지가 남으면 거절, 휴지통에서 되살리면 폴더도 되살아남, 같은 이름 다시 쓰기', async () => {
   const g = (await (await post('folder', { paths: [['가을', '니트']] }, big)).json()), [id] = g.ids, top = g.folders.find(f => f.name === '가을').id, x = await img(png(), big, { 'x-folder': id });
   assert.equal((await post('rmdir', { id: top }, big)).status, 409); await post('trash', { ids: [x.id] }, big); assert.equal((await post('rmdir', { id: top }, big)).status, 200);
-  assert.ok(!(await ls(big)).folders.some(f => f.id === top || f.id === id)); assert.equal((await up(png(), big, { 'x-folder': id })).status, 404);
-  const r = await (await post('restore', { ids: [x.id] }, big)).json(); assert.equal(r.folders.length, 2); assert.ok((await ls(big)).folders.some(f => f.id === id));
+  assert.ok((await ls(big)).folders.filter(f => f.id === top || f.id === id).every(f => f.gone)); assert.equal((await up(png(), big, { 'x-folder': id })).status, 404);
+  const r = await (await post('restore', { ids: [x.id] }, big)).json(); assert.equal(r.folders.length, 2); assert.ok((await ls(big)).folders.some(f => f.id === id && !f.gone));
 });
 await t('같은 주소로 이미지 바꾸기: 용량도 맞음, 형식이 달라도 됨, 신고 확인 중이면 거절', async () => {
   const x = await img(png(), big), u0 = (await ls(big)).me.used, g = Buffer.concat([Buffer.from('GIF89a'), Buffer.from([1, 0, 1, 0, 0x80, 0, 0, 0, 0, 0, 255, 255, 255, 0x2c, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 0x44, 1, 0, 0x3b])]);
@@ -134,9 +134,11 @@ await t('JPG 뒤에 붙인 자료와 GIF 설명글 제거', async () => {
 const bad = { get: (...v) => PUB.get(...v), head: (...v) => PUB.head(...v), put: async () => { throw new Error('R2'); }, delete: async () => { throw new Error('R2'); } };
 const w = (env, p, o, h) => W.default.fetch(new Request(B + p, { method: 'POST', body: typeof o === 'object' && !Buffer.isBuffer(o) ? JSON.stringify(o) : o, headers: h }), { DB: db, ORIGINS: SITE, ...env }, { waitUntil() {} });
 await t('저장소가 고장 나도 신고는 남고, 못 지운 이미지는 목록에 남고, 용량은 되돌아감', async () => {
-  const c = (await adm('code', { label: '고장' })).code, x = await img(png(), c), env = { PUB: bad, HOLD: bad }, m0 = (await ls(c)).me;
+  const c = (await adm('code', { label: '고장' })).code, x = await img(png(), c), env = { PUB: bad, HOLD: bad }; let m0;
   const r = await w(env, '/api/report', { url: x.url, kind: 'sexual' }, {}); assert.equal(r.status, 200); assert.equal((await adm('reports')).some(v => v.image === x.id), true);
-  assert.equal((await w(env, '/api/trash', { ids: [x.id] }, { 'x-code': c })).status, 500); assert.equal((await w(env, '/api/upload', png(), { 'x-code': c })).status, 503); assert.deepEqual((await ls(c)).me, m0);
+  /* 숨기다 실패한 파일은 하루 한 번 정리가 다시 내린다 */
+  assert.equal(await open(x.url), 200); await W.default.scheduled({}, { DB: db, PUB, HOLD }); assert.equal(await open(x.url), 404);
+  const y = await img(png(), c); m0 = (await ls(c)).me; assert.equal((await w(env, '/api/trash', { ids: [y.id] }, { 'x-code': c })).status, 503); assert.equal((await ls(c)).images.find(i => i.id === y.id).state, 'on'); assert.equal((await w(env, '/api/upload', png(), { 'x-code': c })).status, 503); assert.deepEqual((await ls(c)).me, m0);
 });
 await t('공개 주소의 캐시를 비움: 도구 페이지에서 받은 것까지, 실패하면 알림', async () => {
   const c = (await adm('code', { label: '캐시' })).code, x = await img(png(), c), sent = [], real = globalThis.fetch, env = { PUB, HOLD, IMG_BASE: 'https://img.pub', ZONE_ID: 'z', PURGE_TOKEN: 'p' }; let ok = true;
@@ -151,5 +153,45 @@ await t('하루 한 번 정리: 60일 지난 휴지통만 비우고 사용량을
   await db.prepare('UPDATE images SET changed=? WHERE id=?').bind(Date.now() - 61 * 864e5, x.id).run(); await db.prepare("UPDATE codes SET used=7,n=7").run();
   await W.default.scheduled({}, { DB: db, PUB, HOLD }); const l = await ls(c); assert.deepEqual(l.images.map(i => i.id).sort(), [y.id, z.id].sort()); assert.equal(l.me.used, y.bytes + z.bytes); assert.equal(l.me.count, 2);
   assert.equal((await adm('codes')).find(v => v.id === '*').n, (await db.prepare('SELECT COUNT(*) n FROM images').first()).n);
+});
+const fresh = async label => (await adm('code', { label, mb: 50, day: 1000 })).code;
+await t('한 이미지를 동시에 바꿔도 용량이 맞음', async () => {
+  const c = await fresh('동시'), x = await img(png([], 500000), c); const rs = await Promise.all([1, 2, 3].map(() => up(png(), c, { 'x-replace': x.id }))); assert.ok(rs.some(r => r.status === 200));
+  const l = await ls(c); assert.equal(l.me.used, l.images[0].bytes); assert.equal((await PUB.head(`i/${x.id}.png`)).size, l.images[0].bytes);
+});
+await t('되살리는 중이나 바꾸는 중에 신고가 들어와도 공개된 채 남지 않음', async () => {
+  const c = await fresh('겹침'); let hook; const slow = Object.assign(Object.create(null), { get: k => PUB.get(k), head: k => PUB.head(k), delete: k => PUB.delete(k), put: async (...v) => { const h = hook; hook = null; await PUB.put(...v); if (h) await h(); } });
+  for (const how of ['restore', 'replace']) {
+    const x = await img(png(), c); if (how === 'restore') await post('trash', { ids: [x.id] }, c);
+    hook = () => rep({ url: x.url, kind: 'sexual' }); if (how === 'restore') await w({ PUB: slow, HOLD }, '/api/restore', { ids: [x.id] }, { 'x-code': c }); else await w({ PUB: slow, HOLD }, '/api/upload', png(), { 'x-code': c, 'x-replace': x.id });
+    assert.equal((await ls(c)).images.find(i => i.id === x.id).state, 'hidden', how); assert.equal(await open(x.url), 404, how); assert.ok(await HOLD.head(`i/${x.id}.png`), how);
+  }
+});
+await t('신고로 지우면 같은 파일의 사본도 내려가고 휴지통 사본도 못 되살림', async () => {
+  const c = await fresh('사본'), f = png(), xs = []; for (let i = 0; i < 3; i++) xs.push(await img(f, c)); await post('trash', { ids: [xs[2].id] }, c); await adm('remove', { id: xs[0].id });
+  for (const x of xs) assert.equal(await open(x.url), 404); assert.deepEqual((await (await post('restore', { ids: [xs[2].id] }, c)).json()).done, []);
+});
+await t('휴지통에 있던 이미지는 신고 뒤 관리자가 되살려도 휴지통', async () => {
+  const c = await fresh('원래'), x = await img(png(), c); await post('trash', { ids: [x.id] }, c); await rep({ url: x.url, kind: 'sexual' }); await adm('restore', { id: x.id });
+  assert.equal((await ls(c)).images[0].state, 'trash'); assert.equal(await open(x.url), 404); await post('restore', { ids: [x.id] }, c); assert.equal(await open(x.url), 200);
+});
+await t('휴지통 그림은 내 코드로만 보임', async () => {
+  const c = await fresh('보기'), x = await img(png(), c), see = k => call('/api/peek?id=' + x.id, { headers: { 'x-code': k } }); assert.equal((await see(c)).status, 404); await post('trash', { ids: [x.id] }, c); assert.equal((await see(c)).status, 200); assert.equal((await see(big)).status, 404);
+});
+await t('폴더 고리: 동시에 서로 안으로 옮겨도 하나만 됨', async () => {
+  const c = await fresh('고리'), [a1, b1] = (await (await post('folder', { paths: [['a'], ['b']] }, c)).json()).ids; await Promise.all([post('move', { to: b1, folders: [a1] }, c), post('move', { to: a1, folders: [b1] }, c)]);
+  assert.equal((await ls(c)).folders.filter(f => f.parent === '').length, 1);
+});
+/* D1 질의 수와 읽은 행 수를 센다(batch는 하나로) */
+const meter = () => { const m = { q: 0, rows: 0 }, seen = r => { m.rows += r.meta?.rows_read || 0; return r; }; const wrap = st => ({ st, bind: (...v) => wrap(st.bind(...v)), run: async () => (m.q++, seen(await st.run())), all: async () => (m.q++, seen(await st.all())), first: async () => (m.q++, seen(await st.all()).results[0] ?? null) });
+  m.db = { prepare: s => wrap(db.prepare(s)), batch: async l => (m.q++, (await db.batch(l.map(x => x.st))).map(seen)) }; return m; };
+await t('무료 한도: 큰 요청도 질의 50개 안, 1만 장 업체에서도 읽는 행이 적음', async () => {
+  const c = await fresh('큰'), id = (await adm('codes')).find(v => v.label === '큰').id, H = { 'x-code': c }; let m = meter();
+  let r = await w({ DB: m.db, PUB, HOLD }, '/api/folder', { paths: Array.from({ length: 20 }, (_, i) => ['시즌' + i, '분류', '상품']) }, H); assert.equal(r.status, 200); assert.ok(m.q < 30, 'folder ' + m.q); const fs = (await r.json()).folders;
+  const tops = fs.filter(f => f.parent === '').slice(0, 8).map(f => f.id), to = (await (await post('folder', { paths: [['모음']] }, c)).json()).ids[0]; m = meter(); assert.equal((await w({ DB: m.db, PUB, HOLD }, '/api/move', { to, folders: tops }, H)).status, 200); assert.ok(m.q < 50, 'move ' + m.q);
+  await db.prepare("WITH RECURSIVE k(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM k WHERE i<10000) INSERT INTO images(id,ext,code,name,bytes,sha,created,state,changed) SELECT 'yy'||i,'png',?,'n',1,'t'||i,0,CASE WHEN i<=400 THEN 'trash' ELSE 'on' END,1 FROM k").bind(id).run();
+  const xs = []; for (let i = 0; i < 10; i++) xs.push((await img(png(), c)).id);
+  for (const [p, o] of [['trash', { ids: xs }], ['restore', { ids: xs }], ['edit', { images: xs, star: 1 }], ['order', { ids: xs }]]) { m = meter(); assert.equal((await w({ DB: m.db, PUB, HOLD }, '/api/' + p, o, H)).status, 200); assert.ok(m.q < 50 && m.rows < 600, `${p} 질의 ${m.q} 행 ${m.rows}`); }
+  m = meter(); await W.default.scheduled({}, { DB: m.db, PUB, HOLD }); assert.ok(m.q < 20 && m.rows < 80000, `cron 질의 ${m.q} 행 ${m.rows}`); console.log('   하루 정리: 질의', m.q, '읽은 행', m.rows); assert.equal((await ls(c)).me.count, 9610);
 });
 console.log(n + '개 통과'); await mf.dispose();

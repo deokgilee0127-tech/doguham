@@ -91,7 +91,7 @@ export function strip(b, ext) {
 
 const json = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...h } });
 const imgId = s => { const m = /(?:^|\/i\/)([a-z2-9]{16})(?:\.[a-z]+)?(?:[?#].*)?$/.exec(String(s || '').trim()); return m && m[1]; };
-const clean = (s, n = 80) => String(s ?? '').replace(/[\u0000-\u001f\u007f<>"]/g, '').trim().slice(0, n);
+const clean = (s, n = 80) => [...String(s ?? '').normalize('NFC').replace(/[\u0000-\u001f\u007f<>"]/g, '').trim()].slice(0, n).join('').trim();
 const ids = a => [...new Set((Array.isArray(a) ? a : []).map(String).filter(x => /^[a-z2-9]{16}$/.test(x)))];
 const keyOf = r => `i/${r.id}.${r.ext}`;
 const urlOf = (env, origin, r) => `${(env.IMG_BASE || origin).replace(/\/$/, '')}/${keyOf(r)}`;
@@ -127,26 +127,33 @@ async function take(env, code, b, n) {
 }
 const give = (env, code, b, n) => env.DB.batch([add(env, code, -b, -n), add(env, '*', -b, -n)]);
 
-/* 공개 주소의 캐시를 비운다. 도구 페이지에서 받은 캐시(Origin 머리말)도 같이 비운다 */
-async function uncache(env, rows) {
+/* 공개 주소의 캐시를 비운다. 신고로 내릴 때(hard)는 뒤에 ?를 붙인 사본까지 접두어로 비운다(무료 요금제는 1분에 5번이라 평소에는 주소로 비운다) */
+async function uncache(env, rows, hard) {
   if (!rows.length || !env.IMG_BASE) return true;
-  const files = rows.flatMap(r => { const url = urlOf(env, '', r); return [url, ...(env.ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean).map(o => ({ url, headers: { Origin: o } }))]; });
+  const base = (env.IMG_BASE || '').replace(/^https?:\/\//, '').replace(/\/$/, ''), sites = (env.ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
+  const all = hard ? rows.map(r => `${base}/${keyOf(r)}`) : rows.flatMap(r => { const url = urlOf(env, '', r); return [url, ...sites.map(o => ({ url, headers: { Origin: o } }))]; });
   try {
     if (!env.ZONE_ID || !env.PURGE_TOKEN) throw new Error('ZONE_ID, PURGE_TOKEN 없음');
-    for (let i = 0; i < files.length; i += 30) {
-      const r = await fetch(`https://api.cloudflare.com/client/v4/zones/${env.ZONE_ID}/purge_cache`, { method: 'POST', headers: { authorization: 'Bearer ' + env.PURGE_TOKEN, 'content-type': 'application/json' }, body: JSON.stringify({ files: files.slice(i, i + 30) }) });
+    for (let i = 0; i < all.length; i += 30) {
+      const r = await fetch(`https://api.cloudflare.com/client/v4/zones/${env.ZONE_ID}/purge_cache`, { method: 'POST', headers: { authorization: 'Bearer ' + env.PURGE_TOKEN, 'content-type': 'application/json' }, body: JSON.stringify({ [hard ? 'prefixes' : 'files']: all.slice(i, i + 30) }) });
       if (!r.ok) throw new Error('purge ' + r.status);
     }
     return true;
   } catch (e) { console.error('uncache', e.message); return false; }
 }
-/* 공개 저장소와 비공개 저장소 사이로 옮긴다. 중간에 끊겨도 다시 부르면 이어서 된다 */
-async function relocate(from, to, r) {
-  const k = keyOf(r), o = await from.get(k);
-  if (o) { await to.put(k, o.body, { httpMetadata: o.httpMetadata }); await from.delete(k); }
-  else if (!await to.head(k)) throw new Error('파일 없음 ' + k);
+/* 상태를 먼저 바꾸고 파일을 상태에 맞춘다. 켜져 있으면 PUB에, 아니면 HOLD에만 있게. 옮기는 사이 상태가 또 바뀌면(신고, 다른 창) 다시 맞춘다.
+   켤 때 HOLD의 사본은 지우지 않는다: 두 작업이 서로 반대로 옮기다가 둘 다 지워 버리는 일을 막는다 */
+async function settle(env, r) {
+  const k = keyOf(r), stateOf = async () => (await env.DB.prepare('SELECT state FROM images WHERE id=?').bind(r.id).first())?.state;
+  for (let i = 0, st = r.state; i < 4 && st && st !== 'del'; i++) {
+    const [from, to] = st === 'on' ? [env.HOLD, env.PUB] : [env.PUB, env.HOLD];
+    if (st !== 'on' || !await to.head(k)) { const o = await from.get(k); if (o) await to.put(k, o.body, { httpMetadata: o.httpMetadata }); else if (!await to.head(k)) throw new Error('파일 없음 ' + k); }
+    if (st !== 'on') await from.delete(k);
+    const n = await stateOf(); if (n === st) return; st = n;
+  }
 }
 const COLS = 'id,ext,folder,name,bytes,w,h,state,kind,star,common,ord,created,changed';
+const LIVE = "(?2='' OR EXISTS(SELECT 1 FROM folders WHERE id=?2 AND gone=0))";
 const view = (env, origin, r) => ({ id: r.id, url: urlOf(env, origin, r), folder: r.folder, name: r.name, bytes: r.bytes, w: r.w, h: r.h, state: r.state, kind: r.kind, star: r.star, common: r.common, ord: r.ord, created: r.created, changed: r.changed });
 const me = c => ({ used: c.used, count: c.n, limit: c.limit_bytes, dayLimit: c.day_limit });
 const now = async (env, id) => me(await env.DB.prepare('SELECT * FROM codes WHERE id=?').bind(id).first());
@@ -167,43 +174,53 @@ async function upload(req, env, origin) {
   /* 브라우저 보관은 1시간만: 이미지를 바꾸거나 내렸을 때 오래 남지 않게. Cloudflare 쪽 캐시는 바로 비운다 */
   const meta = { httpMetadata: { contentType: TYPE[ext], cacheControl: 'public, max-age=3600, s-maxage=604800' } }, t = Date.now();
   if (old) {
-    const d = b.length - old.bytes, full = await take(env, c.id, d, 0); if (full) throw new Bad(507, full);
-    try { await env.PUB.put(keyOf(old), b, meta); } catch { await give(env, c.id, d, 0); throw new Bad(503, '지금은 저장할 수 없어요. 잠시 뒤 다시 올려 주세요'); }
+    /* 두 창에서 한 이미지를 같이 바꾸면 용량과 파일이 어긋나므로 1분 동안 잠근다 */
+    if (!(await env.DB.prepare("UPDATE images SET lock=?2 WHERE id=?1 AND state='on' AND lock<?3 AND bytes=?4").bind(old.id, t, t - 60000, old.bytes).run()).meta.changes) throw new Bad(409, '다른 창에서 바꾸는 중이에요. 잠시 뒤 다시 해 주세요');
+    const unlock = () => env.DB.prepare('UPDATE images SET lock=0 WHERE id=?').bind(old.id).run().catch(() => {}), d = b.length - old.bytes, full = await take(env, c.id, d, 0);
+    if (full) { await unlock(); throw new Bad(507, full); }
+    try { await env.PUB.put(keyOf(old), b, meta); } catch { await unlock(); await give(env, c.id, d, 0); throw new Bad(503, '지금은 저장할 수 없어요. 잠시 뒤 다시 올려 주세요'); }
     /* 바꾼 이미지는 새 이미지이므로 '확인함' 표시를 지운다. 그 사이 지워졌거나 숨겨졌으면 공개된 파일을 도로 내린다 */
-    const r = await env.DB.prepare(`UPDATE images SET bytes=?2,w=?3,h=?4,sha=?5,changed=?6,reviewed=0 WHERE id=?1 AND state='on' RETURNING ${COLS}`).bind(old.id, b.length, w || 0, hh || 0, h, t).first();
-    if (!r) { await env.PUB.delete(keyOf(old)); await give(env, c.id, d, 0); throw new Bad(409, '바꾸는 사이에 이미지가 지워졌어요'); }
+    const r = await env.DB.prepare(`UPDATE images SET bytes=?2,w=?3,h=?4,sha=?5,changed=?6,reviewed=0,lock=0 WHERE id=?1 AND state='on' RETURNING ${COLS}`).bind(old.id, b.length, w || 0, hh || 0, h, t).first();
+    if (!r) { await env.PUB.delete(keyOf(old)); await unlock(); await give(env, c.id, d, 0); throw new Bad(409, '바꾸는 사이에 이미지가 지워졌어요'); }
     return json({ image: view(env, origin, r), fresh: await uncache(env, [r]), me: await now(env, c.id) });
   }
   const full = await take(env, c.id, b.length, 1); if (full) throw new Bad(507, full);
   const r = { id: rnd(16), ext, folder, name: clean(H('x-name')) || '이미지', bytes: b.length, w: w || 0, h: hh || 0, state: 'on', kind: H('x-kind') === 'thumb' ? 'thumb' : 'detail', star: 0, common: '', ord: Math.min(Math.max(parseInt(H('x-ord')) || t, 0), 4e15), created: t, changed: 0 };
+  /* 실패하면 파일부터 지운다. 기록 없이 공개된 파일이 남으면 신고도 삭제도 못 한다 */
+  const undo = async () => { await env.PUB.delete(keyOf(r)).catch(e => console.error('undo', keyOf(r), e.message)); await give(env, c.id, b.length, 1).catch(() => {}); };
+  let ok;
   try {
     await env.PUB.put(keyOf(r), b, meta);
-    await env.DB.prepare('INSERT INTO images(id,ext,code,folder,name,bytes,w,h,sha,kind,ord,created) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)').bind(r.id, ext, c.id, folder, r.name, r.bytes, r.w, r.h, h, r.kind, r.ord, t).run();
-  } catch (e) { console.error('put', e.message); await give(env, c.id, b.length, 1); await env.PUB.delete(keyOf(r)).catch(() => {}); throw new Bad(503, '지금은 저장할 수 없어요. 잠시 뒤 다시 올려 주세요'); }
+    ok = (await env.DB.prepare(`INSERT INTO images(id,folder,ext,code,name,bytes,w,h,sha,kind,ord,created) SELECT ?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12 WHERE ${LIVE}`).bind(r.id, folder, ext, c.id, r.name, r.bytes, r.w, r.h, h, r.kind, r.ord, t).run()).meta.changes;
+  } catch (e) { console.error('put', e.message); await undo(); throw new Bad(503, '지금은 저장할 수 없어요. 잠시 뒤 다시 올려 주세요'); }
+  if (!ok) { await undo(); throw new Bad(404, '폴더가 없어졌어요. 새로 고친 뒤 다시 올려 주세요'); }
   return json({ image: view(env, origin, r), me: await now(env, c.id) });
 }
 async function list(req, env, origin, u) {
   const c = await seller(req, env), after = Math.max(0, parseInt(u.searchParams.get('after')) || 0);
-  const { results } = await env.DB.prepare(`SELECT rowid rid,${COLS} FROM images WHERE code=? AND rowid>? ORDER BY rowid LIMIT ${PAGE_ROWS}`).bind(c.id, after).all();
-  const folders = after ? undefined : (await env.DB.prepare('SELECT id,parent,name FROM folders WHERE code=? AND gone=0').bind(c.id).all()).results;
+  const { results } = await env.DB.prepare(`SELECT rowid rid,${COLS} FROM images INDEXED BY images_own WHERE code=? AND rowid>? AND state<>'del' ORDER BY rowid LIMIT ${PAGE_ROWS}`).bind(c.id, after).all();
+  const folders = after ? undefined : (await env.DB.prepare('SELECT id,parent,name,gone FROM folders WHERE code=?').bind(c.id).all()).results;
   return json({ me: me(c), folders, images: results.map(r => view(env, origin, r)), next: results.length === PAGE_ROWS ? results.at(-1).rid : 0 });
+}
+/* 휴지통 그림 보기: 공개 주소는 닫혀 있어서 코드를 가진 업체에게만 여기서 보여 준다 */
+async function peek(req, env, u) {
+  const c = await seller(req, env), r = await env.DB.prepare(`SELECT ${COLS} FROM images WHERE id=? AND +code=? AND state='trash'`).bind(String(u.searchParams.get('id')), c.id).first(), o = r && await env.HOLD.get(keyOf(r));
+  if (!o) throw new Bad(404, '이미지가 없어요');
+  return new Response(o.body, { headers: { 'content-type': TYPE[r.ext], 'cache-control': 'private, max-age=600', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'; sandbox" } });
 }
 /* 폴더 만들기: paths는 이름 배열의 목록. 이미 있는 폴더는 그대로 쓰므로 여러 번 불러도 된다 */
 async function folder(req, env) {
   const c = await seller(req, env), o = await readJson(req), parent = String(o.parent || ''), out = {};
   if (!await isFolder(env, c.id, parent)) throw new Bad(404, '폴더가 없어졌어요. 새로 고친 뒤 다시 해 주세요');
-  const paths = (Array.isArray(o.paths) ? o.paths : []).slice(0, 40).map(p => (Array.isArray(p) ? p : []).map(s => clean(s, 60)).filter(Boolean)), base = await depth(env, parent), done = {};
-  if ((await env.DB.prepare('SELECT COUNT(*) n FROM folders WHERE code=?').bind(c.id).first()).n > MAX_FOLDERS) throw new Bad(507, '폴더를 더 만들 수 없어요');
-  const res = [];
-  for (const p of paths) {
-    if (base + p.length > DEPTH) throw new Bad(400, `폴더는 ${DEPTH}단계까지 만들 수 있어요`);
-    let at = parent, k = '';
-    for (const name of p) {
-      k += '/' + name;
-      if (!done[k]) { const r = await env.DB.prepare('INSERT INTO folders(id,code,parent,name,created) VALUES(?1,?2,?3,?4,?5) ON CONFLICT(code,parent,name) DO UPDATE SET gone=0 RETURNING id,parent,name').bind(rnd(16), c.id, at, name, Date.now()).first(); done[k] = r.id; out[r.id] = r; }
-      at = done[k];
-    }
-    res.push(at);
+  const paths = (Array.isArray(o.paths) ? o.paths : []).slice(0, 40).map(p => (Array.isArray(p) ? p : []).map(s => clean(s, 60)).filter(Boolean)), base = await depth(env, parent);
+  /* 폴더 목록을 한 번에 읽고 없는 것만 단계마다 묶어서 만든다(무료 요금제는 요청 하나에 질의 50개까지) */
+  const all = (await env.DB.prepare('SELECT id,parent,name FROM folders WHERE code=? AND gone=0').bind(c.id).all()).results, have = new Map(all.map(f => [f.parent + '/' + f.name, f])), res = paths.map(() => parent);
+  if (all.length > MAX_FOLDERS) throw new Bad(507, '폴더를 더 만들 수 없어요');
+  if (paths.some(p => base + p.length > DEPTH)) throw new Bad(400, `폴더는 ${DEPTH}단계까지 만들 수 있어요`);
+  for (let d = 0; d < DEPTH; d++) {
+    const need = new Map(); paths.forEach((p, i) => { if (d < p.length && !have.has(res[i] + '/' + p[d])) need.set(res[i] + '/' + p[d], [res[i], p[d]]); });
+    if (need.size) for (const { results: [f] } of await env.DB.batch([...need.values()].map(([at, name]) => env.DB.prepare('INSERT INTO folders(id,code,parent,name,created) VALUES(?1,?2,?3,?4,?5) ON CONFLICT(code,parent,name) DO UPDATE SET gone=0 RETURNING id,parent,name').bind(rnd(16), c.id, at, name, Date.now())))) have.set(f.parent + '/' + f.name, f);
+    paths.forEach((p, i) => { if (d < p.length) { const f = have.get(res[i] + '/' + p[d]); out[f.id] = f; res[i] = f.id; } });
   }
   return json({ ids: res, folders: Object.values(out) });
 }
@@ -230,16 +247,16 @@ async function edit(req, env, origin) {
   if (o.kind !== undefined) { set.push('kind=?'); v.push(o.kind === 'thumb' ? 'thumb' : 'detail'); }
   if (o.common !== undefined) { set.push('common=?'); v.push(['top', 'bottom'].includes(o.common) ? o.common : ''); }
   if (!set.length || !a.length) throw new Bad(400, '잘못된 요청이에요');
-  const { results } = await env.DB.prepare(`UPDATE images SET ${set.join()} WHERE code=? AND state='on' AND id IN (SELECT value FROM json_each(?)) RETURNING ${COLS}`).bind(...v, c.id, JSON.stringify(a)).all();
+  const { results } = await env.DB.prepare(`UPDATE images SET ${set.join()} WHERE +code=? AND state='on' AND id IN (SELECT value FROM json_each(?)) RETURNING ${COLS}`).bind(...v, c.id, JSON.stringify(a)).all();
   return json({ images: results.map(r => view(env, origin, r)) });
 }
 async function order(req, env) {
-  const c = await seller(req, env), a = ids((await readJson(req)).ids).slice(0, 1000), t = Date.now();
-  await env.DB.prepare("UPDATE images SET ord=?1+(SELECT key FROM json_each(?2) WHERE value=images.id) WHERE code=?3 AND id IN (SELECT value FROM json_each(?2))").bind(t, JSON.stringify(a), c.id).run();
+  const c = await seller(req, env), o = await readJson(req), a = ids(o.ids).slice(0, 1000), t = Number.isSafeInteger(o.from) && o.from > 0 && o.from < 4e15 ? o.from : Date.now();
+  await env.DB.prepare("UPDATE images SET ord=?1+(SELECT key FROM json_each(?2) WHERE value=images.id) WHERE +code=?3 AND id IN (SELECT value FROM json_each(?2))").bind(t, JSON.stringify(a), c.id).run();
   return json({ from: t });
 }
 async function move(req, env) {
-  const c = await seller(req, env), o = await readJson(req), to = String(o.to || ''), a = ids(o.images).slice(0, 1000), fs = ids(o.folders).slice(0, 50);
+  const c = await seller(req, env), o = await readJson(req), to = String(o.to || ''), a = ids(o.images).slice(0, 1000), fs = ids(o.folders).slice(0, 8);
   if (!await isFolder(env, c.id, to)) throw new Bad(404, '옮길 폴더가 없어졌어요');
   const above = to ? (await env.DB.prepare(UP + ' SELECT id FROM up').bind(to).all()).results.map(r => r.id) : [], moved = [];
   for (const id of fs) {
@@ -248,50 +265,56 @@ async function move(req, env) {
     if (above.includes(id)) throw new Bad(400, '폴더를 자기 안으로 옮길 수 없어요');
     if (above.length + (await env.DB.prepare(DOWN + ' SELECT MAX(d) m FROM dn').bind(id).first()).m > DEPTH) throw new Bad(400, `폴더는 ${DEPTH}단계까지 만들 수 있어요`);
     if (await env.DB.prepare('SELECT 1 FROM folders WHERE code=? AND parent=? AND name=? AND gone=0').bind(c.id, to, f.name).first()) throw new Bad(409, `옮길 곳에 '${f.name}' 폴더가 이미 있어요. 이름을 바꾼 뒤 옮겨 주세요`);
-    await yieldName(env, c.id, to, f.name); await env.DB.prepare('UPDATE folders SET parent=? WHERE id=?').bind(to, id).run(); moved.push({ id, parent: to, name: f.name });
+    await yieldName(env, c.id, to, f.name); /* 두 창에서 서로의 안으로 옮겨도 고리가 생기지 않게 한 문장 안에서 다시 본다 */
+    if (!(await env.DB.prepare(`UPDATE folders SET parent=?1 WHERE id=?2 AND ?2 NOT IN (${UP} SELECT id FROM up)`).bind(to, id).run()).meta.changes) throw new Bad(409, '폴더를 자기 안으로 옮길 수 없어요');
+    moved.push({ id, parent: to, name: f.name });
   }
-  if (a.length) await env.DB.prepare("UPDATE images SET folder=? WHERE code=? AND state='on' AND id IN (SELECT value FROM json_each(?))").bind(to, c.id, JSON.stringify(a)).run();
+  if (a.length) await env.DB.prepare("UPDATE images SET folder=?2 WHERE +code=?1 AND state='on' AND id IN (SELECT value FROM json_each(?3)) AND " + LIVE).bind(c.id, to, JSON.stringify(a)).run();
   return json({ folders: moved });
 }
-/* 휴지통, 되살리기, 완전히 지우기. 파일을 옮기느라 오래 걸려서 한 번에 10장씩 부른다 */
+/* 휴지통, 되살리기는 파일을 옮기느라 오래 걸려서 한 번에 10장씩, 완전히 지우기는 200장씩 */
 async function bin(req, env, origin, act) {
-  const c = await seller(req, env), a = ids((await readJson(req)).ids).slice(0, BATCH), want = act === 'trash' ? 'on' : 'trash';
-  const { results } = await env.DB.prepare(`SELECT ${COLS} FROM images WHERE code=? AND state=? AND id IN (SELECT value FROM json_each(?))`).bind(c.id, want, JSON.stringify(a)).all(), done = [], folders = {};
+  const c = await seller(req, env), a = JSON.stringify(ids((await readJson(req)).ids).slice(0, act === 'purge' ? 200 : BATCH)), pick = ' WHERE +code=?1 AND id IN (SELECT value FROM json_each(?2))', folders = {}, done = [];
+  /* 신고를 확인하는 동안에는 완전히 지우지 못한다 */
+  if (act === 'purge') { const rows = await wipe(env, c.id, pick + " AND state='trash' AND NOT EXISTS(SELECT 1 FROM reports WHERE image=images.id AND state='open')", [c.id, a]); return json({ done: rows.map(r => r.id), fresh: true, folders: [], me: await now(env, c.id) }); }
+  const [from, to] = act === 'trash' ? ['on', 'trash'] : ['trash', 'on'], ban = act === 'trash' ? '' : " AND NOT EXISTS(SELECT 1 FROM blocked WHERE sha=images.sha)";
+  const { results } = await env.DB.prepare(`UPDATE images SET state='${to}',changed=${Date.now()}${pick} AND state='${from}'${ban} RETURNING ${COLS}`).bind(c.id, a).all();
   for (const r of results) {
-    if (act === 'trash') { await relocate(env.PUB, env.HOLD, r); await env.DB.prepare("UPDATE images SET state='trash',changed=? WHERE id=? AND state='on'").bind(Date.now(), r.id).run(); }
-    else if (act === 'restore') {
-      /* 폴더도 함께 지워졌으면 폴더부터 되살린다 */
-      if (r.folder) { await env.DB.prepare(UP + ' UPDATE folders SET gone=0 WHERE id IN (SELECT id FROM up)').bind(r.folder).run(); for (const f of (await env.DB.prepare(UP + ' SELECT f.id,f.parent,f.name FROM folders f JOIN up ON up.id=f.id').bind(r.folder).all()).results) folders[f.id] = f; }
-      await relocate(env.HOLD, env.PUB, r); await env.DB.prepare("UPDATE images SET state='on',changed=? WHERE id=? AND state='trash'").bind(Date.now(), r.id).run();
-    } else {
-      /* 신고를 확인하는 동안에는 완전히 지우지 못한다 */
-      if (await env.DB.prepare("SELECT 1 FROM reports WHERE image=? AND state='open'").bind(r.id).first()) continue;
-      await erase(env, r, c.id);
-    }
-    done.push(r.id);
+    try { await settle(env, r); done.push(r.id); }
+    catch (e) { console.error(act, e.message); await env.DB.prepare('UPDATE images SET state=? WHERE id=? AND state=?').bind(from, r.id, to).run(); }
   }
-  const fresh = act === 'trash' ? await uncache(env, results) : true;
-  return json({ done, fresh, folders: Object.values(folders), me: await now(env, c.id) });
+  /* 폴더도 함께 지워졌으면 폴더부터 되살린다 */
+  if (act === 'restore') for (const f of new Set(results.map(r => r.folder).filter(Boolean))) for (const x of (await env.DB.prepare(UP + ' UPDATE folders SET gone=0 WHERE id IN (SELECT id FROM up) RETURNING id,parent,name').bind(f).all()).results) folders[x.id] = x;
+  if (results.length && !done.length) throw new Bad(503, '지금은 처리할 수 없어요. 잠시 뒤 다시 해 주세요');
+  return json({ done, fresh: act === 'trash' ? await uncache(env, results) : true, folders: Object.values(folders), me: await now(env, c.id) });
 }
 /* 폴더 지우기: 안에 이미지가 남아 있으면 거절한다(화면이 이미지를 먼저 휴지통으로 보낸다) */
 async function rmdir(req, env) {
   const c = await seller(req, env), id = String((await readJson(req)).id || '');
   if (!id || !await isFolder(env, c.id, id)) throw new Bad(404, '폴더가 없어졌어요');
-  if (await env.DB.prepare(DOWN + " SELECT 1 FROM images WHERE code=?2 AND state<>'trash' AND folder IN (SELECT id FROM dn) LIMIT 1").bind(id, c.id).first()) throw new Bad(409, '폴더 안에 이미지가 남아 있어요');
-  await env.DB.prepare(DOWN + ' UPDATE folders SET gone=1 WHERE id IN (SELECT id FROM dn)').bind(id).run();
+  if (!(await env.DB.prepare(DOWN + " UPDATE folders SET gone=1 WHERE id IN (SELECT id FROM dn) AND NOT EXISTS(SELECT 1 FROM images WHERE state IN ('on','hidden') AND folder IN (SELECT id FROM dn))").bind(id).run()).meta.changes) throw new Bad(409, '폴더 안에 이미지가 남아 있어요');
   return json({ ok: true });
 }
-/* 파일이 먼저. 여기서 실패하면 목록에 남아 다시 지울 수 있다 */
-async function erase(env, r, code) {
-  await env.HOLD.delete(keyOf(r)); await env.PUB.delete(keyOf(r));
-  if ((await env.DB.prepare('DELETE FROM images WHERE id=?').bind(r.id).run()).meta.changes) await give(env, code, r.bytes, 1);
+/* 완전히 지우기: 먼저 'del'로 차지해서 그 사이 되살린 이미지를 지우지 않게 하고, 파일을 지운 뒤 기록을 지운다. 중간에 끊긴 것은 하루 한 번 정리가 이어서 지운다 */
+async function wipe(env, code, where, binds) {
+  const { results } = await env.DB.prepare(`UPDATE images SET state='del'${where} RETURNING ${COLS},code,sha`).bind(...binds).all(); if (!results.length) return [];
+  const keys = results.map(keyOf); await env.PUB.delete(keys); await env.HOLD.delete(keys);
+  await env.DB.prepare('DELETE FROM images WHERE id IN (SELECT value FROM json_each(?))').bind(JSON.stringify(results.map(r => r.id))).run();
+  if (code) await give(env, code, results.reduce((n, r) => n + r.bytes, 0), results.length);
+  return results;
 }
-const row = (env, id) => env.DB.prepare(`SELECT ${COLS},code,reviewed,sha FROM images WHERE id=?`).bind(id).first();
-async function hide(env, r) { if (r.state === 'on') await relocate(env.PUB, env.HOLD, r); await env.DB.prepare("UPDATE images SET state='hidden' WHERE id=?").bind(r.id).run(); return uncache(env, [r]); }
+const row = (env, id) => env.DB.prepare(`SELECT ${COLS},code,reviewed,sha,was FROM images WHERE id=? AND state<>'del'`).bind(id).first();
+/* 숨기기 전 상태를 적어 두어, 되살릴 때 업체가 휴지통에 넣은 이미지가 공개로 돌아오지 않게 한다 */
+async function hide(env, r) {
+  const x = await env.DB.prepare(`UPDATE images SET was=state,state='hidden' WHERE id=? AND state IN ('on','trash') RETURNING ${COLS}`).bind(r.id).first();
+  await settle(env, x || { ...r, state: 'hidden' }); return uncache(env, [r], true);
+}
+/* 신고로 지우기: 같은 파일의 다른 사본도 모두 숨기고 다시 못 올리게 막는다 */
 async function purge(env, id, why) {
   const r = await row(env, id); if (!r) return true;
-  if (why) await env.DB.prepare('INSERT OR IGNORE INTO blocked(sha,why,created) VALUES(?,?,?)').bind(r.sha, why, Date.now()).run();
-  await erase(env, r, r.code); return uncache(env, [r]);
+  await env.DB.prepare('INSERT OR IGNORE INTO blocked(sha,why,created) VALUES(?,?,?)').bind(r.sha, why, Date.now()).run();
+  let fresh = true; for (const x of (await env.DB.prepare(`SELECT ${COLS} FROM images WHERE sha=? AND id<>? AND state IN ('on','trash') LIMIT 10`).bind(r.sha, id).all()).results) fresh = await hide(env, x) && fresh;
+  await wipe(env, r.code, ' WHERE id=?', [id]); return await uncache(env, [r], true) && fresh;
 }
 async function mail(env, subject, text) {
   if (!env.MAIL || !env.MAIL_TO || !env.MAIL_FROM) return;
@@ -340,11 +363,10 @@ async function admin(req, env, path) {
     if (!r.meta.changes) throw new Bad(404, '없는 코드예요');
     return json(show);
   }
-  /* 셀러가 그만 쓸 때: 15장씩 지운다. left가 0이 될 때까지 부른다 */
+  /* 셀러가 그만 쓸 때: 200장씩 지운다. left가 0이 될 때까지 부른다. 숨긴 이미지의 지문은 남겨 다시 못 올리게 한다 */
   if (path === '/admin/code-purge') {
-    const { results } = await env.DB.prepare(`SELECT ${COLS} FROM images WHERE code=? LIMIT 15`).bind(old).all();
-    for (const r of results) await erase(env, r, old);
-    const fresh = await uncache(env, results), left = (await env.DB.prepare('SELECT COUNT(*) n FROM images WHERE code=?').bind(old).first()).n;
+    await env.DB.prepare("INSERT OR IGNORE INTO blocked(sha,why,created) SELECT sha,'숨긴 채 이용 종료',? FROM images WHERE code=? AND state='hidden'").bind(Date.now(), old).run();
+    const rows = await wipe(env, old, ' WHERE id IN (SELECT id FROM images WHERE code=? LIMIT 200)', [old]), fresh = await uncache(env, rows), left = (await env.DB.prepare('SELECT COUNT(*) n FROM images WHERE code=?').bind(old).first()).n;
     if (!left) await env.DB.batch([env.DB.prepare('DELETE FROM folders WHERE code=?').bind(old), env.DB.prepare('DELETE FROM codes WHERE id=?').bind(old)]);
     return json({ left, fresh });
   }
@@ -352,7 +374,7 @@ async function admin(req, env, path) {
     if (!id) throw new Bad(400, '이미지 번호가 필요해요');
     let fresh = true;
     if (path === '/admin/remove') fresh = await purge(env, id, String(o.why || '신고').slice(0, 100));
-    else { const r = await row(env, id); if (r && r.state === 'hidden') await relocate(env.HOLD, env.PUB, r); if (r && r.state !== 'trash') await env.DB.prepare("UPDATE images SET state='on', reviewed=1 WHERE id=?").bind(id).run(); }
+    else { const r = await env.DB.prepare(`UPDATE images SET state=CASE state WHEN 'hidden' THEN was ELSE state END, reviewed=1 WHERE id=? AND state<>'del' RETURNING ${COLS}`).bind(id).first(); if (r) await settle(env, r); }
     await env.DB.prepare("UPDATE reports SET state=? WHERE image=? AND state='open'").bind(path === '/admin/remove' ? 'removed' : 'kept', id).run();
     return json({ ok: true, fresh });
   }
@@ -367,17 +389,19 @@ async function serve(env, path, head) {
 }
 const PAGE = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>이미지 신고</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:560px;margin:48px auto;padding:0 20px;color:#16171a;word-break:keep-all}label{display:grid;gap:6px;margin:0 0 16px;font-weight:600}input,select,textarea,button{font:inherit;padding:10px 12px;border:1px solid #9aa0a8;border-radius:8px;width:100%;box-sizing:border-box}button{background:#c4401a;color:#fff;border:0;font-weight:600;min-height:46px}#m{font-weight:600}</style></head><body><h1>이미지 신고</h1><p>이 주소는 찰떡도구 셀러가 올린 상품 이미지를 보여 주는 곳이에요. 문제가 있는 이미지는 여기서 알려 주세요. 불법촬영물 신고는 먼저 숨기고 확인해요.</p><form id="f"><label>이미지 주소<input name="url" required maxlength="300"></label><label>종류<select name="kind">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label><label>내용<textarea name="memo" rows="4" maxlength="1000"></textarea></label><label>답을 받을 이메일 (안 적어도 돼요)<input name="contact" type="email" maxlength="120"></label><button>신고하기</button></form><p id="m" role="status"></p><p>메일로도 받아요: contact@tteokdogu.com</p><script>f.onsubmit=async e=>{e.preventDefault();m.textContent='보내는 중';try{const r=await fetch('/api/report',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(f)))}),o=await r.json();m.textContent=r.ok?(o.hidden?'신고를 받았고, 이미지는 먼저 숨겼어요. 확인하고 처리할게요.':'신고를 받았어요. 확인하고 처리할게요.'):o.error;if(r.ok)f.reset()}catch{m.textContent='보내지 못했어요. 메일로 알려 주세요.'}}</script></body></html>`;
 
-/* 하루 한 번(cron): 휴지통 60일 지난 것과 오래된 기록을 지우고, 사용량을 맞춰 보고, 처리 안 된 신고가 있으면 알린다 */
+/* 하루 한 번(cron): 휴지통 60일 지난 것과 지우다 만 것, 오래된 기록을 지우고, 사용량을 맞춰 보고, 처리 안 된 신고를 알린다. 하나가 실패해도 나머지는 한다 */
 async function daily(env) {
-  const { results } = await env.DB.prepare(`SELECT ${COLS},code FROM images WHERE state='trash' AND changed<? AND NOT EXISTS(SELECT 1 FROM reports WHERE image=images.id AND state='open') LIMIT 200`).bind(Date.now() - TRASH_DAYS * 864e5).all();
-  for (const r of results) try { await erase(env, r, r.code); } catch (e) { console.error('trash', e.message); }
-  await env.DB.prepare("DELETE FROM reports WHERE state<>'open' AND created<?").bind(Date.now() - 365 * 864e5).run();
-  await env.DB.prepare('DELETE FROM usage_day WHERE day<?').bind(new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)).run();
-  await env.DB.prepare('DELETE FROM folders WHERE gone=1 AND NOT EXISTS(SELECT 1 FROM images WHERE folder=folders.id) AND NOT EXISTS(SELECT 1 FROM folders f WHERE f.parent=folders.id)').run();
-  await env.DB.prepare("UPDATE codes SET used=(SELECT COALESCE(SUM(bytes),0) FROM images WHERE code=codes.id OR codes.id='*'), n=(SELECT COUNT(*) FROM images WHERE code=codes.id OR codes.id='*')").run();
-  const n = (await env.DB.prepare("SELECT COUNT(*) n FROM reports WHERE state='open'").first()).n, all = await env.DB.prepare("SELECT used,limit_bytes l FROM codes WHERE id='*'").first();
-  if (n) await mail(env, `[이미지 URL] 처리 안 된 신고 ${n}건`, '관리 화면에서 확인해 주세요.');
-  if (all.used > all.l * .8) await mail(env, '[이미지 URL] 저장 공간 80% 넘음', `전체 ${(all.used / 1e9).toFixed(1)}GB를 쓰고 있어요. 9GB가 되면 새로 올리는 것이 멈춰요.`);
+  const run = async (name, f) => { try { await f(); } catch (e) { console.error('daily', name, e.message); } }, q = (s, ...b) => env.DB.prepare(s).bind(...b).run(), t = Date.now();
+  await run('trash', () => wipe(env, '', " WHERE id IN (SELECT id FROM images WHERE (state='del' OR state='trash' AND changed<?) AND NOT EXISTS(SELECT 1 FROM reports WHERE image=images.id AND state='open') LIMIT 900) AND state IN ('trash','del')", [t - TRASH_DAYS * 864e5]));
+  await run('hidden', async () => { for (const r of (await env.DB.prepare(`SELECT ${COLS} FROM images WHERE id IN (SELECT image FROM reports WHERE state='open' AND auto=0 ORDER BY id DESC LIMIT 15) AND state='hidden'`).all()).results) await settle(env, r); });
+  await run('old', async () => { await q("DELETE FROM reports WHERE state<>'open' AND created<?", t - 365 * 864e5); await q('DELETE FROM usage_day WHERE day<?', new Date(t - 7 * 864e5).toISOString().slice(0, 10)); });
+  await run('folders', () => q('DELETE FROM folders WHERE gone=1 AND NOT EXISTS(SELECT 1 FROM images WHERE folder=folders.id) AND NOT EXISTS(SELECT 1 FROM folders f WHERE f.parent=folders.id)'));
+  await run('count', () => q("WITH a AS MATERIALIZED (SELECT code,SUM(bytes) b,COUNT(*) c FROM images GROUP BY code) UPDATE codes SET used=x.b,n=x.c FROM (SELECT code,b,c FROM a UNION ALL SELECT '*',COALESCE(SUM(b),0),COALESCE(SUM(c),0) FROM a UNION ALL SELECT id,0,0 FROM codes WHERE id<>'*' AND id NOT IN (SELECT code FROM a)) x WHERE codes.id=x.code"));
+  await run('mail', async () => {
+    const n = (await env.DB.prepare("SELECT COUNT(*) n FROM reports WHERE state='open'").first()).n, all = await env.DB.prepare("SELECT used,limit_bytes l FROM codes WHERE id='*'").first();
+    if (n) await mail(env, `[이미지 URL] 처리 안 된 신고 ${n}건`, '관리 화면에서 확인해 주세요.');
+    if (all.used > all.l * .8) await mail(env, '[이미지 URL] 저장 공간 80% 넘음', `전체 ${(all.used / 1e9).toFixed(1)}GB를 쓰고 있어요. 9GB가 되면 새로 올리는 것이 멈춰요.`);
+  });
 }
 
 export default {
@@ -394,6 +418,7 @@ export default {
     try {
       const api = p.startsWith('/api/') && p.slice(5);
       if (api === 'list' && req.method === 'GET') r = await list(req, env, u.origin, u);
+      else if (api === 'peek' && req.method === 'GET') r = await peek(req, env, u);
       else if (api === 'upload' && post) r = await upload(req, env, u.origin);
       else if (api === 'folder' && post) r = await folder(req, env);
       else if (api === 'edit' && post) r = await edit(req, env, u.origin);
