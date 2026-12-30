@@ -5,6 +5,9 @@ const BODY = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta n
 export async function onRequest(ctx) {
   const p = new URL(ctx.request.url).pathname;
   if (GONE.test(p)) {
+    // 일부만 다시 연 페이지(build.py INTL_PICK)는 파일이 있으니 그대로 보여 주고, 파일이 없는 주소만 410
+    const res = await ctx.next();
+    if (res.status !== 404) return res;
     return new Response(BODY, { status: 410, headers: { 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': 'noindex', 'cache-control': 'public, max-age=3600' } });
   }
   return ctx.next();

@@ -29,6 +29,10 @@ import build_mc  # 마인크래프트 도감 (minecraft/)
 # 2026-12-13 애드센스 '가치가 별로 없는 콘텐츠' 거절 후: 승인 전까지 다국어판과 숫자별 페이지를 내린다.
 # 승인 뒤에도 한 번에 켜지 말고 몇 주에 걸쳐 나눠서 켤 것(검토 때와 사이트가 크게 달라지면 위험).
 INTL_ON = False  # 다국어판 7개 언어(/en/ 등). True 로 바꾸면 다시 생성
+# 일부만 열기(INTL_ON 이 False 일 때만 쓴다). 도구: 언어 목록. 비어 있으면 아무것도 안 만든다.
+# 애드센스 승인 뒤(DG 결정 2026-12-30) 이 8쪽부터: {'korean-age': ['zh-tw', 'ja', 'es', 'pt'], 'korean-size': ['zh-tw', 'ja', 'es', 'pt']}
+INTL_PICK = json.loads(os.environ.get('INTL_PICK', '{}'))
+INTL_ADS = False  # 골라 연 페이지의 광고 스크립트. 연 뒤 2~4주 문제없으면 True
 LT_ON = False    # 숫자별 페이지 /age/<N>/, /pyeong/<㎡>/. True 로 바꾸면 다시 생성
 MC_ON = False
 # 토스 미니앱 링크(웹에서 열리는 minion 주소). 페이지 slug: (앱 이름, 주소, 한 줄 안내). 도구 바로 아래 설명 첫머리에 한 줄로 붙는다
@@ -427,6 +431,7 @@ if CLEAN:
     today = datetime.date.today().isoformat()
     urls = [SITE + '/'] + [f'{SITE}/{t[0]}/' for t in TOOLS if os.path.exists(os.path.join(SRC, t[0] + '.html'))] + [f'{SITE}/{d[0]}/' for d in DOCS] + [f'{SITE}/guide/'] + [f'{SITE}/guide/{g[0]}/' for g in GUIDES] + [f'{SITE}/{u}' for u in EXTRA]
     if INTL_ON: urls += build_intl.run(OUT, SITE, ADSENSE, CLEAN)
+    elif INTL_PICK: urls += build_intl.run(OUT, SITE, ADSENSE, CLEAN, pick=INTL_PICK, ads=INTL_ADS)
     if MC_ON: urls += build_mc.run(OUT, SITE, ADSENSE)
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     import subprocess as _sp
