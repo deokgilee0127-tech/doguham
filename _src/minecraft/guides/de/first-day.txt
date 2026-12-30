@@ -1,0 +1,41 @@
+Minecraft: der erste Tag. Was du in den ersten 20 Minuten tun solltest
+Ein Schritt-für-Schritt-Plan für deinen ersten Tag in Minecraft, vom Bäumefällen bis zum Schlafen im Bett, damit du die erste Nacht sicher überstehst.
+
+Ein Minecraft-Tag dauert etwa 20 Minuten. Der Tag dauert rund 10 Minuten, nach Sonnenuntergang folgen etwa 7 Minuten Nacht. Nachts kommen Zombies, Skelette, Creeper und Spinnen, also ist dein Ziel am ersten Tag: eine Waffe, ein Unterschlupf und ein Bett, bevor es dunkel wird.
+
+## 1. Fang mit Holz an
+- Halte die Angriffstaste an einem Baumstamm gedrückt, um [[oak_log]] zu bekommen. Sammle anfangs mindestens 10.
+- Lege einen Stamm ins 2×2-Feld deines Inventars und du bekommst 4 [[oak_planks]].
+- Aus 4 Brettern baust du eine [[crafting_table]] und stellst sie auf. Jetzt kannst du das 3×3-Feld nutzen.
+- Zwei Bretter übereinander ergeben 4 [[stick]].
+
+## 2. Bau Stein mit einer Holzspitzhacke ab
+- Stelle aus 3 Brettern und 2 Stöcken eine [[wooden_pickaxe]] her.
+- Grab ein Stück nach unten, bis grauer Stein kommt. Beim Abbauen fällt [[cobblestone]].
+- Baue sofort eine [[stone_pickaxe]], ein [[stone_sword]] und eine [[stone_axe]]. Sie sind viel schneller und haltbarer als Holz.
+- Baue aus 8 Bruchstein auch einen [[furnace]].
+
+## 3. Besorg Essen und Wolle
+- Kühe, Schweine, Hühner und Schafe lassen Fleisch fallen. Brate es im Ofen, dann macht es satter. Am besten sind [[cooked_beef]] und [[cooked_porkchop]].
+- Besorge dir 3 [[white_wool]] von Schafen. Das ist das Material für ein Bett.
+- Äpfel fallen manchmal, wenn du Eichenlaub abbaust.
+
+## 4. Bau ein Bett
+- 3 Wolle und 3 Bretter ergeben ein [[white_bed]].
+- Schlaf nachts darin, dann springst du direkt zum Morgen. Außerdem wird es dein Wiedereinstiegspunkt.
+- Jede Farbe geht, solange alle 3 Wollblöcke die gleiche Farbe haben.
+
+## 5. Mach Fackeln
+- 1 [[coal]] und 1 Stock ergeben 4 [[torch]]. Kohle kommt aus Stein mit schwarzen Punkten.
+- Keine Kohle? Brate Stämme im Ofen zu [[charcoal]]. Sie funktioniert genau wie Kohle.
+- Monster spawnen im Dunkeln. Fackeln in und um deinen Unterschlupf verhindern, dass die meisten in der Nähe auftauchen.
+
+## 6. Überstehe die erste Nacht
+- Keine Zeit mehr? Grab dich in einen Hang ein und verschließ den Eingang. Eine einfache Erdhöhle reicht.
+- Creeper explodieren, wenn sie nah kommen. Hörst du ein Zischen, geh schnell zurück.
+- Spinnen klettern Wände hoch, also verschließ auch das Dach.
+
+> Checkliste für Tag eins: Steinwerkzeuge, ein Ofen, mehr als 10 gebratene Fleischstücke, ein Bett und mehr als 10 Fackeln. Damit geht es am zweiten Tag um ein richtiges Haus und die Suche nach Eisen.
+
+## Ab dem zweiten Tag
+Bau am Morgen ein richtiges Haus, leg eine Farm an und geh auf Eisensuche. Die nächsten Anleitungen machen hier weiter.

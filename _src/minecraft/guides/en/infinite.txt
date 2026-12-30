@@ -1,0 +1,46 @@
+Infinite resources in Minecraft: endless water, lava, cobblestone, iron and flowers
+Infinite water, infinite lava, a cobblestone generator, iron farms, flower duplication and endless snow: things you build once and use forever. Works on Nintendo Switch and mobile too.
+
+Minecraft has many ways to get endless materials once you set them up. These are not bugs but normal game rules, so updates won't break them.
+
+## 1. Infinite water
+- Dig a 2×2 hole and pour a [[water_bucket]] into two opposite corners.
+- All four squares become water sources, and they refill every time you scoop.
+- A 1×3 trench with water poured at both ends works too. Scoop from the middle forever.
+
+## 2. Infinite lava
+- Place a block in the air with a lava source on top of it.
+- Hang [[pointed_dripstone]] under that block and put a [[cauldron]] below it.
+- Over time lava drips down and fills the cauldron. Scoop it with a bucket; one bucket smelts 100 items in a furnace.
+
+## 3. Infinite cobblestone (cobblestone generator)
+- When flowing lava meets flowing water, [[cobblestone]] forms.
+- Dig a short trench, pour lava at one end and water at the other so they meet in the middle.
+- Mine the cobblestone and it reappears right away. All you need is a pickaxe.
+- Bonus: lava flowing over [[soul_soil]] next to [[blue_ice]] makes [[basalt]].
+
+## 4. Infinite iron
+- An iron farm spawns iron golems automatically and piles up iron.
+- Java and Bedrock farms are built differently. See the iron farm guide for details.
+- With plenty of iron you can make [[hopper]]s, [[rail]]s and [[anvil]]s freely.
+
+## 5. Duplicating flowers and dyes
+- Use [[bone_meal]] on a tall flower ([[sunflower]], lilac, rose bush, peony) and an extra flower drops.
+- Keep using bone meal and it keeps dropping. Great when you need lots of dye.
+- Bone meal on grass grows small flowers and grass around it.
+
+## 6. Infinite snow
+- Stack 2 [[snow_block]]s and put a [[carved_pumpkin]] on top to make a snow golem.
+- It leaves a trail of snow. Shovel it for endless [[snowball]]s.
+- It melts in hot deserts and the Nether, so keep it somewhere cold or under a roof.
+
+## 7. Endless food and XP
+- Sugar cane and bamboo keep growing in automatic farms. See the redstone basics guide.
+- Farmer villagers plant and harvest fields on their own. A chest and hopper nearby collect the crops.
+- Find a mob spawner and wall it in to make an XP farm. You will have enchanting levels in no time.
+
+## 8. What about bugs?
+- Some machines use bugs to duplicate TNT or sand, but updates often break them without warning.
+- Many only work in Java or only in Bedrock, so this guide sticks to methods that work everywhere.
+
+> Build these first: infinite water (one minute), then a cobblestone generator, then an iron farm. Those three make survival much easier.

@@ -3,7 +3,7 @@
    COLOUR: 쿨그레이 바탕, 먹색 글자, 번트 오렌지 하나 (모든 페이지 동일)
    TYPE: IBM Plex Sans KR, 숫자와 단축키는 IBM Plex Mono
    모서리 규칙: 큰 판 14px, 버튼과 입력 10px, 세그먼트 안쪽과 키캡 8px */
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#f2f3f5,#111214);--surface:light-dark(#ffffff,#1a1b1e);--sunk:light-dark(#e8eaed,#222428);
 --ink:light-dark(#16171a,#ececee);--mute:light-dark(#555a62,#a2a6ad);--line:light-dark(#dcdfe3,#2c2e33);
 --acc:light-dark(#c4401a,#ff6b3d);--acc-ink:light-dark(#ffffff,#16171a);--acc-soft:light-dark(#fbe9e3,#2b1d18);
@@ -120,6 +120,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 footer .fnav{width:100%;display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:6px}
 footer .fnav a{color:var(--ink);text-decoration:none;font-weight:500}
 footer .fnav a:hover{color:var(--acc)}
+footer .langs{width:100%;display:flex;flex-wrap:wrap;gap:6px 14px;padding-bottom:14px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+footer .langs a{color:var(--mute);text-decoration:none;font-size:13.5px}
+footer .langs a:hover{color:var(--ink)}footer .langs a[aria-current]{color:var(--ink);font-weight:600}
 
 /* 등장 모션 */
 @media (prefers-reduced-motion:no-preference){
@@ -136,5 +139,18 @@ footer .fnav a:hover{color:var(--acc)}
   .result{position:static}
   .faq{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:640px){.top .mark span{display:none}}
+@media (max-width:640px){.top{height:auto;flex-wrap:wrap;gap:6px;padding:12px 0 6px}.top nav{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible}.top nav a{text-align:center;padding:8px 1px;font-size:12.5px;letter-spacing:-.02em;background:var(--sunk)}.top nav a[aria-current=page]{background:var(--surface)}}  /* 휴대폰: 이름 보이고 메뉴 4개 한 줄 */
 @media (max-width:480px){#fee-ss,#fee-cp,#fee-etc{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:18px;align-content:start}
+
+/* 은하수 배경 (assets/stars.js). 홈은 진하게, 도구 페이지는 .soft로 은은하게 */
+:where(.has-fx) body>:where(:not(.fx):not(script)){position:relative;z-index:1}
+body>.fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;transition:opacity .4s}
+.fx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fx .neb{position:absolute;left:50%;top:50%;width:170vmax;height:34vmax;margin:-17vmax 0 0 -85vmax;will-change:transform}
+.fx .neb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,70,.07),rgba(255,196,70,.028) 55%,transparent);filter:blur(18px)}
+.fx .neb i+i{inset:30% 22% 30% 38%;background:radial-gradient(closest-side,rgba(255,230,160,.08),transparent)}
+@media print{body>.fx{display:none}}
+
+/* 기본은 은은한 검정 화면. 인쇄할 때만 밝은 색 */
+@media print{:root,:root[data-theme=dark]{color-scheme:light}}

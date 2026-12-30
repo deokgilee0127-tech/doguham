@@ -1,0 +1,41 @@
+Minecraft first day guide: what to do in your first 20 minutes
+A step-by-step plan for your first Minecraft day, from punching trees to sleeping in a bed, so you make it through the first night safely.
+
+A Minecraft day lasts about 20 minutes. Daytime runs for roughly 10 minutes, and after sunset there are about 7 minutes of night. Zombies, skeletons, creepers and spiders come out at night, so your goal on day one is to have a weapon, a shelter and a bed before it gets dark.
+
+## 1. Start with wood
+- Hold the attack button on a tree trunk to get [[oak_log]]. Collect at least 10 at first.
+- Put one log in your 2×2 inventory grid to get 4 [[oak_planks]].
+- Use 4 planks to make a [[crafting_table]] and place it. Now you can use the 3×3 grid.
+- Two planks stacked vertically make 4 [[stick]].
+
+## 2. Mine stone with a wooden pickaxe
+- Craft a [[wooden_pickaxe]] from 3 planks and 2 sticks.
+- Dig down a little to find gray stone. Mining it drops [[cobblestone]].
+- Right away, make a [[stone_pickaxe]], [[stone_sword]] and [[stone_axe]]. They are much faster and tougher than wood.
+- Make a [[furnace]] from 8 cobblestone too.
+
+## 3. Get food and wool
+- Cows, pigs, chickens and sheep drop meat. Cook it in the furnace so it fills you up more. [[cooked_beef]] and [[cooked_porkchop]] are best.
+- Kill or shear sheep until you have 3 [[white_wool]]. You need it for a bed.
+- Apples sometimes drop when you break oak leaves.
+
+## 4. Make a bed
+- 3 wool and 3 planks make a [[white_bed]].
+- Sleep in it at night to skip straight to morning. It also sets your respawn point.
+- Any color works, as long as all 3 wool blocks are the same color.
+
+## 5. Make torches
+- 1 [[coal]] and 1 stick make 4 [[torch]]. Coal comes from stone with black specks in it.
+- No coal? Smelt logs in a furnace to get [[charcoal]]. It works exactly like coal.
+- Mobs spawn in the dark. Torches inside and around your shelter stop most of them from spawning nearby.
+
+## 6. Survive the first night
+- Short on time? Dig into the side of a hill and block the entrance. A simple dugout is enough.
+- Creepers explode when they get close. If you hear a hiss, back away fast.
+- Spiders climb walls, so cover the roof too.
+
+> Day one checklist: stone tools, a furnace, 10+ cooked meat, a bed and 10+ torches. With that, day two is about building a proper house and finding iron.
+
+## From day two
+In the morning, build a real house, start a farm and go looking for iron. The next guides pick up from here.

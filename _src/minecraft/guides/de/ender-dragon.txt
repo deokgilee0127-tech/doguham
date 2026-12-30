@@ -1,0 +1,43 @@
+Den Enderdrachen besiegen in Minecraft: von der Festungssuche bis zur Belohnung
+Finde mit Enderaugen eine Festung, öffne das Endportal, bereite deine Ausrüstung vor, zerstöre die Enderkristalle, besiege den Drachen und erfahre, was danach kommt.
+
+Der Enderdrache ist der Endgegner von Minecraft. Besiegst du ihn, laufen die Credits und neue Inhalte wie Endstädte und Elytren werden zugänglich.
+
+## 1. Enderaugen herstellen
+- [[ender_eye]] = 1 [[ender_pearl]] + 1 [[blaze_powder]]
+- Eine [[blaze_rod]] ergibt 2 Lohenstaub.
+- Das Portal braucht bis zu 12 Augen, und beim Suchen gehen einige kaputt. Nimm sicherheitshalber 15 bis 20 mit.
+
+## 2. Die Festung finden
+- Wirf ein Enderauge und es fliegt in Richtung Festung. Folge ihm und wirf erneut.
+- Fällt ein Auge senkrecht nach unten, liegt die Festung direkt darunter. Grab nach unten.
+- Geworfene Augen gehen manchmal kaputt, also behalt im Blick, wie viele du noch hast.
+
+## 3. Das Endportal öffnen
+- Such in der Festung den Raum mit einem Rahmen über einem Lavabecken. Dort gibt es einen Silberfischchen-Spawner.
+- Setz in jeden leeren Rahmenplatz ein Enderauge, dann öffnet sich das Portal.
+- Stell vorher ein Bett in die Nähe und schlaf darin. Stirbst du, startest du direkt neben der Festung.
+
+## 4. Was du mitnimmst
+- Diamant- oder Netheritrüstung mit Schutz und ein Schwert mit Schärfe
+- Einen [[bow]] und mindestens 2 Stapel Pfeile. Mit Unendlichkeit noch besser.
+- Zwei Stapel Blöcke, einen [[water_bucket]], Essen und [[golden_apple]]
+- Es gibt sehr viele Endermen. Schaust du sie an, greifen sie an. Setz einen [[carved_pumpkin]] auf, dann kannst du sie gefahrlos ansehen.
+
+## 5. Zuerst die Enderkristalle zerstören
+- Auf jeder hohen Obsidiansäule steht ein [[end_crystal]]. Solange Kristalle übrig sind, heilt sich der Drache immer wieder.
+- Schieß sie mit Pfeilen ab. Kristalle in Eisenkäfigen musst du erreichen, indem du die Säule hochbaust.
+- Kristalle explodieren beim Zerstören, also steh nicht direkt daneben.
+
+## 6. Der Kampf gegen den Drachen
+- Sind die Kristalle weg, bleibt nur der Drache. Schieß auf ihn, solange er fliegt, und schlag ihm mit dem Schwert auf den Kopf, wenn er auf dem Ausgangsportal in der Mitte landet.
+- Wenn er seinen lila Atem speit, geh aus der Wolke.
+- Halte einen Wassereimer bereit, falls der Drache dich in die Luft schleudert.
+
+## 7. Nach dem Sieg
+- Es regnet enorm viel Erfahrung und auf dem Ausgangsportal erscheint ein [[dragon_egg]].
+- Ein Endtransitportal öffnet sich. Wirf eine [[ender_pearl]] hinein, um zu den äußeren Endinseln zu kommen.
+- In Endstädten findest du [[elytra]] und [[shulker_shell]]. Zwei Shulkerschalen ergeben eine [[shulker_box]], eine Truhe zum Mitnehmen.
+- Fang Drachenatem in einer [[glass_bottle]] auf, um Verweiltränke zu brauen.
+
+> Beim ersten Versuch ist der Kampf halb gewonnen, wenn alle Enderkristalle zerstört sind. Keine Eile. Nimm sie dir einen nach dem anderen vor.

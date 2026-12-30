@@ -1,0 +1,33 @@
+How to tame animals in Minecraft: wolves, cats, horses and parrots
+The food and steps to tame wolves, cats, horses and donkeys, parrots and llamas, plus what to know when keeping them.
+
+Tame an animal and you get a friend that fights with you, carries you around or guards your home.
+
+## 1. Wolf to dog
+- Hold a [[bone]] and right-click a wolf. Hearts and a red collar mean success.
+- It can take a few bones. Skeletons drop them.
+- Dogs follow their owner and fight alongside you. Right-click to make one sit.
+- [[wolf_armor]] makes them much tougher. It is made from armadillo [[armadillo_scute]]s.
+
+## 2. Cats
+- Give [[cod]] or [[salmon]] to a cat near a village. Cats are shy, so approach slowly.
+- Creepers and phantoms keep away from cats.
+- Sometimes they bring you a gift in the morning.
+
+## 3. Horses and donkeys
+- Mount it empty-handed again and again. It will throw you off, keep trying. Hearts mean it is tamed.
+- To steer you need a [[saddle]]. Find saddles in chests or by fishing.
+- Donkeys and mules can carry a [[chest]] for storage.
+- Breeding with [[golden_carrot]]s or [[golden_apple]]s can give faster foals.
+- Use a [[lead]] to bring them along or tie them to a fence.
+
+## 4. Parrots
+- They live in jungles. Feed them seeds like [[wheat_seeds]] to tame them.
+- A tamed parrot rides on your shoulder.
+- Never give a parrot a [[cookie]]. It is poisonous to them.
+
+## 5. Llamas
+- Tame them like horses by mounting repeatedly. You can ride without a saddle, but you can't steer.
+- They can carry chests, which makes them great pack animals. Lead one and other llamas follow in a caravan.
+
+> Name your pets with a [[name_tag]] and you will grow attached fast. Keep them in a fenced area near home so they don't get lost.

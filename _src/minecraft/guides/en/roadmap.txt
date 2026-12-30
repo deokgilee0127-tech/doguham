@@ -1,0 +1,39 @@
+Minecraft progression guide: from beginner to intermediate to advanced
+Not sure what to do next? This is the usual order of progress in Minecraft, split into beginner, intermediate and advanced stages, with goals and a checklist for each.
+
+Minecraft has no fixed story, so it can be hard to know what to do. Here is the path most players follow, split into three stages. When you finish a stage's checklist, move on to the next.
+
+## Beginner: survive
+The goal is to stop worrying about the night.
+- Upgrade your tools from wood to stone to iron. Once you have an [[iron_pickaxe]], you are almost done with this stage.
+- Make a [[white_bed]], sleep in it, and set your respawn point at home.
+- Build a house, a wheat field and a cow pen.
+- Iron ore is common in caves around Y 16 and in tall mountains. Smelt it in a furnace to get [[iron_ingot]].
+- Use iron to make a [[shield]], a [[bucket]], an [[iron_sword]] and iron armor.
+- Carry a water [[bucket]]. It saves you from long falls and lava.
+
+Done when you have: iron tools and armor, a steady food supply and a house full of chests.
+
+## Intermediate: get strong
+The goals are diamond gear, enchanting and the Nether.
+- Mine diamonds around Y -58 and make a [[diamond_pickaxe]] and a [[diamond_sword]].
+- Build an [[enchanting_table]] with 15 [[bookshelf]] for level 30 enchantments.
+- Find a village, trade with villagers and get a Mending book from a librarian.
+- Build a Nether portal from [[obsidian]] and visit the Nether.
+- Collect [[blaze_rod]] in a Nether fortress. You need them for a [[brewing_stand]] and potions.
+- Collect [[ender_pearl]]. Endermen drop them, and clerics and piglin bartering can give them too.
+
+Done when you have: enchanted diamond gear, a Mending book, 10+ blaze rods and 12+ ender pearls.
+
+## Advanced: finish the game
+The goals are the Ender Dragon and the End content after it.
+- Use [[ender_eye]] to find a stronghold and defeat the Ender Dragon.
+- Get [[elytra]] and [[shulker_shell]] from End cities. Elytra completely change how you travel.
+- Mine ancient debris, make [[netherite_ingot]] and upgrade your diamond gear to netherite.
+- Defeat the Wither for a [[nether_star]] and build a [[beacon]].
+- Build automatic farms for iron, sugar cane and experience so you never run short.
+
+## When you get stuck
+- Search any item in this guide to see how to craft it and where to find it.
+- When you die, your items stay on the ground for 5 minutes. Remember the coordinates. Press F3 on Java, or turn on Show Coordinates in the world settings on Bedrock.
+- Starting on Easy difficulty is fine. Move up to Normal once you are comfortable.

@@ -1,5 +1,5 @@
 // 떡도구 서비스 워커: 페이지는 네트워크 우선(오프라인이면 저장본), 공통 파일은 저장본 우선 후 갱신
-const V = 'tteok-v1';
+const V = 'tteok-v2';
 const CORE = ['/', '/assets/site.css', '/assets/site.js', '/assets/icons.svg', '/assets/pwa/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

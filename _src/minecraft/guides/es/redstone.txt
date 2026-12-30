@@ -1,0 +1,34 @@
+Redstone básico en Minecraft: de las señales a puertas y granjas automáticas
+Guía fácil de cómo funcionan el polvo de redstone, las antorchas, repetidores, comparadores, pistones y observadores, con 3 primeros inventos para probar.
+
+La redstone es el circuito eléctrico de Minecraft. Parece difícil, pero en cuanto entiendes que las señales se encienden y se apagan, puedes hacer máquinas útiles como puertas y granjas automáticas.
+
+## 1. Fuentes de señal
+- [[lever]]: se queda encendida.
+- [[stone_button]]: se enciende un momento y se apaga.
+- [[stone_pressure_plate]]: encendida mientras algo la pisa. Ideal delante de puertas.
+- [[redstone_torch]]: siempre encendida, pero se apaga si el bloque al que está pegada recibe señal. Sirve para invertir señales.
+- [[daylight_detector]]: encendido de día. Puedes hacer farolas que se encienden de noche.
+
+## 2. Llevar la señal
+- El polvo de [[redstone]] en el suelo hace de cable. La señal llega a 15 bloques y se va debilitando.
+- [[repeater]]: devuelve la señal débil a 15. Clic derecho para cambiar el retraso.
+- [[comparator]]: da una señal según lo lleno que esté un cofre o un horno.
+
+## 3. Lo que reacciona a la señal
+- [[piston]]: empuja el bloque de delante al recibir señal.
+- [[sticky_piston]]: empuja y, cuando acaba la señal, recupera el bloque. Para puertas secretas.
+- [[observer]]: manda un pulso corto cuando cambia el bloque de delante. El corazón de las granjas automáticas.
+- [[iron_door]], [[redstone_lamp]], [[dispenser]] y [[hopper]] también responden a señales.
+
+## 4. Primeros inventos
+1. Puerta automática: pon placas de presión a ambos lados de una [[iron_door]]. Se abre al pasar y se cierra detrás de ti.
+2. Granja automática de caña de azúcar: planta [[sugar_cane]] junto al agua y pon un pistón mirando a la caña a la altura del segundo bloque. Haz que un observador vigile cuándo crece el tercer bloque y conecta su señal al pistón: cada vez que crezca, el pistón la corta. Recoge lo que cae con una tolva debajo.
+3. Luz nocturna: haz clic derecho en un [[daylight_detector]] para pasarlo a modo noche y conéctalo a una [[redstone_lamp]].
+
+## 5. Errores típicos
+- Comprueba que el polvo realmente conecta. También sube y baja por bloques como una escalera.
+- Los repetidores tienen dirección. La señal solo va hacia donde apunta la flecha.
+- Los bloques transparentes como el cristal no se cargan de señal.
+
+> La forma más rápida de aprender redstone es copiar un invento y luego cambiar una cosa cada vez. En modo creativo no te preocupas por los materiales.

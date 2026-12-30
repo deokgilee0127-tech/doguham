@@ -1,0 +1,48 @@
+Ein Dorf bauen in Minecraft: Dorfbewohner vermehren und Berufe vergeben
+Bau dein eigenes Dorf, indem du Dorfbewohner vermehrst. Bett- und Nahrungsbedingungen, alle 13 Arbeitsblöcke, Eisengolems, Zombiedorfbewohner heilen und das Dorf schützen.
+
+In Dörfern kannst du Diamantausrüstung und verzauberte Bücher eintauschen. Deshalb gehören sie im mittleren Spiel zu den wichtigsten Orten. Du kannst ein bestehendes Dorf vergrößern oder neben deinem Haus ein neues gründen.
+
+## 1. Was ein Dorf ausmacht
+- Dorfbewohner plus Betten, die sie beanspruchen können, ergeben ein Dorf.
+- Hol deine ersten zwei Dorfbewohner aus einem nahen Dorf. Eine Leine funktioniert bei Dorfbewohnern nicht, also transportiere sie in einem [[oak_boat]] oder einer [[minecart]].
+- Du kannst auch Dorfbewohner bekommen, indem du Zombiedorfbewohner heilst, siehe unten.
+
+## 2. Dorfbewohner vermehren
+Dorfbewohner bekommen von selbst Babys, wenn zwei Dinge erfüllt sind.
+- Ein freies Bett: Es muss ein zusätzliches Bett für das Baby geben, mit mindestens 2 freien Blöcken darüber.
+- Nahrung: Ein Dorfbewohner braucht 3 [[bread]] oder 12 [[carrot]], [[potato]] oder [[beetroot]]. Wirf es ihm einfach zu.
+- Ein Bauer erntet Felder und teilt Nahrung mit den anderen, sodass die Vermehrung von allein weiterläuft.
+
+## 3. Berufe mit Arbeitsblöcken vergeben
+Stell einen dieser Blöcke neben einen arbeitslosen Dorfbewohner und er übernimmt den Beruf.
+- [[composter]] Bauer
+- [[lectern]] Bibliothekar (verzauberte Bücher)
+- [[blast_furnace]] Rüstungsschmied
+- [[smithing_table]] Werkzeugschmied
+- [[grindstone]] Waffenschmied
+- [[smoker]] Fleischer
+- [[cartography_table]] Kartograf
+- [[brewing_stand]] Geistlicher
+- [[barrel]] Fischer
+- [[fletching_table]] Pfeilmacher
+- [[cauldron]] Gerber
+- [[stonecutter]] Steinmetz
+- [[loom]] Schäfer
+Hast du einmal mit einem Dorfbewohner gehandelt, ist sein Beruf festgelegt. Davor kannst du den Block abbauen und neu setzen, bis das gewünschte Angebot erscheint.
+
+## 4. Glocken und Eisengolems
+- Eine [[bell]] ist der Treffpunkt der Dorfbewohner am Tag. Stell eine in die Dorfmitte.
+- Wenn genug Dorfbewohner zusammenleben, erscheint ein [[iron_golem]], der sie beschützt. Um selbst einen zu bauen, stapel 4 Eisenblöcke in T-Form und setz einen [[carved_pumpkin]] obendrauf.
+
+## 5. Zombiedorfbewohner heilen
+- Triff einen Zombiedorfbewohner mit einem Wurftrank der Schwäche und gib ihm einen [[golden_apple]]. Ein paar Minuten später ist er wieder ein Dorfbewohner.
+- Geheilte Dorfbewohner geben große Rabatte, deshalb heilen viele Spieler sie absichtlich.
+- Halte ihn während der Heilung unter einem Dach, damit er nicht in der Sonne verbrennt.
+
+## 6. Das Dorf schützen
+- Nachts können Zombies Dorfbewohner in Zombiedorfbewohner verwandeln. Beleuchte das ganze Dorf mit Fackeln und zäune es ein.
+- Überfälle: Eine Gruppe Plünderer greift das Dorf an. Trinkst du eine unheilvolle Flasche und betrittst ein Dorf, beginnt einer. Gewinnst du, bekommst du Held des Dorfes und alle Tauschgeschäfte werden billiger.
+- Nimm Zauntore statt Türen, dann können Zombies nicht einbrechen.
+
+> Fang mit 2 Dorfbewohnern, 3 Betten und ein paar Stapeln Brot an. Setz zuerst einen Bauern und einen Bibliothekar ein, dann wächst das Dorf von selbst, während du nach guten verzauberten Büchern suchst.

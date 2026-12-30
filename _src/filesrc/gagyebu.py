@@ -1,4 +1,4 @@
-# 떡도구 무료 가계부 엑셀 (한국어). python3 gagyebu.py out.xlsx
+# 찰떡도구 무료 가계부 엑셀 (한국어). python3 gagyebu.py out.xlsx
 import sys, datetime, random
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -32,7 +32,7 @@ def out(c,fmt=None,b=False):
     if fmt: c.number_format=fmt
 st=wb.active; st.title='사용법'; st.sheet_view.showGridLines=False; st.sheet_properties.tabColor=INK
 st.column_dimensions['A'].width=3; st.column_dimensions['B'].width=16; st.column_dimensions['C'].width=80
-title(st,f'{YEAR} 가계부','떡도구(tteokdogu.com)에서 무료로 받은 가계부예요. 엑셀과 구글 시트에서 열려요.')
+title(st,f'{YEAR} 가계부','찰떡도구(tteokdogu.com)에서 무료로 받은 가계부예요. 엑셀과 구글 시트에서 열려요.')
 for k,(a,b) in enumerate([('1. 설정','연도, 수입·지출 분류, 분류별 한 달 예산을 적어요. 노란 칸만 고치면 돼요.'),('2. 내역','쓴 돈과 들어온 돈을 한 줄씩 적어요. 날짜, 내용, 분류, 금액만 넣으면 수입인지 지출인지는 자동으로 나와요.'),('3. 월별 요약','달마다 분류별로 얼마 썼는지, 예산과 비교해 남은 돈이 얼마인지 보여 줘요.'),('4. 연간','1년 수입, 지출, 저축률과 달별 그래프를 보여 줘요.'),('팁','예시 내역은 지우고 시작하세요(행 선택 후 Delete). 내역은 2,000줄까지 계산돼요.')]):
     r=5+k; st.cell(r,2,a).font=font(10,True); c=st.cell(r,3,b); c.font=font(10); c.alignment=Alignment(wrap_text=True,vertical='top'); st.row_dimensions[r].height=30
 su=sheet('설정',[3,18,16,4,18,16])

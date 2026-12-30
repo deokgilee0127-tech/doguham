@@ -1,0 +1,36 @@
+Minecraft house blueprints: 2 houses with layer-by-layer plans
+Two houses you can build by placing blocks exactly as shown in top-down, layer-by-layer plans: a 7×7 starter house and a 9×7 log cabin, with full material counts.
+
+If you don't know where to start, just copy a blueprint. One square is one block. Start at the floor and build up one layer at a time.
+
+## 1. How to read the plans
+- Each picture is one layer seen from above.
+- The bottom row is the front of the house, where the door is.
+- Empty squares stay empty.
+- Doors and beds take two blocks. Place a door once on the lower block and the top half appears by itself.
+
+## 2. 7×7 starter house (oak)
+A small house you can finish before your first night. Everything is wood and stone, so the materials are easy to get.
+
+%% starter
+
+- Place the roof stairs so they step down toward the outside. Sneaking while placing makes the direction easier to control.
+- Inside: a [[red_bed]], 2 [[chest]]s, a [[crafting_table]], a [[furnace]] and a [[lantern]].
+- One [[oak_log]] makes 4 planks. About 55 logs cover the whole house, including pillars, planks and stairs.
+
+## 3. 9×7 log cabin (spruce)
+Stone brick base, spruce log pillars, light birch plank walls and a dark stair roof. It follows the material mixing rule exactly.
+
+%% cabin
+
+- The roof is a gable roof that rises from the front and back to the middle. Fill the triangle walls at the sides with birch planks.
+- Finish the top row with [[dark_oak_slab]]s.
+- Windows are [[glass_pane]]s. 6 [[glass]] make 16 panes.
+- 4 [[stone]] make 4 stone bricks. Smelt cobblestone in a furnace to get stone.
+
+## 4. Make it your own
+- Just changing the wood type changes the whole mood. Try cherry, dark oak or mangrove.
+- One stair block in front of the door makes a porch.
+- Add a 3×3 field next to it and food stops being a worry.
+
+> Build the first one exactly as drawn, then change sizes and materials on the next. Remember the order: base, pillars, walls, roof, and you can build any house.

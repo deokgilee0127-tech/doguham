@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "include": [
+  "/en",
+  "/en/*",
+  "/ja",
+  "/ja/*",
+  "/zh-tw",
+  "/zh-tw/*",
+  "/es",
+  "/es/*",
+  "/pt",
+  "/pt/*",
+  "/de",
+  "/de/*",
+  "/fr",
+  "/fr/*",
+  "/minecraft",
+  "/minecraft/*"
+ ],
+ "exclude": []
+}

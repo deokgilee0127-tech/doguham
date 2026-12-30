@@ -1,0 +1,33 @@
+Minecraft villager trading tips: earning emeralds and picking the best trades
+Use villager trading to collect emeralds and get Mending books and diamond gear cheaply. Easy emerald trades, rerolling trades and how to get discounts.
+
+Good trading gets you strong gear without risky cave trips. The currency is the [[emerald]].
+
+## 1. Easy emerald trades
+- Fletcher: 32 [[stick]] for 1 emerald. All you need is wood, so this is the easiest.
+- Farmer: buys crops like [[wheat]], [[carrot]], [[potato]], [[pumpkin]] and [[melon]]. With a farm, the emeralds never stop.
+- Librarian: buys [[paper]]. Pairs nicely with a sugar cane farm.
+- Fisherman: buys [[string]] and fish.
+- Mason: buys [[clay_ball]] and stone.
+
+## 2. Trades worth getting
+- Librarian enchanted books: Mending is the best. Gear with Mending repairs itself when you pick up experience, so it lasts forever. Mending never comes from the enchanting table.
+- Armorer, toolsmith and weaponsmith: at higher levels they sell enchanted diamond gear.
+- Cleric: sells [[ender_pearl]]. Handy when preparing for the Ender Dragon.
+
+## 3. Reroll until you get the trade you want
+- If you have never traded with a villager, break their job site block and place it again to get a new list of trades.
+- For librarians, keep breaking and replacing the [[lectern]] until a Mending book shows up.
+- When the trade you want appears, trade once right away to lock it in.
+
+## 4. Getting discounts
+- Curing a zombie villager makes that villager's trades much cheaper. Curing again makes them cheaper still.
+- Winning a raid gives Hero of the Village, a temporary discount from every villager.
+- Hitting villagers or attacking iron golems raises prices, so be careful.
+
+## 5. Leveling up villagers
+- Every trade gives a villager experience: Novice, Apprentice, Journeyman, Expert, then Master.
+- Each new level unlocks new trades. Most of the good gear comes at high levels.
+- Sold out trades restock when the villager works at their job site block during the day.
+
+> Suggested path: sell sticks to a fletcher for emeralds, then spend them on a Mending book from a librarian. It is the fastest route.

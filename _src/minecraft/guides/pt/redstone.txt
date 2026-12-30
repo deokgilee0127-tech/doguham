@@ -1,0 +1,34 @@
+Redstone básica no Minecraft: dos sinais a portas e farms automáticas
+Guia fácil de como funcionam pó de redstone, tochas, repetidores, comparadores, pistões e observadores, com 3 primeiras construções para testar.
+
+Redstone é o circuito elétrico do Minecraft. Parece difícil, mas quando você entende que os sinais ligam e desligam, já dá para fazer máquinas úteis como portas e farms automáticas.
+
+## 1. Fontes de sinal
+- [[lever]]: fica ligada.
+- [[stone_button]]: liga por um instante e desliga.
+- [[stone_pressure_plate]]: ligada enquanto algo está em cima. Ótima na frente de portas.
+- [[redstone_torch]]: sempre ligada, mas desliga quando o bloco em que está presa recebe sinal. Serve para inverter sinais.
+- [[daylight_detector]]: ligado de dia. Dá para fazer postes que acendem à noite.
+
+## 2. Levando o sinal
+- Pó de [[redstone]] no chão vira fio. O sinal vai até 15 blocos e enfraquece.
+- [[repeater]]: devolve o sinal fraco para 15. Clique direito para mudar o atraso.
+- [[comparator]]: dá um sinal conforme o quanto um baú ou uma fornalha está cheio.
+
+## 3. O que reage ao sinal
+- [[piston]]: empurra o bloco da frente quando recebe sinal.
+- [[sticky_piston]]: empurra e, quando o sinal acaba, puxa o bloco de volta. Para portas secretas.
+- [[observer]]: manda um pulso curto quando o bloco da frente muda. O coração das farms automáticas.
+- [[iron_door]], [[redstone_lamp]], [[dispenser]] e [[hopper]] também respondem a sinais.
+
+## 4. Primeiras construções
+1. Porta automática: coloque placas de pressão dos dois lados de uma [[iron_door]]. Ela abre quando você passa e fecha depois.
+2. Farm automática de cana-de-açúcar: plante [[sugar_cane]] ao lado da água e coloque um pistão virado para a cana na altura do segundo bloco. Faça um observador vigiar o crescimento do terceiro bloco e ligue o sinal dele ao pistão: toda vez que crescer, o pistão corta. Junte o que cai com um funil embaixo.
+3. Luz noturna: clique direito num [[daylight_detector]] para o modo noite e ligue a uma [[redstone_lamp]].
+
+## 5. Erros comuns
+- Confira se o pó está mesmo conectado. Ele também sobe e desce blocos como uma escada.
+- Repetidores têm direção. O sinal só vai para onde a seta aponta.
+- Blocos transparentes como vidro não recebem sinal.
+
+> O jeito mais rápido de aprender redstone é copiar uma construção e depois mudar uma coisa de cada vez. No modo criativo você não se preocupa com materiais.

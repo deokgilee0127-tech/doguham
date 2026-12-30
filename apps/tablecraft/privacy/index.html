@@ -14,22 +14,28 @@ a{color:var(--accent)}h1{font-size:34px;line-height:1.2;margin:8px 0 12px}h2{fon
 ul{padding-left:20px}footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 </style></head><body><main>
 <h1>Tablecraft privacy policy</h1>
-<p>Last updated: December 3, 2026</p>
-<p>This policy covers the Tablecraft add-on for Google Sheets, made by Jueun Company ("we").</p>
-<h2>What Tablecraft accesses</h2>
+<p>Last updated: December 24, 2026</p>
+<p>This policy covers the Tablecraft add-on for Google Sheets&trade;, made by Jueun Company ("we").</p>
+<h2>Google user data Tablecraft accesses</h2>
 <ul>
-<li><b>The spreadsheet you have open</b> (scope: spreadsheets.currentonly). Tablecraft reads the cells you select to apply formatting and to find duplicate rows, and writes formatting or removes rows only when you press a button.</li>
-<li><b>The sidebar</b> (scope: script.container.ui), to show its controls inside Google Sheets.</li>
-<li><b>Connecting to an external service</b> (scope: script.external_request), used only to check a Pro license key with Gumroad.</li>
+<li><b>Cell values and formatting of the spreadsheet you have open</b> (scope: spreadsheets.currentonly). Tablecraft reads only the range you select. It cannot open any other spreadsheet or file in your Google Drive.</li>
+<li><b>The Tablecraft sidebar</b> (scope: script.container.ui), to show its controls inside Google Sheets. This scope gives no access to your data.</li>
+<li><b>Connecting to an external service</b> (scope: script.external_request), used only to check a Pro license key with Gumroad. No Google user data is sent through it.</li>
 </ul>
-<h2>What we collect</h2>
-<p>We do not collect, store, sell or share your spreadsheet contents or any personal information. All processing happens inside Google Apps Script in your own Google account. We have no server and no analytics.</p>
-<p>If you activate Pro, the license key you type is sent to Gumroad (api.gumroad.com) to confirm the purchase, and the key is saved in your own Google Apps Script user settings so you do not have to enter it again. Gumroad's handling of purchase data is covered by Gumroad's privacy policy.</p>
-<p>Styles you save are stored in your own Google Apps Script user settings and are not sent to us.</p>
-<h2>Google user data</h2>
-<p>Tablecraft's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not use Google user data for advertising, and we do not let people read it.</p>
-<h2>Removing data</h2>
-<p>Uninstall Tablecraft from Extensions &gt; Add-ons &gt; Manage add-ons. You can also remove its access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<p>Tablecraft does not access your name, email address, contacts, Gmail, Drive files or any other Google account data. It does not create aggregated or anonymized data.</p>
+<h2>How Tablecraft uses Google user data</h2>
+<p>The selected cells are used only to provide the features you click: applying a table style (header color, striped rows, borders, frozen header, column widths, number alignment, filter buttons) and finding, highlighting, removing or moving duplicate rows. Tablecraft writes to your spreadsheet only when you press one of these buttons. The data is not used for any other purpose, including advertising, profiling, lending or training AI/ML models.</p>
+<h2>Sharing and transfer</h2>
+<p>We do not share, transfer or sell Google user data to anyone. Spreadsheet data never leaves Google. The only thing sent outside Google is the Pro license key you type, which is sent to Gumroad (api.gumroad.com), our payment provider, to confirm your purchase. The key is not Google user data. Gumroad's handling of purchase data is covered by Gumroad's privacy policy.</p>
+<h2>How data is protected</h2>
+<p>All processing runs inside Google Apps Script in your own Google account, protected by Google's security. We have no server, database or analytics, so no copy of your data exists outside Google. The license check uses HTTPS, and the add-on's manifest allows connections only to api.gumroad.com.</p>
+<h2>Data retention and deletion</h2>
+<p>Tablecraft does not keep spreadsheet data. Cell values are read while a button runs and discarded when it finishes. Two small settings are stored in your own Google Apps Script user properties: your Pro license key (if you entered one) and any custom styles you saved. They stay until you remove them. To delete them, uninstall Tablecraft from Extensions &gt; Add-ons &gt; Manage add-ons, or remove its access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. You can also email us to ask for help deleting your data.</p>
+<h2>Limited Use</h2>
+<p>Tablecraft's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. No person at Jueun Company reads your Google user data.</p>
+<h2>Changes to this policy</h2>
+<p>If we change how Tablecraft uses Google user data, we will update this page and its date, and show a notice in the Tablecraft sidebar before the change takes effect.</p>
 <h2>Contact</h2>
 <p>Email <a href="mailto:contact@tteokdogu.com">contact@tteokdogu.com</a>.</p>
+<p>Google Sheets&trade; is a trademark of Google LLC.</p>
 <footer>Tablecraft is made by Jueun Company (주은컴퍼니), Republic of Korea. Contact: <a href="mailto:contact@tteokdogu.com">contact@tteokdogu.com</a> · <a href="/apps/tablecraft/">Tablecraft</a> · <a href="/apps/tablecraft/privacy/">Privacy</a> · <a href="/apps/tablecraft/terms/">Terms</a></footer></main></body></html>

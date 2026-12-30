@@ -1,0 +1,55 @@
+<!--CSS
+input[type=date]{width:100%;min-height:50px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);font:500 17px 'IBM Plex Mono',monospace}input[type=date]:focus{border-color:var(--acc);outline:none}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.big .v small{font-size:.4em}
+.lines li span:last-child{white-space:normal;text-align:right}
+-->
+<main class="wrap calc">
+  <div class="head rise"><h1>{t:h1}</h1><p class="lead">{t:lead}</p></div>
+  <div class="inputs rise" style="--d:1">
+    <div class="seg" id="mSeg"><button type="button" data-m="b" aria-pressed="true">{t:m1}</button><button type="button" data-m="a" aria-pressed="false">{t:m2}</button></div>
+    <div class="field"><label for="d1">{t:start}</label><input type="date" id="d1"></div>
+    <div id="bBox" class="stack">
+      <div class="field"><label for="d2">{t:end}</label><input type="date" id="d2"></div>
+      <label class="chk"><input type="checkbox" id="inc">{t:include}</label>
+      <div class="chips" id="ch"></div>
+    </div>
+    <div id="aBox" hidden>
+      <div class="field"><label for="n">{t:add}</label><div class="inp"><input id="n" inputmode="numeric" value="100"><span class="u">{t:dunit}</span></div></div>
+      <p class="hint">{t:addHint}</p>
+    </div>
+  </div>
+  <aside class="result rise" style="--d:2" aria-live="polite">
+    <div class="big"><span class="k" id="rK"></span><span class="v" id="rV">0</span></div>
+    <ul class="lines" id="rL"></ul>
+  </aside>
+</main>
+<section class="band"><div class="wrap prose reveal">
+  <h2>{t:s1}</h2><p>{t:s1p}</p>
+  <h2>{t:s2}</h2><p>{t:s2p}</p>
+  {MORE}
+</div></section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$,T={T};
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+  const ut=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()),lang=document.documentElement.lang;
+  const now=new Date(),y=now.getFullYear();let M='b';
+  $('d1').value=iso(now);$('d2').value=iso(new Date(y,11,31));
+  const C=[[T.c1,new Date(y,11,25)],[T.c2,new Date(y+1,0,1)],[T.c3,new Date(y,now.getMonth(),now.getDate()+100)]];
+  $('ch').innerHTML=C.map((c,i)=>`<button type="button" data-i="${i}">${c[0]}</button>`).join('');
+  $('ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;let d=C[+b.dataset.i][1];if(d<now&&+b.dataset.i===0)d=new Date(y+1,11,25);$('d1').value=iso(now);$('d2').value=iso(d);calc()};
+  const long=d=>new Intl.DateTimeFormat(lang,{dateStyle:'full'}).format(d);
+  function calc(){S.seg('mSeg','m',M);$('bBox').hidden=M!=='b';$('aBox').hidden=M!=='a';const a=pd($('d1').value);if(!a)return;const v=$('rV');let L=[];
+    if(M==='b'){const b=pd($('d2').value);if(!b)return;let n=Math.round((ut(b)-ut(a))/864e5);const inc=$('inc').checked;if(inc)n+=n>=0?1:-1;
+      $('rK').textContent=n>=0?T.until:T.since;const an=Math.abs(n);v.innerHTML=`${S.fmt(an,0)}<small>${T.dunit}</small>`;
+      let mo=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())mo--;
+      let wk=0,cur=new Date(Math.min(a,b)),end=new Date(Math.max(a,b));if(an<20000){for(;cur<=end;cur.setDate(cur.getDate()+1)){const w=cur.getDay();if(w&&w<6)wk++}if(!inc&&an){const w=end.getDay();if(w&&w<6)wk--}}
+      L=[[T.weeks,`${S.fmt(Math.floor(an/7),0)} ${T.wunit} ${an%7} ${T.dunit}`],[T.months,S.fmt(Math.abs(mo),0)],[T.workdays,an<20000?S.fmt(wk,0):'-'],[T.hours,S.fmt(an*24,0)],[T.endday,long(b)]];
+    }else{const n=Math.round(S.pnum($('n').value)||0),d=new Date(a);d.setDate(d.getDate()+n);$('rK').textContent=T.result;v.textContent=iso(d);
+      L=[[T.weekday,new Intl.DateTimeFormat(lang,{weekday:'long'}).format(d)],[T.full,long(d)]]}
+    S.bump(v);$('rL').innerHTML=L.map(([k,x])=>`<li><span>${k}</span><span>${x}</span></li>`).join('');
+  }
+  for(const id of['d1','d2','n','inc'])$(id).addEventListener('input',calc);
+  $('mSeg').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.m;calc()}};calc();
+});
+</script>

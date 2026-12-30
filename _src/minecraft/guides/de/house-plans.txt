@@ -1,0 +1,36 @@
+Minecraft-Hausbaupläne: 2 Häuser mit Plänen Schicht für Schicht
+Zwei Häuser, die du baust, indem du die Blöcke genau wie in den Plänen von oben setzt, Schicht für Schicht: ein 7×7-Starterhaus und eine 9×7-Blockhütte, mit kompletter Materialliste.
+
+Wenn du nicht weißt, wo du anfangen sollst, bau einfach einen Plan nach. Ein Feld ist ein Block. Fang beim Boden an und bau Schicht für Schicht nach oben.
+
+## 1. So liest du die Pläne
+- Jedes Bild zeigt eine Schicht von oben.
+- Die unterste Reihe ist die Vorderseite mit der Tür.
+- Leere Felder bleiben leer.
+- Türen und Betten belegen zwei Blöcke. Setz die Tür einmal auf den unteren Block, die obere Hälfte erscheint von selbst.
+
+## 2. 7×7-Starterhaus (Eiche)
+Ein kleines Haus, das vor der ersten Nacht fertig ist. Alles ist Holz und Stein, die Materialien sind also leicht zu bekommen.
+
+%% starter
+
+- Setz die Dachtreppen so, dass sie nach außen abfallen. Beim Schleichen lässt sich die Richtung leichter steuern.
+- Drinnen: ein [[red_bed]], 2 [[chest]], eine [[crafting_table]], ein [[furnace]] und eine [[lantern]].
+- Ein [[oak_log]] ergibt 4 Bretter. Mit etwa 55 Stämmen baust du das ganze Haus, inklusive Pfeiler, Bretter und Treppen.
+
+## 3. 9×7-Blockhütte (Fichte)
+Fundament aus Steinziegeln, Pfeiler aus Fichtenstämmen, helle Wände aus Birkenbrettern und ein Dach aus dunklen Treppen. Genau nach der Regel zum Mischen von Materialien.
+
+%% cabin
+
+- Das Dach ist ein Satteldach, das von vorne und hinten zur Mitte ansteigt. Füll die Dreiecke an den Seiten mit Birkenbrettern.
+- Schließ die oberste Reihe mit [[dark_oak_slab]] ab.
+- Die Fenster sind [[glass_pane]]. 6 [[glass]] ergeben 16 Scheiben.
+- 4 [[stone]] ergeben 4 Steinziegel. Bruchstein im Ofen schmelzen, um Stein zu bekommen.
+
+## 4. Mach es zu deinem Haus
+- Schon eine andere Holzart verändert die ganze Stimmung. Probier Kirsche, Schwarzeiche oder Mangrove.
+- Eine Treppe vor der Tür wird zur Veranda.
+- Leg daneben ein 3×3-Feld an und Essen ist kein Thema mehr.
+
+> Bau das erste Haus genau nach Plan und ändere beim nächsten Größe und Material. Merk dir die Reihenfolge Fundament, Pfeiler, Wände, Dach, dann kannst du jedes Haus bauen.

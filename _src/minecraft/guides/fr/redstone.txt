@@ -1,0 +1,34 @@
+Bases de la redstone dans Minecraft : des signaux aux portes et fermes automatiques
+Comment fonctionnent la poudre de redstone, les torches, répéteurs, comparateurs, pistons et observateurs, expliqué simplement, avec 3 premiers montages à essayer.
+
+La redstone, c'est l'électricité de Minecraft. Elle paraît compliquée, mais dès qu'on comprend que les signaux s'allument et s'éteignent, on peut faire des machines pratiques comme des portes et des fermes automatiques.
+
+## 1. Sources de signal
+- [[lever]] : reste allumé.
+- [[stone_button]] : s'allume un instant puis s'éteint.
+- [[stone_pressure_plate]] : allumée tant que quelque chose est dessus. Idéale devant une porte.
+- [[redstone_torch]] : toujours allumée, mais s'éteint quand le bloc auquel elle est fixée reçoit un signal. Sert à inverser un signal.
+- [[daylight_detector]] : allumé le jour. Permet de faire des lampadaires qui s'allument la nuit.
+
+## 2. Transporter le signal
+- La poudre de [[redstone]] posée au sol fait un fil. Le signal porte sur 15 blocs en s'affaiblissant.
+- [[repeater]] : remonte un signal faible à 15. Clic droit pour changer le délai.
+- [[comparator]] : donne un signal selon le remplissage d'un coffre ou d'un four.
+
+## 3. Ce qui réagit au signal
+- [[piston]] : pousse le bloc devant lui quand il reçoit un signal.
+- [[sticky_piston]] : pousse puis ramène le bloc quand le signal s'arrête. Pour les portes secrètes.
+- [[observer]] : envoie une courte impulsion quand le bloc devant lui change. Le cœur des fermes automatiques.
+- [[iron_door]], [[redstone_lamp]], [[dispenser]] et [[hopper]] réagissent aussi aux signaux.
+
+## 4. Premiers montages
+1. Porte automatique : posez des plaques de pression des deux côtés d'une [[iron_door]]. Elle s'ouvre quand vous passez et se referme derrière vous.
+2. Ferme à canne à sucre automatique : plantez de la [[sugar_cane]] près de l'eau et placez un piston tourné vers la canne à hauteur du deuxième bloc. Faites surveiller la pousse du troisième bloc par un observateur et reliez son signal au piston : à chaque pousse, le piston coupe la canne. Récupérez le tout avec un entonnoir en dessous.
+3. Lampe de nuit : clic droit sur un [[daylight_detector]] pour le passer en mode nuit, puis reliez-le à une [[redstone_lamp]].
+
+## 5. Erreurs courantes
+- Vérifiez que la poudre est bien reliée. Elle monte et descend aussi les blocs comme un escalier.
+- Les répéteurs ont un sens. Le signal ne va que dans le sens de la flèche.
+- Les blocs transparents comme le verre ne transmettent pas le signal.
+
+> Le plus rapide pour apprendre la redstone, c'est de recopier un montage puis de changer une chose à la fois. En mode créatif, pas de souci de matériaux.

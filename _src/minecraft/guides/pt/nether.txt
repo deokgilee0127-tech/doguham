@@ -1,0 +1,36 @@
+Como ir para o Nether no Minecraft: construir o portal e sobreviver
+Como construir um portal do Nether, o que levar, lidar com piglins, achar fortalezas e bastiões do Nether e conseguir netherita.
+
+O Nether é uma dimensão cheia de lava e fogo. É perigoso, mas materiais como varas de blaze e netherita só existem lá, então cedo ou tarde você vai ter que ir.
+
+## 1. Construa o portal
+- Faça uma moldura de [[obsidian]] com 4 blocos de largura e 5 de altura. Sem os cantos, bastam 10 obsidianas.
+- Acenda o interior com um [[flint_and_steel]] e um portal roxo se abre.
+- Minere obsidiana com uma [[diamond_pickaxe]]. Ainda não tem? Dá para jogar água em fontes de lava no formato da moldura.
+- Isqueiro = 1 [[iron_ingot]] + 1 [[flint]]. O cascalho às vezes solta pederneira.
+
+## 2. O que levar
+- Uma peça de armadura de ouro: usando só um [[golden_helmet]], os piglins não atacam primeiro.
+- Um pack de blocos, comida, um [[bow]] com flechas e um escudo
+- Uma poção de resistência ao fogo faz você sobreviver se cair na lava.
+- Camas explodem no Nether. Nunca tente dormir lá.
+
+## 3. Perigos do Nether
+- Ghasts: criaturas brancas flutuantes que atiram bolas de fogo. Rebata a bola de fogo com uma espada ou uma flecha.
+- Piglins: atacam se você não usar armadura de ouro. Jogue um [[gold_ingot]] e eles fazem escambo, dando coisas como [[ender_pearl]] e poções de resistência ao fogo.
+- Oceanos de lava: agache enquanto constrói pontes para não cair.
+- Coordenadas: 1 bloco no Nether vale 8 no mundo normal. Por isso os jogadores usam caminhos pelo Nether para viajar longe rápido.
+
+## 4. Fortalezas do Nether
+- Grandes construções de tijolo vermelho-escuro. Têm geradores de [[blaze]].
+- Blazes soltam [[blaze_rod]]. Você precisa delas para um [[brewing_stand]] e para [[ender_eye]], então junte bastante.
+- A [[nether_wart]] cresce nas fortalezas. É a base de quase toda poção.
+- Esqueletos wither às vezes soltam o crânio. Junte 3 para invocar o Wither.
+
+## 5. Bastiões e netherita
+- Castelos enormes de pedra preta. Cheios de piglins, com blocos de ouro e um [[netherite_upgrade_smithing_template]] nos baús.
+- [[ancient_debris]] é raro e aparece mais entre Y 8 e 22. Derreta para ter [[netherite_scrap]].
+- 4 fragmentos de netherita + 4 barras de ouro = [[netherite_ingot]]
+- Numa [[smithing_table]], combine um item de diamante, uma barra de netherita e o molde de melhoria para ter equipamento de netherita. Os encantamentos continuam.
+
+> Faça a primeira visita curta: dê uma olhada perto do portal e volte. Anote as coordenadas do portal e coloque tochas pelo caminho para achar a volta.

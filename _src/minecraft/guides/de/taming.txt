@@ -1,0 +1,33 @@
+Tiere zähmen in Minecraft: Wölfe, Katzen, Pferde und Papageien
+Futter und Schritte zum Zähmen von Wölfen, Katzen, Pferden und Eseln, Papageien und Lamas, und was du bei der Haltung wissen solltest.
+
+Zähm ein Tier und du hast einen Freund, der mit dir kämpft, dich trägt oder dein Zuhause bewacht.
+
+## 1. Vom Wolf zum Hund
+- Halte einen [[bone]] und mach Rechtsklick auf einen Wolf. Herzen und ein rotes Halsband bedeuten Erfolg.
+- Manchmal braucht es mehrere Knochen. Skelette lassen sie fallen.
+- Hunde folgen ihrem Besitzer und kämpfen an deiner Seite. Rechtsklick lässt sie sitzen.
+- Eine [[wolf_armor]] macht sie viel robuster. Sie wird aus [[armadillo_scute]] von Gürteltieren hergestellt.
+
+## 2. Katzen
+- Gib einer Katze in Dorfnähe [[cod]] oder [[salmon]]. Katzen sind scheu, also nähere dich langsam.
+- Creeper und Phantome halten sich von Katzen fern.
+- Manchmal bringen sie dir morgens ein Geschenk.
+
+## 3. Pferde und Esel
+- Steig immer wieder mit leerer Hand auf. Es wirft dich ab, versuch es weiter. Herzen bedeuten, dass es gezähmt ist.
+- Zum Lenken brauchst du einen [[saddle]]. Sättel findest du in Truhen oder beim Angeln.
+- Esel und Maultiere können eine [[chest]] tragen.
+- Züchten mit [[golden_carrot]] oder [[golden_apple]] kann schnellere Fohlen ergeben.
+- Mit einer [[lead]] führst du sie oder bindest sie an einen Zaun.
+
+## 4. Papageien
+- Sie leben im Dschungel. Füttere sie mit Samen wie [[wheat_seeds]], um sie zu zähmen.
+- Ein gezähmter Papagei setzt sich auf deine Schulter.
+- Gib einem Papagei niemals einen [[cookie]]. Er ist giftig für sie.
+
+## 5. Lamas
+- Zähmen wie Pferde, durch mehrmaliges Aufsteigen. Reiten geht ohne Sattel, lenken aber nicht.
+- Sie können Truhen tragen und sind tolle Lasttiere. Führst du eines an der Leine, folgen die anderen in einer Karawane.
+
+> Gib deinen Tieren mit einem [[name_tag]] Namen und du schließt sie schnell ins Herz. Halte sie in einem Gehege nahe deinem Zuhause, damit sie nicht verloren gehen.

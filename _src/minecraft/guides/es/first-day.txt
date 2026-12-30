@@ -1,0 +1,41 @@
+Cómo sobrevivir el primer día en Minecraft: qué hacer en los primeros 20 minutos
+Un plan paso a paso para tu primer día en Minecraft, desde talar árboles hasta dormir en una cama, para pasar la primera noche sin problemas.
+
+Un día de Minecraft dura unos 20 minutos. El día dura unos 10 minutos y, tras el atardecer, llegan unos 7 minutos de noche. De noche salen zombis, esqueletos, creepers y arañas, así que tu meta el primer día es tener un arma, un refugio y una cama antes de que oscurezca.
+
+## 1. Empieza por la madera
+- Mantén pulsado el botón de golpear sobre un tronco para conseguir [[oak_log]]. Al principio junta al menos 10.
+- Pon un tronco en la cuadrícula 2×2 del inventario para obtener 4 [[oak_planks]].
+- Con 4 tablones haz una [[crafting_table]] y colócala. Ya puedes usar la cuadrícula 3×3.
+- Dos tablones, uno encima del otro, dan 4 [[stick]].
+
+## 2. Pica piedra con un pico de madera
+- Fabrica un [[wooden_pickaxe]] con 3 tablones y 2 palos.
+- Cava un poco y aparecerá piedra gris. Al picarla suelta [[cobblestone]].
+- Haz enseguida un [[stone_pickaxe]], una [[stone_sword]] y un [[stone_axe]]. Son mucho más rápidos y resistentes que los de madera.
+- Haz también un [[furnace]] con 8 de roca.
+
+## 3. Consigue comida y lana
+- Vacas, cerdos, gallinas y ovejas sueltan carne. Cocínala en el horno para que llene más. Lo mejor es [[cooked_beef]] o [[cooked_porkchop]].
+- Consigue 3 [[white_wool]] de las ovejas. Es el material de la cama.
+- Al romper hojas de roble a veces caen manzanas.
+
+## 4. Haz una cama
+- 3 de lana y 3 tablones forman una [[white_bed]].
+- Duerme en ella por la noche para saltar directamente a la mañana. También fija tu punto de reaparición.
+- Sirve cualquier color, siempre que las 3 lanas sean del mismo color.
+
+## 5. Haz antorchas
+- 1 [[coal]] y 1 palo dan 4 [[torch]]. El carbón sale de la piedra con puntos negros.
+- ¿No encuentras carbón? Cocina troncos en el horno para obtener [[charcoal]]. Funciona igual que el carbón.
+- Los monstruos aparecen en la oscuridad. Con antorchas dentro y alrededor de tu refugio, casi no aparecerán cerca.
+
+## 6. Supera la primera noche
+- Si te falta tiempo, cava en la ladera de una colina y tapa la entrada. Un refugio excavado es suficiente.
+- Los creepers explotan cuando se acercan. Si oyes un siseo, aléjate rápido.
+- Las arañas trepan paredes, así que tapa también el techo.
+
+> Lista del primer día: herramientas de piedra, un horno, más de 10 carnes cocinadas, una cama y más de 10 antorchas. Con eso, el segundo día toca construir una casa de verdad y buscar hierro.
+
+## A partir del segundo día
+Por la mañana construye una casa de verdad, empieza una granja y sal a buscar hierro. Las siguientes guías continúan desde aquí.

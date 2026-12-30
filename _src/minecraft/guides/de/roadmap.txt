@@ -1,0 +1,39 @@
+Minecraft-Fortschritt: vom Anfänger über Fortgeschritten zum Profi
+Du weißt nicht, was als Nächstes kommt? Das ist die übliche Reihenfolge in Minecraft, aufgeteilt in Anfänger, Fortgeschritten und Profi, mit Zielen und einer Checkliste für jede Stufe.
+
+Minecraft hat keine feste Geschichte, deshalb weiß man oft nicht, was zu tun ist. Hier ist der Weg, den die meisten gehen, in drei Stufen. Hast du die Checkliste einer Stufe erledigt, geht es zur nächsten.
+
+## Anfänger: überleben
+Ziel ist, dass dir die Nacht keine Sorgen mehr macht.
+- Verbessere deine Werkzeuge von Holz über Stein zu Eisen. Sobald du eine [[iron_pickaxe]] hast, ist diese Stufe fast geschafft.
+- Bau ein [[white_bed]], schlaf darin und setz deinen Wiedereinstiegspunkt zu Hause.
+- Bau ein Haus, ein Weizenfeld und ein Kuhgehege.
+- Eisenerz findest du oft in Höhlen um Y 16 und in hohen Bergen. Schmilz es im Ofen zu [[iron_ingot]].
+- Mach aus Eisen einen [[shield]], einen [[bucket]], ein [[iron_sword]] und Eisenrüstung.
+- Trag einen [[bucket]] mit Wasser bei dir. Er rettet dich bei tiefen Stürzen und vor Lava.
+
+Geschafft, wenn du hast: Eisenwerkzeuge und Rüstung, sichere Nahrung und ein Haus voller Truhen.
+
+## Fortgeschritten: stark werden
+Die Ziele sind Diamantausrüstung, Verzaubern und der Nether.
+- Bau Diamanten um Y -58 ab und stelle eine [[diamond_pickaxe]] und ein [[diamond_sword]] her.
+- Bau einen [[enchanting_table]] mit 15 [[bookshelf]] für Verzauberungen der Stufe 30.
+- Finde ein Dorf, handle mit Dorfbewohnern und hol dir ein Reparatur-Buch vom Bibliothekar.
+- Bau ein Netherportal aus [[obsidian]] und besuche den Nether.
+- Sammle [[blaze_rod]] in einer Netherfestung. Du brauchst sie für einen [[brewing_stand]] und Tränke.
+- Sammle [[ender_pearl]]. Endermen lassen sie fallen, und auch Geistliche und der Tauschhandel mit Piglins geben welche.
+
+Geschafft, wenn du hast: verzauberte Diamantausrüstung, ein Reparatur-Buch, mehr als 10 Lohenruten und mehr als 12 Enderperlen.
+
+## Profi: das Spiel abschließen
+Die Ziele sind der Enderdrache und die Inhalte im End danach.
+- Finde mit dem [[ender_eye]] eine Festung und besiege den Enderdrachen.
+- Hol dir [[elytra]] und [[shulker_shell]] aus Endstädten. Mit Elytren reist du völlig anders.
+- Bau antiken Schrott ab, stelle [[netherite_ingot]] her und verbessere deine Diamantausrüstung zu Netherit.
+- Besiege den Wither für einen [[nether_star]] und bau ein [[beacon]].
+- Bau automatische Farmen für Eisen, Zuckerrohr und Erfahrung, damit dir nie etwas ausgeht.
+
+## Wenn du feststeckst
+- Such jeden Gegenstand in diesem Lexikon, um zu sehen, wie man ihn herstellt und wo man ihn findet.
+- Wenn du stirbst, bleiben deine Sachen 5 Minuten liegen. Merk dir die Koordinaten. Drück F3 in der Java Edition oder schalte in der Bedrock Edition in den Welteinstellungen Koordinaten anzeigen ein.
+- Mit dem Schwierigkeitsgrad Friedlich oder Einfach anzufangen ist völlig in Ordnung. Wechsle zu Normal, wenn du dich sicher fühlst.

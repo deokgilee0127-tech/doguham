@@ -1,0 +1,39 @@
+Diamanten finden in Minecraft: beste Y-Höhe und Abbaumethode
+Die Höhe, in der Diamanten am häufigsten sind, und wie du viele davon sicher abbaust: Koordinaten lesen, Streifenabbau, Umgang mit Lava und Glück-Spitzhacken.
+
+Diamanten gibt es nicht überall. Sie liegen tief unter der Erde, vor allem in einer bestimmten Höhe. Triffst du die Höhe, findest du sie leichter als gedacht.
+
+## 1. Was du mitnehmen solltest
+- Du brauchst eine [[iron_pickaxe]] oder besser. Mit einer Steinspitzhacke fällt aus Diamanterz nichts heraus.
+- Mehrere Spitzhacken, einen Stapel [[torch]], Essen und einen Stapel Blöcke wie Bruchstein
+- Einen [[water_bucket]], um Lava in Stein zu verwandeln und dich zu löschen, falls du brennst
+
+## 2. In welcher Y-Höhe graben
+- Diamanten gibt es ab unter Y 16, und je tiefer, desto häufiger. Die beste Höhe liegt um Y -58.
+- Grundgestein beginnt bei Y -64, deshalb gräbt man meist bei Y -58 waagerecht.
+- In der Java Edition zeigt F3 links deine XYZ-Koordinaten. Die mittlere Zahl ist deine Höhe (Y).
+- In der Bedrock Edition schaltest du in den Welteinstellungen Koordinaten anzeigen ein.
+
+## 3. Streifenabbau
+- Grab eine Treppe hinunter bis Y -58. Grab nie senkrecht nach unten: Du könntest in eine Höhle oder Lava fallen.
+- Grab einen langen Tunnel, 2 Blöcke hoch, und davon alle 3 Blöcke lange Seitengänge.
+- Bei 3 Blöcken Abstand siehst du fast jedes Erz zwischen den Gängen.
+- Diamanten entstehen selten dort, wo sie Luft berühren. Tunnel graben bringt daher mehr als Höhlenwände abzulaufen.
+
+## 4. Vorsicht vor Lava
+- In dieser Tiefe gibt es viel Lava. Hohlräume in Höhlen unter etwa Y -55 sind oft mit Lava gefüllt.
+- Hörst du beim Durchbrechen Lava zischen, mach das Loch sofort zu.
+- Bau nie den Block ab, auf dem du stehst. Darunter könnte Lava sein.
+
+## 5. So bekommst du mehr
+- Eine Spitzhacke mit Glück lässt pro Erz mehrere Diamanten fallen. Glück III bringt im Schnitt mehr als 2.
+- Mit Behutsamkeit bekommst du den [[diamond_ore]]-Block selbst. Bau ihn später mit einer Glück-Spitzhacke ab.
+- [[deepslate_diamond_ore]] ist Diamanterz in Tiefenschiefer. Abgebaut wird es genauso.
+- Schiffswracks, Wüstentempel, Dschungeltempel und Schmiedetruhen in Dörfern können ebenfalls Diamanten enthalten.
+
+## 6. Was du zuerst herstellst
+1. Eine [[diamond_pickaxe]]: Sie baut Obsidian ab und öffnet so den Weg in den Nether.
+2. Einen [[enchanting_table]]: Er braucht 2 Diamanten.
+3. Ein [[diamond_sword]] und Rüstung
+
+> Empfohlene Reihenfolge: Spitzhacke (3), Zaubertisch (2), Schwert (2), Rüstung (24). Rüstung kannst du später zu Netherit verbessern, also bau sie in Ruhe zusammen mit dem Verzaubern auf.

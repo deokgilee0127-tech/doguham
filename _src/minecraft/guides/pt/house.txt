@@ -1,0 +1,49 @@
+Como construir uma casa no Minecraft: do primeiro abrigo a uma casa bonita
+Dicas para sair da casa caixote: escolher o tamanho, misturar materiais, telhados, janelas, iluminação e interior. Fácil para iniciantes seguirem na hora.
+
+A maioria das primeiras casas é uma caixa simples. Com algumas regras, os mesmos materiais ficam muito mais bonitos.
+
+## 1. Escolha o lugar e o tamanho
+- Terreno plano, beira de rio ou encosta de morro funcionam bem. Ter água perto facilita a fazenda.
+- Comece com uns 7 por 9 blocos. Casas maiores pedem muito material e são difíceis de preencher.
+- Use uma largura ímpar para o topo do telhado ficar exatamente no meio.
+
+## 2. Misture três materiais
+Uma casa de um material só fica sem graça. Dê uma função para cada parte.
+- Fundação (a borda de baixo): [[cobblestone]] ou [[stone_bricks]]
+- Pilares (os cantos): troncos como [[oak_log]] ou [[spruce_log]]
+- Paredes: tábuas claras como [[oak_planks]] ou [[birch_planks]]
+- Telhado: escadas escuras como [[dark_oak_stairs]] ou [[spruce_stairs]]
+Alternar cores escuras e claras faz a forma se destacar.
+
+## 3. Dê profundidade às paredes
+- Puxe os pilares dos cantos um bloco para fora para dar volume.
+- Coloque um [[oak_trapdoor]] ou escadas embaixo de cada janela como peitoril.
+- Quebre paredes longas com uma [[oak_fence]] ou troncos na vertical.
+
+## 4. Faça o telhado inclinado
+- Em vez de teto plano, use blocos de escada subindo de um em um.
+- Deixe o telhado passar um bloco além das paredes. Esse beiral deixa com cara de casa de verdade.
+- Termine a fileira de cima com meio blocos como [[oak_slab]].
+
+## 5. Janelas e portas
+- Um [[glass_pane]] é mais fino que um bloco de vidro, então parece mais uma janela.
+- Faça janelas de 2 blocos de altura e com espaçamento igual.
+- Uma [[oak_door]] é a escolha clássica. Uma escada na frente parece um degrau de entrada.
+
+## 6. Luz afasta monstros e cria clima
+- Monstros podem aparecer dentro de uma casa escura. Deixe o chão todo iluminado.
+- Um [[lantern]] fica mais bonito que uma tocha. Pendure no teto ou coloque em cima de um poste.
+- Enterre [[glowstone]] no chão e cubra com um tapete para esconder a fonte de luz.
+
+## 7. Interior
+- Essenciais: uma [[white_bed]], vários [[chest]], uma [[crafting_table]] e uma [[furnace]]
+- Dois baús lado a lado viram um baú grande. Separe por tipo e pendure um exemplo numa [[item_frame]] para achar tudo fácil.
+- Deixe um cômodo livre para uma [[enchanting_table]] e estantes mais tarde.
+
+## 8. Área externa
+- Uma cerca em volta da casa mantém a maioria dos monstros longe.
+- Use uma pá na grama para fazer um [[dirt_path]] até a porta.
+- Flores, árvores e um laguinho dão vida ao quintal.
+
+> Em uma linha: fundação de pedra, pilares de tronco, paredes de tábua clara e telhado de escada escura. E puxe o telhado e os pilares um bloco para fora das paredes.

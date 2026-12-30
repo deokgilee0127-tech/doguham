@@ -1,0 +1,43 @@
+Battre l'Ender Dragon dans Minecraft : de la recherche du fort aux récompenses
+Trouvez un fort avec des yeux de l'Ender, ouvrez le portail de l'End, préparez votre équipement, détruisez les cristaux de l'End, combattez le dragon et voyez quoi faire après la victoire.
+
+L'Ender Dragon est le boss final de Minecraft. Battez-le et le générique défile, puis de nouveaux contenus s'ouvrent, comme les cités de l'End et les élytres.
+
+## 1. Fabriquer des yeux de l'Ender
+- [[ender_eye]] = 1 [[ender_pearl]] + 1 [[blaze_powder]]
+- Un [[blaze_rod]] donne 2 poudres de blaze.
+- Le portail demande jusqu'à 12 yeux, et certains se cassent pendant la recherche. Prévoyez-en 15 à 20 pour être tranquille.
+
+## 2. Trouver le fort
+- Lancez un œil de l'Ender et il vole vers le fort. Suivez-le, puis relancez.
+- Quand un œil tombe tout droit, le fort est juste en dessous. Creusez vers le bas.
+- Les yeux lancés se cassent parfois, alors surveillez combien il vous en reste.
+
+## 3. Ouvrir le portail de l'End
+- Dans le fort, cherchez la salle avec un cadre au-dessus d'un bassin de lave. Elle contient un générateur de poissons d'argent.
+- Placez un œil de l'Ender dans chaque emplacement vide du cadre pour ouvrir le portail.
+- Posez un lit à proximité et dormez avant de sauter. Si vous mourez, vous réapparaîtrez juste à côté du fort.
+
+## 4. Quoi emporter
+- Une armure en diamant ou en netherite avec Protection, et une épée avec Tranchant
+- Un [[bow]] et au moins 2 piles de flèches. Avec Infinité, c'est encore mieux.
+- Deux piles de blocs, un [[water_bucket]], de la nourriture et des [[golden_apple]]
+- Il y a énormément d'endermen. Les regarder les rend agressifs. Portez une [[carved_pumpkin]] sur la tête pour pouvoir les regarder sans danger.
+
+## 5. Détruire d'abord les cristaux de l'End
+- Un [[end_crystal]] se trouve au sommet de chaque grand pilier d'obsidienne. Tant qu'il reste des cristaux, le dragon continue de se soigner.
+- Tirez-leur dessus avec des flèches. Les cristaux protégés par des barreaux de fer demandent de monter sur le pilier pour les casser de près.
+- Les cristaux explosent quand on les détruit, alors ne restez pas à côté.
+
+## 6. Le combat contre le dragon
+- Une fois les cristaux détruits, il ne reste que le dragon. Tirez-lui dessus quand il vole, et frappez sa tête à l'épée quand il se pose sur le portail de sortie au centre.
+- Quand il crache son souffle violet, sortez du nuage.
+- Gardez un seau d'eau sous la main au cas où le dragon vous projette en l'air.
+
+## 7. Après la victoire
+- Une énorme quantité d'expérience tombe et un [[dragon_egg]] apparaît au sommet du portail de sortie.
+- Un portail de l'End s'ouvre. Lancez-y une [[ender_pearl]] pour atteindre les îles extérieures de l'End.
+- Dans les cités de l'End, vous trouverez des [[elytra]] et des [[shulker_shell]]. Deux carapaces de shulker donnent une [[shulker_box]], un coffre que vous pouvez emporter.
+- Récupérez le souffle du dragon dans une [[glass_bottle]] pour préparer des potions persistantes.
+
+> Pour un premier essai, détruire tous les cristaux de l'End, c'est déjà la moitié de la victoire. Ne vous précipitez pas. Éliminez-les un par un.

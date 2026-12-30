@@ -1,0 +1,39 @@
+Como achar diamantes no Minecraft: melhor nível Y e jeito de minerar
+A altura onde há mais diamantes e como minerar muitos com segurança: ler coordenadas, mineração em galhos, lidar com lava e picaretas com Fortuna.
+
+Diamantes não aparecem em qualquer lugar. Ficam bem fundo, principalmente numa certa altura. Acertando a altura, eles são mais fáceis de achar do que parece.
+
+## 1. O que levar
+- Você precisa de uma [[iron_pickaxe]] ou melhor. Minerar diamante com picareta de pedra não solta nada.
+- Várias picaretas, um pack de [[torch]], comida e um pack de blocos como pedregulho
+- Um [[water_bucket]] para transformar lava em pedra e se apagar se pegar fogo
+
+## 2. Em qual nível Y minerar
+- Diamantes começam abaixo de Y 16 e ficam mais comuns quanto mais fundo. A melhor altura é perto de Y -58.
+- A rocha-matriz começa em Y -64, então o normal é cavar túneis na horizontal em Y -58.
+- No Java Edition, aperte F3 para ver as coordenadas XYZ à esquerda. O número do meio é sua altura (Y).
+- No Bedrock Edition, ative Mostrar coordenadas nas configurações do mundo.
+
+## 3. Mineração em galhos
+- Cave uma escada até Y -58. Nunca cave reto para baixo: você pode cair numa caverna ou na lava.
+- Cave um túnel longo de 2 blocos de altura e depois galhos longos para os lados a cada 3 blocos.
+- Com 3 blocos entre os galhos, dá para ver quase todo minério entre eles.
+- Diamantes raramente nascem encostados no ar, então cavar túneis rende mais do que andar pelas paredes das cavernas.
+
+## 4. Cuidado com a lava
+- Lava é comum nessa profundidade. Espaços de caverna abaixo de Y -55 costumam estar cheios de lava.
+- Se ouvir a lava chiando ao abrir um buraco, tampe na hora.
+- Nunca minere o bloco em que você está pisando. Pode ter lava embaixo.
+
+## 5. Como pegar mais
+- Uma picareta com Fortuna solta vários diamantes por minério. Fortuna III dá em média mais de 2.
+- Toque Suave solta o próprio bloco de [[diamond_ore]]. Minere de novo depois com uma picareta com Fortuna.
+- [[deepslate_diamond_ore]] é minério de diamante dentro de ardósia profunda. Minere do mesmo jeito.
+- Naufrágios, templos do deserto, templos da selva e baús de ferreiro das vilas também podem ter diamantes.
+
+## 6. O que fazer primeiro
+1. Uma [[diamond_pickaxe]]: minera obsidiana, o que abre o caminho para o Nether.
+2. Uma [[enchanting_table]]: precisa de 2 diamantes.
+3. Uma [[diamond_sword]] e armadura
+
+> Ordem sugerida: picareta (3), mesa de encantamentos (2), espada (2), armadura (24). A armadura pode virar netherita depois, então complete aos poucos junto com os encantamentos.

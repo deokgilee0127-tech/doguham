@@ -1,0 +1,20 @@
+[
+  {"slug": "first-day", "level": 1, "icon": "crafting_table"},
+  {"slug": "house", "level": 1, "icon": "oak_door"},
+  {"slug": "house-plans", "level": 1, "icon": "oak_planks"},
+  {"slug": "farming", "level": 1, "icon": "wheat"},
+  {"slug": "roadmap", "level": 1, "icon": "compass"},
+  {"slug": "fishing", "level": 1, "icon": "fishing_rod"},
+  {"slug": "taming", "level": 1, "icon": "bone"},
+  {"slug": "diamonds", "level": 2, "icon": "diamond"},
+  {"slug": "village", "level": 2, "icon": "bell"},
+  {"slug": "trading", "level": 2, "icon": "emerald"},
+  {"slug": "enchanting", "level": 2, "icon": "enchanting_table"},
+  {"slug": "nether", "level": 2, "icon": "obsidian"},
+  {"slug": "redstone", "level": 2, "icon": "redstone"},
+  {"slug": "potions", "level": 2, "icon": "brewing_stand"},
+  {"slug": "commands", "level": 2, "icon": "command_block"},
+  {"slug": "infinite", "level": 2, "icon": "water_bucket"},
+  {"slug": "ender-dragon", "level": 3, "icon": "ender_eye"},
+  {"slug": "iron-farm", "level": 3, "icon": "iron_ingot"}
+]

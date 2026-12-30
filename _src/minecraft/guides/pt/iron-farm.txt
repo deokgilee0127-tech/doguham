@@ -1,0 +1,50 @@
+Como fazer uma farm de ferro no Minecraft: 3 aldeões e 1 zumbi
+Como funciona a farm de ferro que gera golems sozinha, o que você precisa, o passo a passo e os erros mais comuns. Java Edition.
+
+Uma farm de ferro junta [[iron_ingot]] enquanto você não faz nada. Trilhos, funis, bigornas e baldes gastam muito ferro, e agora você pode fazer quantos quiser.
+
+## 1. Como funciona
+- Aldeões entram em pânico ao ver um zumbi, e quando 3 aldeões assustados se juntam eles invocam um [[iron_golem]].
+- Cada aldeão precisa ter dormido numa cama há pouco tempo, então cada um precisa da sua cama.
+- Mate os golems com lava e eles soltam de 3 a 5 barras de ferro e uma [[poppy]].
+- Isso vale para a Java Edition (PC). Para Nintendo Switch, celular e Xbox (Bedrock Edition), veja a seção 5.
+
+## 2. O que você precisa
+- 3 aldeões e 3 camas ([[white_bed]])
+- 1 zumbi e uma [[name_tag]]. Zumbi com nome nunca some.
+- Bastante [[glass]] e dois ou três packs de qualquer bloco
+- 1 [[lava_bucket]] e algumas [[oak_sign]]
+- 1 ou 2 [[hopper]] e um [[chest]]
+
+## 3. Passo a passo
+1. Escolha um lugar plano um pouco longe da vila. Leve os aldeões num [[oak_boat]] ou com [[minecart]] e [[rail]].
+2. Construa no alto uma cabine para os 3 aldeões e coloque as 3 camas ao lado deles. Os aldeões precisam alcançar as camas.
+3. Ao lado da cabine, faça uma cela de vidro para o zumbi. Basta os aldeões o verem pelo vidro. O zumbi nunca pode alcançá-los.
+4. Embaixo da cabine, faça um piso largo onde os golems vão nascer. Eles nascem em blocos sólidos perto dos aldeões.
+5. Use água para levar os golems para o meio. Coloque placas nas paredes acima do ponto de coleta e despeje lava sobre elas. As placas seguram a lava.
+6. Coloque um funil embaixo de onde os golems ficam e ligue um baú embaixo ou ao lado.
+
+## 4. Se não funcionar
+- Nenhum golem: confira se há 3 aldeões, se todos dormiram e se veem bem o zumbi.
+- Zumbi queimando de dia: cubra a cela dele com blocos.
+- Golems nascendo no lugar errado: cubra os outros pisos próximos com lajes ou vidro.
+- Aldeões virando zumbis: o zumbi os alcança por alguma brecha. Confira as paredes.
+
+
+## 5. Nintendo Switch e celular (Bedrock Edition)
+Na Bedrock Edition não precisa de zumbi. Os golems nascem quando as condições de vila são cumpridas.
+- Pelo menos 20 camas e pelo menos 10 aldeões no mesmo lugar.
+- Cada aldeão precisa reivindicar uma cama e conseguir chegar até ela e dormir.
+- Pelo menos três quartos dos aldeões precisam trabalhar no bloco de profissão uma vez por dia. Coloque um bloco de profissão, como uma [[fletching_table]], por aldeão.
+- Até um golem a cada 10 aldeões. Com 20 aldeões, até 2.
+- Os golems nascem em piso livre perto do centro da vila, que o jogo define perto das camas e dos blocos de profissão.
+
+1. Escolha um lugar longe de outras vilas (mais de 100 blocos).
+2. Coloque 20 camas, 20 blocos de profissão e 20 aldeões numa sala fechada. Deixe camas e blocos juntos para o centro da vila ficar dentro da farm.
+3. Construa em cima ou ao lado um piso largo, de uns 13×13, para os golems nascerem.
+4. Empurre os golems com água para um lado e mate-os com lava presa por placas. Ligue um funil e um baú embaixo.
+5. Ilumine a sala com tochas para não nascerem monstros.
+- A farm só funciona com você por perto (dentro da distância de simulação).
+- Se golems nascerem fora, tire camas ou blocos de profissão soltos por perto e tape as cavernas embaixo.
+
+> Uma farm de ferro gera um golem a cada poucos minutos. Comece pequeno e, quando funcionar, construa outra para dobrar a produção.

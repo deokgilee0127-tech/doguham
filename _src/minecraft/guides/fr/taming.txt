@@ -1,0 +1,33 @@
+Apprivoiser des animaux dans Minecraft : loups, chats, chevaux et perroquets
+La nourriture et les étapes pour apprivoiser loups, chats, chevaux et ânes, perroquets et lamas, et ce qu'il faut savoir pour s'en occuper.
+
+Apprivoisez un animal et vous aurez un ami qui se bat avec vous, vous transporte ou garde votre maison.
+
+## 1. Du loup au chien
+- Tenez un [[bone]] et faites clic droit sur un loup. Des cœurs et un collier rouge, c'est gagné.
+- Il faut parfois plusieurs os. Les squelettes en lâchent.
+- Les chiens suivent leur maître et combattent à vos côtés. Clic droit pour les faire asseoir.
+- Une [[wolf_armor]] les rend bien plus résistants. Elle se fabrique avec des [[armadillo_scute]] de tatou.
+
+## 2. Chats
+- Donnez de la [[cod]] ou du [[salmon]] à un chat près d'un village. Les chats sont craintifs, approchez doucement.
+- Les creepers et les phantoms évitent les chats.
+- Parfois, ils vous rapportent un cadeau le matin.
+
+## 3. Chevaux et ânes
+- Montez dessus main vide encore et encore. Il vous fera tomber, insistez. Des cœurs signifient qu'il est apprivoisé.
+- Pour le diriger, il faut une [[saddle]]. On en trouve dans les coffres ou en pêchant.
+- Les ânes et les mules peuvent porter un [[chest]].
+- Les faire se reproduire avec des [[golden_carrot]] ou des [[golden_apple]] peut donner des poulains plus rapides.
+- Utilisez une [[lead]] pour les emmener ou les attacher à une barrière.
+
+## 4. Perroquets
+- Ils vivent dans la jungle. Donnez-leur des graines comme des [[wheat_seeds]] pour les apprivoiser.
+- Un perroquet apprivoisé se pose sur votre épaule.
+- Ne donnez jamais de [[cookie]] à un perroquet. C'est toxique pour eux.
+
+## 5. Lamas
+- Ils s'apprivoisent comme les chevaux, en montant dessus plusieurs fois. On peut les monter sans selle, mais pas les diriger.
+- Ils peuvent porter des coffres, parfaits pour le transport. Menez-en un en laisse et les autres suivent en caravane.
+
+> Donnez un nom à vos animaux avec une [[name_tag]] et vous vous y attacherez vite. Gardez-les dans un enclos près de chez vous pour ne pas les perdre.

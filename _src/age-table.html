@@ -1,0 +1,61 @@
+<!--META{
+"title": "출생연도별 나이표 {YEAR} | 연도별 만 나이, 띠, 학년 일람표",
+"desc": "{YEAR}년 기준 1930년생부터 {YEAR}년생까지 출생연도별 만 나이(생일 전·후), 띠, 올해 학년, 입학·성년·기초연금 나이를 한 표로 정리했어요. 내 출생연도를 넣으면 바로 찾아 줘요.",
+"css": ".agetbl thead th{min-width:4.8em}.agetbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0 4px}.agetbl th,.agetbl td{padding:8px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}.agetbl th:first-child,.agetbl td:first-child{text-align:left}.agetbl thead th{font-weight:600;color:var(--mute);font-size:13px;border-top:0}.agetbl td{font-family:'IBM Plex Mono',monospace}.agetbl td.z{font-family:inherit}.agetbl tr.now td{background:var(--acc-soft)}.tblwrap{overflow-x:auto;max-height:560px;overflow-y:auto;border-radius:14px;background:var(--surface);padding:0 8px}.tblwrap thead th{min-width:3.8em;position:sticky;top:0;background:var(--surface);white-space:normal;line-height:1.35;vertical-align:bottom;padding-top:12px}@media(max-width:560px){.agetbl{font-size:13px}.agetbl th,.agetbl td{padding:8px 6px}.band .prose h2{margin-top:44px}.band .prose h2:first-child{margin-top:0}.find{display:flex;gap:8px;align-items:end;max-width:420px}.find .inp{flex:1}",
+"faq": [
+[
+"{YEAR}년에 초등학교 1학년은 몇 년생인가요?",
+"{YS1}년생이에요. 만 6세가 된 해의 다음 해 3월에 입학하기 때문에, 태어난 해에 7을 더한 해에 초등학교에 들어가요."
+],
+[
+"{YEAR}년 고3은 몇 년생인가요?",
+"태어난 해에 18을 더한 해에 고등학교 3학년이 돼요. 그래서 {YEAR}년 고3은 {YEAR}년에서 18을 뺀 해에 태어난 사람이에요. 조기 입학이나 유예를 했다면 1년씩 달라져요."
+],
+[
+"표의 만 나이가 두 개인 이유는?",
+"만 나이는 생일이 지나야 한 살 늘어나요. 그래서 올해 생일이 지났으면 왼쪽, 아직 안 지났으면 오른쪽 숫자가 내 만 나이예요."
+],
+[
+"띠는 1월생도 같은가요?",
+"띠는 원래 음력 설이나 입춘을 기준으로 바뀌어서, 1월이나 2월 초에 태어났다면 앞 해 띠일 수 있어요. 정확한 띠는 띠 계산기에서 생일로 확인하세요."
+]
+]
+}-->
+<main class="wrap">
+  <div class="head rise">
+    <h1>출생연도별 나이표 {YEAR}</h1>
+    <p class="lead">{YEAR}년 기준으로 태어난 해마다 만 나이, 띠, 올해 학년을 한 표에 정리했어요. 출생연도를 넣으면 그 줄로 바로 이동해요.</p>
+  </div>
+  <div class="find rise" style="--d:1">
+    <div class="field" style="flex:1"><label for="fy">출생연도</label><div class="inp"><input id="fy" inputmode="numeric" placeholder="예: 1990"><span class="u">년</span></div></div>
+  </div>
+  <p class="hint" id="fOut" style="margin-top:10px;font-size:16px;font-weight:600"></p>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>{YEAR}년 출생연도별 만 나이, 띠, 학년</h2>
+    <p>학년은 제때 입학했을 때 기준이에요. 1~2월생 빠른 년생으로 일찍 입학했다면 한 학년 위로 보면 돼요.</p>
+    {GRADETABLE}
+
+    <h2>표 읽는 법</h2>
+    <p><b>만 나이</b>는 태어난 날을 0살로 보고 생일마다 한 살씩 늘어요. {YEAR}년에서 태어난 해를 빼면 생일이 지난 뒤의 만 나이이고, 생일 전이라면 거기서 1을 더 빼면 돼요. 2023년 6월부터 법과 공문서의 나이는 이 만 나이로 통일됐어요.</p>
+    <p><b>올해 생기는 일</b> 칸에는 그해에 처음 해당하는 나이 기준을 적었어요. 술과 담배는 청소년보호법에 따라 연 나이 19세가 되는 해 1월 1일부터 살 수 있고, 민법상 성년은 만 19세 생일부터예요. 기초연금과 지하철 무료 이용은 만 65세 생일부터 해당돼요.</p>
+
+    <h2>나이 계산이 더 필요하면</h2>
+    <p>생년월일을 넣어 오늘 기준 정확한 만 나이와 다음 생일까지 남은 날을 보려면 <a href="{L:age}">만나이 계산기</a>를, 정확한 띠와 간지를 보려면 <a href="{L:tti}">띠 계산기</a>를 쓰세요.</p>
+    {LT_AGE}
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script>
+addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;const T=$('ageTbl'),Y=+T.dataset.year;
+  const go=(scroll)=>{const y=parseInt($('fy').value,10);T.querySelectorAll('tr.now').forEach(r=>r.classList.remove('now'));
+    if(!(y>=1930&&y<=Y)){$('fOut').textContent=$('fy').value?'1930년부터 '+Y+'년 사이로 넣어 주세요.':'';return}
+    const r=T.querySelector('tr[data-y="'+y+'"]');r.classList.add('now');const c=r.children;
+    $('fOut').textContent=`${y}년생: ${Y}년 만 ${c[2].textContent} (생일 전 ${c[3].textContent}), ${c[1].textContent}${c[4].textContent==='-'?'':', '+c[4].textContent}${c[5].textContent?', '+c[5].textContent:''}`;
+    S.store.set('at_y',$('fy').value);if(scroll)r.scrollIntoView({block:'center',behavior:'smooth'})};
+  $('fy').value=S.store.get('at_y','');$('fy').addEventListener('input',()=>{if($('fy').value.length===4)go(true);else go(false)});go(false);
+});
+</script>

@@ -1,0 +1,37 @@
+How to start a farm in Minecraft: wheat, carrots and animals
+Never worry about food again. How one water block hydrates 80 farmland blocks, where to find seeds, using bone meal, and breeding cows and chickens.
+
+Hunting gives you meat, but it runs out quickly. One farm gives you bread and meat for as long as you play.
+
+## 1. Making farmland
+- Use a hoe on grass or dirt to till it. A [[wooden_hoe]] is enough.
+- One water block hydrates farmland up to 4 blocks away. Put a single water block in the middle of a 9×9 patch and all 80 blocks around it stay wet.
+- Crops grow much faster on wet farmland.
+- Crops need light to grow. Put torches around the field so they keep growing at night.
+
+## 2. Getting seeds and crops
+- Breaking grass sometimes drops [[wheat_seeds]].
+- 3 [[wheat]] make a [[bread]].
+- [[carrot]] and [[potato]] come from village farms, and zombies sometimes drop them. One is enough to plant and multiply.
+- [[beetroot_seeds]] come from village farms and chests.
+- Fully grown crops change color. Harvest wheat when it turns brown.
+
+## 3. Grow faster with bone meal
+- One [[bone]] from a skeleton makes 3 [[bone_meal]].
+- Using bone meal on a crop makes it grow several stages at once.
+- A [[composter]] also turns spare seeds and crops into bone meal.
+
+## 4. Sugar cane, pumpkins and melons
+- Plant [[sugar_cane]] on sand or dirt right next to water. You need it for paper, so grow it if you want books and maps.
+- [[pumpkin_seeds]] and [[melon_seeds]] need an empty dirt block next to them where the fruit can grow. Leave a gap between rows.
+
+## 5. Animal farms
+Build a fenced pen and lead animals into it. Animals follow you when you hold their favorite food.
+- Cows and sheep: [[wheat]]
+- Pigs: [[carrot]], [[potato]] or [[beetroot]]
+- Chickens: any seeds
+- Feed two animals and hearts appear, then a baby is born. Parents can breed again after 5 minutes.
+- An [[oak_fence_gate]] makes it easy to get in and out.
+- Use [[shears]] on sheep to keep getting wool without killing them.
+
+> Suggested order: a 9×9 wheat field on day one, then a cow pen, then sugar cane, then carrots and potatoes. After that, food is solved.

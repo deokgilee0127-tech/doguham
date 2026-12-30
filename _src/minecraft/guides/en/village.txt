@@ -1,0 +1,48 @@
+How to make a village in Minecraft: breeding villagers and assigning jobs
+Build your own village by breeding villagers. Bed and food requirements, all 13 job site blocks, iron golems, curing zombie villagers and protecting the village.
+
+Villages let you trade for diamond gear and enchanted books, which makes them one of the most important places in the mid game. You can grow an existing village or start a new one next to your house.
+
+## 1. What makes a village
+- Villagers plus beds they can claim make a village.
+- Bring your first two villagers from a nearby village. You cannot use a lead on villagers, so move them in an [[oak_boat]] or a [[minecart]].
+- You can also get villagers by curing zombie villagers, explained below.
+
+## 2. Breeding villagers
+Villagers have babies on their own once two things are in place.
+- A free bed: there must be a spare bed for the baby, with at least 2 empty blocks above it.
+- Food: a villager needs 3 [[bread]], or 12 [[carrot]], [[potato]] or [[beetroot]]. Just throw it to them.
+- A farmer villager harvests crops and shares them with others, so breeding keeps going by itself.
+
+## 3. Assign jobs with job site blocks
+Place one of these blocks near a villager without a job and it takes that profession.
+- [[composter]] Farmer
+- [[lectern]] Librarian (enchanted books)
+- [[blast_furnace]] Armorer
+- [[smithing_table]] Toolsmith
+- [[grindstone]] Weaponsmith
+- [[smoker]] Butcher
+- [[cartography_table]] Cartographer
+- [[brewing_stand]] Cleric
+- [[barrel]] Fisherman
+- [[fletching_table]] Fletcher
+- [[cauldron]] Leatherworker
+- [[stonecutter]] Mason
+- [[loom]] Shepherd
+Once you trade with a villager even once, their job is locked. Before that, break and replace the block to reroll their trades until you get the one you want.
+
+## 4. Bells and iron golems
+- A [[bell]] is where villagers gather during the day. Put one in the middle of the village.
+- When enough villagers live together, an [[iron_golem]] appears to protect them. To build one yourself, stack 4 iron blocks in a T shape and put a [[carved_pumpkin]] on top.
+
+## 5. Curing zombie villagers
+- Hit a zombie villager with a splash potion of Weakness, then feed it a [[golden_apple]]. A few minutes later it turns back into a villager.
+- Cured villagers give big discounts on their trades, which is why many players cure them on purpose.
+- Keep it under a roof while it cures so it does not burn in the sun.
+
+## 6. Protecting the village
+- At night, zombies can turn villagers into zombie villagers. Light up the whole village with torches and fence it in.
+- Raids: a group of pillagers attacks the village. Drinking an ominous bottle and entering a village starts one. Win it and you get Hero of the Village, which makes trades cheaper.
+- Use fence gates instead of doors so zombies cannot break their way in.
+
+> Start with 2 villagers, 3 beds and a few stacks of bread. Set up a farmer and a librarian first and the village grows by itself while you hunt for good enchanted books.

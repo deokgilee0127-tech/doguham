@@ -1,0 +1,43 @@
+How to beat the Ender Dragon in Minecraft: from finding the stronghold to the rewards
+Find a stronghold with eyes of ender, open the End portal, prepare your gear, destroy the end crystals, fight the dragon, and what to do after you win.
+
+The Ender Dragon is the final boss of Minecraft. Beat it and the credits roll, and new content like End cities and elytra opens up.
+
+## 1. Make eyes of ender
+- [[ender_eye]] = 1 [[ender_pearl]] + 1 [[blaze_powder]]
+- One [[blaze_rod]] makes 2 blaze powder.
+- The portal needs up to 12 eyes, and some break while you search. Bring 15 to 20 to be safe.
+
+## 2. Find the stronghold
+- Throw an eye of ender and it flies toward the stronghold. Follow it, then throw again.
+- When an eye drops straight down, the stronghold is right below. Dig down.
+- Thrown eyes sometimes break, so keep an eye on how many you have left.
+
+## 3. Open the End portal
+- Inside the stronghold, look for the room with a frame over a lava pool. It has a silverfish spawner.
+- Put an eye of ender in each empty frame slot to open the portal.
+- Place a bed nearby and sleep before you jump in. If you die, you respawn right next to the stronghold.
+
+## 4. What to bring
+- Diamond or netherite armor with Protection, and a sword with Sharpness
+- A [[bow]] and at least 2 stacks of arrows. Infinity is even better.
+- Two stacks of blocks, a [[water_bucket]], food and [[golden_apple]]
+- There are lots of endermen. Looking at them makes them attack. Wear a [[carved_pumpkin]] on your head and you can look at them safely.
+
+## 5. Destroy the end crystals first
+- An [[end_crystal]] sits on top of each tall obsidian pillar. While crystals remain, the dragon keeps healing.
+- Shoot them with arrows. Crystals inside iron cages need you to build up the pillar and break them up close.
+- Crystals explode when destroyed, so do not stand next to them.
+
+## 6. Fighting the dragon
+- Once the crystals are gone, it is just the dragon. Shoot it while it flies, and hit its head with your sword when it lands on the exit portal in the middle.
+- When it breathes purple breath, get out of the cloud.
+- Hold a water bucket ready in case the dragon knocks you into the air.
+
+## 7. After you win
+- A huge amount of experience drops and a [[dragon_egg]] appears on top of the exit portal.
+- An End gateway opens. Throw an [[ender_pearl]] into it to reach the outer End islands.
+- In End cities you can find [[elytra]] and [[shulker_shell]]. Two shulker shells make a [[shulker_box]], a chest you can carry around.
+- Collect dragon's breath in a [[glass_bottle]] to brew lingering potions.
+
+> On your first try, destroying all the end crystals is half the battle. Do not rush. Take them out one at a time.

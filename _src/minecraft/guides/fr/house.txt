@@ -1,0 +1,49 @@
+Construire une maison dans Minecraft : du premier abri à une jolie maison
+Des conseils pour dépasser la maison cube : choisir la taille, mélanger les matériaux, toit, fenêtres, éclairage et aménagement. Facile à suivre pour les débutants.
+
+La plupart des premières maisons sont de simples boîtes. Avec quelques règles, les mêmes matériaux rendent beaucoup mieux.
+
+## 1. Choisir l'endroit et la taille
+- Un terrain plat, le bord d'une rivière ou le flanc d'une colline conviennent bien. De l'eau à proximité facilite les cultures.
+- Commencez avec environ 7 sur 9 blocs. Une maison plus grande demande beaucoup de matériaux et est difficile à remplir.
+- Prenez une largeur impaire pour que le faîte du toit tombe pile au milieu.
+
+## 2. Mélanger trois matériaux
+Une maison faite d'un seul matériau paraît plate. Donnez un rôle à chaque partie.
+- Fondations (le bord du bas) : [[cobblestone]] ou [[stone_bricks]]
+- Piliers (les coins) : des bûches comme la [[oak_log]] ou la [[spruce_log]]
+- Murs : des planches claires comme les [[oak_planks]] ou les [[birch_planks]]
+- Toit : des escaliers foncés comme les [[dark_oak_stairs]] ou les [[spruce_stairs]]
+Alterner couleurs foncées et claires fait ressortir la forme.
+
+## 3. Donner de la profondeur aux murs
+- Avancez les piliers d'angle d'un bloc par rapport au mur pour un effet de relief.
+- Placez une [[oak_trapdoor]] ou des escaliers sous chaque fenêtre comme rebord.
+- Cassez les longs murs avec une [[oak_fence]] ou des bûches verticales.
+
+## 4. Un toit en pente
+- Au lieu d'un toit plat, utilisez des escaliers qui montent d'un bloc à la fois.
+- Faites dépasser le toit d'un bloc au-delà des murs. Ce débord donne un vrai air de maison.
+- Terminez la rangée du haut avec des dalles comme la [[oak_slab]].
+
+## 5. Fenêtres et portes
+- Une [[glass_pane]] est plus fine qu'un bloc de verre, elle ressemble donc plus à une fenêtre.
+- Faites des fenêtres de 2 blocs de haut, espacées régulièrement.
+- Une [[oak_door]] est le choix classique. Un escalier devant ressemble à une marche d'entrée.
+
+## 6. La lumière éloigne les monstres et crée l'ambiance
+- Des monstres peuvent apparaître dans une maison sombre. Éclairez tout le sol.
+- Une [[lantern]] est plus jolie qu'une torche. Suspendez-la au plafond ou posez-la sur un poteau.
+- Enterrez de la [[glowstone]] dans le sol et couvrez-la d'un tapis pour cacher la source de lumière.
+
+## 7. L'intérieur
+- Indispensables : un [[white_bed]], plusieurs [[chest]], un [[crafting_table]] et un [[furnace]]
+- Deux coffres côte à côte forment un grand coffre. Triez par type et accrochez un exemple dans un [[item_frame]] pour tout retrouver facilement.
+- Gardez une pièce libre pour une [[enchanting_table]] et des bibliothèques plus tard.
+
+## 8. L'extérieur
+- Une clôture autour de la maison tient la plupart des monstres à l'écart.
+- Utilisez une pelle sur l'herbe pour tracer un [[dirt_path]] jusqu'à la porte.
+- Des fleurs, des arbres et un petit étang donnent vie au jardin.
+
+> En une ligne : fondations en pierre, piliers en bûches, murs en planches claires, toit en escaliers foncés. Et faites dépasser le toit et les piliers d'un bloc.

@@ -1,0 +1,102 @@
+<!--META{
+"title":"PDF 개인정보 가리기 | 주민번호·주소 마스킹, 업로드 없이 무료",
+"desc":"PDF와 사진에서 주민번호, 주소, 전화번호를 검은 상자로 가리고 다시 PDF로 저장해요. 주민번호 뒷자리 자동 찾기, 가린 글자는 복사나 검색으로 되살릴 수 없게 그림으로 합쳐요. 파일은 서버로 가지 않고 브라우저 안에서만 처리돼요.",
+"css_file":"pdf-mask.css",
+"faq":[
+["파일이 서버로 올라가나요?","아니요. PDF와 사진은 지금 쓰는 브라우저 안에서만 열고, 가리고, 저장해요. 어디에도 업로드되지 않고 창을 닫으면 사라져요. 계약서, 신분증, 등본처럼 민감한 문서에 쓰라고 만든 도구예요."],
+["가린 글자를 나중에 되살릴 수 있나요?","없어요. 저장할 때 모든 페이지를 그림 한 장으로 다시 그려서 새 PDF를 만들어요. 원본의 글자 정보는 옮기지 않으니 가린 부분을 복사하거나 검색하거나 상자를 치워서 되살릴 수 없어요. 대신 저장한 PDF에서는 글자를 선택, 검색할 수 없어요."],
+["PDF 편집기에서 검은 네모를 올리면 안 되나요?","글자 위에 도형만 얹으면 겉으로는 가려져 보여도 글자는 그대로 남아 있어요. 받은 사람이 도형을 옮기거나 글자를 복사하면 주민번호가 그대로 나와요. 꼭 그림으로 합쳐 저장하는 방식으로 가려야 해요."],
+["주민번호 자동 찾기는 어떤 PDF에서 되나요?","한글, 워드, 엑셀에서 PDF로 저장한 문서처럼 글자를 선택할 수 있는 PDF에서 돼요. 종이를 스캔했거나 사진을 PDF로 만든 문서는 글자가 그림이라 자동으로 못 찾아요. 그때는 가릴 곳을 손으로 끌어서 상자를 그리면 돼요."],
+["주민번호는 뒷자리만 가려도 되나요?","제출처에 따라 달라요. 보통 생년월일 확인이 필요하면 앞 6자리는 두고 뒷자리를 가려요. 뒷자리 첫 숫자(성별)를 남겨 달라는 곳도 있어서 '뒷자리 6자리'도 고를 수 있어요. 필요 없으면 전체를 가리는 편이 안전해요."],
+["휴대폰에서도 되나요?","돼요. 손가락으로 끌어서 상자를 그리고, 화면을 내리고 싶을 때는 위의 '화면 이동'을 누르세요. 페이지가 많은 PDF는 컴퓨터에서 하는 편이 편해요."],
+["모자이크로 가려도 안전한가요?","사진 속 얼굴이나 차 번호판은 모자이크도 괜찮아요. 주민번호, 계좌번호 같은 숫자는 검은 상자가 가장 안전해요."]
+]}-->
+<main class="wrap rd">
+  <div class="head rise">
+    <h1>PDF 개인정보 가리기</h1>
+    <p class="lead">계약서, 등본, 신분증 사본의 주민번호와 주소를 가리고 다시 PDF로 저장해요. 제출 서류에서 꼭 필요한 부분만 남길 때 쓰세요.</p>
+    <p class="safe"><svg class="i"><use href="{R}assets/icons.svg#i-shield-check"/></svg><span><b>파일이 서버로 가지 않아요.</b> 내 브라우저 안에서만 열고 가리고 저장해요. 가린 글자는 그림으로 합쳐져서 복사나 검색으로도 되살릴 수 없어요.</span></p>
+  </div>
+
+  <div id="rdDrop" class="rise" style="--d:1">
+    <div class="rddrop" role="button" tabindex="0"><svg class="i"><use href="{R}assets/icons.svg#i-upload-simple"/></svg><b>PDF나 사진 고르기</b><span>또는 여기로 끌어 놓기, 캡처는 Ctrl+V로 붙여넣기. 여러 개를 한 번에 열어도 돼요.</span></div>
+    <input type="file" id="rdFile" accept="application/pdf,.pdf,image/*" multiple hidden>
+    <ol class="steps"><li><b>파일 열기</b> PDF, JPG, PNG</li><li><b>가리기</b> 끌어서 상자 그리기, 주민번호 자동 찾기</li><li><b>저장</b> PDF나 이미지로</li></ol>
+  </div>
+
+  <div class="work" id="rdWork" hidden>
+    <div class="pages" id="rdPages"></div>
+    <div class="side">
+      <div class="card tools">
+        <b class="hide-m">가리는 방법</b>
+        <div class="seg" id="rdSty"><button type="button" data-s="black" aria-pressed="true">검은 상자</button><button type="button" data-s="white" aria-pressed="false">흰 상자</button><button type="button" data-s="mosaic" aria-pressed="false">모자이크</button></div>
+        <div class="seg" id="rdMode"><button type="button" data-m="draw" aria-pressed="true">상자 그리기</button><button type="button" data-m="pan" aria-pressed="false">화면 이동</button></div>
+        <div class="row"><button type="button" class="btn sm" id="rdUndo">되돌리기</button><button type="button" class="btn sm" id="rdDel">선택 지우기</button><button type="button" class="btn sm" id="rdClr">모두 지우기</button></div>
+        <p class="hint hide-m">페이지 위를 끌어서 상자를 그려요. 상자를 누르면 옮기거나 지울 수 있어요(Delete 키, Ctrl+Z 되돌리기).</p>
+        <span class="cnt" id="rdCount"></span>
+      </div>
+      <div class="card">
+        <b>자동으로 찾아서 가리기</b>
+        <div class="pats">
+          <label class="chk"><input type="checkbox" id="rdP_rrn" checked><span>주민·외국인등록번호</span><select id="rdPart_rrn" aria-label="가릴 부분"><option value="2" selected>뒷자리</option><option value="4">뒷자리 6자리</option><option value="all">전체</option></select></label>
+          <label class="chk"><input type="checkbox" id="rdP_phone"><span>전화번호</span></label>
+          <label class="chk"><input type="checkbox" id="rdP_email"><span>이메일</span></label>
+          <label class="chk"><input type="checkbox" id="rdP_acct"><span>계좌번호 (숫자-숫자-숫자)</span></label>
+        </div>
+        <input class="txt" id="rdKw" type="text" placeholder="가릴 글자 (예: 노원구, 홍길동)" aria-label="가릴 글자">
+        <p class="hint">이름, 주소처럼 정해진 모양이 없는 건 위 칸에 적으세요. 쉼표로 여러 개를 넣을 수 있어요.</p>
+        <button type="button" class="btn" id="rdFind">찾아서 가리기</button>
+      </div>
+      <div class="card">
+        <b>저장</b>
+        <div class="seg" id="rdFmt"><button type="button" data-f="pdf" aria-pressed="true">PDF</button><button type="button" data-f="jpg" aria-pressed="false">JPG</button><button type="button" data-f="png" aria-pressed="false">PNG</button></div>
+        <div class="seg" id="rdQ"><button type="button" data-q="150" aria-pressed="false">가볍게</button><button type="button" data-q="200" aria-pressed="true">보통</button><button type="button" data-q="300" aria-pressed="false">선명하게</button></div>
+        <button type="button" class="btn pri" id="rdSave">가린 파일 저장</button>
+        <p class="hint" id="rdMsg" aria-live="polite"></p>
+        <div class="pw" id="rdPw" hidden><p class="hint" id="rdPwT"></p><div class="row"><input type="password" id="rdPwIn" aria-label="PDF 비밀번호"><button type="button" class="btn sm pri" id="rdPwOk">열기</button><button type="button" class="btn sm" id="rdPwNo">취소</button></div></div>
+        <div class="row"><button type="button" class="btn sm" id="rdAdd">파일 더 열기</button><button type="button" class="btn sm" id="rdNew">처음부터</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="band">
+  <div class="wrap prose reveal">
+    <h2>PDF에서 주민번호 가리는 방법</h2>
+    <ol>
+      <li>위에서 PDF를 열어요. 사진이나 캡처 이미지도 돼요.</li>
+      <li>'자동으로 찾아서 가리기'에서 주민등록번호를 고르고 <b>찾아서 가리기</b>를 눌러요. 글자를 선택할 수 있는 PDF면 주민번호를 모두 찾아 상자를 씌워요.</li>
+      <li>주소나 이름은 가릴 글자를 칸에 적어 찾거나, 페이지 위를 끌어서 직접 상자를 그려요.</li>
+      <li>필요 없는 페이지는 '저장에 넣기'를 꺼요. 계약서 4쪽 중 이름과 날짜가 있는 쪽만 내야 할 때 좋아요.</li>
+      <li><b>가린 파일 저장</b>을 눌러 PDF로 받아요. 저장한 파일을 열어 빠진 곳이 없는지 한 번 더 확인하세요.</li>
+    </ol>
+
+    <h2>그냥 검은 네모를 올리면 안 되는 이유</h2>
+    <p>PDF 편집 프로그램이나 미리보기 앱에서 검은 도형을 올려 가리면 화면에는 가려져 보여도 그 밑의 글자는 그대로 남아 있어요. 받은 사람이 글자를 드래그해서 복사하거나, 도형을 옮기거나, 텍스트 추출 프로그램을 돌리면 주민번호가 그대로 나와요. 실제로 공공기관과 기업 문서에서 이렇게 가린 정보가 새어 나간 일이 여러 번 있었어요.</p>
+    <p>이 도구는 저장할 때 페이지를 그림으로 다시 그려 새 PDF를 만들어요. 가린 부분은 처음부터 검은 칸으로 그려진 그림이라 되살릴 방법이 없어요. 원본의 글자, 링크, 작성자 정보 같은 메타데이터도 함께 빠져요.</p>
+
+    <h2>이럴 때 쓰세요</h2>
+    <ul>
+      <li>임대차 계약서, 근로계약서를 회사나 기관에 사본으로 낼 때 주민번호 뒷자리와 집 주소 가리기</li>
+      <li>주민등록등본, 가족관계증명서에서 다른 가족의 주민번호 가리기</li>
+      <li>신분증, 통장 사본에서 필요 없는 번호 가리기</li>
+      <li>구글, 앱스토어, 쇼핑몰 판매자 인증에 서류를 낼 때 요구하지 않은 개인정보 빼기</li>
+      <li>견적서, 거래 내역 캡처를 블로그나 카페에 올릴 때 이름, 전화번호 지우기</li>
+    </ul>
+
+    <h2>제출 전에 확인할 것</h2>
+    <p>제출처가 요구하는 정보는 가리면 안 돼요. 예를 들어 주소 확인용 서류라면 주소는 남기고 주민번호만 가려야 해요. 원본이 꼭 필요한 곳(관공서 원본 대조, 금융기관)은 가린 사본을 받지 않을 수 있으니 먼저 물어보세요.</p>
+    <p>도장이나 서명만 따로 투명 PNG로 만들려면 <a href="{L:sign}">사인 누끼 따기</a>, 사진 용량이 커서 안 올라가면 <a href="{L:compress}">이미지 용량 줄이기</a>를 쓰세요.</p>
+    {MORE}
+  </div>
+</section>
+{FAQ}
+<script src="{R}assets/redact.js"></script>
+<script>
+addEventListener('DOMContentLoaded',()=>Redact({presets:[
+  {id:'rrn',re:'(?<!\\d)(\\d\\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01]))\\n?[-.\\u2010-\\u2015\\u2212\\uFF0D]?\\n?(([1-8])(\\d{6}))(?!\\d)',part:true},
+  {id:'phone',re:'(?<![\\d+])(?:(?:\\+82[-.]?(?:\\(0\\))?1[016789]|01[016789])[-.]?\\d{3,4}[-.]?\\d{4}|050\\d[-.]?\\d{3,4}[-.]?\\d{4}|(?:\\+82[-.]?\\d{1,2}|\\(0\\d{1,2}\\)|0\\d{1,2})[-.)]?\\d{3,4}[-.]\\d{4}|1[568]\\d\\d-\\d{4})(?!\\d)'},
+  {id:'email',re:'[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+'},
+  {id:'acct',re:'(?<![\\d-])(?!\\d{6}-[1-8]\\d{6}(?!\\d))(?!01[016789]-)(?=(?:\\d-?){10,16}(?![\\d-]))\\d{2,6}(?:-\\d{2,8}){1,3}(?![\\d-])'}
+]}));
+</script>

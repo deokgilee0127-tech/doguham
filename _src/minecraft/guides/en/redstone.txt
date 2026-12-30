@@ -1,0 +1,34 @@
+Minecraft redstone basics: from signals to automatic doors and farms
+An easy guide to how redstone dust, torches, repeaters, comparators, pistons and observers work, plus 3 first builds to try.
+
+Redstone is Minecraft's electrical circuitry. It looks hard, but once you understand signals turning on and off, you can build handy machines like automatic doors and farms.
+
+## 1. Signal sources
+- [[lever]]: stays on once switched on.
+- [[stone_button]]: turns on for a moment, then off.
+- [[stone_pressure_plate]]: on while something stands on it. Great in front of doors.
+- [[redstone_torch]]: always on, but turns off when the block it is attached to gets powered. Used to invert signals.
+- [[daylight_detector]]: on during the day. You can make lamps that light up at night.
+
+## 2. Carrying signals
+- Lay [[redstone]] dust on the ground to make a wire. A signal travels 15 blocks and gets weaker.
+- [[repeater]]: boosts a weak signal back to 15. Right-click to change its delay.
+- [[comparator]]: outputs a signal based on how full a chest or furnace is.
+
+## 3. Things that react to signals
+- [[piston]]: pushes the block in front when powered.
+- [[sticky_piston]]: pushes, then pulls the block back when the signal ends. Used for hidden doors.
+- [[observer]]: sends a short pulse when the block in front changes. The heart of automatic farms.
+- [[iron_door]], [[redstone_lamp]], [[dispenser]] and [[hopper]] also respond to signals.
+
+## 4. First builds to try
+1. Automatic door: put pressure plates on both sides of an [[iron_door]]. It opens as you walk through and closes behind you.
+2. Automatic sugar cane farm: plant [[sugar_cane]] next to water and place a piston facing the cane at the second block's height. Have an observer watch for the third block growing and wire its signal to the piston, and the piston cuts the cane every time it grows. Collect the drops with a hopper below.
+3. Night light: right-click a [[daylight_detector]] to switch it to night mode and connect it to a [[redstone_lamp]].
+
+## 5. Common mistakes
+- Check that dust actually connects. It also climbs up and down blocks like stairs.
+- Repeaters have a direction. The signal only flows the way the arrow points.
+- Transparent blocks like glass do not get powered.
+
+> The fastest way to learn redstone is to copy a build, then change one thing at a time. Practicing in Creative mode means no worrying about materials.

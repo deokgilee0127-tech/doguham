@@ -1,0 +1,33 @@
+Cómo domesticar animales en Minecraft: lobos, gatos, caballos y loros
+La comida y los pasos para domesticar lobos, gatos, caballos y burros, loros y llamas, y lo que conviene saber al cuidarlos.
+
+Domestica un animal y tendrás un amigo que pelea contigo, te lleva de un lado a otro o vigila tu casa.
+
+## 1. De lobo a perro
+- Con un [[bone]] en la mano, haz clic derecho en un lobo. Corazones y un collar rojo significan que lo has conseguido.
+- A veces hacen falta varios huesos. Los sueltan los esqueletos.
+- Los perros siguen a su dueño y pelean a tu lado. Clic derecho para que se sienten.
+- La [[wolf_armor]] los hace mucho más resistentes. Se fabrica con [[armadillo_scute]] de armadillo.
+
+## 2. Gatos
+- Da [[cod]] o [[salmon]] a un gato cerca de una aldea. Son tímidos, así que acércate despacio.
+- Los creepers y los phantoms se alejan de los gatos.
+- A veces te traen un regalo por la mañana.
+
+## 3. Caballos y burros
+- Móntalo con la mano vacía una y otra vez. Te tirará; sigue intentándolo. Cuando salgan corazones estará domesticado.
+- Para dirigirlo necesitas una [[saddle]]. Las sillas se encuentran en cofres o pescando.
+- Burros y mulas pueden llevar un [[chest]] para cargar cosas.
+- Criarlos con [[golden_carrot]] o [[golden_apple]] puede dar potros más rápidos.
+- Usa una [[lead]] para llevarlos o atarlos a una valla.
+
+## 4. Loros
+- Viven en la jungla. Dales semillas como [[wheat_seeds]] para domesticarlos.
+- Un loro domesticado se sube a tu hombro.
+- Nunca le des una [[cookie]] a un loro. Es venenosa para ellos.
+
+## 5. Llamas
+- Se domestican como los caballos, montándolas varias veces. Puedes montarlas sin silla, pero no dirigirlas.
+- Pueden llevar cofres, así que son geniales para cargar. Si llevas una con rienda, las demás te siguen en fila.
+
+> Ponles nombre con una [[name_tag]] y les cogerás cariño enseguida. Tenlas en un cercado cerca de casa para no perderlas.

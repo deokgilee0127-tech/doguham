@@ -1,0 +1,48 @@
+Como fazer uma vila no Minecraft: criar aldeões e definir profissões
+Monte sua própria vila criando aldeões. Requisitos de camas e comida, os 13 blocos de profissão, golens de ferro, curar aldeões zumbis e proteger a vila.
+
+Vilas permitem trocar por equipamento de diamante e livros encantados, por isso são um dos lugares mais importantes no meio do jogo. Você pode aumentar uma vila que já existe ou começar uma nova ao lado da sua casa.
+
+## 1. O que forma uma vila
+- Aldeões mais camas que eles possam usar formam uma vila.
+- Traga seus dois primeiros aldeões de uma vila próxima. Não dá para usar laço em aldeões, então leve-os num [[oak_boat]] ou num [[minecart]].
+- Também dá para conseguir aldeões curando aldeões zumbis, explicado abaixo.
+
+## 2. Criando aldeões
+Aldeões têm bebês sozinhos quando duas coisas estão prontas.
+- Uma cama livre: precisa haver uma cama sobrando para o bebê, com pelo menos 2 blocos vazios acima.
+- Comida: um aldeão precisa de 3 [[bread]], ou 12 [[carrot]], [[potato]] ou [[beetroot]]. É só jogar para ele.
+- Um aldeão fazendeiro colhe e divide comida com os outros, então a criação continua sozinha.
+
+## 3. Defina profissões com blocos de profissão
+Coloque um destes blocos perto de um aldeão sem profissão e ele assume aquela profissão.
+- [[composter]] Fazendeiro
+- [[lectern]] Bibliotecário (livros encantados)
+- [[blast_furnace]] Armoreiro
+- [[smithing_table]] Ferramenteiro
+- [[grindstone]] Armeiro
+- [[smoker]] Açougueiro
+- [[cartography_table]] Cartógrafo
+- [[brewing_stand]] Clérigo
+- [[barrel]] Pescador
+- [[fletching_table]] Flecheiro
+- [[cauldron]] Coureiro
+- [[stonecutter]] Pedreiro
+- [[loom]] Pastor
+Depois de uma única troca, a profissão fica fixa. Antes disso, quebre e recoloque o bloco para mudar as ofertas até aparecer a que você quer.
+
+## 4. Sinos e golens de ferro
+- Um [[bell]] é o ponto de encontro dos aldeões durante o dia. Coloque um no centro da vila.
+- Quando aldeões suficientes vivem juntos, aparece um [[iron_golem]] para protegê-los. Para fazer um, empilhe 4 blocos de ferro em forma de T e coloque uma [[carved_pumpkin]] em cima.
+
+## 5. Curando aldeões zumbis
+- Acerte um aldeão zumbi com uma poção arremessável de Fraqueza e dê uma [[golden_apple]] para ele. Alguns minutos depois ele volta a ser aldeão.
+- Aldeões curados dão grandes descontos, por isso muitos jogadores curam de propósito.
+- Deixe-o debaixo de um teto enquanto cura para não queimar no sol.
+
+## 6. Protegendo a vila
+- À noite, zumbis podem transformar aldeões em aldeões zumbis. Ilumine a vila toda com tochas e cerque tudo.
+- Invasões: um grupo de saqueadores ataca a vila. Beber uma garrafa sinistra e entrar numa vila começa uma. Vencendo, você ganha Herói da Vila, que deixa as trocas mais baratas.
+- Use portões de cerca no lugar de portas para os zumbis não conseguirem quebrar.
+
+> Comece com 2 aldeões, 3 camas e alguns packs de pão. Defina primeiro um fazendeiro e um bibliotecário, e a vila cresce sozinha enquanto você procura bons livros encantados.

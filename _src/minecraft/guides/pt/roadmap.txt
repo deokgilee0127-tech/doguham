@@ -1,0 +1,39 @@
+Guia de progressão no Minecraft: do iniciante ao intermediário e avançado
+Não sabe o que fazer agora? Esta é a ordem comum de progresso no Minecraft, dividida em iniciante, intermediário e avançado, com metas e uma checklist para cada etapa.
+
+O Minecraft não tem uma história fixa, então pode ser difícil saber o que fazer. Este é o caminho que a maioria segue, dividido em três etapas. Quando terminar a checklist de uma etapa, passe para a próxima.
+
+## Iniciante: sobreviver
+A meta é parar de se preocupar com a noite.
+- Melhore suas ferramentas de madeira para pedra e para ferro. Quando tiver uma [[iron_pickaxe]], essa etapa está quase concluída.
+- Faça uma [[white_bed]], durma nela e defina seu ponto de renascimento em casa.
+- Construa uma casa, um campo de trigo e um cercado de vacas.
+- Minério de ferro é comum em cavernas perto de Y 16 e em montanhas altas. Derreta na fornalha para ter [[iron_ingot]].
+- Use ferro para fazer um [[shield]], um [[bucket]], uma [[iron_sword]] e armadura de ferro.
+- Leve um [[bucket]] com água. Ele salva você de quedas longas e da lava.
+
+Concluída quando tiver: ferramentas e armadura de ferro, comida constante e uma casa cheia de baús.
+
+## Intermediário: ficar forte
+As metas são equipamento de diamante, encantamentos e o Nether.
+- Minere diamantes perto de Y -58 e faça uma [[diamond_pickaxe]] e uma [[diamond_sword]].
+- Construa uma [[enchanting_table]] com 15 [[bookshelf]] para encantamentos de nível 30.
+- Ache uma vila, faça trocas com aldeões e consiga um livro de Remendo com um bibliotecário.
+- Construa um portal do Nether com [[obsidian]] e visite o Nether.
+- Junte [[blaze_rod]] numa fortaleza do Nether. Você precisa delas para um [[brewing_stand]] e para poções.
+- Junte [[ender_pearl]]. Endermen soltam, e clérigos e a troca com piglins também dão.
+
+Concluída quando tiver: equipamento de diamante encantado, um livro de Remendo, mais de 10 varas de blaze e mais de 12 pérolas do ender.
+
+## Avançado: terminar o jogo
+As metas são o Ender Dragon e o conteúdo do End que vem depois.
+- Use [[ender_eye]] para achar uma fortaleza e derrote o Ender Dragon.
+- Pegue [[elytra]] e [[shulker_shell]] nas cidades do End. A élitro muda totalmente o jeito de viajar.
+- Minere detritos ancestrais, faça [[netherite_ingot]] e melhore seu equipamento de diamante para netherita.
+- Derrote o Wither para pegar uma [[nether_star]] e construa um [[beacon]].
+- Construa fazendas automáticas de ferro, cana-de-açúcar e experiência para nunca faltar recurso.
+
+## Quando travar
+- Pesquise qualquer item neste guia para ver como fabricar e onde encontrar.
+- Quando você morre, os itens ficam no chão por 5 minutos. Lembre as coordenadas. Aperte F3 no Java, ou ative Mostrar coordenadas nas configurações do mundo no Bedrock.
+- Começar no modo Fácil não tem problema. Suba para Normal quando se sentir à vontade.

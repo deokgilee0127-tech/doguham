@@ -1,0 +1,40 @@
+Guía de encantamientos de Minecraft: cómo colocar 15 estanterías y los mejores encantamientos
+Cómo hacer una mesa de encantamientos, colocar 15 estanterías para encantamientos de nivel 30, combinar encantamientos en un yunque y qué encantamientos poner a cada objeto.
+
+Encantar hace que el mismo pico de diamante sea mucho más rápido y resistente. A partir de mitad de partida, el equipo encantado marca una gran diferencia.
+
+## 1. Haz una mesa de encantamientos
+- [[enchanting_table]] = 1 [[book]] + 2 [[diamond]] + 4 [[obsidian]]
+- La obsidiana se forma cuando el agua toca una fuente de lava. Solo un [[diamond_pickaxe]] puede picarla.
+- Un libro son 3 [[paper]] y 1 [[leather]]. 3 [[sugar_cane]] dan 3 de papel.
+
+## 2. Llega a nivel 30 con 15 estanterías
+- Una mesa de encantamientos sola solo ofrece encantamientos de nivel bajo. Necesitas [[bookshelf]] alrededor para desbloquear niveles altos.
+- Estantería = 6 tablones + 3 libros
+- Rodea la mesa con 15 estanterías, dejando exactamente un bloque vacío entre la mesa y las estanterías.
+- La forma más fácil: pon la mesa en el centro, coloca estanterías en un anillo de 5×5 de un bloque de alto (dejando un hueco para entrar) y apila algunas más encima hasta llegar a 15.
+- Una antorcha o una alfombra entre la mesa y una estantería bloquea esa estantería.
+
+## 3. Cómo encantar
+- Pon tu objeto y [[lapis_lazuli]] para ver tres opciones. La de abajo es la más fuerte y necesita nivel 30 y 3 de lapislázuli.
+- Solo gastas de 1 a 3 niveles, pero debes tener al menos el nivel indicado para elegir esa opción.
+- ¿No te gustan las opciones? Encanta cualquier cosa una vez y la lista cambia.
+
+## 4. Combina encantamientos en un yunque
+- Pon un objeto y un [[enchanted_book]] en un [[anvil]] para pasar el encantamiento del libro al objeto.
+- Dos libros iguales forman el nivel siguiente. Por ejemplo, dos libros de Eficiencia IV dan Eficiencia V.
+- Cada uso del yunque sube el coste. Cuando es demasiado caro ya no se puede combinar, así que junta primero los libros y aplícalos al objeto de una vez.
+- Quita encantamientos que no quieras con una [[grindstone]] y recupera algo de experiencia.
+
+## 5. Mejores encantamientos por objeto
+- Pico: Eficiencia V, Fortuna III (para minerales) o Toque de seda, Irrompibilidad III, Reparación
+- Espada: Filo V, Botín III, Filo arrasador III, Irrompibilidad III, Reparación
+- Arco: Poder V, Infinidad, Fuego. Infinidad y Reparación no pueden ir en el mismo arco.
+- Armadura: Protección IV, Irrompibilidad III, Reparación. Respiración y Afinidad acuática en el casco, Caída de pluma en las botas
+- Pala y hacha: Eficiencia V, Irrompibilidad III, Reparación
+
+## 6. Conseguir experiencia rápido
+- Minar minerales (carbón, redstone, lapislázuli, diamante), sacar objetos del horno, matar monstruos, comerciar con aldeanos y criar animales dan experiencia.
+- Los niveles altos necesitan más experiencia para subir, así que gasta tu encantamiento de nivel 30 en cuanto pases de 30.
+
+> Reparación nunca sale de la mesa de encantamientos. Consíguelo comerciando con bibliotecarios, pescando o en cofres de estructuras.

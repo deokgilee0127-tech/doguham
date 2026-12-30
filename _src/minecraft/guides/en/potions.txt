@@ -1,0 +1,41 @@
+How to brew potions in Minecraft: brewing stand and ingredient chart
+Making a brewing stand, the base Awkward Potion, ingredients for each effect, making effects longer or stronger, and splash potions, all in one place.
+
+Potions keep you alive in dangerous places. Fire Resistance for the Nether, Night Vision for caves, and Strength and Regeneration for fights are especially useful.
+
+## 1. Getting ready
+- [[brewing_stand]] = 1 [[blaze_rod]] + 3 [[cobblestone]]. Blaze rods come from Nether fortresses.
+- Fuel: [[blaze_powder]]. One powers 20 brews.
+- Fill [[glass_bottle]]s with water. 3 [[glass]] make 3 bottles.
+- [[nether_wart]]: the base of almost every potion. Plant it on soul sand to keep growing more.
+
+## 2. Basic steps
+1. Put water bottles in the 3 bottom slots.
+2. Add [[nether_wart]] to the top slot to make an Awkward Potion.
+3. Add an effect ingredient to the Awkward Potion to get the potion you want.
+
+## 3. Ingredients by effect (added to an Awkward Potion)
+- Fire Resistance: [[magma_cream]]
+- Night Vision: [[golden_carrot]]
+- Swiftness: [[sugar]]
+- Healing: [[glistering_melon_slice]]
+- Regeneration: [[ghast_tear]]
+- Strength: [[blaze_powder]]
+- Leaping: [[rabbit_foot]]
+- Water Breathing: [[pufferfish]]
+- Slow Falling: [[phantom_membrane]]
+- Poison: [[spider_eye]]
+
+## 4. Changing potions
+- Add [[redstone]] to make the effect last longer.
+- Add [[glowstone_dust]] to make it stronger but shorter. It can't be combined with redstone.
+- Add [[fermented_spider_eye]] to flip the effect. Night Vision becomes Invisibility, Healing becomes Harming, Swiftness becomes Slowness.
+- Add [[gunpowder]] to make a throwable splash potion. Add [[dragon_breath]] to that for a lingering potion that leaves a cloud.
+
+## 5. Potions worth carrying
+- Nether trips: Fire Resistance (8 minutes with redstone)
+- Ocean monuments: Water Breathing and Night Vision
+- Ender Dragon: Slow Falling, Healing, Strength
+- Emergencies: a splash Healing potion works faster than drinking one.
+
+> Start with Fire Resistance. Magma cream drops from magma cubes in the Nether, and you can also craft it from a slimeball and blaze powder.

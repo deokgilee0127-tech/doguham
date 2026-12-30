@@ -4,11 +4,21 @@
   Cache-Control: public, max-age=604800
 /assets/*
   Cache-Control: public, max-age=86400
+/assets/pdfjs/*.mjs
+  Content-Type: text/javascript; charset=utf-8
 
 /_src/*
   X-Robots-Tag: noindex
 
 /CLAUDE.md
+  X-Robots-Tag: noindex
+/README.md
+  X-Robots-Tag: noindex
+
+# 앱 개인정보·약관(영문)과 Etsy용 무료 자료는 검색에 안 잡히게 (2026-12-22)
+/apps/*
+  X-Robots-Tag: noindex
+/free/*
   X-Robots-Tag: noindex
 
 /sw.js
@@ -16,3 +26,12 @@
 /manifest.webmanifest
   Content-Type: application/manifest+json
   Cache-Control: public, max-age=3600
+
+/data/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=600
+  X-Robots-Tag: noindex
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex

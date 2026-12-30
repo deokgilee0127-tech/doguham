@@ -1,0 +1,40 @@
+Guia de encantamentos do Minecraft: como montar 15 estantes e os melhores encantamentos
+Como fazer uma mesa de encantamentos, posicionar 15 estantes para encantamentos de nível 30, combinar encantamentos na bigorna e quais encantamentos colocar em cada item.
+
+Encantar deixa a mesma picareta de diamante muito mais rápida e resistente. Do meio do jogo em diante, equipamento encantado faz muita diferença.
+
+## 1. Faça uma mesa de encantamentos
+- [[enchanting_table]] = 1 [[book]] + 2 [[diamond]] + 4 [[obsidian]]
+- A obsidiana se forma quando a água toca uma fonte de lava. Só uma [[diamond_pickaxe]] consegue minerar.
+- Um livro é feito com 3 [[paper]] e 1 [[leather]]. 3 [[sugar_cane]] fazem 3 papéis.
+
+## 2. Chegue ao nível 30 com 15 estantes
+- Sozinha, a mesa só oferece encantamentos de nível baixo. Você precisa de [[bookshelf]] em volta para liberar níveis altos.
+- Estante = 6 tábuas + 3 livros
+- Cerque a mesa com 15 estantes, deixando exatamente um bloco vazio entre a mesa e as estantes.
+- Jeito mais fácil: coloque a mesa no meio, faça um anel de 5×5 com um bloco de altura (deixando um espaço para entrar) e empilhe mais algumas em cima até dar 15.
+- Uma tocha ou tapete entre a mesa e uma estante bloqueia aquela estante.
+
+## 3. Como encantar
+- Coloque o item e [[lapis_lazuli]] para ver três opções. A de baixo é a mais forte e precisa de nível 30 e 3 lápis-lazúli.
+- Você gasta só de 1 a 3 níveis, mas precisa ter pelo menos o nível mostrado para escolher aquela opção.
+- Não gostou das opções? Encante qualquer coisa uma vez e a lista muda.
+
+## 4. Combine encantamentos na bigorna
+- Coloque um item e um [[enchanted_book]] numa [[anvil]] para passar o encantamento do livro para o item.
+- Dois livros iguais viram o próximo nível. Por exemplo, dois livros de Eficiência IV fazem Eficiência V.
+- Cada uso da bigorna aumenta o custo. Quando fica caro demais, não dá mais para combinar, então junte os livros primeiro e aplique no item de uma vez.
+- Remova encantamentos indesejados com um [[grindstone]] e recupere um pouco de experiência.
+
+## 5. Melhores encantamentos por item
+- Picareta: Eficiência V, Fortuna III (para minérios) ou Toque Suave, Inquebrável III, Remendo
+- Espada: Afiação V, Saque III, Alcance III, Inquebrável III, Remendo
+- Arco: Força V, Infinidade, Chama. Infinidade e Remendo não podem ficar no mesmo arco.
+- Armadura: Proteção IV, Inquebrável III, Remendo. Respiração e Afinidade Aquática no capacete, Peso-Pena nas botas
+- Pá e machado: Eficiência V, Inquebrável III, Remendo
+
+## 6. Ganhando experiência rápido
+- Minerar minérios (carvão, redstone, lápis-lazúli, diamante), tirar itens da fornalha, matar monstros, trocar com aldeões e criar animais dão experiência.
+- Níveis altos precisam de mais experiência para subir, então use o encantamento de nível 30 assim que passar de 30.
+
+> Remendo nunca sai da mesa de encantamentos. Consiga com bibliotecários, pescando ou em baús de estruturas.

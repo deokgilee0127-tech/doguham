@@ -1,0 +1,46 @@
+Recursos infinitos no Minecraft: água, lava, pedregulho, ferro e flores sem fim
+Água infinita, lava infinita, gerador de pedregulho, farm de ferro, duplicar flores e neve sem fim: coisas que você constrói uma vez e usa para sempre. Funciona também no Nintendo Switch e no celular.
+
+O Minecraft tem vários jeitos de conseguir materiais sem fim depois de montados. Não são bugs, e sim regras normais do jogo, então atualizações não estragam.
+
+## 1. Água infinita
+- Cave um buraco 2×2 e despeje um [[water_bucket]] em dois cantos opostos.
+- Os quatro quadrados viram fontes de água e se enchem de novo toda vez que você pega.
+- Uma vala 1×3 com água nas duas pontas também funciona. Pegue do meio para sempre.
+
+## 2. Lava infinita
+- Coloque um bloco no ar com uma fonte de lava em cima.
+- Pendure [[pointed_dripstone]] embaixo desse bloco e ponha um [[cauldron]] abaixo.
+- Com o tempo a lava pinga e enche o caldeirão. Pegue com o balde; um balde assa 100 itens na fornalha.
+
+## 3. Pedregulho infinito (gerador)
+- Quando lava corrente encontra água corrente, forma-se [[cobblestone]].
+- Cave uma vala curta, ponha lava numa ponta e água na outra para se encontrarem no meio.
+- Minere o pedregulho e ele reaparece na hora. Basta uma picareta.
+- Extra: lava correndo sobre [[soul_soil]] ao lado de [[blue_ice]] forma [[basalt]].
+
+## 4. Ferro infinito
+- Uma farm de ferro gera golems sozinha e junta ferro.
+- Java e Bedrock são construídas de jeitos diferentes. Veja o guia da farm de ferro.
+- Com bastante ferro, faça [[hopper]], [[rail]] e [[anvil]] à vontade.
+
+## 5. Duplicar flores e corantes
+- Use [[bone_meal]] numa flor alta ([[sunflower]], lilás, roseira, peônia) e cai outra flor igual.
+- Continue usando farinha de osso e continua caindo. Ótimo quando precisa de muito corante.
+- Farinha de osso na grama faz crescer flores pequenas e grama em volta.
+
+## 6. Neve infinita
+- Empilhe 2 [[snow_block]] e ponha uma [[carved_pumpkin]] em cima para fazer um golem de neve.
+- Ele deixa um rastro de neve. Use a pá para ter [[snowball]] sem fim.
+- Ele derrete em desertos quentes e no Nether, então deixe num lugar frio ou debaixo de um telhado.
+
+## 7. Comida e XP sem fim
+- Cana-de-açúcar e bambu não param de crescer em farms automáticas. Veja o guia de redstone básica.
+- Aldeões fazendeiros plantam e colhem sozinhos. Um baú e um funil por perto juntam a colheita.
+- Achou um gerador de monstros? Cerque e faça uma farm de XP. Você terá níveis para encantar rapidinho.
+
+## 8. E os bugs?
+- Existem máquinas que usam bugs para duplicar TNT ou areia, mas atualizações costumam quebrá-las sem aviso.
+- Muitas só funcionam na Java ou só na Bedrock, então este guia fica com métodos que funcionam em todo lugar.
+
+> Construa primeiro: água infinita (um minuto), depois um gerador de pedregulho e depois uma farm de ferro. Com essas três, sobreviver fica bem mais fácil.
