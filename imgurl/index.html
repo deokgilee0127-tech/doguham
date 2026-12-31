@@ -238,7 +238,7 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
     const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||'잠시 문제가 생겼어요. 다시 해 주세요');e.status=r.status;throw e}return j}
   const post=(p,json)=>call(p,{json});
   let at0=0;async function load(){let a=0,im=[],first;do{const r=await call(a?'list?after='+a:'list');first=first||r;im=im.concat(r.images);a=r.next}while(a);
-    at0=Date.now();me=first.me;F=new Map;gone=new Map;for(const f of first.folders)(f.gone?gone:F).set(f.id,f);I=im;idx();if(cur.v==='dir'&&cur.id&&!F.has(cur.id))cur={v:'dir',id:ROOT};sel.clear();draw()}
+    at0=Date.now();me=first.me;F=new Map;gone=new Map;for(const f of first.folders)(f.gone?gone:F).set(f.id,f);I=im;idx();if(cur.v==='dir'&&cur.id&&!F.has(cur.id))cur={v:'dir',id:near(cur.id)};if(cur.v!=='find')mark();sel.clear();draw()}
 
   /* ---- 폴더와 이미지 찾기 ---- */
   const co=new Intl.Collator('ko',{numeric:true}),byName=(a,b)=>co.compare(a.name,b.name);
@@ -296,7 +296,17 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
     for(const x of $('items').querySelectorAll('[data-peek]'))eye.observe(x)}
   /* 휴지통 그림은 공개 주소가 닫혀 있어 코드로 받아 온다. 화면에 보일 때만 */
   const eye=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){eye.unobserve(e.target);const m=I.find(m=>m.id===e.target.dataset.peek);if(m)fetch(`${API}/api/peek?id=${m.id}`,{headers:{'x-code':code}}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{m.show=URL.createObjectURL(b);e.target.src=m.show}).catch(()=>{})}},{rootMargin:'200px'});
-  function nav(v,id=''){cur={v,id};sel.clear();show=200;$('find').value='';if(v==='dir')for(const f of path(id).slice(0,-1))open.add(f.id);draw()}
+  function nav(v,id=''){const same=cur.v===v&&(cur.id||'')===id&&!cur.q;cur={v,id};if(!same)mark(1);seen()}
+  const seen=()=>{sel.clear();show=200;const q=cur.q||'';if($('find').value.trim()!==q)$('find').value=q;if(cur.v==='dir')for(const f of path(cur.id).slice(0,-1))open.add(f.id);draw()};
+  /* 마우스와 브라우저의 뒤로·앞으로: 폴더, 찾기, 중요 표시, 휴지통을 옮길 때마다 방문 기록에 남긴다. at은 몇 번째 기록인지 */
+  let hist=history.state?.iu?.at||0,skip=false;
+  function mark(push){if(push)hist++;history[push?'pushState':'replaceState']({iu:{at:hist,v:cur.v,id:cur.id||'',q:cur.q||''}},'')}
+  const near=id=>{while(id&&!F.has(id))id=gone.get(id)?.parent||ROOT;return id||ROOT};
+  addEventListener('popstate',e=>{const h=e.state?.iu;if(!h||$('fm').hidden)return;const d=h.at-hist;if(skip){skip=false;return}
+    /* 창이 열려 있으면 폴더는 그대로 두고 창만 닫는다. 올릴 이미지를 골라 둔 창은 닫지 않는다 */
+    if(d&&($('doD').open||$('upD').open)){skip=true;history.go(-d);if($('doD').open)$('doD').close();else if(Q.length||up)S.toast('올릴 이미지가 있어서 창을 닫지 않았어요');else closeUp();return}
+    hist=h.at;say('');const lost=h.v==='dir'&&h.id&&!F.has(h.id);cur=h.v==='dir'?{v:'dir',id:near(h.id)}:{v:h.v,id:'',q:h.q};seen();
+    if(lost&&!gone.has(h.id)&&d)history.go(d)});
   const say=t=>{$('note').hidden=!t;$('note').textContent=t||''};
   const patch=ms=>{for(const m of ms){const o=I.find(x=>x.id===m.id);if(o)Object.assign(o,m)}},addF=fs=>{for(const f of fs||[]){F.set(f.id,f);gone.delete(f.id)}idx()};
   async function run(f){if(busy)return;busy=true;document.body.style.cursor='progress';try{await f()}catch(e){S.toast(e.message);await load().catch(()=>{});say(e.message)}busy=false;document.body.style.cursor=''}
@@ -304,7 +314,7 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
   $('side').onclick=$('crumbs').onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.tw){const id=t.dataset.tw;open.has(id)?open.delete(id):open.add(id);S.store.set('iu_open',[...open].slice(-200));return tree()}
     if(t.dataset.nav){if(t.dataset.nav==='dir'&&t.dataset.id)open.add(t.dataset.id);say('');nav(t.dataset.nav,t.dataset.id)}};
   $('vw').onclick=()=>{rows=!rows;S.store.set('iu_rows',rows);draw()};$('sort').onchange=e=>{sort=e.target.value;draw()};
-  $('find').oninput=e=>{const q=e.target.value.trim();sel.clear();show=200;if(cur.v==='trash')cur.q=q;else if(q)cur={v:'find',q,back:cur.v==='find'?cur.back:cur};else if(cur.v==='find')cur=cur.back;draw()};
+  $('find').oninput=e=>{const q=e.target.value.trim();sel.clear();show=200;if(cur.v==='trash'){cur.q=q;mark()}else if(q){const first=cur.v!=='find';cur={v:'find',q};mark(first)}else if(cur.v==='find')return history.back();draw()};
   let last=null;
   $('items').onclick=e=>{if(e.target.closest('#moreI')){show+=300;return draw()}
     const c=e.target.closest('.cardx');if(!c)return;const k=c.dataset.k;
@@ -473,7 +483,8 @@ addEventListener('DOMContentLoaded',()=>{const S=Site,$=S.$;
 
   /* ---- 시작 ---- */
   async function login(v){code=v.trim();if(!code){S.store.set('iu_code','');return}
-    try{await load();S.store.set('iu_code',code);$('codeBox').hidden=true;$('fm').hidden=false;pending()}
+    const h=history.state?.iu;if(h)cur={v:h.v,id:h.id,q:h.q};
+    try{await load();$('find').value=cur.q||'';S.store.set('iu_code',code);$('codeBox').hidden=true;$('fm').hidden=false;pending()}
     catch(e){if(e.status===401){code='';S.store.set('iu_code','')}$('codeMsg').textContent=e.message}}
   async function pending(){const fs=await DGOut.take();if(fs.length){await add(fs.map(x=>x.q?{f:new File([x.blob],x.name,{type:x.blob.type}),p:x.p}:{f:x,p:[]}),true);S.toast(`${fs.length}장을 가져왔어요`)}}
   if(TRIAL){$('trial').hidden=false;$('codeBox').hidden=true;$('fm').hidden=false;(async()=>{await sample();await load();await pending()})()}
