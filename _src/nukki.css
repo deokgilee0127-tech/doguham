@@ -136,3 +136,7 @@ details p{margin:0 0 20px;color:var(--mute);max-width:62ch}
 }
 
 .empty .big{display:block}
+
+/* 시험 결과 그림과 표 */
+.exi{margin:18px 0}.exi img{width:100%;height:auto;border-radius:10px;background:#fff;display:block}.exi figcaption{font-size:14px;color:var(--mute);margin-top:8px}.tw{overflow-x:auto}.tw table{width:100%;border-collapse:collapse;font-size:15px}.tw th,.tw td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}.tw thead th{border-top:0;color:var(--mute);font-size:13px}
+#test h2+p{margin-top:12px}#test .tw+h2,#test p+h2{margin-top:44px}

@@ -7,7 +7,7 @@ let srcBlob=null,col=null,autoNote='';
 /* 설정 기억 */
 const store={get(k,d){try{const v=localStorage.getItem('nk_'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('nk_'+k,JSON.stringify(v))}catch{}}};
 
-function status(t,cls=''){const s=$('status');s.textContent=t;s.className=cls}
+function status(t,cls=''){const s=$('status');s.textContent=t;s.className=cls;if(cls&&innerWidth<900&&window.Site)Site.toast(t)/* 폰은 안내 줄이 그림에서 멀다 */}
 function seg(id,attr,val){for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset[attr]===val))}
 function busy(on,text,p){$('busy').classList.toggle('on',on);if(text)$('busyText').textContent=text;$('barFill').style.width=(p==null?0:Math.round(p*100))+'%';$('barFill').parentNode.style.display=p==null?'none':'block'}
 const frame=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));
@@ -34,7 +34,7 @@ $('rerun').onclick=()=>{if(orig&&!running)run()};
 
 /* 이미지 받기: 붙여넣기, 끌어놓기, 파일 */
 document.addEventListener('paste',e=>{const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(it){e.preventDefault();load(it.getAsFile())}else if(document.activeElement?.tagName!=='INPUT')status('클립보드에 이미지가 없어요. 먼저 캡처해 주세요.','err')});
-$('pick').onclick=()=>$('file').click();
+$('pick').onclick=$('again').onclick=()=>$('file').click();
 $('file').onchange=e=>{if(e.target.files[0])load(e.target.files[0]);e.target.value=''};
 document.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag')});
 document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
@@ -73,14 +73,24 @@ async function run(fresh){
   pushUndo();running=true;
   try{
     if(mode==='flat'){busy(true,'배경색 지우는 중');await frame();flatRemove();
+      /* 자동으로 고른 로고 방식이 배경과 비슷한 색의 상품까지 거의 다 지웠으면 AI로 다시 딴다 */
+      if(fresh&&fadedOut()){setMode('ai');await aiRemove();status('상품과 배경색이 비슷해서 AI로 다시 땄어요. 빠진 곳은 올가미로 되살리세요.','ok');render();undoStack=[];$('undo').disabled=true;return}
       status(fresh?'배경이 단색이라 로고·캡처 방식으로 땄어요. 사진이면 AI 사진을 눌러 보세요.':'배경색과 테두리에 섞인 색까지 지웠어요.','ok')}
     else{await aiRemove();status(fresh?'사진으로 판단해 AI로 땄어요. 로고나 글자면 로고·캡처를 눌러 보세요.':'누끼 완료. 저장하거나 복사하세요.','ok')}
-    render();
+    render();if(fresh){undoStack=[];$('undo').disabled=true}/* 되돌리기로 자동 누끼까지 풀리지 않게 */
   }catch(err){console.error(err);const s=undoStack.pop();if(s){mask=s.m;col=s.c}render();
     status('AI 처리에 실패해서 로고·캡처 방식으로 땄어요.','err');setMode('flat');busy(true,'배경색 지우는 중');await frame();pushUndo();flatRemove();render()}
   finally{running=false;busy(false)}
 }
 
+/* 남은 부분이 1%도 안 되고 원본에도 배경과 뚜렷이 다른 색이 거의 없는지 (검은 글씨만 있는 캡처는 해당 없음) */
+function fadedOut(){const o=orig.data,B=borderColor();let k=0,far=0;const n=W*H;for(let i=0;i<n;i++){if(mask[i]>127)k++;if(o[i*4+3]>9&&dist(o,i*4,...B)>110)far++}return k<n*.01&&far<n*.0002}
+/* 명암이 있는 상품은 안쪽까지 반투명해질 수 있다. 배경에서 떨어진 안쪽이 넓게 비치면 원래 색으로 꽉 채운다 (로고는 거의 해당 없음) */
+function fillInside(){const R=6,N=W*H,o=orig.data,dd=new Uint8Array(N),q=new Int32Array(N);let h=0,t=0,n=0,k=0;for(let i=0;i<N;i++)if(mask[i]<13){dd[i]=1;q[t++]=i}
+  while(h<t){const i=q[h++];if(dd[i]>R)continue;const x=i%W,y=(i/W)|0;for(const m of[x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(m>=0&&!dd[m]){dd[m]=dd[i]+1;q[t++]=m}}
+  for(let i=0;i<N;i++)if(!dd[i]){n++;if(mask[i]<245)k++}
+  if(n<N*.005||k<n*.06)return;
+  for(let i=0;i<N;i++)if((!dd[i]||dd[i]>4)&&o[i*4+3]>9){mask[i]=255;for(let c=0;c<3;c++)col[i*3+c]=o[i*4+c]}}
 let aiReady=null;
 function loadAI(){if(aiReady)return aiReady;aiReady=new Promise((res,rej)=>{const s=document.createElement('script');s.src='bg.js';s.onload=()=>window.ImglyRemoveBackground?res(window.ImglyRemoveBackground):rej(new Error('no lib'));s.onerror=()=>{aiReady=null;rej(new Error('script'))};document.head.appendChild(s)});return aiReady}
 async function aiRemove(){
@@ -159,13 +169,23 @@ function flatRemove(){
     for(let x=0;x<W;x++){push(x);push((H-1)*W+x)}for(let y=0;y<H;y++){push(y*W);push(y*W+W-1)}
     while(h<t){const i=q[h++],x=i%W,y=(i/W)|0;if(x>0)push(i-1);if(x<W-1)push(i+1);if(y>0)push(i-W);if(y<H-1)push(i+W)}}
   for(let i=0;i<W*H;i++)if(core[i])mask[i]=0;
-  refine(core,B,$('holes').checked);
+  refine(core,B,$('holes').checked);fillInside();
 }
 /* 자잘하게 떨어져 남은 점 지우기 */
 function dropIslands(min){const lab=new Int32Array(W*H),q=new Int32Array(W*H);let id=0;
   for(let s0=0;s0<W*H;s0++){if(lab[s0]||mask[s0]===0)continue;id++;let h=0,t=0;lab[s0]=id;q[t++]=s0;
     while(h<t){const i=q[h++],x=i%W,y=(i/W)|0;for(const n of[x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(n>=0&&!lab[n]&&mask[n]>0){lab[n]=id;q[t++]=n}}
     if(t<min)for(let k=0;k<t;k++)mask[q[k]]=0}}
+/* AI가 애매하게 남긴 배경 얼룩과 그림자 지우기: 확실한 덩어리(심지)를 찾고, 거기서 가까운 옅은 부분만 남긴다 */
+function dropHaze(){const N=W*H,lab=new Int32Array(N),q=new Int32Array(N),size=[0];let big=0;
+  for(let s0=0;s0<N;s0++){if(lab[s0]||mask[s0]<200)continue;const id=size.length;let h=0,t=0;lab[s0]=id;q[t++]=s0;
+    while(h<t){const i=q[h++],x=i%W,y=(i/W)|0;for(const n of[x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(n>=0&&!lab[n]&&mask[n]>=200){lab[n]=id;q[t++]=n}}
+    size.push(t);if(t>big)big=t}
+  if(big<N*.002)return;
+  const D=Math.max(4,Math.round(Math.min(W,H)*.012)),dd=new Uint16Array(N);let h=0,t=0;
+  for(let i=0;i<N;i++)if(lab[i]&&size[lab[i]]>=big*.01){dd[i]=1;q[t++]=i}
+  while(h<t){const i=q[h++];if(dd[i]>D)continue;const x=i%W,y=(i/W)|0;for(const n of[x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(n>=0&&!dd[n]&&mask[n]>0){dd[n]=dd[i]+1;q[t++]=n}}
+  for(let i=0;i<N;i++)if(!dd[i])mask[i]=0}
 /* 배경이 단색인 상품 사진: AI 결과와 배경색을 함께 본다.
    테두리에서 출발해 '배경색에 가깝고, AI도 배경이라 보고, 경계선이 없는' 곳만 배경으로 채운다.
    흰 상품이 크림색 배경 위에 있어도 상품 안쪽까지 번지지 않는다 */
@@ -215,6 +235,7 @@ function aiUniform(){
 function aiCleanup(){
   const o=orig.data,R=4,{B}=borderStats(),uni=borderUniform()>=0.6,nc=col.slice();
   for(let i=0;i<W*H;i++){const m=mask[i];if(m<20||(uni&&m<250&&dist(o,i*4,...B)<40))mask[i]=0;else if(m>235)mask[i]=255}
+  dropHaze();
   dropIslands(Math.max(20,W*H*0.0002));
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,m=mask[i];if(m===0||m===255)continue;
     let sr=0,sg=0,sb=0,sn=0,fr=0,fg=0,fb=0,fn=0;
@@ -266,13 +287,19 @@ for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,()=>{if(draw
 cv.addEventListener('pointerleave',()=>{$('brush').style.display='none'});
 
 /* 내보내기 */
+let sq=0;function setSq(v){sq=+v;seg('sqSeg','sq',String(sq));$('sqHint').hidden=!sq;$('trimRow').style.display=sq?'none':'flex';store.set('sq',sq)}
+$('sqSeg').onclick=e=>{const b=e.target.closest('button');if(b)setSq(b.dataset.sq)};
 function exportCanvas(){
   let x0=0,y0=0,x1=W,y1=H;
-  if($('trim').checked){x0=W;y0=H;x1=0;y1=0;const d=out.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>8){if(x<x0)x0=x;if(x>=x1)x1=x+1;if(y<y0)y0=y;if(y>=y1)y1=y+1}
+  if($('trim').checked||sq){x0=W;y0=H;x1=0;y1=0;const d=out.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>8){if(x<x0)x0=x;if(x>=x1)x1=x+1;if(y<y0)y0=y;if(y>=y1)y1=y+1}
     if(x1<=x0){x0=0;y0=0;x1=W;y1=H}}
-  const c=document.createElement('canvas');c.width=x1-x0;c.height=y1-y0;const x=c.getContext('2d');
+  const c=document.createElement('canvas');c.width=sq||x1-x0;c.height=sq||y1-y0;const x=c.getContext('2d');
   const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;tmp.getContext('2d').putImageData(out,0,0);
   if(fmt==='jpg'){x.fillStyle=$('jbg').value;x.fillRect(0,0,c.width,c.height)}
+  if(sq){/* 정사각 대표이미지: 가운데, 둘레 8% 여백. 작은 원본을 키우면 흐려져서 1.5배까지만 키운다 */
+    const w=x1-x0,h=y1-y0,k=Math.min(sq*.84/w,sq*.84/h,1.5),dw=Math.round(w*k),dh=Math.round(h*k);
+    const cut=document.createElement('canvas');cut.width=w;cut.height=h;cut.getContext('2d').drawImage(tmp,x0,y0,w,h,0,0,w,h);
+    const src=k<1?Site.shrink(cut,dw):cut;x.imageSmoothingQuality='high';x.drawImage(src,0,0,src.width,src.height,Math.round((sq-dw)/2),Math.round((sq-dh)/2),dw,dh);return c}
   x.drawImage(tmp,x0,y0,c.width,c.height,0,0,c.width,c.height);return c}
 const toBlob=(c,type,q)=>new Promise(r=>c.toBlob(r,type,q));
 async function save(){
@@ -299,7 +326,7 @@ document.addEventListener('keydown',e=>{const typing=document.activeElement?.tag
 /* 저장한 설정 복원 */
 setMode('ai');$('holes').checked=store.get('holes',true);setBg(store.get('bg',''));setFmt(store.get('fmt','png'));
 $('tol').value=store.get('tol',28);$('tolV').textContent=$('tol').value;$('size').value=store.get('size',30);$('sizeV').textContent=$('size').value;
-$('jbg').value=store.get('jbg','#ffffff');$('trim').checked=store.get('trim',true);
+$('jbg').value=store.get('jbg','#ffffff');$('trim').checked=store.get('trim',true);setSq(store.get('sq',0));
 
 
 /* 샘플: 흰 배경 위 두 색 로고를 그려서 바로 처리 */

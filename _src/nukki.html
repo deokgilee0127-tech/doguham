@@ -18,7 +18,7 @@
         <p class="hint" id="modeHint"></p>
         <div class="row" id="tolRow"><label for="tol">허용 범위</label><input type="range" id="tol" min="2" max="100" value="28"><span class="val" id="tolV">28</span></div>
         <label class="chk" id="holeRow"><input type="checkbox" id="holes" checked> 글자 안쪽 빈 곳도 지우기</label>
-        <div><button class="btn" id="rerun" type="button" disabled><svg class="i"><use href="{R}assets/icons.svg#i-arrow-counter-clockwise"/></svg>다시 하기</button></div>
+        <div class="two"><button class="btn" id="again" type="button"><svg class="i"><use href="{R}assets/icons.svg#i-image-square"/></svg>사진 고르기</button><button class="btn" id="rerun" type="button" disabled><svg class="i"><use href="{R}assets/icons.svg#i-arrow-counter-clockwise"/></svg>다시 하기</button></div>
       </div>
 
       <div class="grp">
@@ -33,7 +33,7 @@
         <div class="row"><label for="size">붓 크기</label><input type="range" id="size" min="4" max="160" value="30"><span class="val" id="sizeV">30</span></div>
         <div class="two">
           <button class="btn" id="undo" type="button" disabled><svg class="i"><use href="{R}assets/icons.svg#i-arrow-counter-clockwise"/></svg>되돌리기</button>
-          <button class="btn" id="compare" type="button" disabled><svg class="i"><use href="{R}assets/icons.svg#i-eye"/></svg>원본 보기</button>
+          <button class="btn" id="compare" type="button" disabled><svg class="i"><use href="{R}assets/icons.svg#i-eye"/></svg>누르는 동안 원본</button>
         </div>
       </div>
 
@@ -54,7 +54,12 @@
           <button type="button" data-fmt="webp" aria-pressed="false">WEBP</button>
         </div>
         <div class="row" id="jpgRow"><label for="jbg">JPG 바탕색</label><input type="color" id="jbg" value="#ffffff"></div>
-        <label class="chk"><input type="checkbox" id="trim" checked> 남는 여백 잘라내기</label>
+        <label class="chk" id="trimRow"><input type="checkbox" id="trim" checked> 남는 여백 잘라내기</label>
+        <div class="seg" id="sqSeg" role="group" aria-label="저장 크기">
+          <button type="button" data-sq="0" aria-pressed="true">원래 크기</button>
+          <button type="button" data-sq="1000" aria-pressed="false">대표이미지 1000×1000</button>
+        </div>
+        <p class="hint" id="sqHint" hidden>상품을 가운데에 놓고 8% 여백을 둬요. 작은 이미지는 흐려지지 않게 1.5배까지만 키워서 여백이 더 넓어요. 흰 바탕이 필요하면 JPG를 고르세요.</p>
         <div class="fn"><label for="fname">파일 이름</label><input type="text" id="fname"></div>
         <div class="two">
           <button class="btn pri" id="save" type="button" disabled><svg class="i"><use href="{R}assets/icons.svg#i-download-simple"/></svg>저장</button>
@@ -131,7 +136,42 @@
     <h3>글자 누끼 (한글, 손글씨)</h3>
     <p>캡처한 제목 글씨, 한글 문구도 로고·캡처 방식으로 따요. ㅇ, ㅁ, e, o처럼 획 안에 갇힌 빈 곳까지 지워져서 글자만 남아요. 종이에 쓴 서명이나 손글씨라면 그림자를 보정해 주는 <a href="{L:sign}">사인 누끼 따기</a>가 더 깨끗해요.</p>
     <h3>상품 사진, 인물 누끼</h3>
-    <p>배경이 복잡한 상품 사진, 사람, 반려동물은 <b>AI 사진</b> 방식을 쓰세요. 스마트스토어나 쿠팡 대표 이미지를 만든다면 누끼를 딴 뒤 <a href="{L:thumb}">썸네일 크기 수정</a>으로 1000×1000에 맞추고, 용량이 크면 <a href="{L:compress}">이미지 용량 줄이기</a>로 줄이면 돼요.</p>
+    <p>배경이 복잡한 상품 사진, 사람, 반려동물은 <b>AI 사진</b> 방식을 쓰세요. 스마트스토어나 쿠팡 대표 이미지를 만든다면 저장할 때 <b>대표이미지 1000×1000</b>을 고르고, 용량이 크면 <a href="{L:compress}">이미지 용량 줄이기</a>로 줄이면 돼요.</p>
+  </div>
+</section>
+
+<section class="band" id="test">
+  <div class="wrap prose reveal">
+    <h2>흰 상품은 어떤 배경에서 찍어야 할까</h2>
+    <p>같은 흰 컵을 배경과 빛만 바꿔 이 도구에 넣어 봤어요. 정답과 정확히 비교하려고 컴퓨터로 그린 컵을 썼고, 자동으로 나온 결과를 손대지 않고 그대로 쟀어요(2026년 12월 31일). 실제 사진은 상품 모양과 카메라에 따라 다를 수 있어요.</p>
+    <figure class="exi"><img src="{R}assets/ex/nukki-bg.webp?v={V:ex/nukki-bg.webp}" width="1540" height="610" loading="lazy" alt="흰 컵을 흰색, 회색, 하늘색, 검정, 나무 배경에 놓은 사진과 누끼 결과. 흰색과 하늘색 배경에서는 손잡이 안쪽이 남았고 나머지는 깨끗하다"><figcaption>부드러운 빛으로 그린 다섯 장이에요. 위가 넣은 사진, 아래가 자동 결과. 왼쪽부터 흰색, 회색, 하늘색, 검정, 나무 배경.</figcaption></figure>
+    <div class="tw"><table>
+      <thead><tr><th>배경</th><th>부드러운 빛</th><th>강한 빛</th><th>눈에 띈 점</th></tr></thead>
+      <tbody>
+        <tr><td>흰색</td><td>7.6%</td><td>0.4%</td><td>부드러운 빛에서 손잡이 안쪽이 남고 가장자리가 거칠어요</td></tr>
+        <tr><td>옅은 하늘색</td><td>12.2%</td><td>0.9%</td><td>부드러운 빛에서 손잡이 안쪽과 벽·바닥 경계선이 남아요</td></tr>
+        <tr><td>회색</td><td>0.1% 미만</td><td>0.9%</td><td>강한 빛에서 바닥 그림자가 조금 남아요</td></tr>
+        <tr><td>검정</td><td>0.1% 미만</td><td>0.1% 미만</td><td>두 빛 모두 깨끗해요</td></tr>
+        <tr><td>나무 바닥</td><td>0.1% 미만</td><td>0.1% 미만</td><td>두 빛 모두 깨끗해요. 결이 단순한 그림이라 실제 나무 책상은 더 어려울 수 있어요</td></tr>
+      </tbody>
+    </table></div>
+    <p>숫자는 지워지지 않고 남은 배경을 컵 넓이와 비교한 값이에요. 컵 자체가 지워진 양은 열 장 모두 1%보다 적었어요. <b>흰 상품은 상품보다 확실히 어두운 배경</b>에서 찍고, 누끼를 딴 뒤 흰 바탕을 새로 까는 쪽이 안전해요. 흰 배경밖에 없다면 한쪽에서 빛을 줘 상품에 명암이 생기게 하세요. 찍는 방법은 <a href="{G:nukki-photo}">누끼가 깔끔하게 따지는 상품 사진 찍는 법</a>에 있어요.</p>
+
+    <h2>결과가 마음에 안 들 때</h2>
+    <div class="tw"><table>
+      <thead><tr><th>이런 결과가 나오면</th><th>이렇게 하세요</th></tr></thead>
+      <tbody>
+        <tr><td>컵 손잡이, 가방 끈 안쪽에 배경이 남음</td><td><b>색 클릭</b>을 고르고 남은 곳을 한 번 누르세요</td></tr>
+        <tr><td>흰 상품 일부가 지워짐</td><td><b>올가미</b>로 상품 둘레를 빙 둘러 그리면 안쪽이 돌아와요</td></tr>
+        <tr><td>바닥 그림자가 남음</td><td><b>지우개</b>로 문지르세요. 붓 크기를 줄이면 상품 가까이도 지울 수 있어요</td></tr>
+        <tr><td>로고 둘레에 흰 선이 보임</td><td><b>로고·캡처</b> 방식에서 허용 범위를 40~50으로 올리세요</td></tr>
+        <tr><td>로고 안의 흰 부분까지 지워짐</td><td><b>글자 안쪽 빈 곳도 지우기</b>를 끄세요</td></tr>
+        <tr><td>스테인리스 냄비가 군데군데 비어 보임</td><td>금속은 배경이 비쳐 자동으로 따기 어려워요. 올가미로 되살리고, 다시 찍을 수 있으면 흰 종이로 둘레를 가리세요</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>스마트스토어, 쿠팡 대표이미지로 바로 저장하기</h2>
+    <p>저장에서 <b>대표이미지 1000×1000</b>을 고르면 상품을 가운데에 놓고 긴 쪽에 8% 여백을 둔 정사각 이미지로 저장해요. 상품이 560픽셀보다 작게 찍혔으면 1.5배까지만 키우니 여백이 더 넓어져요. 흰 바탕이 필요하면 형식을 JPG로 바꾸세요. 상품마다 크기를 다르게 조절하거나 다른 판매처 규격에 맞추려면 <a href="{L:thumb}">썸네일 크기 수정</a>을 쓰세요.</p>
   </div>
 </section>
 

@@ -168,6 +168,10 @@ details p{margin:0 0 20px;color:var(--mute);max-width:62ch}
 }
 
 .empty .big{display:block}
+
+/* 시험 결과 그림과 표 */
+.exi{margin:18px 0}.exi img{width:100%;height:auto;border-radius:10px;background:#fff;display:block}.exi figcaption{font-size:14px;color:var(--mute);margin-top:8px}.tw{overflow-x:auto}.tw table{width:100%;border-collapse:collapse;font-size:15px}.tw th,.tw td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}.tw thead th{border-top:0;color:var(--mute);font-size:13px}
+#test h2+p{margin-top:12px}#test .tw+h2,#test p+h2{margin-top:44px}
 </style>
 </head>
 <body><div class="wrap"><header class="top">
@@ -193,7 +197,7 @@ details p{margin:0 0 20px;color:var(--mute);max-width:62ch}
         <p class="hint" id="modeHint"></p>
         <div class="row" id="tolRow"><label for="tol">허용 범위</label><input type="range" id="tol" min="2" max="100" value="28"><span class="val" id="tolV">28</span></div>
         <label class="chk" id="holeRow"><input type="checkbox" id="holes" checked> 글자 안쪽 빈 곳도 지우기</label>
-        <div><button class="btn" id="rerun" type="button" disabled><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-counter-clockwise"/></svg>다시 하기</button></div>
+        <div class="two"><button class="btn" id="again" type="button"><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-image-square"/></svg>사진 고르기</button><button class="btn" id="rerun" type="button" disabled><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-counter-clockwise"/></svg>다시 하기</button></div>
       </div>
 
       <div class="grp">
@@ -208,7 +212,7 @@ details p{margin:0 0 20px;color:var(--mute);max-width:62ch}
         <div class="row"><label for="size">붓 크기</label><input type="range" id="size" min="4" max="160" value="30"><span class="val" id="sizeV">30</span></div>
         <div class="two">
           <button class="btn" id="undo" type="button" disabled><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-arrow-counter-clockwise"/></svg>되돌리기</button>
-          <button class="btn" id="compare" type="button" disabled><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-eye"/></svg>원본 보기</button>
+          <button class="btn" id="compare" type="button" disabled><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-eye"/></svg>누르는 동안 원본</button>
         </div>
       </div>
 
@@ -229,7 +233,12 @@ details p{margin:0 0 20px;color:var(--mute);max-width:62ch}
           <button type="button" data-fmt="webp" aria-pressed="false">WEBP</button>
         </div>
         <div class="row" id="jpgRow"><label for="jbg">JPG 바탕색</label><input type="color" id="jbg" value="#ffffff"></div>
-        <label class="chk"><input type="checkbox" id="trim" checked> 남는 여백 잘라내기</label>
+        <label class="chk" id="trimRow"><input type="checkbox" id="trim" checked> 남는 여백 잘라내기</label>
+        <div class="seg" id="sqSeg" role="group" aria-label="저장 크기">
+          <button type="button" data-sq="0" aria-pressed="true">원래 크기</button>
+          <button type="button" data-sq="1000" aria-pressed="false">대표이미지 1000×1000</button>
+        </div>
+        <p class="hint" id="sqHint" hidden>상품을 가운데에 놓고 8% 여백을 둬요. 작은 이미지는 흐려지지 않게 1.5배까지만 키워서 여백이 더 넓어요. 흰 바탕이 필요하면 JPG를 고르세요.</p>
         <div class="fn"><label for="fname">파일 이름</label><input type="text" id="fname"></div>
         <div class="two">
           <button class="btn pri" id="save" type="button" disabled><svg class="i"><use href="../assets/icons.svg?v=86f8cb07#i-download-simple"/></svg>저장</button>
@@ -307,7 +316,42 @@ details p{margin:0 0 20px;color:var(--mute);max-width:62ch}
     <h3>글자 누끼 (한글, 손글씨)</h3>
     <p>캡처한 제목 글씨, 한글 문구도 로고·캡처 방식으로 따요. ㅇ, ㅁ, e, o처럼 획 안에 갇힌 빈 곳까지 지워져서 글자만 남아요. 종이에 쓴 서명이나 손글씨라면 그림자를 보정해 주는 <a href="../sign/">사인 누끼 따기</a>가 더 깨끗해요.</p>
     <h3>상품 사진, 인물 누끼</h3>
-    <p>배경이 복잡한 상품 사진, 사람, 반려동물은 <b>AI 사진</b> 방식을 쓰세요. 스마트스토어나 쿠팡 대표 이미지를 만든다면 누끼를 딴 뒤 <a href="../thumb/">썸네일 크기 수정</a>으로 1000×1000에 맞추고, 용량이 크면 <a href="../compress/">이미지 용량 줄이기</a>로 줄이면 돼요.</p>
+    <p>배경이 복잡한 상품 사진, 사람, 반려동물은 <b>AI 사진</b> 방식을 쓰세요. 스마트스토어나 쿠팡 대표 이미지를 만든다면 저장할 때 <b>대표이미지 1000×1000</b>을 고르고, 용량이 크면 <a href="../compress/">이미지 용량 줄이기</a>로 줄이면 돼요.</p>
+  </div>
+</section>
+
+<section class="band" id="test">
+  <div class="wrap prose reveal">
+    <h2>흰 상품은 어떤 배경에서 찍어야 할까</h2>
+    <p>같은 흰 컵을 배경과 빛만 바꿔 이 도구에 넣어 봤어요. 정답과 정확히 비교하려고 컴퓨터로 그린 컵을 썼고, 자동으로 나온 결과를 손대지 않고 그대로 쟀어요(2026년 12월 31일). 실제 사진은 상품 모양과 카메라에 따라 다를 수 있어요.</p>
+    <figure class="exi"><img src="../assets/ex/nukki-bg.webp?v=adfddb73" width="1540" height="610" loading="lazy" alt="흰 컵을 흰색, 회색, 하늘색, 검정, 나무 배경에 놓은 사진과 누끼 결과. 흰색과 하늘색 배경에서는 손잡이 안쪽이 남았고 나머지는 깨끗하다"><figcaption>부드러운 빛으로 그린 다섯 장이에요. 위가 넣은 사진, 아래가 자동 결과. 왼쪽부터 흰색, 회색, 하늘색, 검정, 나무 배경.</figcaption></figure>
+    <div class="tw"><table>
+      <thead><tr><th>배경</th><th>부드러운 빛</th><th>강한 빛</th><th>눈에 띈 점</th></tr></thead>
+      <tbody>
+        <tr><td>흰색</td><td>7.6%</td><td>0.4%</td><td>부드러운 빛에서 손잡이 안쪽이 남고 가장자리가 거칠어요</td></tr>
+        <tr><td>옅은 하늘색</td><td>12.2%</td><td>0.9%</td><td>부드러운 빛에서 손잡이 안쪽과 벽·바닥 경계선이 남아요</td></tr>
+        <tr><td>회색</td><td>0.1% 미만</td><td>0.9%</td><td>강한 빛에서 바닥 그림자가 조금 남아요</td></tr>
+        <tr><td>검정</td><td>0.1% 미만</td><td>0.1% 미만</td><td>두 빛 모두 깨끗해요</td></tr>
+        <tr><td>나무 바닥</td><td>0.1% 미만</td><td>0.1% 미만</td><td>두 빛 모두 깨끗해요. 결이 단순한 그림이라 실제 나무 책상은 더 어려울 수 있어요</td></tr>
+      </tbody>
+    </table></div>
+    <p>숫자는 지워지지 않고 남은 배경을 컵 넓이와 비교한 값이에요. 컵 자체가 지워진 양은 열 장 모두 1%보다 적었어요. <b>흰 상품은 상품보다 확실히 어두운 배경</b>에서 찍고, 누끼를 딴 뒤 흰 바탕을 새로 까는 쪽이 안전해요. 흰 배경밖에 없다면 한쪽에서 빛을 줘 상품에 명암이 생기게 하세요. 찍는 방법은 <a href="../guide/nukki-photo/">누끼가 깔끔하게 따지는 상품 사진 찍는 법</a>에 있어요.</p>
+
+    <h2>결과가 마음에 안 들 때</h2>
+    <div class="tw"><table>
+      <thead><tr><th>이런 결과가 나오면</th><th>이렇게 하세요</th></tr></thead>
+      <tbody>
+        <tr><td>컵 손잡이, 가방 끈 안쪽에 배경이 남음</td><td><b>색 클릭</b>을 고르고 남은 곳을 한 번 누르세요</td></tr>
+        <tr><td>흰 상품 일부가 지워짐</td><td><b>올가미</b>로 상품 둘레를 빙 둘러 그리면 안쪽이 돌아와요</td></tr>
+        <tr><td>바닥 그림자가 남음</td><td><b>지우개</b>로 문지르세요. 붓 크기를 줄이면 상품 가까이도 지울 수 있어요</td></tr>
+        <tr><td>로고 둘레에 흰 선이 보임</td><td><b>로고·캡처</b> 방식에서 허용 범위를 40~50으로 올리세요</td></tr>
+        <tr><td>로고 안의 흰 부분까지 지워짐</td><td><b>글자 안쪽 빈 곳도 지우기</b>를 끄세요</td></tr>
+        <tr><td>스테인리스 냄비가 군데군데 비어 보임</td><td>금속은 배경이 비쳐 자동으로 따기 어려워요. 올가미로 되살리고, 다시 찍을 수 있으면 흰 종이로 둘레를 가리세요</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>스마트스토어, 쿠팡 대표이미지로 바로 저장하기</h2>
+    <p>저장에서 <b>대표이미지 1000×1000</b>을 고르면 상품을 가운데에 놓고 긴 쪽에 8% 여백을 둔 정사각 이미지로 저장해요. 상품이 560픽셀보다 작게 찍혔으면 1.5배까지만 키우니 여백이 더 넓어져요. 흰 바탕이 필요하면 형식을 JPG로 바꾸세요. 상품마다 크기를 다르게 조절하거나 다른 판매처 규격에 맞추려면 <a href="../thumb/">썸네일 크기 수정</a>을 쓰세요.</p>
   </div>
 </section>
 
@@ -334,7 +378,7 @@ let srcBlob=null,col=null,autoNote='';
 /* 설정 기억 */
 const store={get(k,d){try{const v=localStorage.getItem('nk_'+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('nk_'+k,JSON.stringify(v))}catch{}}};
 
-function status(t,cls=''){const s=$('status');s.textContent=t;s.className=cls}
+function status(t,cls=''){const s=$('status');s.textContent=t;s.className=cls;if(cls&&innerWidth<900&&window.Site)Site.toast(t)/* 폰은 안내 줄이 그림에서 멀다 */}
 function seg(id,attr,val){for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset[attr]===val))}
 function busy(on,text,p){$('busy').classList.toggle('on',on);if(text)$('busyText').textContent=text;$('barFill').style.width=(p==null?0:Math.round(p*100))+'%';$('barFill').parentNode.style.display=p==null?'none':'block'}
 const frame=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30)));
@@ -361,7 +405,7 @@ $('rerun').onclick=()=>{if(orig&&!running)run()};
 
 /* 이미지 받기: 붙여넣기, 끌어놓기, 파일 */
 document.addEventListener('paste',e=>{const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(it){e.preventDefault();load(it.getAsFile())}else if(document.activeElement?.tagName!=='INPUT')status('클립보드에 이미지가 없어요. 먼저 캡처해 주세요.','err')});
-$('pick').onclick=()=>$('file').click();
+$('pick').onclick=$('again').onclick=()=>$('file').click();
 $('file').onchange=e=>{if(e.target.files[0])load(e.target.files[0]);e.target.value=''};
 document.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag')});
 document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
@@ -400,14 +444,24 @@ async function run(fresh){
   pushUndo();running=true;
   try{
     if(mode==='flat'){busy(true,'배경색 지우는 중');await frame();flatRemove();
+      /* 자동으로 고른 로고 방식이 배경과 비슷한 색의 상품까지 거의 다 지웠으면 AI로 다시 딴다 */
+      if(fresh&&fadedOut()){setMode('ai');await aiRemove();status('상품과 배경색이 비슷해서 AI로 다시 땄어요. 빠진 곳은 올가미로 되살리세요.','ok');render();undoStack=[];$('undo').disabled=true;return}
       status(fresh?'배경이 단색이라 로고·캡처 방식으로 땄어요. 사진이면 AI 사진을 눌러 보세요.':'배경색과 테두리에 섞인 색까지 지웠어요.','ok')}
     else{await aiRemove();status(fresh?'사진으로 판단해 AI로 땄어요. 로고나 글자면 로고·캡처를 눌러 보세요.':'누끼 완료. 저장하거나 복사하세요.','ok')}
-    render();
+    render();if(fresh){undoStack=[];$('undo').disabled=true}/* 되돌리기로 자동 누끼까지 풀리지 않게 */
   }catch(err){console.error(err);const s=undoStack.pop();if(s){mask=s.m;col=s.c}render();
     status('AI 처리에 실패해서 로고·캡처 방식으로 땄어요.','err');setMode('flat');busy(true,'배경색 지우는 중');await frame();pushUndo();flatRemove();render()}
   finally{running=false;busy(false)}
 }
 
+/* 남은 부분이 1%도 안 되고 원본에도 배경과 뚜렷이 다른 색이 거의 없는지 (검은 글씨만 있는 캡처는 해당 없음) */
+function fadedOut(){const o=orig.data,B=borderColor();let k=0,far=0;const n=W*H;for(let i=0;i<n;i++){if(mask[i]>127)k++;if(o[i*4+3]>9&&dist(o,i*4,...B)>110)far++}return k<n*.01&&far<n*.0002}
+/* 명암이 있는 상품은 안쪽까지 반투명해질 수 있다. 배경에서 떨어진 안쪽이 넓게 비치면 원래 색으로 꽉 채운다 (로고는 거의 해당 없음) */
+function fillInside(){const R=6,N=W*H,o=orig.data,dd=new Uint8Array(N),q=new Int32Array(N);let h=0,t=0,n=0,k=0;for(let i=0;i<N;i++)if(mask[i]<13){dd[i]=1;q[t++]=i}
+  while(h<t){const i=q[h++];if(dd[i]>R)continue;const x=i%W,y=(i/W)|0;for(const m of[x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(m>=0&&!dd[m]){dd[m]=dd[i]+1;q[t++]=m}}
+  for(let i=0;i<N;i++)if(!dd[i]){n++;if(mask[i]<245)k++}
+  if(n<N*.005||k<n*.06)return;
+  for(let i=0;i<N;i++)if((!dd[i]||dd[i]>4)&&o[i*4+3]>9){mask[i]=255;for(let c=0;c<3;c++)col[i*3+c]=o[i*4+c]}}
 let aiReady=null;
 function loadAI(){if(aiReady)return aiReady;aiReady=new Promise((res,rej)=>{const s=document.createElement('script');s.src='bg.js';s.onload=()=>window.ImglyRemoveBackground?res(window.ImglyRemoveBackground):rej(new Error('no lib'));s.onerror=()=>{aiReady=null;rej(new Error('script'))};document.head.appendChild(s)});return aiReady}
 async function aiRemove(){
@@ -486,13 +540,23 @@ function flatRemove(){
     for(let x=0;x<W;x++){push(x);push((H-1)*W+x)}for(let y=0;y<H;y++){push(y*W);push(y*W+W-1)}
     while(h<t){const i=q[h++],x=i%W,y=(i/W)|0;if(x>0)push(i-1);if(x<W-1)push(i+1);if(y>0)push(i-W);if(y<H-1)push(i+W)}}
   for(let i=0;i<W*H;i++)if(core[i])mask[i]=0;
-  refine(core,B,$('holes').checked);
+  refine(core,B,$('holes').checked);fillInside();
 }
 /* 자잘하게 떨어져 남은 점 지우기 */
 function dropIslands(min){const lab=new Int32Array(W*H),q=new Int32Array(W*H);let id=0;
   for(let s0=0;s0<W*H;s0++){if(lab[s0]||mask[s0]===0)continue;id++;let h=0,t=0;lab[s0]=id;q[t++]=s0;
     while(h<t){const i=q[h++],x=i%W,y=(i/W)|0;for(const n of[x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(n>=0&&!lab[n]&&mask[n]>0){lab[n]=id;q[t++]=n}}
     if(t<min)for(let k=0;k<t;k++)mask[q[k]]=0}}
+/* AI가 애매하게 남긴 배경 얼룩과 그림자 지우기: 확실한 덩어리(심지)를 찾고, 거기서 가까운 옅은 부분만 남긴다 */
+function dropHaze(){const N=W*H,lab=new Int32Array(N),q=new Int32Array(N),size=[0];let big=0;
+  for(let s0=0;s0<N;s0++){if(lab[s0]||mask[s0]<200)continue;const id=size.length;let h=0,t=0;lab[s0]=id;q[t++]=s0;
+    while(h<t){const i=q[h++],x=i%W,y=(i/W)|0;for(const n of[x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(n>=0&&!lab[n]&&mask[n]>=200){lab[n]=id;q[t++]=n}}
+    size.push(t);if(t>big)big=t}
+  if(big<N*.002)return;
+  const D=Math.max(4,Math.round(Math.min(W,H)*.012)),dd=new Uint16Array(N);let h=0,t=0;
+  for(let i=0;i<N;i++)if(lab[i]&&size[lab[i]]>=big*.01){dd[i]=1;q[t++]=i}
+  while(h<t){const i=q[h++];if(dd[i]>D)continue;const x=i%W,y=(i/W)|0;for(const n of[x>0?i-1:-1,x<W-1?i+1:-1,y>0?i-W:-1,y<H-1?i+W:-1])if(n>=0&&!dd[n]&&mask[n]>0){dd[n]=dd[i]+1;q[t++]=n}}
+  for(let i=0;i<N;i++)if(!dd[i])mask[i]=0}
 /* 배경이 단색인 상품 사진: AI 결과와 배경색을 함께 본다.
    테두리에서 출발해 '배경색에 가깝고, AI도 배경이라 보고, 경계선이 없는' 곳만 배경으로 채운다.
    흰 상품이 크림색 배경 위에 있어도 상품 안쪽까지 번지지 않는다 */
@@ -542,6 +606,7 @@ function aiUniform(){
 function aiCleanup(){
   const o=orig.data,R=4,{B}=borderStats(),uni=borderUniform()>=0.6,nc=col.slice();
   for(let i=0;i<W*H;i++){const m=mask[i];if(m<20||(uni&&m<250&&dist(o,i*4,...B)<40))mask[i]=0;else if(m>235)mask[i]=255}
+  dropHaze();
   dropIslands(Math.max(20,W*H*0.0002));
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,m=mask[i];if(m===0||m===255)continue;
     let sr=0,sg=0,sb=0,sn=0,fr=0,fg=0,fb=0,fn=0;
@@ -593,13 +658,19 @@ for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,()=>{if(draw
 cv.addEventListener('pointerleave',()=>{$('brush').style.display='none'});
 
 /* 내보내기 */
+let sq=0;function setSq(v){sq=+v;seg('sqSeg','sq',String(sq));$('sqHint').hidden=!sq;$('trimRow').style.display=sq?'none':'flex';store.set('sq',sq)}
+$('sqSeg').onclick=e=>{const b=e.target.closest('button');if(b)setSq(b.dataset.sq)};
 function exportCanvas(){
   let x0=0,y0=0,x1=W,y1=H;
-  if($('trim').checked){x0=W;y0=H;x1=0;y1=0;const d=out.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>8){if(x<x0)x0=x;if(x>=x1)x1=x+1;if(y<y0)y0=y;if(y>=y1)y1=y+1}
+  if($('trim').checked||sq){x0=W;y0=H;x1=0;y1=0;const d=out.data;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>8){if(x<x0)x0=x;if(x>=x1)x1=x+1;if(y<y0)y0=y;if(y>=y1)y1=y+1}
     if(x1<=x0){x0=0;y0=0;x1=W;y1=H}}
-  const c=document.createElement('canvas');c.width=x1-x0;c.height=y1-y0;const x=c.getContext('2d');
+  const c=document.createElement('canvas');c.width=sq||x1-x0;c.height=sq||y1-y0;const x=c.getContext('2d');
   const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;tmp.getContext('2d').putImageData(out,0,0);
   if(fmt==='jpg'){x.fillStyle=$('jbg').value;x.fillRect(0,0,c.width,c.height)}
+  if(sq){/* 정사각 대표이미지: 가운데, 둘레 8% 여백. 작은 원본을 키우면 흐려져서 1.5배까지만 키운다 */
+    const w=x1-x0,h=y1-y0,k=Math.min(sq*.84/w,sq*.84/h,1.5),dw=Math.round(w*k),dh=Math.round(h*k);
+    const cut=document.createElement('canvas');cut.width=w;cut.height=h;cut.getContext('2d').drawImage(tmp,x0,y0,w,h,0,0,w,h);
+    const src=k<1?Site.shrink(cut,dw):cut;x.imageSmoothingQuality='high';x.drawImage(src,0,0,src.width,src.height,Math.round((sq-dw)/2),Math.round((sq-dh)/2),dw,dh);return c}
   x.drawImage(tmp,x0,y0,c.width,c.height,0,0,c.width,c.height);return c}
 const toBlob=(c,type,q)=>new Promise(r=>c.toBlob(r,type,q));
 async function save(){
@@ -626,7 +697,7 @@ document.addEventListener('keydown',e=>{const typing=document.activeElement?.tag
 /* 저장한 설정 복원 */
 setMode('ai');$('holes').checked=store.get('holes',true);setBg(store.get('bg',''));setFmt(store.get('fmt','png'));
 $('tol').value=store.get('tol',28);$('tolV').textContent=$('tol').value;$('size').value=store.get('size',30);$('sizeV').textContent=$('size').value;
-$('jbg').value=store.get('jbg','#ffffff');$('trim').checked=store.get('trim',true);
+$('jbg').value=store.get('jbg','#ffffff');$('trim').checked=store.get('trim',true);setSq(store.get('sq',0));
 
 
 /* 샘플: 흰 배경 위 두 색 로고를 그려서 바로 처리 */
