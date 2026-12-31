@@ -25,7 +25,7 @@ window.Site=(()=>{
   addEventListener('DOMContentLoaded',()=>{const nav=document.querySelector('.top nav'),cur=nav?.querySelector('[aria-current]');if(nav&&cur&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=cur.offsetLeft-nav.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2});
   /* 아래 구역 등장 */
   if('IntersectionObserver' in window){document.documentElement.classList.add('js');
-    const ro=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}},{threshold:.12});
+    const ro=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}},{threshold:0});
     addEventListener('DOMContentLoaded',()=>{for(const el of document.querySelectorAll('.reveal'))ro.observe(el)});
     setTimeout(()=>{for(const el of document.querySelectorAll('.reveal'))el.classList.add('in')},4000)}
   /* 이미지 공용: 반씩 여러 번 줄여 계단 현상을 막는 축소, ZIP 저장 */
