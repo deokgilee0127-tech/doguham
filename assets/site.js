@@ -42,16 +42,19 @@ window.Site=(()=>{
   const f10=x=>Math.floor(x/10+1e-7)*10;
   function ins(taxable,y){const R=RATE[y]||R26,base=Math.min(Math.max(taxable,R.npMin),R.npMax);
     const np=taxable>0?f10(base*R.np):0,hi=f10(taxable*R.hi),lt=f10(hi*R.lt),ei=f10(taxable*R.ei);return{np,hi,lt,ei,sum:np+hi+lt+ei}}
-  function incomeTax(monthTaxable,fam,npMonth){
-    const g=monthTaxable*12;if(g<=0)return{it:0,lit:0};
-    const ed=g<=5e6?g*.7:g<=15e6?3.5e6+(g-5e6)*.4:g<=45e6?7.5e6+(g-15e6)*.15:g<=1e8?12e6+(g-45e6)*.05:Math.min(2e7,14.75e6+(g-1e8)*.02);
-    const[sb,r1,r2,r3]=fam>=3?[5e6,.07,.05,.03]:fam>=2?[3.6e6,.04,.02,.01]:[3.1e6,.04,.015,.005];/* 간이세액표 특별소득공제: 가족 1명, 2명, 3명 이상 */
-    const sp=sb+(g<=3e7?g*r1:g<=4.5e7?g*r1-(g-3e7)*.05:g<=7e7?g*r2:g*r3)+(fam>=3?Math.max(0,g-4e7)*.04:0);
-    const tb=Math.max(0,g-ed-1.5e6*Math.max(1,fam)-npMonth*12-sp);
-    const B=[[14e6,.06],[5e7,.15],[8.8e7,.24],[1.5e8,.35],[3e8,.38],[5e8,.40],[1e9,.42],[1e18,.45]];let t=0,prev=0;for(const[cap,r]of B){if(tb>prev)t+=(Math.min(tb,cap)-prev)*r;prev=cap}
-    const c=t<=1.3e6?t*.55:715000+(t-1.3e6)*.3;
-    const lim=g<=3.3e7?740000:g<=7e7?Math.max(660000,740000-(g-3.3e7)*.008):g<=1.2e8?Math.max(500000,660000-(g-7e7)*.5):Math.max(200000,500000-(g-1.2e8)*.5);
-    const it=f10(Math.max(0,t-Math.min(c,lim))/12);return{it,lit:f10(it*.1)}}
+  /* 근로소득 간이세액표(2026.2.27 시행) 값을 그대로 내는 식. 구간 가운데 금액, 표에 들어간 국민연금(4.5%, 상한 449만)과 세액공제 기준을 써야 표와 원 단위까지 맞음. 월 1천만 원부터는 표 끝의 계산식 */
+  function incomeTax(monthTaxable,fam){
+    if(monthTaxable<=0)return{it:0,lit:0};
+    const m=Math.min(monthTaxable,1e7),w=m<15e5?5e3:m<3e6?1e4:2e4,mid=m<1e7?Math.floor(m/w)*w+w/2:m,g=mid*12,f=Math.max(1,fam);
+    const ed=g<=5e6?g*.7:g<=15e6?3.5e6+(g-5e6)*.4:g<=45e6?7.5e6+(g-15e6)*.15:g<=1e8?12e6+(g-45e6)*.05:14.75e6+(g-1e8)*.02;
+    const[sb,r1,r2,r3]=f>=3?[5e6,.07,.05,.03]:f>=2?[3.6e6,.04,.02,.01]:[3.1e6,.04,.015,.005];/* 특별소득공제: 가족 1명, 2명, 3명 이상 */
+    const sp=sb+(g<=3e7?g*r1:g<=4.5e7?g*r1-(g-3e7)*.05:g<=7e7?g*r2:g*r3)+(f>=3?Math.max(0,g-4e7)*.04:0);
+    const tb=Math.max(0,g-ed-1.5e6*f-f10(Math.min(mid,4.49e6)*.045)*12-sp);
+    const B=[[14e6,.06],[5e7,.15],[8.8e7,.24],[1.5e8,.35]];let t=0,prev=0;for(const[cap,r]of B){if(tb>prev)t+=(Math.min(tb,cap)-prev)*r;prev=cap}
+    const c=t<=5e5?t*.55:275000+(t-5e5)*.3,lim=g<=3.3e7?740000:g<=5.5e7?660000:g<=7e7?630000:500000;
+    let it=f10(Math.max(0,t-Math.min(c,lim))/12);
+    const x=monthTaxable;if(x>1e7)it=f10(it+(x<=14e6?25000+(x-1e7)*.98*.35:x<=28e6?1397000+(x-14e6)*.98*.38:x<=3e7?6610600+(x-28e6)*.98*.4:x<=45e6?7394600+(x-3e7)*.4:x<=87e6?13394600+(x-45e6)*.42:31034600+(x-87e6)*.45));
+    return{it,lit:f10(it*.1)}}
   /* 다국어판 공용: 쉼표 소수점도 읽는 숫자 변환, 언어별 숫자 표시 */
   function pnum(v){let s=String(v).replace(/[\s\u00a0\u202f']/g,'');const c=s.includes(','),d=s.includes('.');
     if(c&&d)s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
