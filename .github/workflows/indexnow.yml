@@ -1,0 +1,25 @@
+name: indexnow
+on:
+  push:
+    branches: [main]
+    paths: ['**/index.html', 'index.html']
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: '알릴 페이지 (띄어쓰기로 구분, 예: sign nukki)'
+        required: true
+permissions:
+  contents: read
+concurrency: indexnow
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 .github/scripts/indexnow.py
+        env:
+          BEFORE: ${{ github.event.before }}
+          PAGES: ${{ github.event.inputs.pages }}
